@@ -1,0 +1,85 @@
+--------------------------------------------------------------------------------------------------------------------------------
+-- Class KaAchievement
+--------------------------------------------------------------------------------------------------------------------------------
+local KaAchievement = Class(
+    function(self, inst)
+        self.inst = inst
+        self.numEatenFood = 0
+        self.numKilledMob = 0
+    end,
+    nil,
+    {
+        numEatenFood = function(self, value) self.inst.kaAchievementData["numEatenFood"]:set(value) end,
+        numKilledMob = function(self, value) self.inst.kaAchievementData["numKilledMob"]:set(value) end,
+    })
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:OnSave
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:OnSave()
+    local data = {
+        numEatenFood = self.numEatenFood,
+        numKilledMob = self.numKilledMob,
+    }
+    return data
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:OnLoad
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:OnLoad(data)
+    self.numEatenFood = data.numEatenFood or 0
+    self.numKilledMob = data.numKilledMob or 0
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:DoAchieve
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:DoAchieve(inst, tag, count)
+    local announceMessage = string.format("%s: %s%s", inst:GetDisplayName(), tag, count and string.format(": %d", count) or "")
+    
+    print(announceMessage)
+    TheNet:Announce(announceMessage)
+    inst.components.talker:Say(announceMessage)
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:OnEat
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:OnEat(inst)
+    inst:ListenForEvent("oneat", function(inst, data)
+        local food = data.food
+
+        --Eat Bacon and Eggs
+        if food then
+            self.numEatenFood = self.numEatenFood + 1
+            self:DoAchieve(inst, "numEatenFood", self.numEatenFood)
+        end
+    end)
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:OnKilledOther
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:OnKilledOther(inst)
+    inst:ListenForEvent("killed", function(inst, data)
+        local victim = data.victim
+
+        if victim then
+            self.numKilledMob = self.numKilledMob + 1
+            self:DoAchieve(inst, "numKilledMob", self.numKilledMob)
+        end
+    end)
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:Init
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:Init(inst)
+    inst:DoTaskInTime(.1, function()
+        self:OnEat(inst)
+        self:OnKilledOther(inst)
+    end)
+end
+
+return KaAchievement
