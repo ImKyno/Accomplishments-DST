@@ -176,6 +176,36 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
     end
 
     local scrollitems = {}
+
+    table.insert(scrollitems, {category=true, title="Category Title", count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num="?", max=2})})
+    table.insert(scrollitems, {
+        category          = false,
+        category_goal     = nil,
+        achievement_title = "Task Title",
+        achievement_desc  = "Task Desc",
+        wxp               = 0,
+        completed         = true,
+        icon              = "wilson_victory",
+    })
+    table.insert(scrollitems, {
+        category          = false,
+        category_goal     = nil,
+        achievement_title = "Task Title 2",
+        achievement_desc  = "Task Desc 2",
+        wxp               = 0,
+        completed         = false,
+        icon              = "willow_victory",
+    })
+    table.insert(scrollitems, {
+        category          = false,
+        category_goal     = nil,
+        achievement_title = "Task Title 3",
+        achievement_desc  = "Task Desc 3",
+        wxp               = 0,
+        completed         = false,
+        icon              = "waxwell_victory",
+    })
+
     for _,categories in ipairs(EventAchievements:GetAchievementsCategoryList(FESTIVAL_EVENTS.LAVAARENA, season)) do
         local num_completed = 0
         for _,achievement in ipairs(categories.data) do
@@ -186,14 +216,17 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
         local count_str = subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=num_completed, max=#categories.data})
         table.insert(scrollitems, {category=true, title=STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].CATEGORIES[categories.category], count=count_str})
         for _,achievement in ipairs(categories.data) do
+            for k,v in pairs(achievement) do
+                print(k,v)
+            end
             table.insert(scrollitems, {
-                category=false,
-                category_goal=achievement.category_goal,
-                achievement_title = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].TITLE,
-                achievement_desc = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].DESC,
-                wxp = achievement.wxp,
-                completed = true, --EventAchievements:IsAchievementUnlocked(FESTIVAL_EVENTS.LAVAARENA, season, achievement.achievementid),
-                icon = achievement.achievementid,
+                category           = false,
+                category_goal      = achievement.category_goal,
+                achievement_title  = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].TITLE,
+                achievement_desc   = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].DESC,
+                wxp                = achievement.wxp,
+                completed          = true, --EventAchievements:IsAchievementUnlocked(FESTIVAL_EVENTS.LAVAARENA, season, achievement.achievementid),
+                icon               = achievement.achievementid,
             })
         end
     end
