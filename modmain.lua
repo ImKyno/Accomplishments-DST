@@ -35,14 +35,18 @@ end)
 --------------------------------------------------------------------------------------------------------------------------------
 AddPrefabPostInit("world", function(inst)
     if not _G.TheNet:GetIsClient() then
-        local old_OnSave = inst.OnSave
-        inst.OnSave = function(...)
-            if old_OnSave then old_OnSave(...) end
-
+        local function CallClientRpcSave()
             for i, player in ipairs(_G.AllPlayers) do
                 SendModRPCToClient(GetClientModRPC(modname, "Say"), player.userid, player, player.name)
                 SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), player.userid)
             end
+        end
+
+        -- @Todo: This is only called when server does save. Need to also save-to-client whenever a player leaves the server.
+        local old_OnSave = inst.OnSave
+        inst.OnSave = function(...)
+            if old_OnSave then old_OnSave(...) end
+            CallClientRpcSave()
         end
     end
 end)

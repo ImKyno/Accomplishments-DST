@@ -29,11 +29,14 @@ AddClientModRPCHandler(modname, "SaveInClient", function()
             {
                 userid       = ThePlayer.userid,
                 name         = ThePlayer.name,
-                numEatenFood = ThePlayer.kaAchievementData["numEatenFood"]:value(),
-                numKilledMob = ThePlayer.kaAchievementData["numKilledMob"]:value(),
+                data         =
+                {
+                    numEatenFood = ThePlayer.kaAchievementData["numEatenFood"]:value(),
+                    numKilledMob = ThePlayer.kaAchievementData["numKilledMob"]:value(),
+                },
             }
 
-            assert(TheWorld.meta.session_identifier ~= nil)            
+            assert(TheWorld.meta.session_identifier ~= nil)
             data[TheWorld.meta.session_identifier] = userData
 
             TheSim:SetPersistentString(modname, json.encode(data), false)

@@ -37,7 +37,7 @@ end
 --------------------------------------------------------------------------------------------------------------------------------
 function KaAchievement:DoAchieve(inst, tag, count)
     local announceMessage = string.format("%s: %s%s", inst:GetDisplayName(), tag, count and string.format(": %d", count) or "")
-    
+
     print(announceMessage)
     TheNet:Announce(announceMessage)
     inst.components.talker:Say(announceMessage)
