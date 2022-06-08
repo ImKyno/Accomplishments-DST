@@ -66,7 +66,8 @@ function KaAchievement:OnKilledOther(inst)
         local victim = data.victim
 
         if victim then
-            self.numKilledMob = self.numKilledMob + 1
+            local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
+            self.numKilledMob = self.numKilledMob + stackCount
             self:DoAchieve(inst, "numKilledMob", self.numKilledMob)
         end
     end)
