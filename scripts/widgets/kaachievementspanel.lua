@@ -176,11 +176,11 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
 
     -- Debug only
     -- @Todo: Delete before release
-    print('line', debug.getinfo(1).currentline)
-    for k, v in pairs(self.data or {}) do
-        print(k, v)
-    end
-    print('line', debug.getinfo(1).currentline)
+    -- print('line', debug.getinfo(1).currentline)
+    -- for k, v in pairs(self.data or {}) do
+    --     print(k, v)
+    -- end
+    -- print('line', debug.getinfo(1).currentline)
 
     -- Real data
     for worldId, worldData in pairs(self.data or {}) do
@@ -307,7 +307,7 @@ function KaAchievementsPanel:LoadUserData(filename)
 
             self.data = data
 
-            print('line 285:', json.encode(data))
+            print(modname, 'client data:', json.encode(data))
 
             -- Pretending that we are actually loading something big. Wait for 1 second.
             self.inst:DoTaskInTime(0, function()
@@ -320,6 +320,12 @@ function KaAchievementsPanel:LoadUserData(filename)
                 self.menubutton:SetOnClick(function() self:PushWaitingPopup() end)
 
                 self.parentOnClick(screenname)
+
+                if self.grid then
+                    self.dialog:RemoveChild(self.grid)
+                    self.grid:Hide()
+                    self.grid = nil
+                end
 
                 -- Bake page
                 local grid = nil
