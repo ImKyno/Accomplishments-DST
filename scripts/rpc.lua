@@ -25,8 +25,11 @@ AddClientModRPCHandler(modname, "SaveInClient", function()
             end
 
             -- The client data-to-store
+            -- @Todo: Save the accomplished date
             local userData =
             {
+                servername   = TheNet:GetServerName(),
+                serverdesc   = tostring(TheNet:GetServerDescription()),
                 userid       = ThePlayer.userid,
                 name         = ThePlayer.name,
                 data         =

@@ -5,9 +5,10 @@ local Text = require "widgets/text"
 
 local TEMPLATES = require "widgets/redux/templates"
 
-require("dlcsupport")
-require("misc_items")
-require("util")
+require "dlcsupport"
+require "misc_items"
+require "util"
+require "KaAchievementEntries"
 
 local modname = "KaAchievement"
 local screenname = modname
@@ -95,7 +96,7 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
         w.reward_label:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
         w.reward_label:SetRegionSize(reward_width, 16)
         w.reward_label:SetPosition(row_w/2-reward_width/2-5,-10)
-        w.reward_label:SetString(STRINGS.UI.WXPLOBBYPANEL.WXP)
+        w.reward_label:SetString("in record")
 
         w.name = w:AddChild(Text(HEADERFONT, 18, ""))
         w.name:SetColour(UICOLOURS.GOLD_SELECTED)
@@ -186,27 +187,38 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
     for worldId, worldData in pairs(self.data or {}) do
         if worldData then
             assert(worldData.userid == TheNet:GetUserID())
-            if worldData.data then
+
+            local data = worldData.data
+
+            if data then
                 -- Count total number of achievements
                 local count = 0
-                for taskKey, taskVal in pairs(worldData.data) do
+                for taskKey, taskVal in pairs(data) do
                     count = count + 1
+                end
+
+                -- Count how many have been completed.
+                local completed = 0
+                for taskKey, taskVal in pairs(data) do
+                    if KaAchievementEntries.Check(taskKey, taskVal) then
+                        completed = completed + 1
+                    end
                 end
 
                 -- Add a new category
                 table.insert(scrollitems, {
-                    category=true, title="World "..worldId, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num="???", max=count})
+                    category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 })
 
                 -- Insert each achievement
-                for taskKey, taskVal in pairs(worldData.data) do
+                for taskKey, taskVal in pairs(data) do
                     table.insert(scrollitems, {
                         category          = false,
-                        category_goal     = nil,
-                        achievement_title = taskKey,
-                        achievement_desc  = taskVal,
-                        wxp               = 0,
-                        completed         = true,
+                        -- category_goal     = nil,
+                        achievement_title = KaAchievementEntries[taskKey] and KaAchievementEntries[taskKey].title or "Missing Name",
+                        achievement_desc  = KaAchievementEntries[taskKey] and KaAchievementEntries[taskKey].desc or "Missing Name",
+                        wxp               = taskVal,
+                        completed         = KaAchievementEntries.Check(taskKey, taskVal),
                         icon              = "wilson_victory",
                     })
                 end
