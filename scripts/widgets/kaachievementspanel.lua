@@ -14,9 +14,6 @@ local modname = "KaAchievement"
 local screenname = modname
 
 local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
-    self.festival_key = FESTIVAL_EVENTS.LAVAARENA
-    self.season = 1
-
     Widget._ctor(self, "KaAchievementsPanel")
 
 	self.overrides = overrides or {}
@@ -35,14 +32,6 @@ local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
 		title:SetPosition(0, 222)
 	end
 
-	local unlocked, total = EventAchievements:GetNumAchievementsUnlocked(self.festival_key, self.season)
-
-    local completed = self.achievements_root:AddChild(Text(HEADERFONT, 24, subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=unlocked, max=total}), self.overrides.primary_font_colour or UICOLOURS.HIGHLIGHT_GOLD))
-	if not self.overrides.no_title then
-		completed:SetHAlign(ANCHOR_RIGHT)
-	end
-	completed:SetPosition(330, 222)
-
 	self.parent_default_focus = self
 
     self.parentOnClick = menubutton.onclick
@@ -51,7 +40,7 @@ local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
 
 end)
 
-function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
+function KaAchievementsPanel:_BuildAchievementsExplorer()
     local row_w = 720;
     local row_h = 60;
     local icon_size = 50;
@@ -212,78 +201,20 @@ function KaAchievementsPanel:_BuildAchievementsExplorer(current_eventid, season)
 
                 -- Insert each achievement
                 for taskKey, taskVal in pairs(data) do
-                    table.insert(scrollitems, {
-                        category          = false,
-                        -- category_goal     = nil,
-                        achievement_title = KaAchievementEntries[taskKey] and KaAchievementEntries[taskKey].title or "Missing Name",
-                        achievement_desc  = KaAchievementEntries[taskKey] and KaAchievementEntries[taskKey].desc or "Missing Name",
-                        wxp               = taskVal,
-                        completed         = KaAchievementEntries.Check(taskKey, taskVal),
-                        icon              = "wilson_victory",
-                    })
+                    if KaAchievementEntries[taskKey] then
+                        table.insert(scrollitems, {
+                            category          = false,
+                            achievement_title = KaAchievementEntries[taskKey].title or "Missing Name",
+                            achievement_desc  = KaAchievementEntries[taskKey].desc or "Missing Description",
+                            wxp               = taskVal,
+                            completed         = KaAchievementEntries.Check(taskKey, taskVal),
+                            icon              = "wilson_victory",
+                        })
+                    end
                 end
             end
         end
     end
-
-    -- Debug only
-    -- @Todo: Delete before release
-    -- Temp fake data
-    -- table.insert(scrollitems, {category=true, title="Category Title", count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num="?", max=2})})
-    -- table.insert(scrollitems, {
-    --     category          = false,
-    --     category_goal     = nil,
-    --     achievement_title = "Task Title",
-    --     achievement_desc  = "Task Desc",
-    --     wxp               = 0,
-    --     completed         = true,
-    --     icon              = "wilson_victory",
-    -- })
-    -- table.insert(scrollitems, {
-    --     category          = false,
-    --     category_goal     = nil,
-    --     achievement_title = "Task Title 2",
-    --     achievement_desc  = "Task Desc 2",
-    --     wxp               = 0,
-    --     completed         = false,
-    --     icon              = "willow_victory",
-    -- })
-    -- table.insert(scrollitems, {
-    --     category          = false,
-    --     category_goal     = nil,
-    --     achievement_title = "Task Title 3",
-    --     achievement_desc  = "Task Desc 3",
-    --     wxp               = 0,
-    --     completed         = false,
-    --     icon              = "waxwell_victory",
-    -- })
-
-    -- Debug only
-    -- @Todo: Delete before release
-    -- for _,categories in ipairs(EventAchievements:GetAchievementsCategoryList(FESTIVAL_EVENTS.LAVAARENA, season)) do
-    --     local num_completed = 0
-    --     for _,achievement in ipairs(categories.data) do
-    --         if EventAchievements:IsAchievementUnlocked(FESTIVAL_EVENTS.LAVAARENA, season, achievement.achievementid) then
-    --             num_completed = num_completed + 1
-    --         end
-    --     end
-    --     local count_str = subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=num_completed, max=#categories.data})
-    --     table.insert(scrollitems, {category=true, title=STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].CATEGORIES[categories.category], count=count_str})
-    --     for _,achievement in ipairs(categories.data) do
-    --         -- for k,v in pairs(achievement) do
-    --         --     print(k,v)
-    --         -- end
-    --         table.insert(scrollitems, {
-    --             category           = false,
-    --             category_goal      = achievement.category_goal,
-    --             achievement_title  = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].TITLE,
-    --             achievement_desc   = STRINGS.UI.ACHIEVEMENTS[string.upper(FESTIVAL_EVENTS.LAVAARENA)].ACHIEVEMENT[achievement.achievementid].DESC,
-    --             wxp                = achievement.wxp,
-    --             completed          = true, --EventAchievements:IsAchievementUnlocked(FESTIVAL_EVENTS.LAVAARENA, season, achievement.achievementid),
-    --             icon               = achievement.achievementid,
-    --         })
-    --     end
-    -- end
 
     local grid = TEMPLATES.ScrollingGrid(
         scrollitems,
@@ -342,7 +273,7 @@ function KaAchievementsPanel:LoadUserData(filename)
                 -- Bake page
                 local grid = nil
 
-                grid = self.dialog:InsertWidget( self:_BuildAchievementsExplorer(self.festival_key, self.season) )
+                grid = self.dialog:InsertWidget( self:_BuildAchievementsExplorer() )
                 grid:SetPosition(-10,0)
 
                 self.grid = grid
