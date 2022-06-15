@@ -4,16 +4,10 @@ require "rpc"
 -- Class KaAchievement
 --------------------------------------------------------------------------------------------------------------------------------
 local KaAchievement = Class(
-    function(self, inst)
-        self.inst = inst
-        self.numEatenFood = 0
-        self.numKilledMob = 0
-    end,
     nil,
-    {
-        numEatenFood = function(self, value) self.inst.kaAchievementData["numEatenFood"]:set(value) end,
-        numKilledMob = function(self, value) self.inst.kaAchievementData["numKilledMob"]:set(value) end,
-    })
+    function(self, inst) self.inst = inst end,
+    {}
+)
 
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievement:OnSave
@@ -78,9 +72,20 @@ function KaAchievement:OnKilledOther(inst)
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievement:Register
+--------------------------------------------------------------------------------------------------------------------------------
+function KaAchievement:Register()
+    assert(self._ ~= nil)
+    self._["numEatenFood"] = {nil, function(self, value) self.inst.kaAchievementData["numEatenFood"]:set(value) end}
+    self._["numKilledMob"] = {nil, function(self, value) self.inst.kaAchievementData["numKilledMob"]:set(value) end}
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievement:Init
 --------------------------------------------------------------------------------------------------------------------------------
 function KaAchievement:Init(inst)
+    self:Register()
+
     inst:DoTaskInTime(.1, function()
         self:OnEat(inst)
         self:OnKilledOther(inst)
