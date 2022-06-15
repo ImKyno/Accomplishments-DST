@@ -50,10 +50,8 @@ local function KaSaveInClient()
                     },
                 }
 
-                -- @Todo: TheWorld.meta.session_identifier is per-shard. Need to figure out how to merge Forest/Cave data
-                --        for the same server.
-                assert(TheWorld.meta.session_identifier ~= nil)
-                data[TheWorld.meta.session_identifier] = userData
+                local masterSessionID = TheWorld.net.components.shardstate:GetMasterSessionId()
+                data[masterSessionID] = userData
 
                 TheSim:SetPersistentString(modname, json.encode(data), false)
             end
