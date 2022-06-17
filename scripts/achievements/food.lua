@@ -6,11 +6,11 @@ local modName = "kaAchievement"
 local function OnEat(player)
     print(modName, "OnEat()")
 
-    local kaAchievement = player.components.kaAchievement
+    local manager = player.components.kaAchievementManager
 
     -- Register variables
-    kaAchievement:RegisterVariable("numEatenFood", 0)
-    kaAchievement:RegisterVariable("numEatenHoney", 0)
+    manager:RegisterVariable("numEatenFood", 0)
+    manager:RegisterVariable("numEatenHoney", 0)
 
     -- Register an event callback function
     player:ListenForEvent("oneat", function(player, data)
@@ -19,13 +19,13 @@ local function OnEat(player)
 
         -- Any food is eaten, increment numEatenFood
         if food then
-            kaAchievement.numEatenFood = kaAchievement.numEatenFood + 1
-            kaAchievement:DoAchieve(player, "numEatenFood", kaAchievement.numEatenFood)
+            manager.numEatenFood = manager.numEatenFood + 1
+            manager:DoAchieve(player, "numEatenFood", manager.numEatenFood)
 
             -- Any honey is eaten, increment numEatenHoney
             if food:HasTag("honeyed") then
-                kaAchievement.numEatenHoney = kaAchievement.numEatenHoney + 1
-                kaAchievement:DoAchieve(player, "numEatenHoney", kaAchievement.numEatenHoney)
+                manager.numEatenHoney = manager.numEatenHoney + 1
+                manager:DoAchieve(player, "numEatenHoney", manager.numEatenHoney)
             end
         end
     end)

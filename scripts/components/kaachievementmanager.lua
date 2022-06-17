@@ -1,12 +1,13 @@
 require "rpc"
+local modName   = "KaAchievement"
 
 --------------------------------------------------------------------------------------------------------------------------------
--- Class KaAchievement
+-- Class KaAchievementManager
 --------------------------------------------------------------------------------------------------------------------------------
-local KaAchievement = Class(
+local KaAchievementManager = Class(
     nil,
     function(self, player)
-        print("KaAchievement", "_ctor()")
+        print(modName, "_ctor()")
         self.player    = player
         self.variables = {}
     end,
@@ -14,10 +15,10 @@ local KaAchievement = Class(
 )
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievement:OnSave
+-- KaAchievementManager:OnSave
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:OnSave()
-    print("KaAchievement", "OnSave()")
+function KaAchievementManager:OnSave()
+    print(modName, "OnSave()")
     local data = {}
     for i,v in ipairs(self.variables) do
         print(i, v)
@@ -27,10 +28,10 @@ function KaAchievement:OnSave()
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievement:OnLoad
+-- KaAchievementManager:OnLoad
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:OnLoad(data)
-    print("KaAchievement", "Onload()")
+function KaAchievementManager:OnLoad(data)
+    print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
         print(i, v)
         self[v] = data[v]
@@ -38,9 +39,9 @@ function KaAchievement:OnLoad(data)
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievement:DoAchieve
+-- KaAchievementManager:DoAchieve
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:DoAchieve(player, tag, count)
+function KaAchievementManager:DoAchieve(player, tag, count)
     local announceMessage = string.format("%s: %s%s", player:GetDisplayName(), tag, count and string.format(": %d", count) or "")
 
     print(announceMessage)
@@ -51,13 +52,13 @@ function KaAchievement:DoAchieve(player, tag, count)
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievement:RegisterVariable(name)
+-- KaAchievementManager:RegisterVariable(name)
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:RegisterVariable(name, initVal)
-    print("KaAchievement", "RegisterVariable()", name)
+function KaAchievementManager:RegisterVariable(name, initVal)
+    print(modName, "RegisterVariable()", name)
 
     table.insert(self.variables, name)
     self._[name] = {initVal, function(self, value) self.player.kaAchievementData[name]:set(value) end}
 end
 
-return KaAchievement
+return KaAchievementManager

@@ -23,7 +23,7 @@ AddPlayerPostInit(function(player)
 
     -- Server only
     if not _G.TheNet:GetIsClient() then
-        player:AddComponent("kaAchievement")
+        player:AddComponent("kaAchievementManager")
     end
 
     -- Food Achievements

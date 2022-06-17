@@ -6,10 +6,10 @@ local modName = "kaAchievement"
 local function OnKilledOther(player)
     print(modName, "OnKilledOther()")
 
-    local kaAchievement = player.components.kaAchievement
+    local manager = player.components.kaAchievementManager
 
     -- Register a variable
-    kaAchievement:RegisterVariable("numKilledMob", 0)
+    manager:RegisterVariable("numKilledMob", 0)
 
     -- Register an event callback function
     player:ListenForEvent("killed", function(player, data)
@@ -19,8 +19,8 @@ local function OnKilledOther(player)
         -- Any victim is killed, increment numKilledMob
         if victim then
             local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
-            kaAchievement.numKilledMob = kaAchievement.numKilledMob + stackCount
-            kaAchievement:DoAchieve(player, "numKilledMob", kaAchievement.numKilledMob)
+            manager.numKilledMob = manager.numKilledMob + stackCount
+            manager:DoAchieve(player, "numKilledMob", manager.numKilledMob)
         end
     end)
 end
