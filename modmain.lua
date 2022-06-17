@@ -17,15 +17,20 @@ Assets =
 --------------------------------------------------------------------------------------------------------------------------------
 -- AddPlayerPostInit(...)
 --------------------------------------------------------------------------------------------------------------------------------
-AddPlayerPostInit(function(inst)
-    if inst.kaAchievementData == nil then inst.kaAchievementData = {} end
+AddPlayerPostInit(function(player)
+    if player.kaAchievementData == nil then player.kaAchievementData = {} end
 
-    inst.kaAchievementData.numEatenFood = _G.net_shortint(inst.GUID, "numEatenFood")
-    inst.kaAchievementData.numKilledMob = _G.net_shortint(inst.GUID, "numKilledMob")
+    player.kaAchievementData.numEatenFood = _G.net_shortint(player.GUID, "numEatenFood")
+    player.kaAchievementData.numKilledMob = _G.net_shortint(player.GUID, "numKilledMob")
 
     -- Server only
     if not _G.TheNet:GetIsClient() then
-        inst:AddComponent("kaAchievement")
-        inst.components.kaAchievement:Init(inst)
+        player:AddComponent("kaAchievement")
+
+        _G.require("achievements/food")
+        _G.OnEat(player)
+
+        _G.require("achievements/combat")
+        _G.OnKilledOther(player)
     end
 end)

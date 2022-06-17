@@ -53,65 +53,11 @@ end
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievement:RegisterVariable(name)
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:RegisterVariable(name)
+function KaAchievement:RegisterVariable(name, initVal)
     print("KaAchievement", "RegisterVariable()", name)
 
     table.insert(self.variables, name)
-    self._[name] = {nil, function(self, value) self.player.kaAchievementData[name]:set(value) end}
-end
-
---------------------------------------------------------------------------------------------------------------------------------
--- OnEat(player)
---------------------------------------------------------------------------------------------------------------------------------
-local function OnEat(player)
-    print("kaAchievement", "OnEat()")
-
-    local kaAchievement = player.components.kaAchievement
-
-    kaAchievement:RegisterVariable("numEatenFood")
-
-    player:ListenForEvent("oneat", function(player, data)
-        print("kaAchievement", "ListenForEvent(): oneat")
-        local food = data.food
-
-        --Eat Bacon and Eggs
-        if food then
-            kaAchievement.numEatenFood = kaAchievement.numEatenFood + 1
-            kaAchievement:DoAchieve(player, "numEatenFood", kaAchievement.numEatenFood)
-        end
-    end)
-end
-
---------------------------------------------------------------------------------------------------------------------------------
--- OnKilledOther(player)
---------------------------------------------------------------------------------------------------------------------------------
-local function OnKilledOther(player)
-    print("kaAchievement", "OnKilledOther()")
-
-    local kaAchievement = player.components.kaAchievement
-
-    kaAchievement:RegisterVariable("numKilledMob")
-
-    player:ListenForEvent("killed", function(player, data)
-        print("kaAchievement", "ListenForEvent(): killed")
-        local victim = data.victim
-
-        if victim then
-            local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
-            kaAchievement.numKilledMob = kaAchievement.numKilledMob + stackCount
-            kaAchievement:DoAchieve(player, "numKilledMob", kaAchievement.numKilledMob)
-        end
-    end)
-end
-
---------------------------------------------------------------------------------------------------------------------------------
--- KaAchievement:Init
---------------------------------------------------------------------------------------------------------------------------------
-function KaAchievement:Init(player)
-    print("kaAchievement", "Init()")
-
-    OnEat(player)
-    OnKilledOther(player)
+    self._[name] = {initVal, function(self, value) self.player.kaAchievementData[name]:set(value) end}
 end
 
 return KaAchievement
