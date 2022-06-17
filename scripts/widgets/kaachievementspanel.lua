@@ -209,8 +209,8 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
                 for _,entry in pairs(kaAchievementEntries) do
                     table.insert(scrollitems, {
                         category          = false,
-                        achievement_title = entry.title or "Missing Name",
-                        achievement_desc  = entry.desc or "Missing Description",
+                        achievement_title = entry.title or TUNING.KAACHIEVEMENT.ENTRIES.TITLE_MISSING,
+                        achievement_desc  = entry.desc or TUNING.KAACHIEVEMENT.ENTRIES.DESC_MISSING,
                         wxp               = entry.Wxp and entry.Wxp(data) or 0,
                         completed         = entry.Check and entry.Check(data) or false,
                         icon              = "wilson_victory",

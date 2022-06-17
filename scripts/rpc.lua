@@ -22,7 +22,7 @@ local function KaSaveInClient()
     if saving then return end
     saving = true
 
-    ThePlayer:DoTaskInTime(3, function()
+    ThePlayer:DoTaskInTime(TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY, function()
         saving = false
 
         -- Read-Modify-Write: Load the current client data and update
