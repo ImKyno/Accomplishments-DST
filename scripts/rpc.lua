@@ -37,17 +37,18 @@ local function KaSaveInClient()
 
                 -- The client data-to-store
                 -- @Todo: Save the accomplished date
+                local kaAchievementData = {}
+                for k,v in pairs(ThePlayer.kaAchievementData) do
+                    kaAchievementData[k] = v:value()
+                end
+
                 local userData =
                 {
                     servername   = TheNet:GetServerName(),
                     serverdesc   = tostring(TheNet:GetServerDescription()),
                     userid       = ThePlayer.userid,
                     name         = ThePlayer.name,
-                    data         =
-                    {
-                        numEatenFood = ThePlayer.kaAchievementData["numEatenFood"]:value(),
-                        numKilledMob = ThePlayer.kaAchievementData["numKilledMob"]:value(),
-                    },
+                    data         = kaAchievementData,
                 }
 
                 local masterSessionID = TheWorld.net.components.shardstate:GetMasterSessionId()

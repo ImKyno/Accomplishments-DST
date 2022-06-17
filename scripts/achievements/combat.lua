@@ -29,7 +29,13 @@ end
 -- RegisterCombatAchievements(player)
 --------------------------------------------------------------------------------------------------------------------------------
 function RegisterCombatAchievements(player)
-    OnKilledOther(player)
+    -- Register network variable on both server and client sides.
+    player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
+
+    -- Server only
+    if not TheNet:GetIsClient() then
+        OnKilledOther(player)
+    end
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
