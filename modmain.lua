@@ -28,9 +28,9 @@ AddPlayerPostInit(function(player)
         player:AddComponent("kaAchievement")
 
         _G.require("achievements/food")
-        _G.OnEat(player)
+        _G.RegisterFoodAchievements(player)
 
         _G.require("achievements/combat")
-        _G.OnKilledOther(player)
+        _G.RegisterCombatAchievements(player)
     end
 end)

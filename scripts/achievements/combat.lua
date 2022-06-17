@@ -22,3 +22,10 @@ function OnKilledOther(player)
         end
     end)
 end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- RegisterCombatAchievements(player)
+--------------------------------------------------------------------------------------------------------------------------------
+function RegisterCombatAchievements(player)
+    OnKilledOther(player)
+end
