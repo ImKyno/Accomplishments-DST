@@ -1,8 +1,10 @@
+local modName = "kaAchievement"
+
 --------------------------------------------------------------------------------------------------------------------------------
 -- OnKilledOther(player)
 --------------------------------------------------------------------------------------------------------------------------------
-function OnKilledOther(player)
-    print("kaAchievement", "OnKilledOther()")
+local function OnKilledOther(player)
+    print(modName, "OnKilledOther()")
 
     local kaAchievement = player.components.kaAchievement
 
@@ -11,7 +13,7 @@ function OnKilledOther(player)
 
     -- Register an event callback function
     player:ListenForEvent("killed", function(player, data)
-        print("kaAchievement", "ListenForEvent(): killed")
+        print(modName, "ListenForEvent(): killed")
         local victim = data.victim
 
         -- Any victim is killed, increment numKilledMob
@@ -28,4 +30,27 @@ end
 --------------------------------------------------------------------------------------------------------------------------------
 function RegisterCombatAchievements(player)
     OnKilledOther(player)
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- RegisterCombatAchievementEntries
+--------------------------------------------------------------------------------------------------------------------------------
+function RegisterCombatAchievementEntries(root)
+    local entries =
+    {
+        Hunter =
+        {
+            title     = "Hunter",
+            desc      = "Kill 10 mobs.",
+            Wxp       = function(data) return data and data.numKilledMob end,
+            Check     = function(data) return data and data.numKilledMob and data.numKilledMob > 10 or false end,
+        }
+    }
+
+    for k,v in pairs(entries) do
+        print(modName, "RegisterFoodAchievementEntries()", k, v)
+        if root[k] == nil then
+            root[k] = v
+        end
+    end
 end

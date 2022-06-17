@@ -1,8 +1,10 @@
+local modName = "kaAchievement"
+
 --------------------------------------------------------------------------------------------------------------------------------
 -- OnEat(player)
 --------------------------------------------------------------------------------------------------------------------------------
-function OnEat(player)
-    print("kaAchievement", "OnEat()")
+local function OnEat(player)
+    print(modName, "OnEat()")
 
     local kaAchievement = player.components.kaAchievement
 
@@ -11,7 +13,7 @@ function OnEat(player)
 
     -- Register an event callback function
     player:ListenForEvent("oneat", function(player, data)
-        print("kaAchievement", "ListenForEvent(): oneat")
+        print(modName, "ListenForEvent(): oneat")
         local food = data.food
 
         -- Any food is eaten, increment numEatenFood
@@ -27,4 +29,27 @@ end
 --------------------------------------------------------------------------------------------------------------------------------
 function RegisterFoodAchievements(player)
     OnEat(player)
+end
+
+--------------------------------------------------------------------------------------------------------------------------------
+-- RegisterFoodAchievementEntries
+--------------------------------------------------------------------------------------------------------------------------------
+function RegisterFoodAchievementEntries(root)
+    local entries =
+    {
+        Eater =
+        {
+            title     = "Eater",
+            desc      = "Eat 5 foods.",
+            Wxp       = function(data) return data and data.numEatenFood end,
+            Check     = function(data) return data and data.numEatenFood and data.numEatenFood > 5 or false end,
+        }
+    }
+
+    for k,v in pairs(entries) do
+        print(modName, "RegisterFoodAchievementEntries()", k, v)
+        if root[k] == nil then
+            root[k] = v
+        end
+    end
 end

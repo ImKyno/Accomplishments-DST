@@ -8,7 +8,10 @@ local TEMPLATES = require "widgets/redux/templates"
 require "dlcsupport"
 require "misc_items"
 require "util"
-require "KaAchievementEntries"
+require "achievements/food"
+require "achievements/combat"
+
+local kaAchievementEntries = {}
 
 local modname = "KaAchievement"
 local screenname = modname
@@ -38,6 +41,9 @@ local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
     self.menubutton    = menubutton
     menubutton:SetOnClick(function() self:PushWaitingPopup() end)
 
+    -- @Todo: Move to somewhere for better API.
+    RegisterFoodAchievementEntries(kaAchievementEntries)
+    RegisterCombatAchievementEntries(kaAchievementEntries)
 end)
 
 function KaAchievementsPanel:_BuildAchievementsExplorer()
@@ -188,8 +194,8 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
 
                 -- Count how many have been completed.
                 local completed = 0
-                for taskKey, taskVal in pairs(data) do
-                    if KaAchievementEntries.Check(taskKey, taskVal) then
+                for _,entry in pairs(kaAchievementEntries or {}) do
+                    if entry.Check and entry.Check(data) then
                         completed = completed + 1
                     end
                 end
@@ -200,17 +206,15 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
                 })
 
                 -- Insert each achievement
-                for taskKey, taskVal in pairs(data) do
-                    if KaAchievementEntries[taskKey] then
-                        table.insert(scrollitems, {
-                            category          = false,
-                            achievement_title = KaAchievementEntries[taskKey].title or "Missing Name",
-                            achievement_desc  = KaAchievementEntries[taskKey].desc or "Missing Description",
-                            wxp               = taskVal,
-                            completed         = KaAchievementEntries.Check(taskKey, taskVal),
-                            icon              = "wilson_victory",
-                        })
-                    end
+                for _,entry in pairs(kaAchievementEntries) do
+                    table.insert(scrollitems, {
+                        category          = false,
+                        achievement_title = entry.title or "Missing Name",
+                        achievement_desc  = entry.desc or "Missing Description",
+                        wxp               = entry.Wxp and entry.Wxp(data) or 0,
+                        completed         = entry.Check and entry.Check(data) or false,
+                        icon              = "wilson_victory",
+                    })
                 end
             end
         end
