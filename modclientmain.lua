@@ -1,10 +1,12 @@
 local modname = "KaAchievement"
 local screenname = modname
 
+require "kaachievementconstants"
+
 local KaAchievementsPanel = require "widgets/kaachievementspanel"
 
 AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
-    local menubutton = self.subscreener:MenuButton("Kyno Adai Achievements", screenname, "Description of KaAchievements", self.tooltip)
+    local menubutton = self.subscreener:MenuButton(TUNING.KAACHIEVEMENT.SCREEN.TITLE, screenname, TUNING.KAACHIEVEMENT.SCREEN.DESC, self.tooltip)
 
     local panel = KaAchievementsPanel(nil, menubutton)
     panel:Hide()

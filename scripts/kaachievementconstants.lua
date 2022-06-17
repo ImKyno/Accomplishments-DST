@@ -1,5 +1,10 @@
 TUNING.KAACHIEVEMENT =
 {
+    SCREEN =
+    {
+        TITLE = "Kyno Adai Achievements",
+        DESC  = "Description of KaAchievements",
+    },
     ENTRIES =
     {
         TITLE_MISSING = "Missing Name",
