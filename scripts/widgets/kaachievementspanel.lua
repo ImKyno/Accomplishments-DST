@@ -258,7 +258,10 @@ function KaAchievementsPanel:LoadUserData(filename)
 
             -- Pretending that we are actually loading something big. Wait for 1 second.
             self.inst:DoTaskInTime(0, function()
-                TheFrontEnd:PopScreen()
+                if self.hasWaitScreen then
+                    TheFrontEnd:PopScreen()
+                    self.hasWaitScreen = false
+                end
 
                 -- Reset the menubutton to load again next time
                 -- @Todo: Skip the load?
@@ -286,7 +289,7 @@ function KaAchievementsPanel:LoadUserData(filename)
 
             end)
         else
-            print('line 285: fail')
+            print('Failed to load persistent data', filename)
             -- @Todo: test this path
         end
     end)
@@ -304,12 +307,14 @@ end
 -- KaAchievementsPanel:PushWaitingPopup()
 --------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPanel:PushWaitingPopup()
+    -- We need to delay a frame so that the popping of the screens happens at the right time in the frame.
     self.inst:DoTaskInTime(0, function()
-        -- We need to delay a frame so that the popping of the screens happens at the right time in the frame.
         local waitingPopup = self:CreateWaitingPopup()
         TheFrontEnd:PushScreen(waitingPopup)
-        self:LoadUserData(modname)
+        self.hasWaitScreen = true
     end, self)
+
+    self:LoadUserData(modname)
 end
 
 return KaAchievementsPanel
