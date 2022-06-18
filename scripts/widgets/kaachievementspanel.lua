@@ -17,10 +17,11 @@ local kaAchievementEntries = {}
 local modname = "KaAchievement"
 local screenname = modname
 
-local KaAchievementsPanel = Class(Widget, function(self)
+local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
+    self.session_identifier = session_identifier
 
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
     local r,g,b = unpack(UICOLOURS.BROWN_DARK)
@@ -178,15 +179,13 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
             local data = worldData.data
 
             if data then
-                -- Count total number of achievements
                 local count = 0
-                for taskKey, taskVal in pairs(data) do
-                    count = count + 1
-                end
-
-                -- Count how many have been completed.
                 local completed = 0
                 for _,entry in pairs(kaAchievementEntries or {}) do
+                    -- Count total number of achievements
+                    count = count + 1
+
+                    -- Count how many have been completed.
                     if entry.Check and entry.Check(data) then
                         completed = completed + 1
                     end
@@ -234,6 +233,8 @@ end
 -- KaAchievementsPanel:LoadUserData(...)
 --------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPanel:LoadUserData(filename)
+    self.data = nil
+
     -- Read client persistent data and store in the class.
     TheSim:GetPersistentString(filename, function(load_success, data)
         if load_success and data then
@@ -244,15 +245,23 @@ function KaAchievementsPanel:LoadUserData(filename)
                 data = {}
             end
 
+            if self.session_identifier then
+                for k,v in pairs(data) do
+                    if k ~= self.session_identifier then
+                        data[k] = nil
+                    end
+                end
+            end
+
             self.data = data
 
             print(modname, 'client data:', json.encode(data))
 
             -- Pretending that we are actually loading something big. Wait for 1 second.
             self.inst:DoTaskInTime(0, function()
-                if self.hasWaitScreen then
+                if self.waitingPopup then
+                    self.waitingPopup = nil
                     TheFrontEnd:PopScreen()
-                    self.hasWaitScreen = false
                 end
 
                 if self.grid then
@@ -288,16 +297,15 @@ function KaAchievementsPanel:CreateWaitingPopup()
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievementsPanel:PushWaitingPopup()
+-- KaAchievementsPanel:Load()
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievementsPanel:PushWaitingPopup()
+function KaAchievementsPanel:Load()
     -- We need to delay a frame so that the popping of the screens happens at the right time in the frame.
     self.inst:DoTaskInTime(0, function()
-        local waitingPopup = self:CreateWaitingPopup()
-        TheFrontEnd:PushScreen(waitingPopup)
-        self.hasWaitScreen = true
+        -- self.waitingPopup = self:CreateWaitingPopup()
+        -- TheFrontEnd:PushScreen(self.waitingPopup)
+        -- self:LoadUserData(modname)
     end, self)
-
     self:LoadUserData(modname)
 end
 

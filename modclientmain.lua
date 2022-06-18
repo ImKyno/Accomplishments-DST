@@ -12,7 +12,7 @@ AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     if 1 == 0 then
         panel = KaAchievementsPanel()
         local old_onclick = menubutton.onclick
-        menubutton:SetOnClick(function() panel:PushWaitingPopup(); old_onclick(); end)
+        menubutton:SetOnClick(function() panel:Load(); old_onclick(); end)
     else
         panel = ClusterPanel()
     end

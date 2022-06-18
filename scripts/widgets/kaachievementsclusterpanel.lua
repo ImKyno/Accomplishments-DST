@@ -4,7 +4,7 @@ local Image = require "widgets/image"
 
 local TEMPLATES = require "widgets/redux/templates"
 local PopupDialogScreen = require "screens/redux/popupdialog"
-local KaAchievementsPanel = require "widgets/kaachievementspanel"
+local KaAchievementsPopup = require "widgets/kaachievementspopup"
 
 local units_per_row = 2
 local num_rows = math.ceil(19 / units_per_row)
@@ -64,6 +64,7 @@ function ClusterPanel:LoadUserData(filename)
             print(modname, 'client data:', json.encode(data))
 
             for k,v in pairs(data) do
+                v.session_identifier = k
                 table.insert(self.data, v)
             end
         else
@@ -113,23 +114,15 @@ local function ecounter_widget_constructor(context, i)
     local w = Widget("control-encounter")
     w.root = w:AddChild(Widget("encounter-hideable_root"))
 
-    local onclickdown = function() print("onclickdown", i) end
+    local onclickdown = function() end
     local onclickup   = function()
-        print("onclickup", i)
-        print(context.screen.data[i])
-        for k,v in pairs(context.screen.data[i]) do
-            print(k,v)
-        end
+        TheFrontEnd:PushScreen(KaAchievementsPopup(context.screen.data[i].session_identifier))
     end
 
     local bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
     bg:SetOnGainFocus(function() context.screen.encounters_scroll_list:OnWidgetFocus(w) end)
     bg:SetOnDown(onclickdown)
     -- bg.AllowOnControlWhenSelected = true -- Adai: Don't know what this does
-
-    -- panel = KaAchievementsPanel()
-    -- local old_onclick = menubutton.onclick
-    -- menubutton:SetOnClick(function() panel:PushWaitingPopup(); old_onclick(); end)
 
     w.widgets = w.root:AddChild(Widget("encounter-data_root"))
     w.widgets:SetPosition(-row_width/2, 0)
