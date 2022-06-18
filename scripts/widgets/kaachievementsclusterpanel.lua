@@ -4,7 +4,7 @@ local Image = require "widgets/image"
 
 local TEMPLATES = require "widgets/redux/templates"
 local PopupDialogScreen = require "screens/redux/popupdialog"
-local KaAchievementsPopup = require "widgets/kaachievementspopup"
+local KaAchievementsPopup = require "screens/kaachievementspopup"
 
 local units_per_row = 2
 local num_rows = math.ceil(19 / units_per_row)
