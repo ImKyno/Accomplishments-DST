@@ -39,7 +39,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     RegisterCombatAchievementEntries(kaAchievementEntries)
 end)
 
-function KaAchievementsPanel:_BuildAchievementsExplorer()
+local function BuildAchievementsExplorer(cliendData)
     local row_w = 720;
     local row_h = 60;
     local icon_size = 50;
@@ -49,14 +49,6 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
 
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
-        w.ongainfocusfn = function() self.grid:OnWidgetFocus(w) end
-
-        local function OnPortraitFocused(is_enabled)
-        end
-        local function OnPortraitClicked()
-        end
-
-        -- Using a valid character to silence load errors.
 
         w.frame = w:AddChild(Image("images/frontend_redux.xml", "achievement_backing.tex"))
         w.frame:ScaleToSize(row_w,row_h)
@@ -88,13 +80,13 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
 
         w.name = w:AddChild(Text(HEADERFONT, 18, ""))
         w.name:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.name:SetRegionSize(row_w - reward_width -icon_spacing - icon_size - icon_spacing - 10, 18)
+        w.name:SetRegionSize(row_w - reward_width - icon_spacing - icon_size - icon_spacing - 10, 18)
         w.name:SetHAlign(ANCHOR_LEFT)
         w.name:SetPosition(-10,14)
 
         w.desc = w:AddChild(Text(CHATFONT, 18, ""))
         w.desc:SetColour(UICOLOURS.GREY)
-        w.desc:SetRegionSize(row_w - reward_width -icon_spacing - icon_size - icon_spacing - 10, 40)
+        w.desc:SetRegionSize(row_w - reward_width - icon_spacing - icon_size - icon_spacing - 10, 40)
         w.desc:SetHAlign(ANCHOR_LEFT)
         w.desc:EnableWordWrap(true)
         w.desc:SetPosition(-10,-9)
@@ -163,16 +155,8 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
 
     local scrollitems = {}
 
-    -- Debug only
-    -- @Todo: Delete before release
-    -- print('line', debug.getinfo(1).currentline)
-    -- for k, v in pairs(self.data or {}) do
-    --     print(k, v)
-    -- end
-    -- print('line', debug.getinfo(1).currentline)
-
     -- Real data
-    for worldId, worldData in pairs(self.data or {}) do
+    for worldId, worldData in pairs(cliendData or {}) do
         if worldData then
             assert(worldData.userid == TheNet:GetUserID())
 
@@ -214,7 +198,7 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
     local grid = TEMPLATES.ScrollingGrid(
         scrollitems,
         {
-            context                 = {},
+            scroll_context          = {},
             widget_width            = row_w+50,
             widget_height           = row_h+row_spacing,
             num_visible_rows        = 6,
@@ -273,7 +257,7 @@ function KaAchievementsPanel:LoadUserData(filename)
                 -- Bake page
                 local grid = nil
 
-                grid = self.dialog:InsertWidget( self:_BuildAchievementsExplorer() )
+                grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data) )
                 grid:SetPosition(-10,0)
 
                 self.grid = grid
