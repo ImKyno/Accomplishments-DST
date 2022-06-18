@@ -16,7 +16,7 @@ end)
 
 function KaAchievementsPopup:DoInit()
     self.root = self:AddChild(TEMPLATES.ScreenRoot())
-    self.bg = self.root:AddChild(TEMPLATES.BackgroundTint())
+    self.bg = self.root:AddChild(TEMPLATES.BackgroundTint(0.75)) -- Set the background transparency
 
     if not TheInput:ControllerAttached() then
         self.back_button = self.root:AddChild(TEMPLATES.BackButton(
@@ -34,7 +34,7 @@ function KaAchievementsPopup:DoInit()
     self.badge:SetRank(97)
     self.badge:SetScale(0.85)
     self.badge.num:SetSize(30/0.85)
-    self.badge:SetPosition(w/2 + 40, 275)
+    self.badge:SetPosition(w/2 + 35, 275)
 
     self.badge2 = self.root:AddChild(TEMPLATES.FestivalNumberBadge(FESTIVAL_EVENTS.LAVAARENA))
     self.badge2:SetRank(10)

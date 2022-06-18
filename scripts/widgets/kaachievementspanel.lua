@@ -5,9 +5,6 @@ local Text = require "widgets/text"
 
 local TEMPLATES = require "widgets/redux/templates"
 
-require "dlcsupport"
-require "misc_items"
-require "util"
 require "kaachievementconstants"
 require "achievements/food"
 require "achievements/combat"
@@ -17,6 +14,9 @@ local kaAchievementEntries = {}
 local modname = "KaAchievement"
 local screenname = modname
 
+--------------------------------------------------------------------------------------------------------------------------------
+-- Class KaAchievementsPanel
+--------------------------------------------------------------------------------------------------------------------------------
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
 
@@ -24,8 +24,8 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     self.session_identifier = session_identifier
 
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
-    local r,g,b = unpack(UICOLOURS.BROWN_DARK)
-    self.dialog:SetBackgroundTint(r,g,b,0.8) -- need high opacity because of text behind
+    local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
+    self.dialog:SetBackgroundTint(r,g,b,a)
     self.dialog:SetPosition(0, -5)
     self.dialog.top:Hide() -- top crown would be behind our title.
 
@@ -181,7 +181,7 @@ local function BuildAchievementsExplorer(cliendData)
                 })
 
                 -- Insert each achievement
-                for _,entry in pairs(kaAchievementEntries) do
+                for _,entry in pairs(kaAchievementEntries or {}) do
                     table.insert(scrollitems, {
                         category          = false,
                         achievement_title = entry.title or TUNING.KAACHIEVEMENT.ENTRIES.TITLE_MISSING,
