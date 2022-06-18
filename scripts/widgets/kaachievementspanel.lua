@@ -6,10 +6,6 @@ local Text = require "widgets/text"
 local TEMPLATES = require "widgets/redux/templates"
 
 require "kaachievementconstants"
-require "achievements/food"
-require "achievements/combat"
-
-local kaAchievementEntries = {}
 
 local modname = "KaAchievement"
 local screenname = modname
@@ -21,7 +17,6 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
-    self.session_identifier = session_identifier
 
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
@@ -34,9 +29,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
 
     self.parent_default_focus = self
 
-    -- @Todo: Move to somewhere for better API.
-    RegisterFoodAchievementEntries(kaAchievementEntries)
-    RegisterCombatAchievementEntries(kaAchievementEntries)
+    self:LoadAndBakePage(session_identifier)
 end)
 
 local function BuildAchievementsExplorer(cliendData)
@@ -165,7 +158,7 @@ local function BuildAchievementsExplorer(cliendData)
             if data then
                 local count = 0
                 local completed = 0
-                for _,entry in pairs(kaAchievementEntries or {}) do
+                for _,entry in pairs(KaAchievementManager.entries) do
                     -- Count total number of achievements
                     count = count + 1
 
@@ -181,7 +174,7 @@ local function BuildAchievementsExplorer(cliendData)
                 })
 
                 -- Insert each achievement
-                for _,entry in pairs(kaAchievementEntries or {}) do
+                for _,entry in pairs(KaAchievementManager.entries) do
                     table.insert(scrollitems, {
                         category          = false,
                         achievement_title = entry.title or TUNING.KAACHIEVEMENT.ENTRIES.TITLE_MISSING,
@@ -214,83 +207,31 @@ local function BuildAchievementsExplorer(cliendData)
 end
 
 --------------------------------------------------------------------------------------------------------------------------------
--- KaAchievementsPanel:LoadUserData(...)
+-- KaAchievementsPanel:LoadAndBakePage()
 --------------------------------------------------------------------------------------------------------------------------------
-function KaAchievementsPanel:LoadUserData(filename)
-    self.data = nil
+function KaAchievementsPanel:LoadAndBakePage(session_identifier)
+    self.data = KaAchievementManager:GetData(session_identifier)
 
-    -- Read client persistent data and store in the class.
-    TheSim:GetPersistentString(filename, function(load_success, data)
-        if load_success and data then
-            local status, data = pcall(function() return json.decode(data) end)
-
-            -- Create an empty data if the client data does not exist or is not valid
-            if not data or type(data) ~= "table" then
-                data = {}
-            end
-
-            if self.session_identifier then
-                for k,v in pairs(data) do
-                    if k ~= self.session_identifier then
-                        data[k] = nil
-                    end
-                end
-            end
-
-            self.data = data
-
-            print(modname, 'client data:', json.encode(data))
-
-            -- Pretending that we are actually loading something big. Wait for 1 second.
-            self.inst:DoTaskInTime(0, function()
-                if self.waitingPopup then
-                    self.waitingPopup = nil
-                    TheFrontEnd:PopScreen()
-                end
-
-                if self.grid then
-                    self.dialog:RemoveChild(self.grid)
-                    self.grid:Hide()
-                    self.grid = nil
-                end
-
-                -- Bake page
-                local grid = nil
-
-                grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data) )
-                grid:SetPosition(-10,0)
-
-                self.grid = grid
-                self.focus_forward = grid
-                self.default_focus = grid
-
-            end)
-        else
-            print('Failed to load persistent data', filename)
-            -- @Todo: test this path
-        end
-    end)
-end
-
---------------------------------------------------------------------------------------------------------------------------------
--- KaAchievementsPanel:CreateWaitingPopup()
---------------------------------------------------------------------------------------------------------------------------------
-function KaAchievementsPanel:CreateWaitingPopup()
-    local GenericWaitingPopup = require "screens/redux/genericwaitingpopup"
-    return GenericWaitingPopup("KaAchievementsLoadingPopup", "Loading", nil, true)
-end
-
---------------------------------------------------------------------------------------------------------------------------------
--- KaAchievementsPanel:Load()
---------------------------------------------------------------------------------------------------------------------------------
-function KaAchievementsPanel:Load()
-    -- We need to delay a frame so that the popping of the screens happens at the right time in the frame.
+    -- If data is too large to load, we should use a GenericWaitingPopup.
+    -- Need to delay 1 frame for the data to load
     self.inst:DoTaskInTime(0, function()
-        -- self.waitingPopup = self:CreateWaitingPopup()
-        -- TheFrontEnd:PushScreen(self.waitingPopup)
-        -- self:LoadUserData(modname)
-    end, self)
-    self:LoadUserData(modname)
+        -- Recycle the previous grid if any
+        if self.grid then
+            self.dialog:RemoveChild(self.grid)
+            self.grid:Hide()
+            self.grid = nil
+        end
+
+        -- Bake page
+        local grid = nil
+
+        grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data) )
+        grid:SetPosition(-10,0)
+
+        self.grid = grid
+        self.focus_forward = grid
+        self.default_focus = grid
+    end)
 end
 
 return KaAchievementsPanel

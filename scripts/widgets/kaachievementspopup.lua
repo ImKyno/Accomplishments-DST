@@ -4,7 +4,9 @@ local Screen = require "widgets/screen"
 local TEMPLATES = require "widgets/redux/templates"
 local Text = require "widgets/text"
 
-
+--------------------------------------------------------------------------------------------------------------------------------
+-- Class KaAchievementsPopup
+--------------------------------------------------------------------------------------------------------------------------------
 local KaAchievementsPopup = Class(Screen, function(self, session_identifier)
     Screen._ctor(self, "KaAchievementsPopup")
     self.session_identifier = session_identifier
@@ -14,6 +16,9 @@ local KaAchievementsPopup = Class(Screen, function(self, session_identifier)
     self.default_focus = self.achievements
 end)
 
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievementsPopup:DoInit()
+--------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPopup:DoInit()
     self.root = self:AddChild(TEMPLATES.ScreenRoot())
     self.bg = self.root:AddChild(TEMPLATES.BackgroundTint(0.75)) -- Set the background transparency
@@ -41,12 +46,13 @@ function KaAchievementsPopup:DoInit()
     self.badge2.num:SetSize(30)
     self.badge2:SetPosition(-w/2 -40, 270)
 
-    local panel = KaAchievementsPanel(self.session_identifier)
-    panel:Load()
-    self.achievements = self.root:AddChild(panel)
+    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier))
     self.achievements:SetPosition(0, -30)
 end
 
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievementsPopup:OnControl()
+--------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPopup:OnControl(control, down)
     if KaAchievementsPopup._base.OnControl(self, control, down) then return true end
 
@@ -56,6 +62,9 @@ function KaAchievementsPopup:OnControl(control, down)
     end
 end
 
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievementsPopup:GetHelpText()
+--------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPopup:GetHelpText()
     local controller_id = TheInput:GetControllerID()
     local t = {}
@@ -65,6 +74,9 @@ function KaAchievementsPopup:GetHelpText()
     return table.concat(t, "  ")
 end
 
+--------------------------------------------------------------------------------------------------------------------------------
+-- KaAchievementsPopup:_Close()
+--------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPopup:_Close()
     TheFrontEnd:PopScreen()
 end
