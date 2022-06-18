@@ -8,6 +8,7 @@ local TEMPLATES = require "widgets/redux/templates"
 require "dlcsupport"
 require "misc_items"
 require "util"
+require "kaachievementconstants"
 require "achievements/food"
 require "achievements/combat"
 
@@ -16,13 +17,10 @@ local kaAchievementEntries = {}
 local modname = "KaAchievement"
 local screenname = modname
 
-local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
+local KaAchievementsPanel = Class(Widget, function(self)
     Widget._ctor(self, "KaAchievementsPanel")
 
-	self.overrides = overrides or {}
-
     self.achievements_root = self:AddChild(Widget("achievements_root"))
-	self.achievements_root:SetPosition(self.overrides.offset_x or 0, self.overrides.offset_y or 0)
 
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
     local r,g,b = unpack(UICOLOURS.BROWN_DARK)
@@ -30,16 +28,10 @@ local KaAchievementsPanel = Class(Widget, function(self, overrides, menubutton)
     self.dialog:SetPosition(0, -5)
     self.dialog.top:Hide() -- top crown would be behind our title.
 
-	if not self.overrides.no_title then
-		local title = self.achievements_root:AddChild(Text(HEADERFONT, 28, STRINGS.UI.ACHIEVEMENTS.SCREENTITLE, self.overrides.primary_font_colour or UICOLOURS.HIGHLIGHT_GOLD))
-		title:SetPosition(0, 222)
-	end
+    local title = self.achievements_root:AddChild(Text(HEADERFONT, 28, STRINGS.UI.ACHIEVEMENTS.SCREENTITLE, UICOLOURS.HIGHLIGHT_GOLD))
+    title:SetPosition(0, 222)
 
-	self.parent_default_focus = self
-
-    self.parentOnClick = menubutton.onclick
-    self.menubutton    = menubutton
-    menubutton:SetOnClick(function() self:PushWaitingPopup() end)
+    self.parent_default_focus = self
 
     -- @Todo: Move to somewhere for better API.
     RegisterFoodAchievementEntries(kaAchievementEntries)
@@ -70,17 +62,17 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
         w.frame:SetPosition(0,0)
 
         w.title = w:AddChild(Text(HEADERFONT, 22, ""))
-        w.title:SetColour(self.overrides.primary_font_colour or UICOLOURS.HIGHLIGHT_GOLD)
+        w.title:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
         w.title:SetRegionSize(row_w, 24)
         w.title:SetHAlign(ANCHOR_LEFT)
         w.title:SetPosition(0,-row_h/2+20)
         w.count = w:AddChild(Text(HEADERFONT, 22, ""))
-        w.count:SetColour(self.overrides.primary_font_colour or UICOLOURS.HIGHLIGHT_GOLD)
+        w.count:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
         w.count:SetRegionSize(row_w, 24)
         w.count:SetHAlign(ANCHOR_RIGHT)
         w.count:SetPosition(0,-row_h/2+20)
-        w.divider = w:AddChild(Image(self.overrides.divider_atlas or "images/global_redux.xml", self.overrides.divider_tex or "item_divider.tex"))
-        w.divider:ScaleToSize(row_w,self.overrides.divider_h or 5)
+        w.divider = w:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
+        w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2+5)
 
         w.reward_num = w:AddChild(Text(HEADERFONT, 25, ""))
@@ -162,7 +154,7 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
                     widget.icon:SetTexture("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "achievement_locked.tex")
                 end
             end
-			widget:Show()
+            widget:Show()
         else
             widget:Hide()
         end
@@ -230,9 +222,9 @@ function KaAchievementsPanel:_BuildAchievementsExplorer()
             num_columns             = 1,
             item_ctor_fn            = ScrollWidgetsCtor,
             apply_fn                = ScrollWidgetApply,
-            scrollbar_offset        = self.overrides.scrollbar_offset or 0,
+            scrollbar_offset        = 0,
             scrollbar_height_offset = -60,
-			scroll_per_click        = 0.5,
+            scroll_per_click        = 0.5,
         })
 
     return grid
@@ -262,14 +254,6 @@ function KaAchievementsPanel:LoadUserData(filename)
                     TheFrontEnd:PopScreen()
                     self.hasWaitScreen = false
                 end
-
-                -- Reset the menubutton to load again next time
-                -- @Todo: Skip the load?
-                -- @Note: We actually don't need to load again.
-                -- self.menubutton:SetOnClick(self.parentOnClick)
-                self.menubutton:SetOnClick(function() self:PushWaitingPopup() end)
-
-                self.parentOnClick(screenname)
 
                 if self.grid then
                     self.dialog:RemoveChild(self.grid)
