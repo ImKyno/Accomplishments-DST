@@ -71,6 +71,7 @@ function RegisterCombatAchievementEntries(root)
         category[k] = v
     end
 
-    print(modName, "RegisterCombatAchievementEntries()", STRINGS.ACCOMPLISHMENTS.COMBAT.CATEGORY_TITLE)
-    root[STRINGS.ACCOMPLISHMENTS.COMBAT.CATEGORY_TITLE] = category
+    local categoryName = "Combat"
+    print(modName, "RegisterCombatAchievementEntries()", categoryName)
+    root[categoryName] = category
 end
