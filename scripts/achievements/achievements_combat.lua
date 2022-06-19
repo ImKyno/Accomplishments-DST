@@ -74,38 +74,43 @@ function RegisterCombatAchievementEntries(root)
     {
         -- Hunter
         {
-            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_TITLE,
-            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_DESC,
-            Wxp       = function(data) return data and data.numKilledMob end,
-            Check     = function(data) return data and data.numKilledMob and data.numKilledMob >= 10 or false end,
+            title       = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_TITLE,
+            desc        = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_DESC,
+            Record      = function(data) return data and data.numKilledMob end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledMob and data.numKilledMob >= 10 or false end,
         },
         -- BeeHunter
         {
-            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_TITLE,
-            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_DESC,
-            Wxp       = function(data) return data and data.numKilledBee end,
-            Check     = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
+            title       = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_TITLE,
+            desc        = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_DESC,
+            Record      = function(data) return data and data.numKilledBee end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
         },
         -- Houndmaster
         {
-            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_TITLE,
-            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_DESC,
-            Wxp       = function(data) return data and data.numKilledHound end,
-            Check     = function(data) return data and data.numKilledHound and data.numKilledHound >= 300 or false end,
+            title       = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_TITLE,
+            desc        = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_DESC,
+            Record      = function(data) return data and data.numKilledHound end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= 300 or false end,
         },
         -- Slaughter
         {
-            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_TITLE,
-            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_DESC,
-            Wxp       = function(data) return data and data.numKilledPigman end,
-            Check     = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 100 or false end,
+            title       = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_TITLE,
+            desc        = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_DESC,
+            Record      = function(data) return data and data.numKilledPigman end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 100 or false end,
         },
         -- Hop! Hop! Hop!
         {
-            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_TITLE,
-            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_DESC,
-            Wxp       = function(data) return data and data.numKilledBunnyman end,
-            Check     = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 100 or false end,
+            title       = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_TITLE,
+            desc        = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_DESC,
+            Record      = function(data) return data and data.numKilledBunnyman end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 100 or false end,
         },
     }
 

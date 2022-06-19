@@ -20,6 +20,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Defeat a total of 10 Mobs.",
+        GENERIC_LABEL = "Killed",
 
         BEE_TITLE = "BEErserker!",
         BEE_DESC = "Defeat a total of 3 Bees.",
@@ -98,7 +99,7 @@ STRINGS.ACCOMPLISHMENTS =
         TWINSOFTERROR_DESC = "Defeat the Twins of Terror.",
 
         ALTERGUARDIAN_TITLE = "Stellar Onslaught",
-        ALTERGUARDIAN_TITLE = "Defeat the Celestial Champion",
+        ALTERGUARDIAN_DESC = "Defeat the Celestial Champion",
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord Of The Fruitflies.",
@@ -112,6 +113,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         GENERIC_TITLE = "Eater",
         GENERIC_DESC = "Eat a total of 5 foods.",
+        GENERIC_LABEL = "Eaten",
 
         HONEY_TITLE = "Like a BEARger!",
         HONEY_DESC = "Eat a total of 5 Honeys.",
