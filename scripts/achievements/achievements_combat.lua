@@ -1,6 +1,7 @@
+require("init/achievements_strings")
+
 local modName = "kaAchievement"
--- require("init/achievements_strings")
---------------------------------------------------------------------------------------------------------------------------------
+
 -- OnKilledOther(player)
 local function OnKilledOther(player)
     print(modName, "OnKilledOther()")
@@ -31,7 +32,7 @@ local function OnKilledOther(player)
         end
     end)
 end
---------------------------------------------------------------------------------------------------------------------------------
+
 -- RegisterCombatAchievements(player)
 function RegisterCombatAchievements(player)
     -- Register network variable on both server and client sides.
@@ -43,22 +44,22 @@ function RegisterCombatAchievements(player)
         OnKilledOther(player)
     end
 end
---------------------------------------------------------------------------------------------------------------------------------
--- RegisterCombatAchievementEntries.
+
+-- RegisterCombatAchievementEntries(root)
 function RegisterCombatAchievementEntries(root)
     local entries =
     {
         Hunter =
         {
-            title     = STRINGS_ACCOMPLISHMENTS.COMBAT.GENERIC_TITLE,
-            desc      = STRINGS_ACCOMPLISHMENTS.COMBAT.GENERIC_DESC,
+            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_DESC,
             Wxp       = function(data) return data and data.numKilledMob end,
             Check     = function(data) return data and data.numKilledMob and data.numKilledMob > 10 or false end,
         },
         BeeHunter =
         {
-            title     = STRINGS_ACCOMPLISHMENTS.COMBAT.BEE_TITLE,
-            desc      = STRINGS_ACCOMPLISHMENTS.COMBAT.BEE_DESC,
+            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_DESC,
             Wxp       = function(data) return data and data.numKilledBee end,
             Check     = function(data) return data and data.numKilledBee and data.numKilledBee > 3 or false end,
         }
@@ -71,4 +72,3 @@ function RegisterCombatAchievementEntries(root)
         end
     end
 end
---------------------------------------------------------------------------------------------------------------------------------

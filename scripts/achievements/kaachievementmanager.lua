@@ -1,16 +1,12 @@
 local modname = "KaAchievement"
 
---------------------------------------------------------------------------------------------------------------------------------
 -- Class KaAchievementManager
---------------------------------------------------------------------------------------------------------------------------------
 KaAchievementManager = Class(function(self)
     self.data = nil
     self.entries = {}
 end)
 
---------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:Load()
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementManager:Load()
     local filename = modname
     self.data = nil
@@ -35,9 +31,9 @@ function KaAchievementManager:Load()
     end)
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:GetData(...)
---------------------------------------------------------------------------------------------------------------------------------
+-- @param  session_identifier (optional) the identifier of the cluster
+-- @return data filtered with session_identifier
 function KaAchievementManager:GetData(session_identifier)
     -- Load again if self.data is not valid
     if self.data == nil then

@@ -1,6 +1,8 @@
+require("init/kaachievementconstants")
+
 local modname = "KaAchievement"
 local saving = false
---------------------------------------------------------------------------------------------------------------------------------
+
 -- AddClientModRPCHandler(modname, "Say", ...)
 AddClientModRPCHandler(modname, "Say", function(player, name)
     print('Say::', player, name)
@@ -8,7 +10,7 @@ AddClientModRPCHandler(modname, "Say", function(player, name)
         player.components.talker:Say(name.." Saved!!")
     end
 end)
---------------------------------------------------------------------------------------------------------------------------------
+
 -- KaSaveInClient()
 local function KaSaveInClient()
     -- @Todo: Check if we can just delay the save, and only save when there is no new save call in 3 seconds.
@@ -54,31 +56,18 @@ local function KaSaveInClient()
         end)
     end)
 end
---------------------------------------------------------------------------------------------------------------------------------
+
 -- AddClientModRPCHandler(modname, "SaveInClient", ...)
 AddClientModRPCHandler(modname, "SaveInClient", function()
     KaSaveInClient()
 end)
 
-function TestLoadKaAchievement()
-    TheSim:GetPersistentString(modname, function(load_success, data)
-        if load_success and data then
-            print(data)
-        else
-            print("TestLoadKaAchievement(): Failed to load data")
-        end
-    end)
-end
---------------------------------------------------------------------------------------------------------------------------------
 -- KaCallClientSave(player)
 --
--- @param:
---      (optional) player: the specific client to send RPC to.
+-- Unified function for both server/client to save client data.
+-- The function will detect wheather it's server or client and do the corresponding works.
 --
--- @brief:
---      Unified function for both server/client to save client data. The function will detect wheather it's server or client and
---      do the corresponding works.
---------------------------------------------------------------------------------------------------------------------------------
+-- @param player (optional) the specific client to send RPC to.
 function KaUnifiedClientSave(player)
     if TheNet:GetIsClient() then
         KaSaveInClient()
@@ -91,4 +80,3 @@ function KaUnifiedClientSave(player)
         end
     end
 end
---------------------------------------------------------------------------------------------------------------------------------

@@ -1,6 +1,7 @@
+require("init/achievements_strings")
+
 local modName = "kaAchievement"
--- require("init/achievements_strings")
---------------------------------------------------------------------------------------------------------------------------------
+
 -- OnEat(player)
 local function OnEat(player)
     print(modName, "OnEat()")
@@ -29,7 +30,7 @@ local function OnEat(player)
         end
     end)
 end
---------------------------------------------------------------------------------------------------------------------------------
+
 -- RegisterFoodAchievements(player)
 function RegisterFoodAchievements(player)
     -- Register network variable on both server and client sides.
@@ -41,22 +42,22 @@ function RegisterFoodAchievements(player)
         OnEat(player)
     end
 end
---------------------------------------------------------------------------------------------------------------------------------
--- RegisterFoodAchievementEntries.
+
+-- RegisterFoodAchievementEntries(root)
 function RegisterFoodAchievementEntries(root)
     local entries =
     {
         Eater =
         {
-            title     = STRINGS_ACCOMPLISHMENTS.FOOD.GENERIC_TITLE,
-            desc      = STRINGS_ACCOMPLISHMENTS.FOOD.GENERIC_DESC,
+            title     = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_DESC,
             Wxp       = function(data) return data and data.numEatenFood end,
             Check     = function(data) return data and data.numEatenFood and data.numEatenFood > 5 or false end,
         },
         HoneyEater =
         {
-            title     = STRINGS_ACCOMPLISHMENTS.FOOD.HONEY_TITLE,
-            desc      = STRINGS_ACCOMPLISHMENTS.FOOD.HONEY_DESC,
+            title     = STRINGS.ACCOMPLISHMENTS.FOOD.HONEY_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.FOOD.HONEY_DESC,
             Wxp       = function(data) return data and data.numEatenHoney end,
             Check     = function(data) return data and data.numEatenHoney and data.numEatenHoney > 5 or false end,
         }
@@ -69,4 +70,3 @@ function RegisterFoodAchievementEntries(root)
         end
     end
 end
---------------------------------------------------------------------------------------------------------------------------------

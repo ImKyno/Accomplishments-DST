@@ -4,11 +4,9 @@ local screenname 			= modname
 local KaAchievementsPanel 	= require("widgets/kaachievementspanel")
 local ClusterPanel 			= require("widgets/kaachievementsclusterpanel")
 
-require("init/kaachievementconstants")
---------------------------------------------------------------------------------------------------------------------------------
 -- AddClassPostConstruct("screens/redux/compendiumscreen", ...)
 AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
-    local menubutton = self.subscreener:MenuButton(TUNING.KAACHIEVEMENT.SCREEN.TITLE, screenname, TUNING.KAACHIEVEMENT.SCREEN.DESC, self.tooltip)
+    local menubutton = self.subscreener:MenuButton(_G.STRINGS.ACCOMPLISHMENTS.UI.TITLE, screenname, _G.STRINGS.ACCOMPLISHMENTS.UI.DESC, self.tooltip)
 
     local panel = nil
     if 1 == 0 then
@@ -27,8 +25,7 @@ AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     -- Set as default selection.
     -- self.subscreener:OnMenuButtonSelected(screenname)
 end)
---------------------------------------------------------------------------------------------------------------------------------
--- KaAchievementManager.
+
 require("achievements/kaachievementmanager")
 require("achievements/achievements_food")
 require("achievements/achievements_combat")
@@ -36,4 +33,3 @@ require("achievements/achievements_combat")
 _G.KaAchievementManager = _G.KaAchievementManager()
 _G.RegisterFoodAchievementEntries(_G.KaAchievementManager.entries)
 _G.RegisterCombatAchievementEntries(_G.KaAchievementManager.entries)
---------------------------------------------------------------------------------------------------------------------------------

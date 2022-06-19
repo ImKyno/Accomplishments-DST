@@ -1,3 +1,5 @@
+require("init/achievements_strings")
+
 local Widget = require "widgets/widget"
 local Text = require "widgets/text"
 local Image = require "widgets/image"
@@ -17,9 +19,7 @@ local dialog_size_y = row_height*(num_rows + 0.25)
 
 local modname = "KaAchievement"
 
---------------------------------------------------------------------------------------------------------------------------------
 -- Class KaAchievementsClusterPanel
---------------------------------------------------------------------------------------------------------------------------------
 local KaAchievementsClusterPanel = Class(Widget, function(self)
     Widget._ctor(self, "KaAchievementsClusterPanel")
 
@@ -48,9 +48,7 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     self.focus_forward = self.encounters_scroll_list
 end)
 
---------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementsClusterPanel:LoadUserData(...)
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsClusterPanel:LoadUserData(filename)
     -- Read client persistent data and store in the class.
     TheSim:GetPersistentString(filename, function(load_success, data)
@@ -77,9 +75,7 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
     end)
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- get_character_icon(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function get_character_icon(character)
     local atlas = "images/saveslot_portraits"
     if not table.contains(DST_CHARACTERLIST, character) then
@@ -92,9 +88,7 @@ local function get_character_icon(character)
     return atlas..".xml", character..".tex"
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- BuildCharacterPortrait(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function BuildCharacterPortrait(name)
     local portrait_scale = 0.25 * units_per_row
     local base = Widget(name)
@@ -117,9 +111,7 @@ local function BuildCharacterPortrait(name)
     return base
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- ecounter_widget_constructor(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function ecounter_widget_constructor(context, i)
     local top_y = -12
 
@@ -201,27 +193,21 @@ local function ecounter_widget_constructor(context, i)
     return w
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- SetTruncatedLeftJustifiedString(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function SetTruncatedLeftJustifiedString(txt, str)
     txt:SetTruncatedString(str or "", txt._position.w, nil, true)
     local width, height = txt:GetRegionSize()
     txt:SetPosition(txt._position.x + width/2, txt._position.y)
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- SetTruncatedRightJustifiedString(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function SetTruncatedRightJustifiedString(txt, str)
     txt:SetTruncatedString(str or "", txt._position.w, nil, true)
     local width, height = txt:GetRegionSize()
     txt:SetPosition(txt._position.x - width/2, txt._position.y)
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- encounter_widget_update(...)
---------------------------------------------------------------------------------------------------------------------------------
 local function encounter_widget_update(context, w, data, index)
     if w == nil then
         return
@@ -243,9 +229,7 @@ local function encounter_widget_update(context, w, data, index)
     end
 end
 
---------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementsClusterPanel:DoInit()
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsClusterPanel:DoInit()
     self.encounters_scroll_list = self.root:AddChild(TEMPLATES.ScrollingGrid(
             self.data,

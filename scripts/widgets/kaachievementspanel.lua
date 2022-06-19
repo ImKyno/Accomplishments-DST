@@ -1,14 +1,13 @@
--- Yup, this is almost the same as PortraitBackgroundExplorerPanel.
+require("init/achievements_strings")
+
 local Image 			= require("widgets/image")
 local Widget 			= require("widgets/widget")
 local Text 				= require("widgets/text")
 local TEMPLATES 		= require("widgets/redux/templates")
 
-require("init/kaachievementconstants")
-
 local modname 			= "KaAchievement"
 local screenname 		= modname
---------------------------------------------------------------------------------------------------------------------------------
+
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
@@ -29,6 +28,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     self:LoadAndBakePage(session_identifier)
 end)
 
+-- BuildAchievementsExplorer(...)
 local function BuildAchievementsExplorer(cliendData)
     local row_w = 720;
     local row_h = 60;
@@ -174,8 +174,8 @@ local function BuildAchievementsExplorer(cliendData)
                 for _,entry in pairs(KaAchievementManager.entries) do
                     table.insert(scrollitems, {
                         category          = false,
-                        achievement_title = entry.title or TUNING.KAACHIEVEMENT.ENTRIES.TITLE_MISSING,
-                        achievement_desc  = entry.desc or TUNING.KAACHIEVEMENT.ENTRIES.DESC_MISSING,
+                        achievement_title = entry.title or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
+                        achievement_desc  = entry.desc or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
                         wxp               = entry.Wxp and entry.Wxp(data) or 0,
                         completed         = entry.Check and entry.Check(data) or false,
                         icon              = "wilson_victory",
@@ -202,7 +202,7 @@ local function BuildAchievementsExplorer(cliendData)
 
     return grid
 end
---------------------------------------------------------------------------------------------------------------------------------
+
 -- KaAchievementsPanel:LoadAndBakePage()
 function KaAchievementsPanel:LoadAndBakePage(session_identifier)
     self.data = KaAchievementManager:GetData(session_identifier)
@@ -230,4 +230,3 @@ function KaAchievementsPanel:LoadAndBakePage(session_identifier)
 end
 
 return KaAchievementsPanel
---------------------------------------------------------------------------------------------------------------------------------
