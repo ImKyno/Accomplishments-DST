@@ -1,3 +1,5 @@
+require("init/kaachievementconstants")
+
 local modname = "KaAchievement"
 
 -- Class KaAchievementManager
