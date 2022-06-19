@@ -1,37 +1,412 @@
 -- Mod Strings.
-STRINGS.ACCOMPLISHMENTS =
-{
-    UI =
-    {
-        TITLE = "Accomplishments",
-        DESC = "A summary of your achievements",
-        TITLE_MISSING = "Missing Title",
-        DESC_MISSING = "Missing Description.",
-        HEADER = "String Here",
-        SERVER_LIST =
-        {
-            SERVERNAME_MISSING = "Unknown Server",
-            DESC_FMT = "Last updated: {date}",
-        }
-    },
-    COMBAT =
-    {
-        CATEGORY_TITLE = "Combat Achievements",
-
-        GENERIC_TITLE = "Hunter",
-        GENERIC_DESC = "Kill a total of 10 mobs.",
-
-        BEE_TITLE = "BEErserker!",
-        BEE_DESC = "Kill a total of 3 bees.",
-    },
-    FOOD =
-    {
-        CATEGORY_TITLE = "Food Achievements",
-
-        GENERIC_TITLE = "Eater",
-        GENERIC_DESC = "Eat a total of 5 foods.",
-
-        HONEY_TITLE = "Like a BEARger!",
-        HONEY_DESC = "Eat a total of 5 honeys.",
-    },
+STRINGS_ACCOMPLISHMENTS = {
+	UI = {
+		TITLE = "Accomplishments",
+		DESC = "A review of your achievements",
+		TITLE_MISSING = "Missing Title",
+		DESC_MISSING = "Missing Description.",
+		HEADER = "String Here",
+	},
+	COMBAT = {
+		GENERIC_TITLE = "Hunter",
+		GENERIC_DESC = "Defeat a total of 10 Mobs.",
+		
+		BEE_TITLE = "BEErserker!",
+		BEE_DESC = "Defeat a total of 3 Bees.",
+		
+		HOUND_TITLE = "Houndmaster",
+		HOUND_DESC = "Defeat a total of 300 Hounds.",
+		
+		PIGMAN_TITLE = "Slaughter",
+		PIGMAN_DESC = "Defeat a total of 100 Pigmen.",
+		
+		BUNNYMAN_TITLE = "Hop! Hop! Hop!"
+		BUNNYMAN_DESC = "Defeat a total of 100 Bunnymen.",
+	},
+	BOSS = {
+		DEERCLOPS_TITLE = "Death Perception",
+		DEERCLOPS_DESC = "Defeat a Deerclops.",
+		
+		MOOSE_TITLE = "Gone South",
+		MOOSE_DESC = "Defeat a Moose. Or a Goose. Or both?",
+		
+		DRAGONFLY_TITLE = "No Fly Zone",
+		DRAGONFLY_DESC = "Defeat a Dragonfly.",
+		
+		MALBATROSS_TITLE = "Bird Hunter",
+		MALBATROSS_DESC = "Defeat a Malbatross.",
+		
+		KLAUS_TITLE = "Merry Doom!",
+		KLAUS_DESC = "Defeat a Klaus.",
+		
+		RAGEKLAUS_TITLE = "Gifted to Death",
+		RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
+		
+		SHADOWCHESS_TITLE = "Checkmate!",
+		SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
+		
+		MINOTAUR_TITLE = "Ancient History",
+		MINOTAUR_DESC = "Defeat a Ancient Guardian.",
+		
+		BEARGER_TITLE = "BEARserker!",
+		BEARGER_DESC = "Defeat a Bearger.",
+		
+		BEEQUEEN_TITLE = "Where's My Honey?",
+		BEEQUEEN_DESC = "Defeat a Bee Queen.",
+		
+		ANTLION_TITLE = "Ant Fodder",
+		ANTLION_DESC = "Defeat a Antlion.",
+		
+		TOADSTOOL_TITLE = "Froggers",
+		TOADSTOOL_DESC = "Defeat a Toadstool.",
+		
+		MTOADSTOOL_TITLE = "Poison and Misery"
+		MTOADSTOOL_DESC = "Defeat a Misery Toadstool.",
+		
+		STALKERCAVE_TITLE = "It's not a fossil!",
+		STALKERCAVE_DESC = "Defeat a Reanimated Skeleton",
+		
+		STALKERATRIUM_TITLE = "Shadow Redemeer",
+		STALKERATRIUM_DESC = "Defeat the Ancient Fuelweaver.",
+		
+		CRABKING_TITLE = "Krusty Krab",
+		CRABKING_DESC = "Defeat a Crab King",
+		
+		SPIDERQUEEN_TITLE = "Insecticide Regicide"
+		SPIDERQUEEN_DESC = "Defeat a Spider Queen.",
+		-- I don't think these 2 should be considered bosses, but mini-bosses?
+		LEIF_TITLE = "Alive Forest",
+		LEIF_DESC = "Defeat a Treeguard.",
+		
+		EYEOFTERROR_TITLE = "Eye on You",
+		EYEOFTERROR_DESC = "Defeat a Eye of Terror.",
+		
+		TWINSOFTERROR_TITLE = "Ophthalmologist",
+		TWINSOFTERROR_DESC = "Defeat the Twins of Terror.",
+		
+		ALTERGUARDIAN_TITLE = "Stellar Onslaught"
+		ALTERGUARDIAN_TITLE = "Defeat the Celestial Champion",
+		
+		LORDFRUITFLY_TITLE = "Bugbusters",
+		LORDFRUITFLY_DESC = "Defeat the Lord Of The Fruitflies.",
+		
+		ALLBOSSES_TITLE = "Conqueror of The Constant",
+		ALLBOSSES_DESC = "Defeat all bosses.",
+	},
+	FOOD = {
+		GENERIC_TITLE = "Eater",
+		GENERIC_DESC = "Eat a total of 5 foods.",
+		
+		HONEY_TITLE = "Like a BEARger!",
+		HONEY_DESC = "Eat a total of 5 Honeys.",
+	},
+	TIME = {
+		FIRSTNIGHT_TITLE = "The Beginning",
+		FIRSTNIGHT_DESC = "Survive the first night.",
+		
+		TWENTYDAYS_TITLE = "Winter is coming!",
+		TWENTYDAYS_DESC = "Survive 20 days.",
+		
+		ONEHUNDRED_TITLE = "I'm a Survivor",
+		ONEHUNDRED_DESC = "Survive 100 days.",
+		
+		FIVEHUNDRED_TITLE = "Enthusiast",
+		FIVEHUNDRED_DESC = "Survive 500 days.",
+		
+		ONETHOUSAND_TITLE = "Legend",
+		ONETHOUSAND_DESC = "Survive 1000 days.",
+		-- Should we add this?
+		-- HOURSMANIAC_TITLE = "What was I doing?"
+		-- HOURSMANIAC_DESC = "Survive 5000 days.",
+		
+		POWCAKE_TITLE = "*Elevator Music*",
+		POWCAKE_DESC = "Spoil a Powdercake. (With or without help)",
+	},
+	BIOMES = {
+		CAVESBIOME_TITLE = "To the Mines!",
+		CAVESBIOME_DESC = "Go to the Caves for your first time.",
+		
+		RUINSBIOME_TITLE = "Ruins Raider",
+		RUINSBIOME_DESC = "Breach the Ruins for your first time.",
+		
+		ARCHIVESBIOME_TITLE = "Forbidden Knowledge",
+		ARCHIVESBIOME_DESC = "Breach the Archives for the first time.",
+		
+		DECIDUOUSBIOME_TITLE = "Birchnutter",
+		DECIDUOUSBIOME_DESC = "Discover the Deciduous Forest for the first time.",
+		
+		MOSAICBIOME_TITLE = "Rocks N' Rolls",
+		MOSAICBIOME_DESC = "Discover the Mosaic for the first time.",
+		
+		SWAMPBIOME_TITLE = "Tentacles and Mosquitos!"
+		SWAMPBIOME_DESC = "Discover the Swamp for the first time.",
+		
+		MUSHROOMBIOME_TITLE = "Mushroom Kingdom",
+		MUSHROOMBIOME_DESC = "Discover a Mushroom Forest for the first time.",
+		
+		ALLMUSHBIOME_TITLE = "Mushy Explorer",
+		ALLMUSHBIOME_DESC = "Discover the three Mushroom Forests.",
+		
+		LUNARBIOME_TITLE = "Fly Me to the Moon",
+		LUNARBIOME_DESC = "Breach the Lunar Island for your first time.",
+		
+		HERMITISLAND_TITLE = "A Lonely Crab"
+		HERMITISLAND_DESC = "Discover the Hermit's Island for the first time.",
+	},
+	FARMING = {
+		SOWALL_TITLE = "Sowing Machine",
+		SOWALL_DESC = "Sow every type of seed.",
+		
+		SEEDALL_TITLE = "Seed Scientist",
+		SEEDALL_DESC = "Research every type of seed.",
+		
+		FERTILIZERALL_TITLE = "That Smells for Sure!",
+		FERTILIZERALL_DESC = "Research every type of fertilizer.",
+		
+		GROWCROP_TITLE = "Plant Caretaker",
+		GROWCROP_DESC = "Grow up a Crop.",
+		
+		GROWGIANTCROP_TITLE = "Reap What You Sow",
+		GROWGIANTCROP_DESC = "Grow up a Giant Crop.",
+		
+		DefeatWEED_TITLE = "Evil Garden",
+		DefeatWEED_DESC = "Witness the strength of a Weed.",
+		
+		TILLING_TITLE = "It ain't much, but...",
+		TILLING_DESC = "Till a total of 200 times.",
+		
+		TILLING2_TITLE = "It's honest work",
+		TILLING2_DESC = "Till a total of 400 times.",
+	},
+	SOCIAL = {
+		FIRSTDEATH_TITLE = "Welcome!",
+		FIRSTDEATH_DESC = "Died for the first time.",
+		
+		TENDEATH_TITLE = "Again?!?!",
+		TENDEATH_DESC = "Died for the 10th time.",
+		
+		SIXPLAYERS_TITLE = "Overseer",
+		SIXPLAYERS_DESC = "Host a server for 6 Players.",
+		
+		SOAKPLAYER_TITLE = "Summer Vacation",
+		SOAKPLAYER_DESC = "Soak 5 Players using Water Balloons.",
+		
+		GIVEPLAYER_TITLE = "It's Dangerous To Go Alone!",
+		GIVEPLAYER_DESC = "Give something to another Player.",
+		
+		BOSSFRIEND_TITLE = "Teamwork is Dreamwork",
+		BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
+		
+		PLAYFRIEND_TITLE = "We Play Together, We Die Together!",
+		PLAYFRIEND_DESC = "Play with 2 friends or more.",
+		
+		REVIVEPLAYER_TITLE = "A Giving Heart",
+		REVIVEPLAYER_DESC = "Brought a Player back from the dead.",
+		
+		EQUIPALL_TITLE = "Matching Attire",
+		EQUIPALL_DESC = "Equip a Armor, a Hat and a Hand Item, at the same time.",
+		
+		DefeatPLAYER_TITLE = "You're So Mean!"
+		DefeatPLAYER_DESC = "Defeat another Player.",
+	},
+	-- Can we make this not appear at sight?
+	HIDDEN = {	
+		ROTCROP_TITLE = "I Hate Plants",
+		ROTCROP_DESC = "Let 10 Giant Crops to rot.",
+		
+		ALLRELIC_TITLE = "Relic Collector",
+		ALLRELIC_DESC = "Get all the blueprints for the Ruins Relics.",
+		
+		SUMMERFREEZE_TITLE = "Cool It!",
+		SUMMERFREEZE_DESC = "Die by freezing during the Summer.",
+		
+		WINTERHEAT_TITLE = "Too Warm!",
+		WINTERHEAT_DESC = "Die by heat during the Winter.",
+		
+		TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
+		TOADSTOOLAXE_DESC = "Defeat a Toadstool using axes.",
+		
+		GRIMGALETTE_TITLE = "The Undertaker",
+		GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
+	},
+	CHARACTER = {
+		WILSON1_TITLE = "The Beard Monster",
+		WILSON1_DESC = "Don't shave Wilson's beard during 20 days.",
+		WILSON2_TITLE = "Beardless",
+		WILSON2_DESC = "Survive the Winter without Wilson's beard.",
+		
+		WILLOW1_TITLE = "Inflammable",
+		WILLOW1_DESC = "Cook a total of 100 items using Willow's Lighter.",
+		WILLOW2_TITLE = "This Is Fine",
+		WILLOW2_DESC = "Get caught on fire for 1 minute.",
+		
+		WOLFGANG1_TITLE = "I am Mighty!"
+		WOLFGANG1_DESC = "Use the Mighty Gym for 4 minutes.",
+		WOLFGANG2_TITLE = "Empty Stomach",
+		WOLFGANG2_DESC = "Defeat a total of 100 mobs while on Wimpy Form.",
+		
+		WENDY1_TITLE = "Ghostly Measures",
+		WENDY1_DESC = "Make Abigail deal the max damage during the day.",
+		WENDY2_TITLE = "Battle Sisters",
+		WENDY2_DESC = "Defeat a total 100 mobs with Abigail's help.",
+		
+		WX781_TITLE = "FIRE UP AND READY TO SERVE",
+		WX781_DESC = "Eat a total of 1000 Gears.",
+		WX782_TITLE = "IT'S ALIVE!!1!",
+		WX782_DESC = "Repair a Broken Clockwork.",
+		
+		WICKERBOTTOM1_TITLE = "Bookworm",
+		WICKERBOTTOM1_DESC = "Read a total of 100 books.",
+		WICKERBOTTOM2_TITLE = "It's Bedtime",
+		WICKERBOTTOM2_DESC = "Make Wickerbottom to sleep.",
+		
+		WOODIE1_TITLE = "Tree Hugger",
+		WOODIE1_DESC = "Chop down a total of 10000 trees.",
+		WOODIE2_TITLE = "Round 1, Fight!",
+		WOODIE2_DESC = "Defeat a total of 30 mobs with the Weremoose.",
+		
+		WAXWELL1_TITLE = "The Puppet Master",
+		WAXWELL1_DESC = "Defeat a total of 30 mobs with the Shadow Duelists",
+		WAXWELL2_TITLE = "I'm the King!",
+		WAXWELL2_DESC = "Defeat the Ancient Fuelweaver with Maxwell."
+		
+		WATHGRITHR1_TITLE = "The Challenger",
+		WATHGRITHR1_DESC = "Defeat a total of 30 Bosses.",
+		WATHGRITHR2_TITLE = "My Battlecry!",
+		WATHGRITHR2_DESC = "Use at least 3 different songs during a battle.",
+		
+		WEBBER1_TITLE = "Deadly Family",
+		WEBBER1_DESC = "Defeat a Spider Queen using Spiders.",
+		WEBBER2_TITLE = "Fuzzy Friends",
+		WEBBER2_DESC = "Befriend every type of Spider.",
+		
+		WINONA1_TITLE = "Patchin'",
+		WINONA1_DESC = "Use the Trusty Tape to patch up a total of 50 items.",
+		WINONA2_TITLE = "I Know Your Moves!",
+		WINONA2_DESC = "Avoid 5 hits from Charlie during the night.",
+		
+		WORTOX1_TITLE = "Dodge This!",
+		WORTOX1_DESC = "Avoid getting hit by using the Soul Hop.",
+		WORTOX2_TITLE = "Medic!",
+		WORTOX2_DESC = "Heal a total of 1000 health of a Player.",
+		
+		WORMWOOD1_TITLE = "Soothing Aura",
+		WORMWOOD1_DESC = "Tend a total of 100 crops while Blooming.",
+		WORMWOOD2_TITLE = "Spring Is Now",
+		WORMWOOD2_DESC = "Bloom out of Spring season.",
+		
+		WARLY1_TITLE = "Delightful Taste",
+		WARLY1_DESC = "Eat every dish available in the menu.",
+		WARLY2_TITLE = "Chef's Hour",
+		WARLY2_DESC = "Cook every exclusive dish.",
+		
+		WURT1_TITLE = "Once Upon a Time...",
+		WURT1_DESC = "Read every book available.",
+		WURT2_TITLE = "Merm Queen",
+		WURT2_DESC = "Have six simultaneous Merm followers. Glurgh!",
+		
+		WALTER1_TITLE = "Head Shot!",
+		WALTER1_DESC = "Defeat a total of 100 Mobs with the Trusty Slinghshot.",
+		WALTER2_TITLE = "Best Friends Forever",
+		WALTER2_DESC = "Carry something with Woby's help.",
+		
+		WANDA1_TITLE = "Twisted Tempo",
+		WANDA1_DESC = "Use the Backtrek Watch to travel between Worlds.",
+		WANDA2_TITLE = "Timewinder",
+		WANDA2_DESC = "Defeat a total of 100 mobs while elderly, using the Alarming Clock.",
+	},
+	ACTIVITY = {
+		HERMITQUEST_TITLE = "Supreme Helper Minion!",
+		HERMITQUEST_DESC = "Complete every task from Pearl.",
+		
+		COOKBOOK_TITLE = "Hell's Kitchen",
+		COOKBOOK_DESC = "Cook every dish.",
+		
+		CATCHFISH_TITLE = "Masterfisher",
+		CATCHFISH_DESC = "Catch every fish.",
+		
+		FASTFISH_TITLE = "Fast and Fishious",
+		FASTFISH_DESC = "Catch a ocean fish under 30 seconds.",
+		
+		ALLWEAPON_TITLE = "Warmaster",
+		ALLWEAPON_DESC = "Craft every weapon.",
+		
+		PIGKINGMG_TITLE = "Unpig Challenger",
+		PIGKINGMG_DESC = "Win Pig King's minigame.",
+		
+		CRITTER_TITLE = "A Loyal Companion",
+		CRITTER_DESC = "Adopt a critter.",
+		
+		BEECROWN_TITLE = "Not The Bees!",
+		BEECROWN_DESC = "Wear an Bee Queen Crown.",
+		
+		BONEHELM_TITLE = "Insanity!",
+		BONEHELM_DESC = "Wear an Bone Helm.",
+		
+		EYEBRELLA_TITLE = "Eye To the Sky!",
+		EYEBRELLA_DESC = "Wear an Eyebrella.",
+		
+		RUINSHAT_TITLE = "I'm Royalty",
+		RUINSHAT_DESC = "Wear a Thulecite Crown.",
+		
+		FOODKILL_TITLE = "Junk Food",
+		FOODKILL_DESC = "Kill yourself by eating food.",
+		
+		STARVATION_TITLE = "Don't Starve",
+		STARVATION_DESC = "Died by starvation.",
+		
+		ORANGESTAFF_TITLE = "And... Poof!",
+		ORANGESTAFF_DESC = "Telepoof yourself using a Lazy Explorer.",
+		
+		GREENAMULET_TITLE = "50% OFF!",
+		GREENAMULET_DESC = "Craft something with the Construction Amulet.",
+		
+		ALCHEMY_TITLE = "Master Of Science",
+		ALCHEMY_DESC = "Build an Alchemy Engine",
+		
+		PRESTIHATI_TITLE = "Hat Trick",
+		PRESTIHATI_DESC = "Build a Prestihatitator.",
+		
+		SMANIPULATOR_TITLE = "Master Of Shadows",
+		SMANIPULATOR_DESC = "Build a Shadow Manipulator.",
+		
+		PIGKING_TITLE = "Golden Shower",
+		PIGKING_DESC = "Strike a deal with Pig King.",
+		
+		PLANTFLOWER_TITLE = "What a Lovely Day",
+		PLANTFLOWER_DESC = "Grow a pretty flower. Aww.",
+		
+		PIGFOLLOWER_TITLE = "Pig Pen",
+		PIGFOLLOWER_DESC = "Have 6 simultaneous Pigman followers. What a party!",
+		
+		BUNNYFOLLOWER_TITLE = "Fluffy Followers",
+		BUNNYFOLLOWER_DESC = "Have 6 simultaneous Bunnyman followers. Hoppy!",
+		
+		LOBSTERFOLLOWER_TITLE = "Tough Crowd",
+		LOBSTERFOLLOWER_DESC = "Have 4 simultaneos Rock Lobster followers. Snappy!",
+		
+		SMALLBIRD_TITLE = "Not Your Momma",
+		SMALLBIRD_DESC = "Witness the miracle of Tallbird motherhood.",
+		
+		ARCHIVESPOWER_TITLE = "Turn On The Lights!",
+		ARCHIVESPOWER_DESC = "Turn on the Archives power.",
+		
+		SOOTHTREE_TITLE = "Tree Whisperer",
+		SOOTHTREE_DESC = "Sooth an enraged Treeguard.",
+		
+		BIGTENTACLE_TITLE = "Tentacle Express",
+		BIGTENTACLE_DESC = "Travel in the exact opposite of style.",
+		
+		TURTLE_TITLE = "Turtle Turtling!",
+		TURTLE_DESC = "Wear an Snurtle Shell Armor and an Shelmet at the same time.",
+		
+		DBEEFALO_TITLE = "Beast of the Bottomless Stomach",
+		DBEEFALO_DESC = "Domesticate a wild Beefalo.",
+		
+		ORNATECHEST_TITLE = "Big Bounty!",
+		ORNATECHEST_DESC = "Open one of the Ornate Chests",
+		
+		POTATOCUP_TITLE = "There Are Some Who Call Him...",
+		POTATOCUP_DESC = "Obtain an Potato Cup.",
+	},
 }
