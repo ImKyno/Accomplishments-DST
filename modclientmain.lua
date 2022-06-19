@@ -8,15 +8,7 @@ local ClusterPanel 			= require("widgets/kaachievementsclusterpanel")
 AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     local menubutton = self.subscreener:MenuButton(_G.STRINGS.ACCOMPLISHMENTS.UI.TITLE, screenname, _G.STRINGS.ACCOMPLISHMENTS.UI.DESC, self.tooltip)
 
-    local panel = nil
-    if 1 == 0 then
-        panel = KaAchievementsPanel()
-        local old_onclick = menubutton.onclick
-        menubutton:SetOnClick(function() panel:Load(); old_onclick(); end)
-    else
-        panel = ClusterPanel()
-    end
-
+    local panel = ClusterPanel()
     panel:Hide()
 
     self.subscreener.sub_screens[screenname] = self.panel_root:AddChild(panel)
