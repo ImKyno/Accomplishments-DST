@@ -13,7 +13,7 @@ local KaAchievementManager = Class(
     {}
 )
 
--- KaAchievementManager:OnSave
+-- KaAchievementManager:OnSave()
 function KaAchievementManager:OnSave()
     print(modName, "OnSave()")
     local data = {}
@@ -24,16 +24,18 @@ function KaAchievementManager:OnSave()
     return data
 end
 
--- KaAchievementManager:OnLoad
+-- KaAchievementManager:OnLoad(...)
 function KaAchievementManager:OnLoad(data)
     print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
         print(i, v)
-        self[v] = data[v]
+        if data[v] then
+            self[v] = data[v]
+        end
     end
 end
 
--- KaAchievementManager:DoAchieve
+-- KaAchievementManager:DoAchieve(...)
 function KaAchievementManager:DoAchieve(player, tag, count)
     local announceMessage = string.format("%s: %s%s", player:GetDisplayName(), tag, count and string.format(": %d", count) or "")
 
@@ -44,7 +46,17 @@ function KaAchievementManager:DoAchieve(player, tag, count)
     KaUnifiedClientSave(player)
 end
 
--- KaAchievementManager:RegisterVariable(name)
+-- KaAchievementManager:DebugSet(...)
+function KaAchievementManager:DebugSet(name, value)
+    if self[name] ~= nil then
+        self[name] = value
+        print("KaAchievementManager", string.format("\"%s\" is set to %s.", tostring(value)))
+    else
+        print("KaAchievementManager", string.format("\"%s\" is not a valid variable name.", name))
+    end
+end
+
+-- KaAchievementManager:RegisterVariable(...)
 function KaAchievementManager:RegisterVariable(name, initVal)
     print(modName, "RegisterVariable()", name)
 

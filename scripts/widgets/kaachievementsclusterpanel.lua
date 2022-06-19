@@ -40,7 +40,7 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     self.root:SetPosition(0,0)
 
     self.dialog = self.root:AddChild(TEMPLATES.RectangleWindow(dialog_size_x, dialog_size_y))
-    self.dialog:SetPosition(0, 10)
+    self.dialog:SetPosition(0, 0)
 
     self:DoInit()
     self.encounters_scroll_list:SetPosition(-15, 0)

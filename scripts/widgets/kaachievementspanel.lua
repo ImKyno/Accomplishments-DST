@@ -157,7 +157,7 @@ local function BuildAchievementsExplorer(cliendData)
                 -- table.insert(scrollitems, {
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
-                for category_title,category in pairs(KaAchievementManager.entries) do
+                for category_title,category in pairs(KaAchievementLoader.entries) do
                     local count = 0
                     local completed = 0
                     for _,entry in pairs(category) do
@@ -211,7 +211,7 @@ end
 
 -- KaAchievementsPanel:LoadAndBakePage()
 function KaAchievementsPanel:LoadAndBakePage(session_identifier)
-    self.data = KaAchievementManager:GetData(session_identifier)
+    self.data = KaAchievementLoader:GetData(session_identifier)
 
     -- If data is too large to load, we should use a GenericWaitingPopup.
     -- Need to delay 1 frame for the data to load.

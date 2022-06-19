@@ -11,6 +11,9 @@ local function OnKilledOther(player)
     -- Register a variable.
     manager:RegisterVariable("numKilledMob", 0)
     manager:RegisterVariable("numKilledBee", 0)
+    manager:RegisterVariable("numKilledHound", 0)
+    manager:RegisterVariable("numKilledPigman", 0)
+    manager:RegisterVariable("numKilledBunnyman", 0)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
@@ -23,11 +26,28 @@ local function OnKilledOther(player)
             manager.numKilledMob = manager.numKilledMob + stackCount
             manager:DoAchieve(player, "numKilledMob", manager.numKilledMob)
 
-            -- Any bee is killed, increment numKilledMob.
+            -- Any bee is killed, increment numKilledBee.
             if victim:HasTag("bee") then
-                local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
                 manager.numKilledBee = manager.numKilledBee + stackCount
                 manager:DoAchieve(player, "numKilledBee", manager.numKilledBee)
+            end
+
+            -- Any hound is killed, increment numKilledHound.
+            if victim:HasTag("hound") then
+                manager.numKilledHound = manager.numKilledHound + stackCount
+                manager:DoAchieve(player, "numKilledHound", manager.numKilledHound)
+            end
+
+            -- Any pigman is killed, increment numKilledPigman.
+            if victim:HasTag("pig") and not victim:HasTag("manrabbit") then
+                manager.numKilledPigman = manager.numKilledPigman + stackCount
+                manager:DoAchieve(player, "numKilledPigman", manager.numKilledPigman)
+            end
+
+            -- Any bunnyman is killed, increment numKilledBunnyman.
+            if victim:HasTag("manrabbit") then
+                manager.numKilledBunnyman = manager.numKilledBunnyman + stackCount
+                manager:DoAchieve(player, "numKilledBunnyman", manager.numKilledBunnyman)
             end
         end
     end)
@@ -38,6 +58,9 @@ function RegisterCombatAchievements(player)
     -- Register network variable on both server and client sides.
     player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
     player.kaAchievementData.numKilledBee = net_shortint(player.GUID, "numKilledBee")
+    player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
+    player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")
+    player.kaAchievementData.numKilledBunnyman = net_shortint(player.GUID, "numKilledBunnyman")
 
     -- Server only.
     if not TheNet:GetIsClient() then
@@ -62,7 +85,28 @@ function RegisterCombatAchievementEntries(root)
             desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_DESC,
             Wxp       = function(data) return data and data.numKilledBee end,
             Check     = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
-        }
+        },
+        -- Houndmaster
+        {
+            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.HOUND_DESC,
+            Wxp       = function(data) return data and data.numKilledHound end,
+            Check     = function(data) return data and data.numKilledHound and data.numKilledHound >= 300 or false end,
+        },
+        -- Slaughter
+        {
+            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.PIGMAN_DESC,
+            Wxp       = function(data) return data and data.numKilledPigman end,
+            Check     = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 100 or false end,
+        },
+        -- Hop! Hop! Hop!
+        {
+            title     = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_TITLE,
+            desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BUNNYMAN_DESC,
+            Wxp       = function(data) return data and data.numKilledBunnyman end,
+            Check     = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 100 or false end,
+        },
     }
 
     local category = {}

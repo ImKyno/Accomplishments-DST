@@ -2,14 +2,14 @@ require("init/kaachievementconstants")
 
 local modname = "KaAchievement"
 
--- Class KaAchievementManager
-KaAchievementManager = Class(function(self)
+-- Class KaAchievementLoader
+KaAchievementLoader = Class(function(self)
     self.data = nil
     self.entries = {}
 end)
 
--- KaAchievementManager:Load()
-function KaAchievementManager:Load()
+-- KaAchievementLoader:Load()
+function KaAchievementLoader:Load()
     local filename = modname
     self.data = nil
 
@@ -33,10 +33,10 @@ function KaAchievementManager:Load()
     end)
 end
 
--- KaAchievementManager:GetData(...)
+-- KaAchievementLoader:GetData(...)
 -- @param  session_identifier (optional) the identifier of the cluster
 -- @return data filtered with session_identifier
-function KaAchievementManager:GetData(session_identifier)
+function KaAchievementLoader:GetData(session_identifier)
     -- Load again if self.data is not valid
     if self.data == nil or TUNING.KAACHIEVEMENT.ALWAYS_RELOAD_DATA then
         self:Load()
