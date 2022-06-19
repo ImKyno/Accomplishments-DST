@@ -28,6 +28,8 @@ function KaAchievementsPopup:DoInit()
             ))
     end
 
+    -- Flags and placeholder header
+    --[[
     self.level_text = self.root:AddChild(Text(HEADERFONT, 28, STRINGS.ACCOMPLISHMENTS.UI.HEADER, UICOLOURS.HIGHLIGHT_GOLD))
     self.level_text:SetPosition(0, 270)
     local w,h  = self.level_text:GetRegionSize()
@@ -42,6 +44,7 @@ function KaAchievementsPopup:DoInit()
     self.badge2:SetRank(10)
     self.badge2.num:SetSize(30)
     self.badge2:SetPosition(-w/2 -40, 270)
+    --]]
 
     self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier))
     self.achievements:SetPosition(0, -30)

@@ -139,9 +139,9 @@ local function ecounter_widget_constructor(context, i)
     w.widgets.character:SetPosition(x , 0)
     x = x + row_height/2 + spacing
 
-    w.widgets.playername = w.widgets:AddChild(Text(HEADERFONT, 26))
-    w.widgets.playername:SetColour(UICOLOURS.GOLD)
-    w.widgets.playername._position = { x = x, y = 10, w = 400 }
+    w.widgets.servername = w.widgets:AddChild(Text(HEADERFONT, 26))
+    w.widgets.servername:SetColour(UICOLOURS.GOLD)
+    w.widgets.servername._position = { x = x, y = 10, w = 400 }
 
     w.widgets.desc = w.widgets:AddChild(Text(CHATFONT, 22))
     w.widgets.desc:SetColour(UICOLOURS.GOLD_UNIMPORTANT)
@@ -219,11 +219,11 @@ local function encounter_widget_update(context, w, data, index)
 
         w.widgets.character:SetCharacter(data.prefab or "unknown")
 
-        SetTruncatedLeftJustifiedString(w.widgets.playername, data.name or "")
+        local filtered_text = ApplyLocalWordFilter(data.servername or STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING, TEXT_FILTER_CTX_SERVERNAME)
+        SetTruncatedLeftJustifiedString(w.widgets.servername, ServerPreferences:IsNameAndDescriptionHidden(data.servername) and STRINGS.UI.SERVERLISTINGSCREEN.HIDDEN_NAME or filtered_text or STRINGS.UI.MORGUESCREEN.UNKNOWN_DAYS)
 
         local data_str = data.last_updated ~= nil and str_date(data.last_updated) or STRINGS.UI.MORGUESCREEN.UNKNOWN_DAYS -- todo: make this localization friendly
-        local filtered_text = ApplyLocalWordFilter(data.servername, TEXT_FILTER_CTX_SERVERNAME)
-        SetTruncatedLeftJustifiedString(w.widgets.desc, subfmt("Last updated: {date}, on {servername}", {date = data_str, servername = ServerPreferences:IsNameAndDescriptionHidden(data.servername) and STRINGS.UI.SERVERLISTINGSCREEN.HIDDEN_NAME or filtered_text or STRINGS.UI.MORGUESCREEN.UNKNOWN_DAYS}))
+        SetTruncatedLeftJustifiedString(w.widgets.desc, subfmt(STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.DESC_FMT, {date = data_str}))
 
         w.widgets.delete_btn._userid = data.userid
     end

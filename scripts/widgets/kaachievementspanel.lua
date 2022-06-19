@@ -17,13 +17,13 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
     self.dialog:SetBackgroundTint(r,g,b,a)
-    self.dialog:SetPosition(0, -5)
+    self.dialog:SetPosition(0, 20)
     self.dialog.top:Hide() -- top crown would be behind our title.
 
-    local title = self.achievements_root:AddChild(Text(HEADERFONT, 28, STRINGS.UI.ACHIEVEMENTS.SCREENTITLE, UICOLOURS.HIGHLIGHT_GOLD))
-    title:SetPosition(0, 222)
-
     self.parent_default_focus = self
+
+    self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING, UICOLOURS.HIGHLIGHT_GOLD))
+    self.title:SetPosition(0, 260)
 
     self:LoadAndBakePage(session_identifier)
 end)
@@ -157,7 +157,6 @@ local function BuildAchievementsExplorer(cliendData)
                 -- table.insert(scrollitems, {
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
-
                 for category_title,category in pairs(KaAchievementManager.entries) do
                     local count = 0
                     local completed = 0
@@ -233,6 +232,11 @@ function KaAchievementsPanel:LoadAndBakePage(session_identifier)
         self.grid = grid
         self.focus_forward = grid
         self.default_focus = grid
+
+        -- Should only have one
+        for k,v in pairs(self.data) do
+            self.title:SetString(v.servername)
+        end
     end)
 end
 
