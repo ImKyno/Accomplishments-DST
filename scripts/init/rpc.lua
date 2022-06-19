@@ -45,7 +45,9 @@ local function KaSaveInClient()
                     serverdesc   = tostring(TheNet:GetServerDescription()),
                     userid       = ThePlayer.userid,
                     name         = ThePlayer.name,
+                    prefab       = ThePlayer.prefab,
                     data         = kaAchievementData,
+                    last_updated = os.time(),
                 }
 
                 local masterSessionID = TheWorld.net.components.shardstate:GetMasterSessionId()
