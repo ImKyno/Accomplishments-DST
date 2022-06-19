@@ -153,33 +153,40 @@ local function BuildAchievementsExplorer(cliendData)
             local data = worldData.data
 
             if data then
-                local count = 0
-                local completed = 0
-                for _,entry in pairs(KaAchievementManager.entries) do
-                    -- Count total number of achievements.
-                    count = count + 1
+                -- Add a new world name.
+                -- table.insert(scrollitems, {
+                --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
+                -- })
 
-                    -- Count how many have been completed.
-                    if entry.Check and entry.Check(data) then
-                        completed = completed + 1
+                for category_title,category in pairs(KaAchievementManager.entries) do
+                    local count = 0
+                    local completed = 0
+                    for _,entry in pairs(category) do
+                        -- Count total number of achievements.
+                        count = count + 1
+
+                        -- Count how many have been completed.
+                        if entry.Check and entry.Check(data) then
+                            completed = completed + 1
+                        end
                     end
-                end
 
-                -- Add a new category.
-                table.insert(scrollitems, {
-                    category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
-                })
-
-                -- Insert each achievement.
-                for _,entry in pairs(KaAchievementManager.entries) do
+                    -- Add a new category.
                     table.insert(scrollitems, {
-                        category          = false,
-                        achievement_title = entry.title or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
-                        achievement_desc  = entry.desc or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
-                        wxp               = entry.Wxp and entry.Wxp(data) or 0,
-                        completed         = entry.Check and entry.Check(data) or false,
-                        icon              = "wilson_victory",
+                        category=true, title=category_title, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                     })
+
+                    -- Insert each achievement.
+                    for _,entry in pairs(category) do
+                        table.insert(scrollitems, {
+                            category          = false,
+                            achievement_title = entry.title or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
+                            achievement_desc  = entry.desc or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
+                            wxp               = entry.Wxp and entry.Wxp(data) or 0,
+                            completed         = entry.Check and entry.Check(data) or false,
+                            icon              = "wilson_victory",
+                        })
+                    end
                 end
             end
         end

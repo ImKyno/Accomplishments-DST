@@ -49,26 +49,28 @@ end
 function RegisterCombatAchievementEntries(root)
     local entries =
     {
-        Hunter =
+        -- Hunter
         {
             title     = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_TITLE,
             desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_DESC,
             Wxp       = function(data) return data and data.numKilledMob end,
-            Check     = function(data) return data and data.numKilledMob and data.numKilledMob > 10 or false end,
+            Check     = function(data) return data and data.numKilledMob and data.numKilledMob >= 10 or false end,
         },
-        BeeHunter =
+        -- BeeHunter
         {
             title     = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_TITLE,
             desc      = STRINGS.ACCOMPLISHMENTS.COMBAT.BEE_DESC,
             Wxp       = function(data) return data and data.numKilledBee end,
-            Check     = function(data) return data and data.numKilledBee and data.numKilledBee > 3 or false end,
+            Check     = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
         }
     }
 
+    local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterFoodAchievementEntries()", k, v)
-        if root[k] == nil then
-            root[k] = v
-        end
+        print(modName, "RegisterCombatAchievementEntries()", k, v)
+        category[k] = v
     end
+
+    print(modName, "RegisterCombatAchievementEntries()", STRINGS.ACCOMPLISHMENTS.COMBAT.CATEGORY_TITLE)
+    root[STRINGS.ACCOMPLISHMENTS.COMBAT.CATEGORY_TITLE] = category
 end

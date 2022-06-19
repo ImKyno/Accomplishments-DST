@@ -11,6 +11,8 @@ STRINGS.ACCOMPLISHMENTS =
 	},
 	COMBAT =
 	{
+		CATEGORY_TITLE = "Combat Achievements",
+
 		GENERIC_TITLE = "Hunter",
 		GENERIC_DESC = "Kill a total of 10 mobs.",
 
@@ -19,6 +21,8 @@ STRINGS.ACCOMPLISHMENTS =
 	},
 	FOOD =
 	{
+		CATEGORY_TITLE = "Food Achievements",
+
 		GENERIC_TITLE = "Eater",
 		GENERIC_DESC = "Eat a total of 5 foods.",
 

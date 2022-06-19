@@ -36,7 +36,7 @@ end
 -- @return data filtered with session_identifier
 function KaAchievementManager:GetData(session_identifier)
     -- Load again if self.data is not valid
-    if self.data == nil then
+    if self.data == nil or TUNING.KAACHIEVEMENT.ALWAYS_RELOAD_DATA then
         self:Load()
     end
 
