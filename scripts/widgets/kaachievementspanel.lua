@@ -1,18 +1,15 @@
 -- Yup, this is almost the same as PortraitBackgroundExplorerPanel.
-local Image = require "widgets/image"
-local Widget = require "widgets/widget"
-local Text = require "widgets/text"
+local Image 			= require("widgets/image")
+local Widget 			= require("widgets/widget")
+local Text 				= require("widgets/text")
+local TEMPLATES 		= require("widgets/redux/templates")
 
-local TEMPLATES = require "widgets/redux/templates"
+require("init/kaachievementconstants")
 
-require "kaachievementconstants"
-
-local modname = "KaAchievement"
-local screenname = modname
-
+local modname 			= "KaAchievement"
+local screenname 		= modname
 --------------------------------------------------------------------------------------------------------------------------------
--- Class KaAchievementsPanel
---------------------------------------------------------------------------------------------------------------------------------
+-- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
 
@@ -148,7 +145,7 @@ local function BuildAchievementsExplorer(cliendData)
 
     local scrollitems = {}
 
-    -- Real data
+    -- Real data.
     for worldId, worldData in pairs(cliendData or {}) do
         if worldData then
             assert(worldData.userid == TheNet:GetUserID())
@@ -159,7 +156,7 @@ local function BuildAchievementsExplorer(cliendData)
                 local count = 0
                 local completed = 0
                 for _,entry in pairs(KaAchievementManager.entries) do
-                    -- Count total number of achievements
+                    -- Count total number of achievements.
                     count = count + 1
 
                     -- Count how many have been completed.
@@ -168,12 +165,12 @@ local function BuildAchievementsExplorer(cliendData)
                     end
                 end
 
-                -- Add a new category
+                -- Add a new category.
                 table.insert(scrollitems, {
                     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 })
 
-                -- Insert each achievement
+                -- Insert each achievement.
                 for _,entry in pairs(KaAchievementManager.entries) do
                     table.insert(scrollitems, {
                         category          = false,
@@ -205,24 +202,22 @@ local function BuildAchievementsExplorer(cliendData)
 
     return grid
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementsPanel:LoadAndBakePage()
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementsPanel:LoadAndBakePage(session_identifier)
     self.data = KaAchievementManager:GetData(session_identifier)
 
     -- If data is too large to load, we should use a GenericWaitingPopup.
-    -- Need to delay 1 frame for the data to load
+    -- Need to delay 1 frame for the data to load.
     self.inst:DoTaskInTime(0, function()
-        -- Recycle the previous grid if any
+        -- Recycle the previous grid if any.
         if self.grid then
             self.dialog:RemoveChild(self.grid)
             self.grid:Hide()
             self.grid = nil
         end
 
-        -- Bake page
+        -- Bake page.
         local grid = nil
 
         grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data) )
@@ -235,3 +230,4 @@ function KaAchievementsPanel:LoadAndBakePage(session_identifier)
 end
 
 return KaAchievementsPanel
+--------------------------------------------------------------------------------------------------------------------------------

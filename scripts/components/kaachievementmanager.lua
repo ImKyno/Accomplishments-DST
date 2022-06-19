@@ -1,9 +1,7 @@
-require "rpc"
-local modName   = "KaAchievement"
-
+require("init/rpc")
+local modName = "KaAchievement"
 --------------------------------------------------------------------------------------------------------------------------------
 -- Class KaAchievementManager
---------------------------------------------------------------------------------------------------------------------------------
 local KaAchievementManager = Class(
     nil,
     function(self, player)
@@ -13,10 +11,8 @@ local KaAchievementManager = Class(
     end,
     {}
 )
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:OnSave
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementManager:OnSave()
     print(modName, "OnSave()")
     local data = {}
@@ -29,7 +25,6 @@ end
 
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:OnLoad
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementManager:OnLoad(data)
     print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
@@ -37,10 +32,8 @@ function KaAchievementManager:OnLoad(data)
         self[v] = data[v]
     end
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:DoAchieve
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementManager:DoAchieve(player, tag, count)
     local announceMessage = string.format("%s: %s%s", player:GetDisplayName(), tag, count and string.format(": %d", count) or "")
 
@@ -50,10 +43,8 @@ function KaAchievementManager:DoAchieve(player, tag, count)
 
     KaUnifiedClientSave(player)
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaAchievementManager:RegisterVariable(name)
---------------------------------------------------------------------------------------------------------------------------------
 function KaAchievementManager:RegisterVariable(name, initVal)
     print(modName, "RegisterVariable()", name)
 
@@ -62,3 +53,4 @@ function KaAchievementManager:RegisterVariable(name, initVal)
 end
 
 return KaAchievementManager
+--------------------------------------------------------------------------------------------------------------------------------

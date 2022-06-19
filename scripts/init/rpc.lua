@@ -1,20 +1,15 @@
 local modname = "KaAchievement"
-
 local saving = false
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- AddClientModRPCHandler(modname, "Say", ...)
---------------------------------------------------------------------------------------------------------------------------------
 AddClientModRPCHandler(modname, "Say", function(player, name)
     print('Say::', player, name)
     if player and name then
         player.components.talker:Say(name.." Saved!!")
     end
 end)
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaSaveInClient()
---------------------------------------------------------------------------------------------------------------------------------
 local function KaSaveInClient()
     -- @Todo: Check if we can just delay the save, and only save when there is no new save call in 3 seconds.
 
@@ -25,18 +20,18 @@ local function KaSaveInClient()
     ThePlayer:DoTaskInTime(TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY, function()
         saving = false
 
-        -- Read-Modify-Write: Load the current client data and update
+        -- Read-Modify-Write: Load the current client data and update.
         TheSim:GetPersistentString(modname, function(load_success, data)
             if load_success and data then
                 local status, data = pcall(function() return json.decode(data) end)
 
-                -- Create an empty data if the client data does not exist or is not valid
+                -- Create an empty data if the client data does not exist or is not valid.
                 if not data or type(data) ~= "table" then
                     data = {}
                 end
 
-                -- The client data-to-store
-                -- @Todo: Save the accomplished date
+                -- The client data-to-store.
+                -- @Todo: Save the accomplished date.
                 local kaAchievementData = {}
                 for k,v in pairs(ThePlayer.kaAchievementData) do
                     kaAchievementData[k] = v:value()
@@ -59,10 +54,8 @@ local function KaSaveInClient()
         end)
     end)
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- AddClientModRPCHandler(modname, "SaveInClient", ...)
---------------------------------------------------------------------------------------------------------------------------------
 AddClientModRPCHandler(modname, "SaveInClient", function()
     KaSaveInClient()
 end)
@@ -76,7 +69,6 @@ function TestLoadKaAchievement()
         end
     end)
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- KaCallClientSave(player)
 --
@@ -99,3 +91,4 @@ function KaUnifiedClientSave(player)
         end
     end
 end
+--------------------------------------------------------------------------------------------------------------------------------

@@ -1,14 +1,13 @@
 local modName = "kaAchievement"
-
+-- require("init/achievements_strings")
 --------------------------------------------------------------------------------------------------------------------------------
 -- OnEat(player)
---------------------------------------------------------------------------------------------------------------------------------
 local function OnEat(player)
     print(modName, "OnEat()")
 
     local manager = player.components.kaAchievementManager
 
-    -- Register variables
+    -- Register variables.
     manager:RegisterVariable("numEatenFood", 0)
     manager:RegisterVariable("numEatenHoney", 0)
 
@@ -17,12 +16,12 @@ local function OnEat(player)
         print(modName, "ListenForEvent(): oneat")
         local food = data.food
 
-        -- Any food is eaten, increment numEatenFood
+        -- Any food is eaten, increment numEatenFood.
         if food then
             manager.numEatenFood = manager.numEatenFood + 1
             manager:DoAchieve(player, "numEatenFood", manager.numEatenFood)
 
-            -- Any honey is eaten, increment numEatenHoney
+            -- Any honey is eaten, increment numEatenHoney.
             if food:HasTag("honeyed") then
                 manager.numEatenHoney = manager.numEatenHoney + 1
                 manager:DoAchieve(player, "numEatenHoney", manager.numEatenHoney)
@@ -30,38 +29,34 @@ local function OnEat(player)
         end
     end)
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
 -- RegisterFoodAchievements(player)
---------------------------------------------------------------------------------------------------------------------------------
 function RegisterFoodAchievements(player)
     -- Register network variable on both server and client sides.
     player.kaAchievementData.numEatenFood  = net_shortint(player.GUID, "numEatenFood")
     player.kaAchievementData.numEatenHoney = net_shortint(player.GUID, "numEatenHoney")
 
-    -- Server only
+    -- Server only.
     if not TheNet:GetIsClient() then
         OnEat(player)
     end
 end
-
 --------------------------------------------------------------------------------------------------------------------------------
--- RegisterFoodAchievementEntries
---------------------------------------------------------------------------------------------------------------------------------
+-- RegisterFoodAchievementEntries.
 function RegisterFoodAchievementEntries(root)
     local entries =
     {
         Eater =
         {
-            title     = "Eater",
-            desc      = "Eat 5 foods.",
+            title     = STRINGS_ACCOMPLISHMENTS.FOOD.GENERIC_TITLE,
+            desc      = STRINGS_ACCOMPLISHMENTS.FOOD.GENERIC_DESC,
             Wxp       = function(data) return data and data.numEatenFood end,
             Check     = function(data) return data and data.numEatenFood and data.numEatenFood > 5 or false end,
         },
         HoneyEater =
         {
-            title     = "Honey Eater",
-            desc      = "Eat 5 honeys.",
+            title     = STRINGS_ACCOMPLISHMENTS.FOOD.HONEY_TITLE,
+            desc      = STRINGS_ACCOMPLISHMENTS.FOOD.HONEY_DESC,
             Wxp       = function(data) return data and data.numEatenHoney end,
             Check     = function(data) return data and data.numEatenHoney and data.numEatenHoney > 5 or false end,
         }
@@ -74,3 +69,4 @@ function RegisterFoodAchievementEntries(root)
         end
     end
 end
+--------------------------------------------------------------------------------------------------------------------------------
