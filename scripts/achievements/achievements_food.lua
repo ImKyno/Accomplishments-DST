@@ -31,8 +31,11 @@ local function OnEat(player)
     end)
 end
 
--- RegisterFoodAchievements(player)
-function RegisterFoodAchievements(player)
+-- RegisterFoodAchievements(bundle)
+function RegisterFoodAchievements(bundle)
+    if bundle.player == nil then return end
+    local player = bundle.player
+
     -- Register network variable on both server and client sides.
     player.kaAchievementData.numEatenFood  = net_shortint(player.GUID, "numEatenFood")
     player.kaAchievementData.numEatenHoney = net_shortint(player.GUID, "numEatenHoney")

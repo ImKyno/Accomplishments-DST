@@ -16,8 +16,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     COMBAT =
     {
-        CATEGORY_TITLE = "Combat",
-
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Defeat a total of 10 Mobs.",
         GENERIC_LABEL = "Killed",
@@ -36,8 +34,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     BOSS =
     {
-        CATEGORY_TITLE = "Boss",
-
         DEERCLOPS_TITLE = "Death Perception",
         DEERCLOPS_DESC = "Defeat a Deerclops.",
 
@@ -109,8 +105,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     FOOD =
     {
-        CATEGORY_TITLE = "Food",
-
         GENERIC_TITLE = "Eater",
         GENERIC_DESC = "Eat a total of 5 foods.",
         GENERIC_LABEL = "Eaten",
@@ -120,8 +114,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     TIME =
     {
-        CATEGORY_TITLE = "Time",
-
         FIRSTNIGHT_TITLE = "The Beginning",
         FIRSTNIGHT_DESC = "Survive the first night.",
 
@@ -145,8 +137,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     BIOMES =
     {
-        CATEGORY_TITLE = "Biomes",
-
         CAVESBIOME_TITLE = "To the Mines!",
         CAVESBIOME_DESC = "Go to the Caves for your first time.",
 
@@ -179,8 +169,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     FARMING =
     {
-        CATEGORY_TITLE = "Farming",
-
         SOWALL_TITLE = "Sowing Machine",
         SOWALL_DESC = "Sow every type of seed.",
 
@@ -207,8 +195,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     SOCIAL =
     {
-        CATEGORY_TITLE = "Social",
-
         FIRSTDEATH_TITLE = "Welcome!",
         FIRSTDEATH_DESC = "Died for the first time.",
 
@@ -242,8 +228,6 @@ STRINGS.ACCOMPLISHMENTS =
     -- Can we make this not appear at sight?
     HIDDEN =
     {
-        CATEGORY_TITLE = "Hidden",
-
         ROTCROP_TITLE = "I Hate Plants",
         ROTCROP_DESC = "Let 10 Giant Crops to rot.",
 
@@ -264,8 +248,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        CATEGORY_TITLE = "Character",
-
         WILSON1_TITLE = "The Beard Monster",
         WILSON1_DESC = "Don't shave Wilson's beard during 20 days.",
         WILSON2_TITLE = "Beardless",
@@ -353,8 +335,6 @@ STRINGS.ACCOMPLISHMENTS =
     },
     ACTIVITY =
     {
-        CATEGORY_TITLE = "Activity",
-
         HERMITQUEST_TITLE = "Supreme Helper Minion!",
         HERMITQUEST_DESC = "Complete every task from Pearl.",
 

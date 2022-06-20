@@ -53,8 +53,11 @@ local function OnKilledOther(player)
     end)
 end
 
--- RegisterCombatAchievements(player)
-function RegisterCombatAchievements(player)
+-- RegisterCombatAchievements(bundle)
+function RegisterCombatAchievements(bundle)
+    if bundle.player == nil then return end
+    local player = bundle.player
+
     -- Register network variable on both server and client sides.
     player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
     player.kaAchievementData.numKilledBee = net_shortint(player.GUID, "numKilledBee")
