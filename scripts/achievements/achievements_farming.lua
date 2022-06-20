@@ -72,6 +72,31 @@ end
 
 -- RegisterFarmingAchievementEntries(root)
 function RegisterFarmingAchievementEntries(root)
+    -- GetNumTypeOfSeedsPlanted(data)
+    -- @return (numTypePlanted, maxTypeOfSeeds)
+    local function GetNumTypeOfSeedsPlanted(data)
+        local maxTypeOfSeeds = 1 -- Random seed is included
+        local numTypePlanted = 0
+
+        -- Random seed
+        if data["numPlantedRandomSeed"] and data["numPlantedRandomSeed"] > 0 then
+            numTypePlanted = numTypePlanted + 1
+        end
+
+        -- Other seeds
+        for k,v in pairs(plant_defs) do
+            if k ~= "randomseed" then
+                maxTypeOfSeeds = maxTypeOfSeeds + 1
+                local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
+                if data[varName] and data[varName] > 0 then
+                    numTypePlanted = numTypePlanted + 1
+                end
+            end
+        end
+
+        return numTypePlanted, maxTypeOfSeeds
+    end
+
     local entries =
     {
         -- Sow All
@@ -80,49 +105,13 @@ function RegisterFarmingAchievementEntries(root)
             desc        = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_DESC,
             Record      =
                 function(data)
-                    local maxTypeOfSeeds = 1 -- Random seed is included
-                    local numTypePlanted = 0
-
-                    -- Random seed
-                    if data["numPlantedRandomSeed"] and data["numPlantedRandomSeed"] > 0 then
-                        numTypePlanted = numTypePlanted + 1
-                    end
-
-                    -- Other seeds
-                    for k,v in pairs(plant_defs) do
-                        if k ~= "randomseed" then
-                            maxTypeOfSeeds = maxTypeOfSeeds + 1
-                            local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                            if data[varName] and data[varName] > 0 then
-                                numTypePlanted = numTypePlanted + 1
-                            end
-                        end
-                    end
-
+                    local numTypePlanted, maxTypeOfSeeds = GetNumTypeOfSeedsPlanted(data)
                     return string.format("%d of %d", numTypePlanted, maxTypeOfSeeds)
                 end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_LABEL,
             Check       =
                 function(data)
-                    local maxTypeOfSeeds = 1 -- Random seed is included
-                    local numTypePlanted = 0
-
-                    -- Random seed
-                    if data["numPlantedRandomSeed"] and data["numPlantedRandomSeed"] > 0 then
-                        numTypePlanted = numTypePlanted + 1
-                    end
-
-                    -- Other seeds
-                    for k,v in pairs(plant_defs) do
-                        if k ~= "randomseed" then
-                            maxTypeOfSeeds = maxTypeOfSeeds + 1
-                            local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                            if data[varName] and data[varName] > 0 then
-                                numTypePlanted = numTypePlanted + 1
-                            end
-                        end
-                    end
-
+                    local numTypePlanted, maxTypeOfSeeds = GetNumTypeOfSeedsPlanted(data)
                     return numTypePlanted == maxTypeOfSeeds
                 end,
         },
