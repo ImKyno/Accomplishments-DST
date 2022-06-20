@@ -1,4 +1,5 @@
 require("init/achievements_strings")
+require("init/kaachievementconstants")
 require("init/rpc")
 
 -- Mod Dependencies.
@@ -12,22 +13,15 @@ Assets =
     -- Empty for now
 }
 
--- Achievement Categories
-local categories =
-{
-    "Food",
-    "Combat",
-}
-
 -- Import all achievement files
-for i,categoryName in ipairs(categories) do
+for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
     -- require("achievements/achievements_xxxx")
     require("achievements/achievements_" .. string.lower(categoryName))
 end
 
 -- RegisterAchievementEntriesWithBundle(bundle)
 local function RegisterAchievementEntriesWithBundle(bundle)
-    for i,categoryName in ipairs(categories) do
+    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
         -- Call RegisterXxxxAchievementEntries()
         _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "Achievements"](bundle)
     end
@@ -43,4 +37,17 @@ AddPlayerPostInit(function(player)
     end
 
     RegisterAchievementEntriesWithBundle({player=player})
+end)
+
+-- AddPrefabPostInit("world", ...)
+AddPrefabPostInit("world", function(world)
+    RegisterAchievementEntriesWithBundle({world=world})
+end)
+
+-- AddPrefabPostInitAny(...)
+AddPrefabPostInitAny(function(inst)
+    -- Farm seeds
+    if inst:HasTag("farm_plant") then
+        RegisterAchievementEntriesWithBundle({seed=inst})
+    end
 end)

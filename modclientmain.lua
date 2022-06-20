@@ -1,3 +1,5 @@
+require("init/kaachievementconstants")
+
 local _G 					= GLOBAL
 local modname 				= "KaAchievement"
 local screenname 			= modname
@@ -19,9 +21,14 @@ AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
 end)
 
 require("achievements/kaachievementloader")
-require("achievements/achievements_food")
-require("achievements/achievements_combat")
 
+-- Register all entries into loader
 _G.KaAchievementLoader = _G.KaAchievementLoader()
-_G.RegisterFoodAchievementEntries(_G.KaAchievementLoader.entries)
-_G.RegisterCombatAchievementEntries(_G.KaAchievementLoader.entries)
+
+for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+    -- require("achievements/achievements_xxxx")
+    require("achievements/achievements_" .. string.lower(categoryName))
+
+    -- _G.RegisterXxxxAchievementEntries(_G.KaAchievementLoader.entries)
+    _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](_G.KaAchievementLoader.entries)
+end

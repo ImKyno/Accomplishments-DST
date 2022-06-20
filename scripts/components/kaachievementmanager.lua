@@ -41,7 +41,9 @@ function KaAchievementManager:DoAchieve(player, tag, count)
 
     print(announceMessage)
     TheNet:Announce(announceMessage)
-    player.components.talker:Say(announceMessage)
+    player:DoTaskInTime(0, function()
+        player.components.talker:Say(announceMessage)
+    end)
 
     KaUnifiedClientSave(player)
 end

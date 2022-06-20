@@ -171,6 +171,7 @@ STRINGS.ACCOMPLISHMENTS =
     {
         SOWALL_TITLE = "Sowing Machine",
         SOWALL_DESC = "Sow every type of seed.",
+        SOWALL_LABEL = "Planted",
 
         SEEDALL_TITLE = "Seed Scientist",
         SEEDALL_DESC = "Research every type of seed.",
