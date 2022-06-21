@@ -1,12 +1,22 @@
 require("init/achievements_strings")
 
-local Image 			= require("widgets/image")
-local Widget 			= require("widgets/widget")
-local Text 				= require("widgets/text")
-local TEMPLATES 		= require("widgets/redux/templates")
+local Image       = require("widgets/image")
+local Widget      = require("widgets/widget")
+local Text        = require("widgets/text")
+local TEMPLATES   = require("widgets/redux/templates")
 
-local modname 			= "KaAchievement"
-local screenname 		= modname
+local modname     = "KaAchievement"
+local screenname  = modname
+
+local row_w = 720;
+local row_h = 70;
+local scale = row_h / 60;  -- Every number was tested when row_h is 60, scale accordingly.
+local icon_size = row_h - 10;
+local reward_width = 90 * scale;
+local icon_spacing = 5 * scale;
+local row_spacing = 5 * scale;
+local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
+local show_debug_frame = false
 
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
@@ -14,29 +24,23 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
 
-    self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(736, 406))
+    local dialog_h = (row_h+row_spacing)*num_visible_rows+16
+    self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(row_w+16, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
     self.dialog:SetBackgroundTint(r,g,b,a)
-    self.dialog:SetPosition(0, 20)
+    self.dialog:SetPosition(0, 10)
     self.dialog.top:Hide() -- top crown would be behind our title.
 
     self.parent_default_focus = self
 
     self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING, UICOLOURS.HIGHLIGHT_GOLD))
-    self.title:SetPosition(0, 260)
+    self.title:SetPosition(0, dialog_h / 2 + 40)
 
     self:LoadAndBakePage(session_identifier)
 end)
 
 -- BuildAchievementsExplorer(...)
 local function BuildAchievementsExplorer(cliendData)
-    local row_w = 720;
-    local row_h = 60;
-    local icon_size = 50;
-    local reward_width = 80;
-    local icon_spacing = 5;
-    local row_spacing = 5;
-
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
 
@@ -44,46 +48,68 @@ local function BuildAchievementsExplorer(cliendData)
         w.frame:ScaleToSize(row_w,row_h)
         w.frame:SetPosition(0,0)
 
-        w.title = w:AddChild(Text(HEADERFONT, 22, ""))
+        w.title = w:AddChild(Text(HEADERFONT, 22 * scale, ""))
         w.title:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.title:SetRegionSize(row_w, 24)
+        w.title:SetRegionSize(row_w, 24*scale)
         w.title:SetHAlign(ANCHOR_LEFT)
-        w.title:SetPosition(0,-row_h/2+20)
-        w.count = w:AddChild(Text(HEADERFONT, 22, ""))
+        w.title:SetPosition(0,-row_h/2 + 20*scale)
+        w.count = w:AddChild(Text(HEADERFONT, 22*scale, ""))
         w.count:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.count:SetRegionSize(row_w, 24)
+        w.count:SetRegionSize(row_w, 24*scale)
         w.count:SetHAlign(ANCHOR_RIGHT)
-        w.count:SetPosition(0,-row_h/2+20)
+        w.count:SetPosition(0,-row_h/2 + 20*scale)
         w.divider = w:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
         w.divider:ScaleToSize(row_w,5)
-        w.divider:SetPosition(0,-row_h/2+5)
+        w.divider:SetPosition(0,-row_h/2 + 5*scale)
 
-        w.recordNum = w:AddChild(Text(HEADERFONT, 25, ""))
+        local recordNum_x = row_w/2-reward_width/2-5
+        w.recordNum = w:AddChild(Text(HEADERFONT, 25*scale, ""))
         w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.recordNum:SetRegionSize(reward_width, 25)
-        w.recordNum:SetPosition(row_w/2-reward_width/2-5,8)
-        w.recordLabel = w:AddChild(Text(HEADERFONT, 16, ""))
+        w.recordNum:SetRegionSize(reward_width, 25*scale)
+        w.recordNum:SetPosition(recordNum_x, 8*scale)
+        w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale, ""))
         w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.recordLabel:SetRegionSize(reward_width, 16)
-        w.recordLabel:SetPosition(row_w/2-reward_width/2-5,-13)
+        w.recordLabel:SetRegionSize(reward_width, 16*scale)
+        w.recordLabel:SetPosition(recordNum_x, -13*scale)
         w.recordLabel:SetString("in record")
 
-        w.name = w:AddChild(Text(HEADERFONT, 18, ""))
-        w.name:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.name:SetRegionSize(row_w - reward_width - icon_spacing - icon_size - icon_spacing - 10, 18)
-        w.name:SetHAlign(ANCHOR_LEFT)
-        w.name:SetPosition(-10,11)
-
-        w.desc = w:AddChild(Text(CHATFONT, 18, ""))
-        w.desc:SetColour(UICOLOURS.GREY)
-        w.desc:SetRegionSize(row_w - reward_width - icon_spacing - icon_size - icon_spacing - 10, 40)
-        w.desc:SetHAlign(ANCHOR_LEFT)
-        w.desc:EnableWordWrap(true)
-        w.desc:SetPosition(-10,-12)
-
+        local icon_padding = row_h - icon_size
+        local icon_x = -row_w/2+icon_size/2+icon_padding
         w.icon = w:AddChild(Image("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "achievement_locked.tex"))
         w.icon:ScaleToSize(icon_size,icon_size)
-        w.icon:SetPosition(-325,0)
+        w.icon:SetPosition(icon_x,0)
+
+        local desc_width = (row_w - icon_size - reward_width - icon_padding - 2*icon_spacing)
+        local desc_x = -row_w/2 + desc_width/2 + (icon_size + icon_padding) + icon_spacing
+        w.name = w:AddChild(Text(HEADERFONT, 18*scale, ""))
+        w.name:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.name:SetRegionSize(desc_width, 18*scale)
+        w.name:SetHAlign(ANCHOR_LEFT)
+        w.name:SetPosition(desc_x, 12*scale)
+
+        w.desc = w:AddChild(Text(CHATFONT, 18*scale, ""))
+        w.desc:SetColour(UICOLOURS.GREY)
+        w.desc:SetRegionSize(desc_width, 18*scale)
+        w.desc:SetHAlign(ANCHOR_LEFT)
+        w.desc:EnableWordWrap(true)
+        w.desc:SetPosition(desc_x, (-10)*scale)
+
+        if show_debug_frame then
+            w.frame_shadow = w:AddChild(Image("images/global.xml", "square.tex"))
+            w.frame_shadow:ScaleToSize(row_w, row_h)
+            w.frame_shadow:SetTint(1,1,0,0.1)
+            w.frame_shadow:SetPosition(w.frame:GetPosition())
+
+            w.name_shadow = w:AddChild(Image("images/global.xml", "square.tex"))
+            w.name_shadow:ScaleToSize(w.name:GetRegionSize())
+            w.name_shadow:SetTint(1,0,0,0.2)
+            w.name_shadow:SetPosition(w.name:GetPosition())
+
+            w.desc_shadow = w:AddChild(Image("images/global.xml", "square.tex"))
+            w.desc_shadow:ScaleToSize(w.desc:GetRegionSize())
+            w.desc_shadow:SetTint(0,1,0,0.2)
+            w.desc_shadow:SetPosition(w.desc:GetPosition())
+        end
 
         w.ic_completed = w:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
         w.ic_completed:ScaleToSize(icon_size/2.2,icon_size/2.2)
@@ -109,6 +135,16 @@ local function BuildAchievementsExplorer(cliendData)
                 widget.icon:Hide()
                 widget.ic_completed:Hide()
             else
+                --[[
+                widget:SetHoverText("Hover Text",
+                    {
+                        font     = NEWFONT_OUTLINE,
+                        offset_x = 0,
+                        offset_y = 0,
+                        colour   = {1,1,1,1},
+                        bg       = true,
+                    })
+                --]]
                 widget.title:Hide()
                 widget.count:Hide()
                 widget.divider:Hide()
@@ -151,8 +187,6 @@ local function BuildAchievementsExplorer(cliendData)
     -- Real data.
     for worldId, worldData in pairs(cliendData or {}) do
         if worldData then
-            assert(worldData.userid == TheNet:GetUserID())
-
             local data = worldData.data
 
             if data then
@@ -199,13 +233,13 @@ local function BuildAchievementsExplorer(cliendData)
         scrollitems,
         {
             scroll_context          = {},
-            widget_width            = row_w+50,
+            widget_width            = row_w,
             widget_height           = row_h+row_spacing,
-            num_visible_rows        = 6,
+            num_visible_rows        = num_visible_rows,
             num_columns             = 1,
             item_ctor_fn            = ScrollWidgetsCtor,
             apply_fn                = ScrollWidgetApply,
-            scrollbar_offset        = 0,
+            scrollbar_offset        = 25,
             scrollbar_height_offset = -60,
             scroll_per_click        = 0.5,
         })
