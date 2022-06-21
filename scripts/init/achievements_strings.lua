@@ -16,6 +16,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     COMBAT =
     {
+        CATEGORY_TITLE = "Combat Accomplishments",
+
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Defeat a total of 10 Mobs.",
         GENERIC_LABEL = "Killed",
@@ -34,6 +36,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     BOSS =
     {
+        CATEGORY_TITLE = "Giants Accomplishments",
+
         DEERCLOPS_TITLE = "Death Perception",
         DEERCLOPS_DESC = "Defeat a Deerclops.",
 
@@ -105,6 +109,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     FOOD =
     {
+        CATEGORY_TITLE = "Food Accomplishments",
+
         GENERIC_TITLE = "Eater",
         GENERIC_DESC = "Eat a total of 5 foods.",
         GENERIC_LABEL = "Eaten",
@@ -114,6 +120,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     TIME =
     {
+        CATEGORY_TITLE = "Time Accomplishments",
+
         FIRSTNIGHT_TITLE = "The Beginning",
         FIRSTNIGHT_DESC = "Survive the first night.",
 
@@ -137,6 +145,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     BIOMES =
     {
+        CATEGORY_TITLE = "Exploration Accomplishments",
+
         CAVESBIOME_TITLE = "To the Mines!",
         CAVESBIOME_DESC = "Go to the Caves for your first time.",
 
@@ -169,9 +179,11 @@ STRINGS.ACCOMPLISHMENTS =
     },
     FARMING =
     {
+        CATEGORY_TITLE = "Farming Accomplishments",
+
         SOWALL_TITLE = "Sowing Machine",
         SOWALL_DESC = "Sow every type of seed.",
-        SOWALL_LABEL = "Planted",
+		SOWALL_LABEL = "Planted",
 
         SEEDALL_TITLE = "Seed Scientist",
         SEEDALL_DESC = "Research every type of seed.",
@@ -185,8 +197,8 @@ STRINGS.ACCOMPLISHMENTS =
         GROWGIANTCROP_TITLE = "Reap What You Sow",
         GROWGIANTCROP_DESC = "Grow up a Giant Crop.",
 
-        DefeatWEED_TITLE = "Evil Garden",
-        DefeatWEED_DESC = "Witness the strength of a Weed.",
+        KILLWEED_TITLE = "Evil Garden",
+        KILLWEED_DESC = "Witness the strength of a Weed.",
 
         TILLING_TITLE = "It ain't much, but...",
         TILLING_DESC = "Till a total of 200 times.",
@@ -196,6 +208,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     SOCIAL =
     {
+        CATEGORY_TITLE = "Social Accomplishments",
+
         FIRSTDEATH_TITLE = "Welcome!",
         FIRSTDEATH_DESC = "Died for the first time.",
 
@@ -223,12 +237,14 @@ STRINGS.ACCOMPLISHMENTS =
         EQUIPALL_TITLE = "Matching Attire",
         EQUIPALL_DESC = "Equip a Armor, a Hat and a Hand Item, at the same time.",
 
-        DefeatPLAYER_TITLE = "You're So Mean!",
-        DefeatPLAYER_DESC = "Defeat another Player.",
+        KILLPLAYER_TITLE = "You're So Mean!",
+        KILLPLAYER_DESC = "Defeat another Player.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
     {
+        CATEGORY_TITLE = "Hidden Accomplishments",
+
         ROTCROP_TITLE = "I Hate Plants",
         ROTCROP_DESC = "Let 10 Giant Crops to rot.",
 
@@ -249,6 +265,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
+        CATEGORY_TITLE = "Survivor Accomplishments",
+
         WILSON1_TITLE = "The Beard Monster",
         WILSON1_DESC = "Don't shave Wilson's beard during 20 days.",
         WILSON2_TITLE = "Beardless",
@@ -336,6 +354,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     ACTIVITY =
     {
+        CATEGORY_TITLE = "Activity Accomplishments",
+
         HERMITQUEST_TITLE = "Supreme Helper Minion!",
         HERMITQUEST_DESC = "Complete every task from Pearl.",
 
