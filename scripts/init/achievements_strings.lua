@@ -91,7 +91,7 @@ STRINGS.ACCOMPLISHMENTS =
         LEIF_TITLE = "Alive Forest",
         LEIF_DESC = "Defeat a Treeguard.",
 
-        EYEOFTERROR_TITLE = "Eye on You",
+        EYEOFTERROR_TITLE = "Eye On You",
         EYEOFTERROR_DESC = "Defeat a Eye of Terror.",
 
         TWINSOFTERROR_TITLE = "Ophthalmologist",
@@ -136,7 +136,7 @@ STRINGS.ACCOMPLISHMENTS =
         -- HOURSMANIAC_DESC = "Survive 5000 days.",
 
         POWCAKE_TITLE = "*Elevator Music*",
-        POWCAKE_DESC = "Spoil a Powdercake. (With or without help)",
+        POWCAKE_DESC = "Spoil a Powdercake, with or without help.",
     },
     EXPLORATION =
     {
@@ -261,6 +261,9 @@ STRINGS.ACCOMPLISHMENTS =
 		
 		FAILEDDISH_TITLE = "Bad Cooker Day",
 		FAILEDDISH_DESC = "Fail a total of 20 times when cooking something.",
+		
+		LIVINGLOG_TITLE = "Echoing Screams",
+		LIVINGLOG_DESC = "Discover the secret behind a Living Log.",
     },
     CHARACTER =
     {
@@ -357,7 +360,7 @@ STRINGS.ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "Supreme Helper Minion!",
-        HERMITQUEST_DESC = "Complete every task from Pearl.",
+        HERMITQUEST_DESC = "Complete every task from Crabby Hermit.",
 
         COOKBOOK_TITLE = "Hell's Kitchen",
         COOKBOOK_DESC = "Cook every dish.",
@@ -383,7 +386,7 @@ STRINGS.ACCOMPLISHMENTS =
         BONEHELM_TITLE = "Insanity!",
         BONEHELM_DESC = "Wear an Bone Helm.",
 
-        EYEBRELLA_TITLE = "Eye To the Sky!",
+        EYEBRELLA_TITLE = "Eye To The Sky!",
         EYEBRELLA_DESC = "Wear an Eyebrella.",
 
         RUINSHAT_TITLE = "I'm Royalty",
@@ -392,8 +395,8 @@ STRINGS.ACCOMPLISHMENTS =
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
 
-        STARVATION_TITLE = "Don't Starve",
-        STARVATION_DESC = "Died by starvation.",
+        STARVATION_TITLE = "Don't Starve!",
+        STARVATION_DESC = "Die by starvation.",
 
         ORANGESTAFF_TITLE = "And... Poof!",
         ORANGESTAFF_DESC = "Telepoof yourself using a Lazy Explorer.",
@@ -436,6 +439,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         BIGTENTACLE_TITLE = "Tentacle Express",
         BIGTENTACLE_DESC = "Travel in the exact opposite of style.",
+		
+		WORMHOLE_TITLE = "Worming My Way In",
+		WORMHOLE_DESC = "Jump down a gross hole.",
 
         TURTLE_TITLE = "Turtle Turtling!",
         TURTLE_DESC = "Wear an Snurtle Shell Armor and an Shelmet at the same time.",
@@ -443,10 +449,37 @@ STRINGS.ACCOMPLISHMENTS =
         DBEEFALO_TITLE = "Beast of the Bottomless Stomach",
         DBEEFALO_DESC = "Domesticate a wild Beefalo.",
 
-        ORNATECHEST_TITLE = "Big Bounty!",
-        ORNATECHEST_DESC = "Open one of the Ornate Chests",
+        PANDORASCHEST_TITLE = "Big Bounty!",
+        PANDORASCHEST_DESC = "Open one of the Ornate Chests",
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
         POTATOCUP_DESC = "Obtain an Potato Cup.",
+		
+		WALRUSDART_TITLE = "Back To You, Friend",
+		WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
+		
+		EYETURRET_TITLE = "Impenetrable Defense",
+		EYETURRET_DESC = "Build a Houndius Shootius",
+		
+		ONEHP_TITLE = "Not Even Close Baby!",
+		ONEHP_DESC = "Survive an attack with 1 Heath points.",
+		
+		BEEBOX_TITLE = "Busy Bee",
+		BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
+		
+		OPALSTAFF_TITLE = "Corrupted by the Moon",
+		OPALSTAFF_DESC = "Witness the power of the Moon descend into a Staff.",
+		
+		CHESTER_TITLE = "Transmutagen",
+		CHESTER_DESC = "Transform Chester during a Full Moon night.",
+		
+		HUTCH_TITLE = "Jukebox",
+		HUTCH_DESC = "Transform Hutch into a walking music box.",
+		
+		DOEMOTE_TITLE = "Express Yourself",
+		DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+		
+		ALLTROPHY_TITLE = "Defier Of Odds",
+		ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
     },
 }

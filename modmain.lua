@@ -12,6 +12,12 @@ Assets =
 {
     Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
 	Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
+	
+	Asset("IMAGE", "images/achievementsimages/achievements_bg.tex"),
+	Asset("ATLAS", "images/achievementsimages/achievements_bg.xml"),
+	
+	Asset("IMAGE", "images/achievementsimages/achievements_bg_black.tex"),
+	Asset("ATLAS", "images/achievementsimages/achievements_bg_black.xml"),
 }
 
 -- Import all achievement files
