@@ -10,7 +10,8 @@ local modname 	= "KaAchievement"
 -- Mod Assets.
 Assets =
 {
-    -- Empty for now
+    Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
+	Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
 }
 
 -- Import all achievement files
