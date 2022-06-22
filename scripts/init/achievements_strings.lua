@@ -55,9 +55,6 @@ STRINGS.ACCOMPLISHMENTS =
         KLAUS_TITLE = "Merry Doom!",
         KLAUS_DESC = "Defeat a Klaus.",
 
-        RAGEKLAUS_TITLE = "Gifted to Death",
-        RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
-
         SHADOWCHESS_TITLE = "Checkmate!",
         SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
 
@@ -79,7 +76,7 @@ STRINGS.ACCOMPLISHMENTS =
         MTOADSTOOL_TITLE = "Poison and Misery",
         MTOADSTOOL_DESC = "Defeat a Misery Toadstool.",
 
-        STALKERCAVE_TITLE = "It's not a fossil!",
+        STALKERCAVE_TITLE = "It's Not a Fossil!",
         STALKERCAVE_DESC = "Defeat a Reanimated Skeleton",
 
         STALKERATRIUM_TITLE = "Shadow Redemeer",
@@ -100,11 +97,11 @@ STRINGS.ACCOMPLISHMENTS =
         TWINSOFTERROR_TITLE = "Ophthalmologist",
         TWINSOFTERROR_DESC = "Defeat the Twins of Terror.",
 
-        ALTERGUARDIAN_TITLE = "Stellar Onslaught",
+        ALTERGUARDIAN_TITLE = "Celestial Onslaught",
         ALTERGUARDIAN_DESC = "Defeat the Celestial Champion",
 
         LORDFRUITFLY_TITLE = "Bugbusters",
-        LORDFRUITFLY_DESC = "Defeat the Lord Of The Fruitflies.",
+        LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
 
         ALLBOSSES_TITLE = "Conqueror of The Constant",
         ALLBOSSES_DESC = "Defeat all bosses.",
@@ -141,7 +138,7 @@ STRINGS.ACCOMPLISHMENTS =
         POWCAKE_TITLE = "*Elevator Music*",
         POWCAKE_DESC = "Spoil a Powdercake. (With or without help)",
     },
-    BIOMES =
+    EXPLORATION =
     {
         CAVESBIOME_TITLE = "To the Mines!",
         CAVESBIOME_DESC = "Go to the Caves for your first time.",
@@ -170,8 +167,11 @@ STRINGS.ACCOMPLISHMENTS =
         LUNARBIOME_TITLE = "Fly Me to the Moon",
         LUNARBIOME_DESC = "Breach the Lunar Island for your first time.",
 
-        HERMITISLAND_TITLE = "A Lonely Crab",
-        HERMITISLAND_DESC = "Discover the Hermit's Island for the first time.",
+        HERMITBIOME_TITLE = "A Lonely Crab",
+        HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
+		
+		OASISBIOME_TITLE = "Wonderwall",
+		OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
     },
     FARMING =
     {
@@ -252,6 +252,15 @@ STRINGS.ACCOMPLISHMENTS =
 
         GRIMGALETTE_TITLE = "The Undertaker",
         GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
+		
+		RAGEKLAUS_TITLE = "Gifted to Death",
+        RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
+		
+		RAGEDRAGONFLY_TITLE = "Fire Force",
+		RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
+		
+		FAILEDDISH_TITLE = "Bad Cooker Day",
+		FAILEDDISH_DESC = "Fail a total of 20 times when cooking something.",
     },
     CHARACTER =
     {
@@ -266,34 +275,39 @@ STRINGS.ACCOMPLISHMENTS =
         WILLOW2_DESC = "Get caught on fire for 1 minute.",
 
         WOLFGANG1_TITLE = "I am Mighty!",
-        WOLFGANG1_DESC = "Use the Mighty Gym for 4 minutes.",
+        WOLFGANG1_DESC = "Use the Mighty Gym for 3 minutes.",
         WOLFGANG2_TITLE = "Empty Stomach",
         WOLFGANG2_DESC = "Defeat a total of 100 mobs while on Wimpy Form.",
 
-        WENDY1_TITLE = "Ghostly Measures",
-        WENDY1_DESC = "Make Abigail deal the max damage during the day.",
+        WENDY1_TITLE = "Casper Meets Wendy",
+        WENDY1_DESC = "Help a total of 10 Pipspooks.",
         WENDY2_TITLE = "Battle Sisters",
         WENDY2_DESC = "Defeat a total 100 mobs with Abigail's help.",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
-        WX781_DESC = "Eat a total of 1000 Gears.",
-        WX782_TITLE = "IT'S ALIVE!!1!",
+        WX781_DESC = "Scan every creature with the Bio Scanalyzer.",
+        WX782_TITLE = "IT'S ALIVE!!!",
         WX782_DESC = "Repair a Broken Clockwork.",
 
         WICKERBOTTOM1_TITLE = "Bookworm",
-        WICKERBOTTOM1_DESC = "Read a total of 100 books.",
+        WICKERBOTTOM1_DESC = "Read a total of 50 books.",
         WICKERBOTTOM2_TITLE = "It's Bedtime",
         WICKERBOTTOM2_DESC = "Make Wickerbottom to sleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
-        WOODIE1_DESC = "Chop down a total of 10000 trees.",
+        WOODIE1_DESC = "Chop down a total of 1000 trees as Werebeaver.",
         WOODIE2_TITLE = "Round 1, Fight!",
-        WOODIE2_DESC = "Defeat a total of 30 mobs with the Weremoose.",
+        WOODIE2_DESC = "Defeat a total of 30 mobs as Weremoose.",
 
         WAXWELL1_TITLE = "The Puppet Master",
-        WAXWELL1_DESC = "Defeat a total of 30 mobs with the Shadow Duelists",
-        WAXWELL2_TITLE = "I'm the King!",
-        WAXWELL2_DESC = "Defeat the Ancient Fuelweaver with Maxwell.",
+        WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists",
+        WAXWELL2_TITLE = "Total Shadow Mayhem",
+        WAXWELL2_DESC = "Stay Insane for 5 minutes.",
+		
+		WES1_TITLE = "Balloonmized!",
+		WES1_DESC = "Die by a Balloon.",
+		WES2_TITLE = "Quakin' in My Boots",
+		WES2_DESC = "Die during an Earthquake.",
 
         WATHGRITHR1_TITLE = "The Challenger",
         WATHGRITHR1_DESC = "Defeat a total of 30 Bosses.",
@@ -305,7 +319,7 @@ STRINGS.ACCOMPLISHMENTS =
         WEBBER2_TITLE = "Fuzzy Friends",
         WEBBER2_DESC = "Befriend every type of Spider.",
 
-        WINONA1_TITLE = "Patchin'",
+        WINONA1_TITLE = "FLEX TAPE!",
         WINONA1_DESC = "Use the Trusty Tape to patch up a total of 50 items.",
         WINONA2_TITLE = "I Know Your Moves!",
         WINONA2_DESC = "Avoid 5 hits from Charlie during the night.",
@@ -336,7 +350,7 @@ STRINGS.ACCOMPLISHMENTS =
         WALTER2_DESC = "Carry something with Woby's help.",
 
         WANDA1_TITLE = "Twisted Tempo",
-        WANDA1_DESC = "Use the Backtrek Watch to travel between Worlds.",
+        WANDA1_DESC = "Avoid a fatal hit using the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
         WANDA2_DESC = "Defeat a total of 100 mobs while elderly, using the Alarming Clock.",
     },
