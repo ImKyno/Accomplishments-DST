@@ -52,3 +52,29 @@ AddPrefabPostInitAny(function(inst)
         RegisterAchievementEntriesWithBundle({seed=inst})
     end
 end)
+
+local controls = nil  -- For debugging in-game pop-up screen
+
+-- AddClassPostConstruct("widgets/controls", ...)
+AddClassPostConstruct("widgets/controls", function(inst)
+    local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
+    inst.kaAchievementsNotifPopUp = inst.bottom_root:AddChild(KaAchievementsNotifPopUp())
+    controls = inst
+end)
+
+-- function KeyHandler(key, down)
+-- For debugging in-game pop-up screen
+function KeyHandler(key, down)
+    if down then
+        if controls then
+            if key == _G.KEY_F1 then
+                controls.kaAchievementsNotifPopUp:FadeIn()
+            elseif key == _G.KEY_F2 then
+                controls.kaAchievementsNotifPopUp:FadeOut()
+            end
+        end
+    end
+end
+
+-- For debugging in-game pop-up screen
+_G.TheInput:AddKeyHandler(KeyHandler)
