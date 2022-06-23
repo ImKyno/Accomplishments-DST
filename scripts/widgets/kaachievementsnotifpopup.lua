@@ -12,8 +12,8 @@ local fade_alpha = 0
 -- @Todo: Make data a parameter to be passed in
 local data =
 {
-    achievement_title = "The Final Act",
-    achievement_desc  = "Accomplishment Unlocked!",
+    category = "activity",
+    name     = "bunnyfollower",
 }
 
 local KaAchievementsNotifPopUp = Class(Widget, function(self)
@@ -30,8 +30,8 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
 
     -- Adai: ImageButton will have a stupid clicking sound and the button-down animation.
     --       Instead use Image and maybe TheInput:IsMouseDown(MOUSEBUTTON_LEFT) to detect mouse event.
-    local rect_w, rect_h = 330 * scale, 80 * scale
-    self.rect = self.root:AddChild(Image("images/global.xml", "square.tex"))
+    local rect_w, rect_h = 429 * scale, 104 * scale
+    self.rect = self.root:AddChild(Image("images/achievementsimages/achievements_bg_black.xml", "achievements_bg_black.tex"))
     self.rect:ScaleToSize(rect_w, rect_h)
     self.rect:SetTint(0,0,0,0.8)
     self.rect:SetPosition(0,0)
@@ -39,10 +39,10 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     local icon_size = 60 * scale
     local icon_padding = (rect_h - icon_size)/2
     local icon_x = -rect_w/2 + icon_size/2 + icon_padding
-    self.icon = self.root:AddChild(Image("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "achievement_locked.tex"))
+    self.icon = self.root:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
     self.icon:ScaleToSize(icon_size,icon_size)
     self.icon:SetPosition(icon_x,0)
-    self.icon:SetTexture("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "wilson_victory.tex")
+    self.icon:SetTexture("images/achievementsimages/achievementsimages.xml", string.format("achievements_%s_%s.tex", data.category, data.name))
 
     local desc_w = rect_w - rect_h
     local desc_x = rect_h/2
@@ -51,7 +51,7 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     self.name:SetRegionSize(desc_w, 23*scale)
     self.name:SetHAlign(ANCHOR_LEFT)
     self.name:SetPosition(desc_x, 11*scale)
-    self.name:SetString(data.achievement_title)
+    self.name:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
 
     self.desc = self.root:AddChild(Text(CHATFONT, 23*scale, ""))
     self.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
@@ -59,7 +59,9 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     self.desc:SetHAlign(ANCHOR_LEFT)
     self.desc:EnableWordWrap(true)
     self.desc:SetPosition(desc_x, -14*scale)
-    self.desc:SetString(data.achievement_desc)
+    -- We don't show the detail of the achievement here.
+    -- self.desc:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_DESC"])
+    self.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.UNLOCKED)
 
     if false then
         self.name_shadow = self.root:AddChild(Image("images/global.xml", "square.tex"))

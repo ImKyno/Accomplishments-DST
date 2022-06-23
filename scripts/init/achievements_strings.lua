@@ -5,6 +5,7 @@ STRINGS.ACCOMPLISHMENTS =
     {
         TITLE = "Accomplishments",
         DESC = "A review of your achievements",
+        UNLOCKED = "Accomplishment Unlocked!",
         TITLE_MISSING = "Missing Title",
         DESC_MISSING = "Missing Description.",
         HEADER = "String Here",
@@ -169,9 +170,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         HERMITBIOME_TITLE = "A Lonely Crab",
         HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
-		
-		OASISBIOME_TITLE = "Wonderwall",
-		OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
+
+        OASISBIOME_TITLE = "Wonderwall",
+        OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
     },
     FARMING =
     {
@@ -252,18 +253,18 @@ STRINGS.ACCOMPLISHMENTS =
 
         GRIMGALETTE_TITLE = "The Undertaker",
         GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
-		
-		RAGEKLAUS_TITLE = "Gifted to Death",
+
+        RAGEKLAUS_TITLE = "Gifted to Death",
         RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
-		
-		RAGEDRAGONFLY_TITLE = "Fire Force",
-		RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
-		
-		FAILEDDISH_TITLE = "Bad Cooker Day",
-		FAILEDDISH_DESC = "Fail a total of 20 times when cooking something.",
-		
-		LIVINGLOG_TITLE = "Echoing Screams",
-		LIVINGLOG_DESC = "Discover the secret behind a Living Log.",
+
+        RAGEDRAGONFLY_TITLE = "Fire Force",
+        RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
+
+        FAILEDDISH_TITLE = "Bad Cooker Day",
+        FAILEDDISH_DESC = "Fail a total of 20 times when cooking something.",
+
+        LIVINGLOG_TITLE = "Echoing Screams",
+        LIVINGLOG_DESC = "Discover the secret behind a Living Log.",
     },
     CHARACTER =
     {
@@ -306,11 +307,11 @@ STRINGS.ACCOMPLISHMENTS =
         WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
         WAXWELL2_DESC = "Stay Insane for 5 minutes.",
-		
-		WES1_TITLE = "Balloonmized!",
-		WES1_DESC = "Die by a Balloon.",
-		WES2_TITLE = "Quakin' in My Boots",
-		WES2_DESC = "Die during an Earthquake.",
+
+        WES1_TITLE = "Balloonmized!",
+        WES1_DESC = "Die by a Balloon.",
+        WES2_TITLE = "Quakin' in My Boots",
+        WES2_DESC = "Die during an Earthquake.",
 
         WATHGRITHR1_TITLE = "The Challenger",
         WATHGRITHR1_DESC = "Defeat a total of 30 Bosses.",
@@ -439,9 +440,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         BIGTENTACLE_TITLE = "Tentacle Express",
         BIGTENTACLE_DESC = "Travel in the exact opposite of style.",
-		
-		WORMHOLE_TITLE = "Worming My Way In",
-		WORMHOLE_DESC = "Jump down a gross hole.",
+
+        WORMHOLE_TITLE = "Worming My Way In",
+        WORMHOLE_DESC = "Jump down a gross hole.",
 
         TURTLE_TITLE = "Turtle Turtling!",
         TURTLE_DESC = "Wear an Snurtle Shell Armor and an Shelmet at the same time.",
@@ -454,32 +455,32 @@ STRINGS.ACCOMPLISHMENTS =
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
         POTATOCUP_DESC = "Obtain an Potato Cup.",
-		
-		WALRUSDART_TITLE = "Back To You, Friend",
-		WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
-		
-		EYETURRET_TITLE = "Impenetrable Defense",
-		EYETURRET_DESC = "Build a Houndius Shootius",
-		
-		ONEHP_TITLE = "Not Even Close Baby!",
-		ONEHP_DESC = "Survive an attack with 1 Heath points.",
-		
-		BEEBOX_TITLE = "Busy Bee",
-		BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
-		
-		OPALSTAFF_TITLE = "Corrupted by the Moon",
-		OPALSTAFF_DESC = "Witness the power of the Moon descend into a Staff.",
-		
-		CHESTER_TITLE = "Transmutagen",
-		CHESTER_DESC = "Transform Chester during a Full Moon night.",
-		
-		HUTCH_TITLE = "Jukebox",
-		HUTCH_DESC = "Transform Hutch into a walking music box.",
-		
-		DOEMOTE_TITLE = "Express Yourself",
-		DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
-		
-		ALLTROPHY_TITLE = "Defier Of Odds",
-		ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
+
+        WALRUSDART_TITLE = "Back To You, Friend",
+        WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
+
+        EYETURRET_TITLE = "Impenetrable Defense",
+        EYETURRET_DESC = "Build a Houndius Shootius",
+
+        ONEHP_TITLE = "Not Even Close Baby!",
+        ONEHP_DESC = "Survive an attack with 1 Heath points.",
+
+        BEEBOX_TITLE = "Busy Bee",
+        BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
+
+        OPALSTAFF_TITLE = "Corrupted by the Moon",
+        OPALSTAFF_DESC = "Witness the power of the Moon descend into a Staff.",
+
+        CHESTER_TITLE = "Transmutagen",
+        CHESTER_DESC = "Transform Chester during a Full Moon night.",
+
+        HUTCH_TITLE = "Jukebox",
+        HUTCH_DESC = "Transform Hutch into a walking music box.",
+
+        DOEMOTE_TITLE = "Express Yourself",
+        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+
+        ALLTROPHY_TITLE = "Defier Of Odds",
+        ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
     },
 }
