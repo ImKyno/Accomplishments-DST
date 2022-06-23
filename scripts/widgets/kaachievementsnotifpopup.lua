@@ -128,10 +128,9 @@ function KaAchievementsNotifPopUp:FadeIn()
     self:Fade(1, pop_alpha, pop_pos, easing.outQuad)
 
     -- @Todo: Change to whatever sound you would like to use.
-    if ThePlayer and ThePlayer.SoundEmitter then
-        ThePlayer.SoundEmitter:PlaySound("dontstarve/wilson/equip_item_gold")
-        ThePlayer:DoTaskInTime(0.8, function()
-            ThePlayer.SoundEmitter:PlaySound("summerevent/plaza/ringing")
+    if TheFocalPoint and TheFocalPoint.SoundEmitter then
+        TheFocalPoint:DoTaskInTime(0.6, function()
+            TheFocalPoint.SoundEmitter:PlaySound("dontstarve/common/shrine/shrine_final")
         end)
     end
 end
