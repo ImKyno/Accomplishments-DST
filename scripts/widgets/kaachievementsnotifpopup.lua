@@ -67,6 +67,7 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, data)
         self.desc_shadow:SetPosition(self.desc:GetPosition())
     end
 
+    self:Hide()
     -- self:StartUpdating() -- To trigger self:OnUpdate(). Use self:StopUpdating() to stop.
 end)
 
@@ -124,6 +125,10 @@ function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
         self.alpha = alpha
         self:SetFadeAlpha(self.alpha)
         self.task = nil
+
+        if self.alpha == 0 then
+            self:Hide()
+        end
     end)
 end
 
@@ -137,6 +142,7 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
     self.alpha = fade_alpha
     self:SetFadeAlpha(self.alpha)
 
+    self:Show()
     self:Fade(1, pop_alpha, pop_pos, easing.outQuad)
 
     -- @Todo: Change to whatever sound you would like to use.
