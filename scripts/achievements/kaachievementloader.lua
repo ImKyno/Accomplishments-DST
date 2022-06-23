@@ -6,6 +6,15 @@ local modname = "KaAchievement"
 KaAchievementLoader = Class(function(self)
     self.data = nil
     self.entries = {}
+
+    -- Register all entries into loader
+    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+        -- require("achievements/achievements_xxxx")
+        require("achievements/achievements_" .. string.lower(categoryName))
+
+        -- _G.RegisterFoodAchievementEntries(self.entries)
+        _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](self.entries)
+    end
 end)
 
 -- KaAchievementLoader:Load()

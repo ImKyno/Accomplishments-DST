@@ -9,14 +9,8 @@ local fade_pos = Vector3(0, 0)
 local pop_alpha = 1.0
 local fade_alpha = 0
 
--- @Todo: Make data a parameter to be passed in
-local data =
-{
-    category = "activity",
-    name     = "bunnyfollower",
-}
-
-local KaAchievementsNotifPopUp = Class(Widget, function(self)
+-- Class KaAchievementsNotifPopUp
+local KaAchievementsNotifPopUp = Class(Widget, function(self, data)
     Widget._ctor(self, "KaAchievementsNotifPopUp")
 
     self.root = self:AddChild(Widget("ROOT"))
@@ -42,7 +36,6 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     self.icon = self.root:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
     self.icon:ScaleToSize(icon_size,icon_size)
     self.icon:SetPosition(icon_x,0)
-    self.icon:SetTexture("images/achievementsimages/achievementsimages.xml", string.format("achievements_%s_%s.tex", data.category, data.name))
 
     local desc_w = rect_w - rect_h
     local desc_x = rect_h/2
@@ -51,7 +44,6 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     self.name:SetRegionSize(desc_w, 23*scale)
     self.name:SetHAlign(ANCHOR_LEFT)
     self.name:SetPosition(desc_x, 11*scale)
-    self.name:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
 
     self.desc = self.root:AddChild(Text(CHATFONT, 23*scale, ""))
     self.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
@@ -59,9 +51,9 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     self.desc:SetHAlign(ANCHOR_LEFT)
     self.desc:EnableWordWrap(true)
     self.desc:SetPosition(desc_x, -14*scale)
-    -- We don't show the detail of the achievement here.
-    -- self.desc:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_DESC"])
-    self.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.UNLOCKED)
+
+    -- Set self.data and update icon and text
+    self:SetData(data or {category="activity", name="bunnyfollower"})
 
     if false then
         self.name_shadow = self.root:AddChild(Image("images/global.xml", "square.tex"))
@@ -78,6 +70,18 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self)
     -- self:StartUpdating() -- To trigger self:OnUpdate(). Use self:StopUpdating() to stop.
 end)
 
+-- function KaAchievementsNotifPopUp:SetData(data)
+function KaAchievementsNotifPopUp:SetData(data)
+    self.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
+                         string.format("achievements_%s_%s.tex", data.category, data.name),
+                         "achievements_empty")
+    self.name:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
+    -- We don't show the detail of the achievement here.
+    -- self.desc:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_DESC"])
+    self.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.UNLOCKED)
+end
+
+-- function KaAchievementsNotifPopUp:OnUpdate(_dt)
 function KaAchievementsNotifPopUp:OnUpdate(_dt)
     if TheNet:IsServerPaused() then return end
 
@@ -88,6 +92,7 @@ function KaAchievementsNotifPopUp:OnUpdate(_dt)
     modprint("OnUpdate()")
 end
 
+-- function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
 function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
     if self.task then
         KillThread(self.task)
@@ -122,7 +127,12 @@ function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
     end)
 end
 
-function KaAchievementsNotifPopUp:FadeIn()
+-- function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
+function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
+    if data then
+        self:SetData(data)
+    end
+
     self.root:SetPosition(fade_pos.x, fade_pos.y)
     self.alpha = fade_alpha
     self:SetFadeAlpha(self.alpha)
@@ -135,8 +145,15 @@ function KaAchievementsNotifPopUp:FadeIn()
             TheFocalPoint.SoundEmitter:PlaySound("dontstarve/common/shrine/shrine_final")
         end)
     end
+
+    if fadeOutDelay then
+        TheFocalPoint:DoTaskInTime(fadeOutDelay, function()
+            self:FadeOut()
+        end)
+    end
 end
 
+-- function KaAchievementsNotifPopUp:FadeOut()
 function KaAchievementsNotifPopUp:FadeOut()
     self:Fade(1, fade_alpha, nil, easing.linear)
 end

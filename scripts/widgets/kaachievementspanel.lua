@@ -265,15 +265,6 @@ end
 
 -- KaAchievementsPanel:LoadAndBakePage()
 function KaAchievementsPanel:LoadAndBakePage(session_identifier)
-    -- Register all entries into loader
-    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
-        -- require("achievements/achievements_xxxx")
-        require("achievements/achievements_" .. string.lower(categoryName))
-
-        -- _G.RegisterXxxxAchievementEntries(KaAchievementLoader.entries)
-        _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](KaAchievementLoader.entries)
-    end
-
     self.data = KaAchievementLoader:GetData(session_identifier)
 
     -- If data is too large to load, we should use a GenericWaitingPopup.

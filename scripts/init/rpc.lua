@@ -91,3 +91,14 @@ function KaUnifiedClientSave(player, save_now)
         end
     end
 end
+
+-- AddClientModRPCHandler(modname, "ClientPopUp", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modname, "ClientPopUp"), _player.userid, category, name)
+AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
+    local data =
+    {
+        category = category,
+        name     = name,
+    }
+    _G.controls.kaAchievementsNotifPopUp:FadeIn(data, 5)
+end)

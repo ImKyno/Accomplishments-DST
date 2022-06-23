@@ -1,6 +1,7 @@
 require("init/achievements_strings")
 
 local modName = "kaAchievement"
+local categoryName = "Combat"
 
 -- OnKilledOther(player)
 local function OnKilledOther(player)
@@ -24,30 +25,30 @@ local function OnKilledOther(player)
         if victim then
             local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
             manager.numKilledMob = manager.numKilledMob + stackCount
-            manager:DoAchieve(player, "numKilledMob", manager.numKilledMob)
+            manager:DoAchieve({category=categoryName, name="generic"}, {"numKilledMob"})
 
             -- Any bee is killed, increment numKilledBee.
             if victim:HasTag("bee") then
                 manager.numKilledBee = manager.numKilledBee + stackCount
-                manager:DoAchieve(player, "numKilledBee", manager.numKilledBee)
+                manager:DoAchieve({category=categoryName, name="bee"}, {"numKilledBee"})
             end
 
             -- Any hound is killed, increment numKilledHound.
             if victim:HasTag("hound") then
                 manager.numKilledHound = manager.numKilledHound + stackCount
-                manager:DoAchieve(player, "numKilledHound", manager.numKilledHound)
+                manager:DoAchieve({category=categoryName, name="hound"}, {"numKilledHound"})
             end
 
             -- Any pigman is killed, increment numKilledPigman.
             if victim:HasTag("pig") and not victim:HasTag("manrabbit") then
                 manager.numKilledPigman = manager.numKilledPigman + stackCount
-                manager:DoAchieve(player, "numKilledPigman", manager.numKilledPigman)
+                manager:DoAchieve({category=categoryName, name="pigman"}, {"numKilledPigman"})
             end
 
             -- Any bunnyman is killed, increment numKilledBunnyman.
             if victim:HasTag("manrabbit") then
                 manager.numKilledBunnyman = manager.numKilledBunnyman + stackCount
-                manager:DoAchieve(player, "numKilledBunnyman", manager.numKilledBunnyman)
+                manager:DoAchieve({category=categoryName, name="bunnyman"}, {"numKilledBunnyman"})
             end
         end
     end)
@@ -118,7 +119,6 @@ function RegisterCombatAchievementEntries(root)
         category[k] = v
     end
 
-    local categoryName = "Combat"
     print(modName, "RegisterCombatAchievementEntries()", categoryName)
     root[categoryName] = category
 end

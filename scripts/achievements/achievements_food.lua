@@ -1,6 +1,7 @@
 require("init/achievements_strings")
 
 local modName = "kaAchievement"
+local categoryName = "Food"
 
 -- OnEat(player)
 local function OnEat(player)
@@ -20,12 +21,12 @@ local function OnEat(player)
         -- Any food is eaten, increment numEatenFood.
         if food then
             manager.numEatenFood = manager.numEatenFood + 1
-            manager:DoAchieve(player, "numEatenFood", manager.numEatenFood)
+            manager:DoAchieve({category=categoryName, name="generic"}, {"numEatenFood"})
 
             -- Any honey is eaten, increment numEatenHoney.
             if food:HasTag("honeyed") then
                 manager.numEatenHoney = manager.numEatenHoney + 1
-                manager:DoAchieve(player, "numEatenHoney", manager.numEatenHoney)
+                manager:DoAchieve({category=categoryName, name="honey"}, {"numEatenHoney"})
             end
         end
     end)
@@ -72,7 +73,6 @@ function RegisterFoodAchievementEntries(root)
         category[k] = v
     end
 
-    local categoryName = "Food"
     print(modName, "RegisterFoodAchievementEntries()", categoryName)
     root[categoryName] = category
 end

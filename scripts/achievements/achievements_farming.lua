@@ -2,6 +2,7 @@ require("init/achievements_strings")
 
 local modName = "kaAchievement"
 local plant_defs = require("prefabs/farm_plant_defs").PLANT_DEFS
+local categoryName = "Farming"
 
 -- RegisterFarmingAchievements(bundle)
 function RegisterFarmingAchievements(bundle)
@@ -59,7 +60,7 @@ function RegisterFarmingAchievements(bundle)
                     local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
                     if manager[varName] then
                         manager[varName] = manager[varName] + 1
-                        manager:DoAchieve(player, varName, manager[varName])
+                        manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
                     end
                 end
             end
@@ -122,7 +123,6 @@ function RegisterFarmingAchievementEntries(root)
         category[k] = v
     end
 
-    local categoryName = "Farming"
     print(modName, string.format("Register%sAchievementEntries()", FirstToUpper(categoryName)), categoryName)
     root[categoryName] = category
 end

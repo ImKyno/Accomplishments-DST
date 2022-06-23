@@ -61,13 +61,14 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
-local controls = nil  -- For debugging in-game pop-up screen
+-- @Todo: Rename to something special to avoid being accidentally accessed by other mods
+_G.controls = nil  -- For debugging in-game pop-up screen
 
 -- AddClassPostConstruct("widgets/controls", ...)
 AddClassPostConstruct("widgets/controls", function(inst)
     local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
     inst.kaAchievementsNotifPopUp = inst.bottom_root:AddChild(KaAchievementsNotifPopUp())
-    controls = inst
+    _G.controls = inst
 end)
 
 -- function ToggleAchievementScreen()
@@ -92,11 +93,11 @@ end
 -- For debugging in-game pop-up screen
 function KeyHandler(key, down)
     if down then
-        if controls then
+        if _G.controls then
             if key == _G.KEY_F1 then
-                controls.kaAchievementsNotifPopUp:FadeIn()
+                _G.controls.kaAchievementsNotifPopUp:FadeIn()
             elseif key == _G.KEY_F2 then
-                controls.kaAchievementsNotifPopUp:FadeOut()
+                _G.controls.kaAchievementsNotifPopUp:FadeOut()
             elseif key == _G.KEY_F4 then
                 ToggleAchievementScreen()
             end
