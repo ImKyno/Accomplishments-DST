@@ -6,6 +6,13 @@ local screenname 			= modname
 local KaAchievementsPanel 	= require("widgets/kaachievementspanel")
 local ClusterPanel 			= require("widgets/kaachievementsclusterpanel")
 
+-- Mod Assets.
+Assets =
+{
+    Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
+    Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
+}
+
 -- AddClassPostConstruct("screens/redux/compendiumscreen", ...)
 AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     local menubutton = self.subscreener:MenuButton(_G.STRINGS.ACCOMPLISHMENTS.UI.TITLE, screenname, _G.STRINGS.ACCOMPLISHMENTS.UI.DESC, self.tooltip)

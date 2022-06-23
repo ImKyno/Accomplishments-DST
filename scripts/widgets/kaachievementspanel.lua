@@ -10,7 +10,7 @@ local modname     = "KaAchievement"
 local screenname  = modname
 
 local row_w = 720;
-local row_h = 70;
+local row_h = 60;
 local scale = row_h / 60;  -- Every number was tested when row_h is 60, scale accordingly.
 local icon_size = row_h - 10;
 local reward_width = 90 * scale;
@@ -79,7 +79,7 @@ local function BuildAchievementsExplorer(cliendData)
 
         local icon_padding = row_h - icon_size
         local icon_x = -row_w/2+icon_size/2+icon_padding
-        w.icon = w:AddChild(Image("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "achievement_locked.tex"))
+        w.icon = w:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
         w.icon:ScaleToSize(icon_size,icon_size)
         w.icon:SetPosition(icon_x,0)
 
@@ -125,7 +125,7 @@ local function BuildAchievementsExplorer(cliendData)
 
     local function ScrollWidgetApply(context, widget, data, index)
         if data then
-            if data.category == true then
+            if data.is_category == true then
                 widget.title:SetString(data.title)
                 widget.count:SetString(data.count)
                 widget.title:Show()
@@ -152,8 +152,8 @@ local function BuildAchievementsExplorer(cliendData)
                 widget.title:Hide()
                 widget.count:Hide()
                 widget.divider:Hide()
-                widget.name:SetString(data.achievement_title)
-                widget.desc:SetString(data.achievement_desc)
+                widget.name:SetString(data.title)
+                widget.desc:SetString(data.desc)
                 widget.recordNum:SetString(data.record)
                 if data.recordLabel then
                     widget.recordLabel:SetString(data.recordLabel)
@@ -170,14 +170,16 @@ local function BuildAchievementsExplorer(cliendData)
                     widget.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-                    widget.icon:SetTexture("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", data.icon..".tex")
+                    widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
+                                           string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)),
+                                           "achievements_empty.tex")
                 else
                     widget.ic_completed:Hide()
                     widget.name:SetColour(UICOLOURS.GREY)
                     widget.desc:SetColour(UICOLOURS.GOLD_SELECTED)
                     widget.recordNum:SetColour(UICOLOURS.GREY)
                     widget.recordLabel:SetColour(UICOLOURS.GREY)
-                    widget.icon:SetTexture("images/"..FESTIVAL_EVENTS.LAVAARENA.."_achievements.xml", "achievement_locked.tex")
+                    widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex")
                 end
             end
             widget:Show()
@@ -198,10 +200,10 @@ local function BuildAchievementsExplorer(cliendData)
                 -- table.insert(scrollitems, {
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
-                for category_title,category in pairs(KaAchievementLoader.entries) do
+                for category_name,category_entries in pairs(KaAchievementLoader.entries) do
                     local count = 0
                     local completed = 0
-                    for _,entry in pairs(category) do
+                    for _,entry in pairs(category_entries) do
                         -- Count total number of achievements.
                         count = count + 1
 
@@ -213,19 +215,29 @@ local function BuildAchievementsExplorer(cliendData)
 
                     -- Add a new category.
                     table.insert(scrollitems, {
-                        category=true, title=category_title, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
+                        is_category=true, title=category_name, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                     })
 
                     -- Insert each achievement.
-                    for _,entry in pairs(category) do
+                    for _,entry in pairs(category_entries) do
+                        assert(entry.name or (entry.title and entry.desc))
+
+                        print(category_name, string.upper(entry.name) .. "_TITLE", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_TITLE"])
+                        print(category_name, string.upper(entry.name) .. "_DESC", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"])
+
                         table.insert(scrollitems, {
-                            category          = false,
-                            achievement_title = entry.title or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
-                            achievement_desc  = entry.desc or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
-                            record            = entry.Record and entry.Record(data) or 0,
-                            recordLabel       = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or nil,
-                            completed         = entry.Check and entry.Check(data) or false,
-                            icon              = "wilson_victory",
+                            is_category = false,
+                            name        = entry.name,
+                            category    = category_name,
+                            title       = entry.title or
+                                          STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_TITLE"] or
+                                          STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
+                            desc        = entry.desc or
+                                          STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"] or
+                                          STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
+                            record      = entry.Record and entry.Record(data) or 0,
+                            recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or "In record",
+                            completed   = entry.Check and entry.Check(data) or false,
                         })
                     end
                 end

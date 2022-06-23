@@ -101,8 +101,7 @@ function RegisterFarmingAchievementEntries(root)
     {
         -- Sow All
         {
-            title       = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_TITLE,
-            desc        = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_DESC,
+            name        = "sowall",
             Record      =
                 function(data)
                     local numTypePlanted, maxTypeOfSeeds = GetNumTypeOfSeedsPlanted(data)

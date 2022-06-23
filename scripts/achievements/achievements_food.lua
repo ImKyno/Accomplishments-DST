@@ -52,16 +52,14 @@ function RegisterFoodAchievementEntries(root)
     {
         -- Eater
         {
-            title       = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_TITLE,
-            desc        = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_DESC,
+            name        = "generic",
             Record      = function(data) return data and data.numEatenFood end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_LABEL,
             Check       = function(data) return data and data.numEatenFood and data.numEatenFood >= 5 or false end,
         },
         -- HoneyEater
         {
-            title       = STRINGS.ACCOMPLISHMENTS.FOOD.HONEY_TITLE,
-            desc        = STRINGS.ACCOMPLISHMENTS.FOOD.HONEY_DESC,
+            name        = "honey",
             Record      = function(data) return data and data.numEatenHoney end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FOOD.GENERIC_LABEL,
             Check       = function(data) return data and data.numEatenHoney and data.numEatenHoney >= 5 or false end,
