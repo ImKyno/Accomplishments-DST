@@ -19,16 +19,3 @@ AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     -- Set as default selection.
     -- self.subscreener:OnMenuButtonSelected(screenname)
 end)
-
-require("achievements/kaachievementloader")
-
--- Register all entries into loader
-_G.KaAchievementLoader = _G.KaAchievementLoader()
-
-for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
-    -- require("achievements/achievements_xxxx")
-    require("achievements/achievements_" .. string.lower(categoryName))
-
-    -- _G.RegisterXxxxAchievementEntries(_G.KaAchievementLoader.entries)
-    _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](_G.KaAchievementLoader.entries)
-end

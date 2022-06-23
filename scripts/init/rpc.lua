@@ -4,6 +4,7 @@ local modname = "KaAchievement"
 local saving = false
 
 -- AddClientModRPCHandler(modname, "Say", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modname, "Say"), _player.userid, _player, _player.name)
 AddClientModRPCHandler(modname, "Say", function(player, name)
     print('Say::', player, name)
     if player and name then
@@ -12,14 +13,14 @@ AddClientModRPCHandler(modname, "Say", function(player, name)
 end)
 
 -- KaSaveInClient()
-local function KaSaveInClient()
+local function KaSaveInClient(save_now)
     -- @Todo: Check if we can just delay the save, and only save when there is no new save call in 3 seconds.
 
     -- Found another saving task. Skip this one.
     if saving then return end
     saving = true
 
-    ThePlayer:DoTaskInTime(TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY, function()
+    local function _KaSaveInClient()
         saving = false
 
         -- Read-Modify-Write: Load the current client data and update.
@@ -56,12 +57,20 @@ local function KaSaveInClient()
                 TheSim:SetPersistentString(modname, json.encode(data), false)
             end
         end)
-    end)
+    end
+
+    local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
+    if save_now or delay == 0 then
+        _KaSaveInClient()
+    else
+        ThePlayer:DoTaskInTime(delay, _KaSaveInClient)
+    end
 end
 
 -- AddClientModRPCHandler(modname, "SaveInClient", ...)
-AddClientModRPCHandler(modname, "SaveInClient", function()
-    KaSaveInClient()
+-- Server side call: SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), _player.userid, save_now)
+AddClientModRPCHandler(modname, "SaveInClient", function(save_now)
+    KaSaveInClient(save_now)
 end)
 
 -- KaCallClientSave(player)
@@ -70,9 +79,9 @@ end)
 -- The function will detect wheather it's server or client and do the corresponding works.
 --
 -- @param player (optional) the specific client to send RPC to.
-function KaUnifiedClientSave(player)
+function KaUnifiedClientSave(player, save_now)
     if TheNet:GetIsClient() then
-        KaSaveInClient()
+        KaSaveInClient(save_now)
     else
         for i, _player in ipairs(AllPlayers) do
             if player == nil or player.userid == _player.userid then

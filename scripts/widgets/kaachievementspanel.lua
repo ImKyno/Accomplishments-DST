@@ -1,4 +1,5 @@
 require("init/achievements_strings")
+require("achievements/kaachievementloader")
 
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
@@ -18,6 +19,8 @@ local row_spacing = 5 * scale;
 local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
 local show_debug_frame = false
 
+local KaAchievementLoader = KaAchievementLoader()
+
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     Widget._ctor(self, "KaAchievementsPanel")
@@ -33,7 +36,8 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
 
     self.parent_default_focus = self
 
-    self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING, UICOLOURS.HIGHLIGHT_GOLD))
+    -- STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING
+    self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
     self.title:SetPosition(0, dialog_h / 2 + 40)
 
     self:LoadAndBakePage(session_identifier)
@@ -249,6 +253,15 @@ end
 
 -- KaAchievementsPanel:LoadAndBakePage()
 function KaAchievementsPanel:LoadAndBakePage(session_identifier)
+    -- Register all entries into loader
+    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+        -- require("achievements/achievements_xxxx")
+        require("achievements/achievements_" .. string.lower(categoryName))
+
+        -- _G.RegisterXxxxAchievementEntries(KaAchievementLoader.entries)
+        _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](KaAchievementLoader.entries)
+    end
+
     self.data = KaAchievementLoader:GetData(session_identifier)
 
     -- If data is too large to load, we should use a GenericWaitingPopup.

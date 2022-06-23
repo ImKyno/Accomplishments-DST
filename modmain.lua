@@ -1,11 +1,13 @@
-require("init/achievements_strings")
-require("init/kaachievementconstants")
-require("init/rpc")
-
 -- Mod Dependencies.
 local _G        = GLOBAL
 local require   = _G.require
 local modname   = "KaAchievement"
+
+require("init/achievements_strings")
+require("init/kaachievementconstants")
+require("init/rpc")
+
+local KaAchievementsPopup = require("screens/kaachievementspopup");
 
 -- Mod Assets.
 Assets =
@@ -68,6 +70,24 @@ AddClassPostConstruct("widgets/controls", function(inst)
     controls = inst
 end)
 
+-- function ToggleAchievementScreen()
+local function ToggleAchievementScreen()
+    local ThePlayer = _G.ThePlayer
+    local TheWorld = _G.TheWorld
+    local TheFrontEnd = _G.TheFrontEnd
+    if ThePlayer and TheWorld and TheFrontEnd then
+        if TheFrontEnd.kaAchievementsPopup == nil then
+            _G.KaUnifiedClientSave(ThePlayer);
+            TheFrontEnd.kaAchievementsPopup = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId());
+            TheFrontEnd:PushScreen(TheFrontEnd.kaAchievementsPopup);
+        else
+            TheFrontEnd:PopScreen(TheFrontEnd.kaAchievementsPopup);
+            TheFrontEnd.kaAchievementsPopup = nil
+        end
+        print("ToggleAchievementScreen()", TheFrontEnd.kaAchievementsPopup and "ON" or "OFF")
+    end
+end
+
 -- function KeyHandler(key, down)
 -- For debugging in-game pop-up screen
 function KeyHandler(key, down)
@@ -77,6 +97,8 @@ function KeyHandler(key, down)
                 controls.kaAchievementsNotifPopUp:FadeIn()
             elseif key == _G.KEY_F2 then
                 controls.kaAchievementsNotifPopUp:FadeOut()
+            elseif key == _G.KEY_F4 then
+                ToggleAchievementScreen()
             end
         end
     end
