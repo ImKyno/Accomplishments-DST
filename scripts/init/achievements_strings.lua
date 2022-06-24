@@ -19,7 +19,21 @@ STRINGS.ACCOMPLISHMENTS =
         {
             SERVERNAME_MISSING = "Unknown Server",
             DESC_FMT = "Last updated: {date}",
-        }
+        },
+		CATEGORY =
+		{ 
+			COMBAT = "Combat Accomplishments",
+			BOSS = "Giants Accomplishments",
+			FOOD = "Cooking Accomplishments",
+			TIME = "Time Accomplishments",
+			EXPLORATION = "Exploration Accomplishments",
+			FARMING = "Farming Accomplishments",
+			SOCIAL = "Social Accomplishments",
+			HIDDEN = "Concealed Accomplishments",
+			CHARACTER = "Survivors Accomplishments",
+			ACTIVITY = "Activities Accomplishments",
+			MOD = "Mod Accomplishments",
+		},
     },
     COMBAT =
     {
@@ -38,6 +52,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         BUNNYMAN_TITLE = "Hop! Hop! Hop!",
         BUNNYMAN_DESC = "Defeat a total of 100 Bunnymen.",
+		
+		WALRUSDART_TITLE = "Back To You, Friend",
+        WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
     },
     BOSS =
     {
@@ -103,6 +120,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
+		
+		DEERCLOPSYULE_TITLE = "It's Glowing Red",
+		DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
 
         ALLBOSSES_TITLE = "Conqueror of The Constant",
         ALLBOSSES_DESC = "Defeat all bosses.",
@@ -173,6 +193,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         OASISBIOME_TITLE = "Wonderwall",
         OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
+		
+		MONKEYBIOME_TITLE = "Monkey Paradise",
+		MONKEYBIOME_DESC = "Breach the Moon Quay's Island for the first time.",
     },
     FARMING =
     {
@@ -232,6 +255,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         KILLPLAYER_TITLE = "You're So Mean!",
         KILLPLAYER_DESC = "Defeat another Player.",
+	
+		SLEEPPLAYER_TITLE = "Soniferous",
+		SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
@@ -456,9 +482,6 @@ STRINGS.ACCOMPLISHMENTS =
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
         POTATOCUP_DESC = "Obtain an Potato Cup.",
 
-        WALRUSDART_TITLE = "Back To You, Friend",
-        WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
-
         EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius",
 
@@ -479,6 +502,36 @@ STRINGS.ACCOMPLISHMENTS =
 
         DOEMOTE_TITLE = "Express Yourself",
         DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+		
+		SLURPER_TITLE = "Living Hat",
+		SLURPER_DESC = "Bring a Slurper from the caves to the surface.",
+		
+		SEWITEM_TITLE = "Quick and Thimble",
+		SEWITEM_DESC = "Demonstrate your formidable sewing skills.",
+		
+		GLOMMER_TITLE = "Bzzort!",
+		GLOMMER_DESC = "Find Glommer's Flower during a Full Moon night.",
+		
+		KRAMPUS_TITLE = "Bad Kid",
+		KRAMPUS_DESC = "Summon Krampus for the first time.",
+		
+		LUNARPOTION_TITLE = "Lunar Experiment",
+		LUNARPOTION_DESC = "Transform something using the Steeped Lunar Essence.",
+		
+		PURPLESTAFF_TITLE = "Travelling Through Space",
+		PURPLESTAFF_DESC = "Teleport yourself to a Telelocator Focus.",
+		
+		ROSEFLOWER_TITLE = "It's Pricky",
+		ROSEFLOWER_DESC = "Die by picking a Rose.",
+		
+		WEREPIG_TITLE = "The Shapeshifter",
+		WEREPIG_DESC = "Transform a Pigman into a monster.",
+		
+		TUMBLEWEED_TITLE = "High Noon",
+		TUMBLEWEED_DESC = "Pick a total of 20 Tumbleweeds",
+		
+		LIGHTNING_TITLE = "Thor's Wrath",
+		LIGHTNING_DESC = "Get struck by a Lightning.",
 
         ALLTROPHY_TITLE = "Defier Of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
