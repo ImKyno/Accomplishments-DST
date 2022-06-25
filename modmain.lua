@@ -8,6 +8,9 @@ require("init/kaachievementconstants")
 require("init/rpc")
 
 local KaAchievementsPopup = require("screens/kaachievementspopup");
+local PlayerStatusScreen  = require("screens/playerstatusscreen")
+local ImageButton         = require("widgets/imagebutton")
+local Text                = require("widgets/text")
 
 -- Mod Assets.
 Assets =
@@ -71,21 +74,15 @@ AddClassPostConstruct("widgets/controls", function(inst)
     _G.controls = inst
 end)
 
--- function ToggleAchievementScreen()
-local function ToggleAchievementScreen()
+-- function PushAchievementScreen()
+local function PushAchievementScreen()
     local ThePlayer = _G.ThePlayer
     local TheWorld = _G.TheWorld
     local TheFrontEnd = _G.TheFrontEnd
     if ThePlayer and TheWorld and TheFrontEnd then
-        if TheFrontEnd.kaAchievementsPopup == nil then
-            _G.KaUnifiedClientSave(ThePlayer);
-            TheFrontEnd.kaAchievementsPopup = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId());
-            TheFrontEnd:PushScreen(TheFrontEnd.kaAchievementsPopup);
-        else
-            TheFrontEnd:PopScreen(TheFrontEnd.kaAchievementsPopup);
-            TheFrontEnd.kaAchievementsPopup = nil
-        end
-        print("ToggleAchievementScreen()", TheFrontEnd.kaAchievementsPopup and "ON" or "OFF")
+        _G.KaUnifiedClientSave(ThePlayer);
+        local screen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId());
+        TheFrontEnd:PushScreen(screen);
     end
 end
 
@@ -99,7 +96,7 @@ function KeyHandler(key, down)
             elseif key == _G.KEY_F2 then
                 _G.controls.kaAchievementsNotifPopUp:FadeOut()
             elseif key == _G.KEY_F4 then
-                ToggleAchievementScreen()
+                PushAchievementScreen()
             end
         end
     end
@@ -107,3 +104,54 @@ end
 
 -- For debugging in-game pop-up screen
 _G.TheInput:AddKeyHandler(KeyHandler)
+
+-- Inject DoInit in PlayerStatusScreen
+local old_DoInit = PlayerStatusScreen.DoInit
+function PlayerStatusScreen:DoInit(ClientObjs, ...)
+    old_DoInit(self, ClientObjs, ...)
+
+    if ClientObjs == nil then
+        ClientObjs = _G.TheNet:GetClientTable() or {}
+    end
+
+    for _,playerListing in ipairs(self.player_widgets) do
+        local button = playerListing:AddChild(ImageButton("images/achievementsimages/achievementsimages.xml", "achievements_empty.tex"))
+        button:SetNormalScale(.3,.3)
+        button:SetFocusScale(.33,.33)
+        button:SetOnClick(function()
+            self:Close()
+            PushAchievementScreen()
+        end)
+        button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
+        button:SetPosition(377,5)
+        button:Hide()
+
+        local text = button:AddChild(Text(_G.HEADERFONT, 23, "󰀭"))
+        text:SetPosition(0, 0)
+
+        playerListing.kaAchievementShowTrophyButton = button
+    end
+
+    self.kaAchievementRebuild = true
+end
+
+-- Inject OnUpdate in PlayerStatusScreen
+local old_PlayerStatusScreen_OnUpdate = PlayerStatusScreen.OnUpdate
+function PlayerStatusScreen:OnUpdate(dt, ...)
+    old_PlayerStatusScreen_OnUpdate(self, dt, ...)
+
+    if not self.kaAchievementRebuild then return end
+
+    self.kaAchievementRebuild = false
+
+    if self.scroll_list ~= nil then
+        for i,playerListing in ipairs(self.player_widgets) do
+            local button = playerListing.kaAchievementShowTrophyButton
+            if button and (not playerListing.ishost) and playerListing.userid then
+                button:Show()
+            else
+                button:Hide()
+            end
+        end
+    end
+end

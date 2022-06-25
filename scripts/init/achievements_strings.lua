@@ -9,6 +9,7 @@ STRINGS.ACCOMPLISHMENTS =
         TITLE_MISSING = "Missing Title",
         DESC_MISSING = "Missing Description.",
         HEADER = "String Here",
+        ACHIEVEMENT_BUTTON = "See Achievements",
         CLUSTER_PANEL =
         {
             DELETE = "Delete",
