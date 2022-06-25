@@ -4,20 +4,20 @@ local Text = require "widgets/text"
 local easing = require "easing"
 
 local scale = 1
-local pop_pos = Vector3(0, 150 * scale) -- @Todo: Set y offset to 190 if backpack is integrated at the bottom
 local fade_pos = Vector3(0, 0)
 local pop_alpha = 1.0
 local fade_alpha = 0
 
 -- Class KaAchievementsNotifPopUp
-local KaAchievementsNotifPopUp = Class(Widget, function(self, data)
+local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
     Widget._ctor(self, "KaAchievementsNotifPopUp")
+
+    self.player = player
 
     self.root = self:AddChild(Widget("ROOT"))
     self.root:SetVAnchor(ANCHOR_BOTTOM)
     self.root:SetHAnchor(ANCHOR_MIDDLE)
     self.root:SetScaleMode(SCALEMODE_PROPORTIONAL)
-    self.root:SetPosition(pop_pos.x, pop_pos.y)
 
     self.root:SetCanFadeAlpha(true)
     self.alpha = pop_alpha
@@ -75,7 +75,7 @@ end)
 function KaAchievementsNotifPopUp:SetData(data)
     self.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
                          string.format("achievements_%s_%s.tex", data.category, data.name),
-                         "achievements_empty")
+                         "achievements_empty.tex")
     self.name:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
     -- We don't show the detail of the achievement here.
     -- self.desc:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_DESC"])
@@ -93,8 +93,18 @@ function KaAchievementsNotifPopUp:OnUpdate(_dt)
     modprint("OnUpdate()")
 end
 
+-- @Todo: Use OnUpdate() to do the animation for dynamic target position instead.
+-- function KaAchievementsNotifPopUp:GetTargetPosition()
+function KaAchievementsNotifPopUp:GetTargetPosition()
+    return self.player and
+           self.player.IsIntegratedBackpackOpen and
+           self.player:IsIntegratedBackpackOpen() and
+           Vector3(0, 190 * scale) or
+           Vector3(0, 150 * scale)
+end
+
 -- function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
-function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
+function KaAchievementsNotifPopUp:Fade(fade_time, alpha, stay, ease_fn)
     if self.task then
         KillThread(self.task)
         self.task = nil
@@ -109,7 +119,8 @@ function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
         local ticks = 0
         while ticks * tick_time < time_to_fade do
             local erode_amount = ticks * tick_time / time_to_fade
-            if pos then
+            if not stay then
+                local pos = self:GetTargetPosition()
                 self.root:SetPosition(ease_fn(erode_amount, cur_pos.x, pos.x-cur_pos.x, 1),
                                       ease_fn(erode_amount, cur_pos.y, pos.y-cur_pos.y, 1))
             end
@@ -119,7 +130,8 @@ function KaAchievementsNotifPopUp:Fade(fade_time, alpha, pos, ease_fn)
             Yield()
         end
 
-        if pos then
+        if not stay then
+            local pos = self:GetTargetPosition()
             self.root:SetPosition(pos.x, pos.y)
         end
         self.alpha = alpha
@@ -143,7 +155,8 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
     self:SetFadeAlpha(self.alpha)
 
     self:Show()
-    self:Fade(1, pop_alpha, pop_pos, easing.outQuad)
+
+    self:Fade(1, pop_alpha, false, easing.outQuad)
 
     -- @Todo: Change to whatever sound you would like to use.
     if TheFocalPoint and TheFocalPoint.SoundEmitter then
@@ -161,7 +174,7 @@ end
 
 -- function KaAchievementsNotifPopUp:FadeOut()
 function KaAchievementsNotifPopUp:FadeOut()
-    self:Fade(1, fade_alpha, nil, easing.linear)
+    self:Fade(1, fade_alpha, true, easing.linear)
 end
 
 return KaAchievementsNotifPopUp

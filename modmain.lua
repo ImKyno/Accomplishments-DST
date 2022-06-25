@@ -43,8 +43,14 @@ end
 AddPlayerPostInit(function(player)
     if player.kaAchievementData == nil then player.kaAchievementData = {} end
 
-    -- Server only.
-    if not _G.TheNet:GetIsClient() then
+    if _G.TheNet:GetIsClient() then
+        -- Client only.
+        player.IsIntegratedBackpackOpen = function(self)
+            local backpack = self.replica.inventory:GetOverflowContainer()
+            return _G.Profile:GetIntegratedBackpack() and backpack and backpack._isopen or false
+        end
+    else
+        -- Server only.
         player:AddComponent("kaAchievementManager")
     end
 
@@ -70,7 +76,7 @@ _G.controls = nil  -- For debugging in-game pop-up screen
 -- AddClassPostConstruct("widgets/controls", ...)
 AddClassPostConstruct("widgets/controls", function(inst)
     local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-    inst.kaAchievementsNotifPopUp = inst.bottom_root:AddChild(KaAchievementsNotifPopUp())
+    inst.kaAchievementsNotifPopUp = inst.bottom_root:AddChild(KaAchievementsNotifPopUp(_G.ThePlayer))
     _G.controls = inst
 end)
 
