@@ -87,8 +87,14 @@ local function PushAchievementScreen()
     local TheFrontEnd = _G.TheFrontEnd
     if ThePlayer and TheWorld and TheFrontEnd then
         _G.KaUnifiedClientSave(ThePlayer);
-        local screen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId());
-        TheFrontEnd:PushScreen(screen);
+
+        if TheFrontEnd.achievementScreen then
+            TheFrontEnd:PopScreen(TheFrontEnd.achievementScreen)
+            TheFrontEnd.achievementScreen = nil
+        end
+
+        TheFrontEnd.achievementScreen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId(), ThePlayer.userid);
+        TheFrontEnd:PushScreen(TheFrontEnd.achievementScreen);
     end
 end
 
@@ -151,12 +157,18 @@ function PlayerStatusScreen:OnUpdate(dt, ...)
     self.kaAchievementRebuild = false
 
     if self.scroll_list ~= nil then
-        for i,playerListing in ipairs(self.player_widgets) do
-            local button = playerListing.kaAchievementShowTrophyButton
-            if button and (not playerListing.ishost) and playerListing.userid then
-                button:Show()
-            else
-                button:Hide()
+        local ClientObjs = _G.TheNet:GetClientTable() or {}
+
+        for _,playerListing in ipairs(self.player_widgets) do
+            for _,client in ipairs(ClientObjs) do
+                if playerListing.userid == client.userid then
+                    local button = playerListing.kaAchievementShowTrophyButton
+                    if (not playerListing.ishost) or _G.TheNet:GetServerIsClientHosted() then
+                        button:Show()
+                    else
+                        button:Hide()
+                    end
+                end
             end
         end
     end

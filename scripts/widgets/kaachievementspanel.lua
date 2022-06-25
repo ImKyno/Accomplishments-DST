@@ -22,7 +22,7 @@ local show_debug_frame = false
 local KaAchievementLoader = KaAchievementLoader()
 
 -- Class KaAchievementsPanel.
-local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
+local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)
     Widget._ctor(self, "KaAchievementsPanel")
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
@@ -40,7 +40,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier)
     self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
     self.title:SetPosition(0, dialog_h / 2 + 40)
 
-    self:LoadAndBakePage(session_identifier)
+    self:LoadAndBakePage(session_identifier, userid)
 end)
 
 -- BuildAchievementsExplorer(...)
@@ -263,9 +263,9 @@ local function BuildAchievementsExplorer(cliendData)
     return grid
 end
 
--- KaAchievementsPanel:LoadAndBakePage()
-function KaAchievementsPanel:LoadAndBakePage(session_identifier)
-    self.data = KaAchievementLoader:GetData(session_identifier)
+-- KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
+function KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
+    self.data = KaAchievementLoader:GetData(session_identifier, userid)
 
     -- If data is too large to load, we should use a GenericWaitingPopup.
     -- Need to delay 1 frame for the data to load.

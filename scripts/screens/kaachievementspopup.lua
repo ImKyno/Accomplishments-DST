@@ -1,14 +1,16 @@
 require("init/achievements_strings")
 
-local KaAchievementsPanel 	= require("widgets/kaachievementspanel")
-local Screen 				= require("widgets/screen")
-local TEMPLATES 			= require("widgets/redux/templates")
-local Text 					= require("widgets/text")
+local KaAchievementsPanel = require("widgets/kaachievementspanel")
+local Screen              = require("widgets/screen")
+local TEMPLATES           = require("widgets/redux/templates")
+local Text                = require("widgets/text")
+local PlayerBadge         = require "widgets/playerbadge"
 
 -- Class KaAchievementsPopup.
-local KaAchievementsPopup = Class(Screen, function(self, session_identifier)
+local KaAchievementsPopup = Class(Screen, function(self, session_identifier, userid)
     Screen._ctor(self, "KaAchievementsPopup")
     self.session_identifier = session_identifier
+    self.userid = userid
 
     self:DoInit()
 
@@ -46,8 +48,42 @@ function KaAchievementsPopup:DoInit()
     self.badge2:SetPosition(-w/2 -40, 270)
     --]]
 
-    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier))
+    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier, self.userid))
     self.achievements:SetPosition(0, -30)
+
+    for _,client in ipairs(TheNet:GetClientTable() or {}) do
+        if self.userid == client.userid then
+            local player_head = self.root:AddChild(TEMPLATES.ScreenRoot())
+            player_head:SetPosition(-700,0)
+
+            player_head.badge = player_head:AddChild(PlayerBadge("", DEFAULT_PLAYER_COLOUR, false, 0))
+            player_head.badge:SetScale(1)
+            player_head.badge:SetPosition(0,0)
+            player_head.badge:Set(client.prefab or "", client.colour or DEFAULT_PLAYER_COLOUR, false, client.userflags or 0, client.base_skin)
+            player_head.badge:Show()
+
+            player_head.name = player_head:AddChild(Text(UIFONT, 35, ""))
+            player_head.name._align = { maxwidth = 200, maxchars = 36 }
+            player_head.name:SetTruncatedString(client.name, player_head.name._align.maxwidth, player_head.name._align.maxchars, true)
+            local w, h = player_head.name:GetRegionSize()
+            player_head.name:SetScale(1)
+            player_head.name:SetPosition(0,-72)
+            player_head.name:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
+            player_head.name:SetHAlign(ANCHOR_MIDDLE)
+
+            player_head.title = player_head:AddChild(Text(UIFONT, 35, ""))
+            player_head.title._align = { maxwidth = 200, maxchars = 36 }
+            player_head.title:SetTruncatedString("The Baby", player_head.title._align.maxwidth, player_head.title._align.maxchars, true)
+            local w, h = player_head.title:GetRegionSize()
+            player_head.title:SetScale(0.95)
+            player_head.title:SetPosition(0,62)
+            player_head.title:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
+            player_head.title:SetHAlign(ANCHOR_MIDDLE)
+
+            self.player_head = player_head
+            break
+        end
+    end
 end
 
 -- KaAchievementsPopup:OnControl()

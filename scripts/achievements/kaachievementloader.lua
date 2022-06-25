@@ -42,26 +42,22 @@ function KaAchievementLoader:Load()
     end)
 end
 
--- KaAchievementLoader:GetData(...)
+-- KaAchievementLoader:GetData(session_identifier, userid)
 -- @param  session_identifier (optional) the identifier of the cluster
 -- @return data filtered with session_identifier
-function KaAchievementLoader:GetData(session_identifier)
+function KaAchievementLoader:GetData(session_identifier, userid)
     -- Load again if self.data is not valid
     if self.data == nil or TUNING.KAACHIEVEMENT.ALWAYS_RELOAD_DATA then
         self:Load()
     end
 
-    local data = nil
+    local data = {}
 
-    if session_identifier then
-        data = {}
-        for k,v in pairs(self.data) do
-            if k == session_identifier then
-                data[k] = deepcopy(self.data[k])
-            end
+    -- @Note: userid is not used for now
+    for k,v in pairs(self.data) do
+        if session_identifier == nil or k == session_identifier then
+            data[k] = deepcopy(self.data[k])
         end
-    else
-        data = deepcopy(self.data)
     end
 
     return data
