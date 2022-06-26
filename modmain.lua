@@ -17,6 +17,9 @@ Assets =
 {
     Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
     Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
+	
+    Asset("IMAGE", "images/achievementsimages/achievements_buttons.tex"),
+    Asset("ATLAS", "images/achievementsimages/achievements_buttons.xml"),
 
     Asset("IMAGE", "images/achievementsimages/achievements_bg.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_bg.xml"),
@@ -127,9 +130,9 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
     end
 
     for _,playerListing in ipairs(self.player_widgets) do
-        local button = playerListing:AddChild(ImageButton("images/achievementsimages/achievementsimages.xml", "achievements_empty.tex"))
-        button:SetNormalScale(.3,.3)
-        button:SetFocusScale(.33,.33)
+        local button = playerListing:AddChild(ImageButton("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_trophy1.tex"))
+        button:SetNormalScale(.7,.7)
+        button:SetFocusScale(.79,.79)
         button:SetOnClick(function()
             self:Close()
             PushAchievementScreen()
@@ -137,9 +140,10 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
         button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
         button:SetPosition(377,5)
         button:Hide()
-
-        local text = button:AddChild(Text(_G.HEADERFONT, 23, "󰀭"))
-        text:SetPosition(0, 0)
+ 
+        -- Removing this for now...
+        -- local text = button:AddChild(Text(_G.HEADERFONT, 23, "󰀭"))
+        -- text:SetPosition(0, 0)
 
         playerListing.kaAchievementShowTrophyButton = button
     end
