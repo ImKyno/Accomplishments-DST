@@ -7,10 +7,15 @@ TUNING.KAACHIEVEMENT =
         "Food",
         "Combat",
         "Farming",
+        "Boss",
     },
     RPC =
     {
         SAVE_DELAY = 3,
+    },
+    BOSS =
+    {
+        AOE_RANGE = 30,
     },
     ALWAYS_RELOAD_DATA = true,
 }

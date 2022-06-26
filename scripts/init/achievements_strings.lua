@@ -59,6 +59,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     BOSS =
     {
+        GENERIC_LABEL = "Vanquished",
+
         DEERCLOPS_TITLE = "Death Perception",
         DEERCLOPS_DESC = "Defeat a Deerclops.",
 
