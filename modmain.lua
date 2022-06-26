@@ -59,6 +59,23 @@ AddPlayerPostInit(function(player)
     end
 
     RegisterAchievementEntriesWithBundle({player=player})
+
+    -- Save the data before reroll-ed
+    local old_SaveForReroll = player.SaveForReroll
+    player.SaveForReroll = function(inst)
+        local data = old_SaveForReroll(inst) or {}
+        data.kaAchievementManager = inst.components.kaAchievementManager ~= nil and inst.components.kaAchievementManager:OnSave() or nil
+        return _G.next(data) ~= nil and data or nil
+    end
+
+    -- Load the data back after reroll-ed
+    local old_LoadForReroll = player.LoadForReroll
+    player.LoadForReroll = function(inst, data)
+        old_LoadForReroll(inst, data)
+        if data.kaAchievementManager ~= nil and inst.components.kaAchievementManager ~= nil then
+            inst.components.kaAchievementManager:OnLoad(data.kaAchievementManager)
+        end
+    end
 end)
 
 -- AddPrefabPostInit("world", ...)
