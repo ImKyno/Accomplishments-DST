@@ -11,6 +11,7 @@ local KaAchievementManager = Class(
         print(modName, "_ctor()")
         self.player    = player
         self.variables = {}
+        self.initVals  = {}
 
         for category_name,category_entries in pairs(KaAchievementLoader.entries) do
             for _,v in ipairs(category_entries) do
@@ -53,8 +54,8 @@ function KaAchievementManager:OnLoad(data)
 end
 
 -- KaAchievementManager:DoAchieve(...)
-function KaAchievementManager:DoAchieve(targetAchievementData, varNameList)
-    for _,varName in pairs(varNameList) do
+function KaAchievementManager:DoAchieve(trophyData, varNameList)
+    for _,varName in pairs(varNameList or {}) do
         local varVal = self[varName]
         local announceMessage = string.format("%s: %s", varName, tostring(varVal))
 
@@ -65,29 +66,52 @@ function KaAchievementManager:DoAchieve(targetAchievementData, varNameList)
         -- end)
     end
 
-    print("DoAchieve()", targetAchievementData.category, targetAchievementData.name)
-    for _,v in ipairs(KaAchievementLoader.entries[targetAchievementData.category] or {}) do
-        if v.name == targetAchievementData.name then
-            local completedVarName = self:GetCompletedVarName(targetAchievementData.category, v.name)
+    trophyData = trophyData or {}
+    print("DoAchieve()", trophyData.category, trophyData.name)
 
-            -- If haven't passed ever, check if pass this time.
-            if not self[completedVarName] then
-                local pass = v.Check(self)
+    for kk,vv in pairs(KaAchievementLoader.entries) do
+        if trophyData.category == nil or trophyData.category == kk then
+            for _,v in ipairs(vv) do
+                if trophyData.name == nil or v.name == trophyData.name then
+                    local completedVarName = self:GetCompletedVarName(kk, v.name)
 
-                print(pass, self[completedVarName])
+                    local pass = v.Check(self)
+                    print("Check (before, after):", self[completedVarName], pass)
 
-                if pass then
-                    SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, targetAchievementData.category, v.name)
-                    self[completedVarName] = true
+                    -- If haven't passed ever, check if pass this time.
+                    if pass then
+                        print(string.format("Passed. Set %s to true", completedVarName))
+                        if not self[completedVarName] then
+                            SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
+                        end
+                        self[completedVarName] = true
+                    else
+                        print(string.format("Reset %s to nil", completedVarName))
+                        self[completedVarName] = nil
+                    end
+
+                    if trophyData.name ~= nil then
+                        -- No need to search. Break the loop.
+                        break
+                    end
                 end
             end
-
-            -- No need to search. Break the loop.
-            break
         end
     end
 
     KaUnifiedClientSave(self.player)
+end
+
+-- KaAchievementManager:GetInitVal(...)
+-- ThePlayer.components.kaAchievementManager:GetInitVal("numKilledPig")
+function KaAchievementManager:GetInitVal(name)
+    return self.initVals[name]
+end
+
+-- KaAchievementManager:DebugReset(...)
+-- ThePlayer.components.kaAchievementManager:DebugReset("numKilledPig")
+function KaAchievementManager:DebugReset(name)
+    self:DebugSet(name, self:GetInitVal(name))
 end
 
 -- KaAchievementManager:DebugSet(...)
@@ -107,6 +131,9 @@ function KaAchievementManager:RegisterVariable(name, initVal)
 
     table.insert(self.variables, name)
     self._[name] = {initVal, function(self, value) self.player.kaAchievementData[name]:set(value) end}
+
+    -- Store the initialization mod
+    self.initVals[name] = initVal
 end
 
 return KaAchievementManager
