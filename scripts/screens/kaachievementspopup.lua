@@ -10,15 +10,14 @@ local PlayerBadge         = require "widgets/playerbadge"
 local KaAchievementsPopup = Class(Screen, function(self, session_identifier, userid)
     Screen._ctor(self, "KaAchievementsPopup")
     self.session_identifier = session_identifier
-    self.userid = userid
 
-    self:DoInit()
+    self:DoInit(userid)
 
     self.default_focus = self.achievements
 end)
 
--- KaAchievementsPopup:DoInit()
-function KaAchievementsPopup:DoInit()
+-- KaAchievementsPopup:DoInit(userid)
+function KaAchievementsPopup:DoInit(userid)
     self.root = self:AddChild(TEMPLATES.ScreenRoot())
     self.bg = self.root:AddChild(TEMPLATES.BackgroundTint(0.75)) -- Set the background transparency.
 
@@ -48,11 +47,11 @@ function KaAchievementsPopup:DoInit()
     self.badge2:SetPosition(-w/2 -40, 270)
     --]]
 
-    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier, self.userid))
+    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier, userid))
     self.achievements:SetPosition(0, -30)
 
     for _,client in ipairs(TheNet:GetClientTable() or {}) do
-        if self.userid == client.userid then
+        if userid == client.userid then
             local player_head = self.root:AddChild(TEMPLATES.ScreenRoot())
             player_head:SetPosition(-700,0)
 

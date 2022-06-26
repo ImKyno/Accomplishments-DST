@@ -84,7 +84,7 @@ AddClassPostConstruct("widgets/controls", function(inst)
 end)
 
 -- function PushAchievementScreen()
-local function PushAchievementScreen()
+local function PushAchievementScreen(userid)
     local ThePlayer = _G.ThePlayer
     local TheWorld = _G.TheWorld
     local TheFrontEnd = _G.TheFrontEnd
@@ -96,7 +96,7 @@ local function PushAchievementScreen()
             TheFrontEnd.achievementScreen = nil
         end
 
-        TheFrontEnd.achievementScreen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId(), ThePlayer.userid);
+        TheFrontEnd.achievementScreen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId(), userid or ThePlayer.userid);
         TheFrontEnd:PushScreen(TheFrontEnd.achievementScreen);
     end
 end
@@ -129,23 +129,31 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
         ClientObjs = _G.TheNet:GetClientTable() or {}
     end
 
+    self.kaachievement_buttons = {}
     for _,playerListing in ipairs(self.player_widgets) do
-        local button = playerListing:AddChild(ImageButton("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_trophy1.tex"))
-        button:SetNormalScale(.7,.7)
-        button:SetFocusScale(.79,.79)
-        button:SetOnClick(function()
-            self:Close()
-            PushAchievementScreen()
-        end)
-        button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
-        button:SetPosition(377,5)
-        button:Hide()
- 
-        -- Removing this for now...
-        -- local text = button:AddChild(Text(_G.HEADERFONT, 23, "󰀭"))
-        -- text:SetPosition(0, 0)
+        for _,client in ipairs(ClientObjs) do
+            if playerListing.userid == client.userid then
+                local button = self.kaachievement_buttons[playerListing.userid]
 
-        playerListing.kaAchievementShowTrophyButton = button
+                if button == nil then
+                    button = playerListing:AddChild(ImageButton("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_trophy1.tex"))
+                end
+
+                button:SetNormalScale(.3,.3)
+                button:SetFocusScale(.33,.33)
+                button:SetOnClick(function()
+                    self:Close()
+                    PushAchievementScreen(playerListing.userid)
+                end)
+                button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON .. ": " .. playerListing.userid, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
+                button:SetPosition(377,5)
+                button:Hide()
+
+                self.kaachievement_buttons[playerListing.userid] = button
+
+                playerListing.kaAchievementShowTrophyButton = button
+            end
+        end
     end
 
     self.kaAchievementRebuild = true

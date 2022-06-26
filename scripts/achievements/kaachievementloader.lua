@@ -18,47 +18,64 @@ KaAchievementLoader = Class(function(self)
 end)
 
 -- KaAchievementLoader:Load()
-function KaAchievementLoader:Load()
-    local filename = modname
+-- @return TRUE if data is loaded from server.
+function KaAchievementLoader:Load(userid)
     self.data = nil
 
-    -- Read client persistent data and store in the class.
-    TheSim:GetPersistentString(filename, function(load_success, data)
-        if load_success and data then
-            local status, data = pcall(function() return json.decode(data) end)
+    if TheWorld then
+        -- Load from server via RPC if TheWorld is available
+        print("KaAchievementLoader:Load() from server")
+        SendModRPCToServer(GetModRPC(modname, "RequestServerData"), userid)
+        return true
+    else
+        -- Load from client save
+        print("KaAchievementLoader:Load() from client")
+        local filename = modname
 
-            -- Create an empty data if the client data does not exist or is not valid
-            if not data or type(data) ~= "table" then
-                data = {}
+        -- Read client persistent data and store in the class.
+        TheSim:GetPersistentString(filename, function(load_success, data)
+            if load_success and data then
+                local status, data = pcall(function() return json.decode(data) end)
+
+                -- Create an empty data if the client data does not exist or is not valid
+                if not data or type(data) ~= "table" then
+                    data = {}
+                end
+
+                self.data = data
+
+                print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
+            else
+                print('Failed to load persistent data', filename)
+                -- @Todo: test this path
             end
-
-            self.data = data
-
-            print(modname, 'client data:', json.encode(data))
-        else
-            print('Failed to load persistent data', filename)
-            -- @Todo: test this path
-        end
-    end)
+        end)
+    end
 end
 
 -- KaAchievementLoader:GetData(session_identifier, userid)
 -- @param  session_identifier (optional) the identifier of the cluster
 -- @return data filtered with session_identifier
 function KaAchievementLoader:GetData(session_identifier, userid)
-    -- Load again if self.data is not valid
-    if self.data == nil or TUNING.KAACHIEVEMENT.ALWAYS_RELOAD_DATA then
-        self:Load()
+    local loadedFromServer = false
+
+    if self:Load(userid) then
+        loadedFromServer = true
     end
 
-    local data = {}
+    local data = nil
 
-    -- @Note: userid is not used for now
-    for k,v in pairs(self.data) do
-        if session_identifier == nil or k == session_identifier then
-            data[k] = deepcopy(self.data[k])
+    if not loadedFromServer then
+        assert(self.data ~= nil)
+        dumptable(self.data)
+        data = {}
+
+        for k,v in pairs(self.data) do
+            if session_identifier == nil or k == session_identifier then
+                data[k] = deepcopy(self.data[k])
+            end
         end
     end
 
-    return data
+    return data, loadedFromServer
 end

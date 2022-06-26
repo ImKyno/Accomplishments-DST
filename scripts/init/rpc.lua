@@ -107,3 +107,49 @@ AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
     local shouldKill = true
     popup:FadeIn(data, 5, shouldKill)
 end)
+
+-- AddModRPCHandler(modname, "RequestServerData", ...
+-- Client side call: SendModRPCToServer(GetModRPC(modname, "RequestServerData"), requested_id)
+-- @Todo: Change to AddShardModRPCHandler(), SendModRPCToShard(), GetShardModRPC().
+AddModRPCHandler(modname, "RequestServerData", function(sender, requested_id)
+    print("RPC: RequestServerData()", "requested_id", requested_id)
+
+    local player  = UserToPlayer(requested_id)
+    local dataToSend = {}
+
+    if player then
+        local manager = player.components.kaAchievementManager
+
+        dataToSend =
+        {
+            servername   = TheNet:GetServerName(),
+            serverdesc   = tostring(TheNet:GetServerDescription()),
+            userid       = player.userid,
+            name         = player.name,
+            prefab       = player.prefab,
+            data         = {},
+            last_updated = os.time(),
+        }
+
+        for i,v in ipairs(manager.variables) do
+            dataToSend.data[v] = manager[v]
+        end
+
+        local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
+        dataToSend = {[masterSessionId] = dataToSend}
+
+        dumptable(dataToSend)
+
+        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), sender.userid, json.encode(dataToSend))
+    else
+        print(string.format("Player (%s) is not valid. Maybe the player hasn't joined the server (Master/Caves) you're in.", tostring(requested_id)))
+    end
+end)
+
+-- AddClientModRPCHandler(modname, "RespondServerData", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), _player.userid, data_str)
+AddClientModRPCHandler(modname, "RespondServerData", function(data_str)
+    print("RPC: RespondServerData()", "data_str", data_str)
+    KaAchievementLoader.data = json.decode(data_str)
+    dumptable(KaAchievementLoader.data)
+end)

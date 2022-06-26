@@ -40,6 +40,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
     self.title:SetPosition(0, dialog_h / 2 + 40)
 
+    print("class KaAchievementsPanel", userid)
     self:LoadAndBakePage(session_identifier, userid)
 end)
 
@@ -265,11 +266,10 @@ end
 
 -- KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
 function KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
-    self.data = KaAchievementLoader:GetData(session_identifier, userid)
+    local loadedFromServer = false
+    self.data, loadedFromServer = KaAchievementLoader:GetData(session_identifier, userid)
 
-    -- If data is too large to load, we should use a GenericWaitingPopup.
-    -- Need to delay 1 frame for the data to load.
-    self.inst:DoTaskInTime(0, function()
+    local function Bake()
         -- Recycle the previous grid if any.
         if self.grid then
             self.dialog:RemoveChild(self.grid)
@@ -291,7 +291,32 @@ function KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
         for k,v in pairs(self.data) do
             self.title:SetString(v.servername)
         end
-    end)
+    end
+
+    -- If data is loaded from server via RPC, we need to poll until we got response from server.
+    if loadedFromServer then
+        if self.load_task then
+            self.load_task:Cancel()
+            self.load_task = nil
+            self.load_task_counter = nil
+        end
+
+        local giveup_time, retry_period = 3, 0.1
+        self.load_task = self.inst:DoPeriodicTask(0.1, function()
+            -- Poll KaAchievementLoader.data
+            self.load_task_counter = (self.load_task_counter or 0) + 1
+            if KaAchievementLoader.data ~= nil or self.load_task_counter > (giveup_time / retry_period) then
+                self.data = KaAchievementLoader.data or {}
+                Bake()
+                self.load_task:Cancel()
+                self.load_task = nil
+            end
+        end)
+    else
+        -- If data is too large to load, we should use a GenericWaitingPopup.
+        -- Need to delay 1 frame for the data to load.
+        self.inst:DoTaskInTime(0, Bake())
+    end
 end
 
 return KaAchievementsPanel
