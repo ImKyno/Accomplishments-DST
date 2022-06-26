@@ -111,8 +111,19 @@ end)
 -- AddModRPCHandler(modname, "RequestServerData", ...
 -- Client side call: SendModRPCToServer(GetModRPC(modname, "RequestServerData"), requested_id)
 -- @Todo: Change to AddShardModRPCHandler(), SendModRPCToShard(), GetShardModRPC().
-AddModRPCHandler(modname, "RequestServerData", function(sender, requested_id)
+AddModRPCHandler(modname, "RequestServerData", function(requester_player, requested_id)
+    print("RPC: RequestServerData()", "requester_player", requester_player)
     print("RPC: RequestServerData()", "requested_id", requested_id)
+    SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), nil, requester_player.userid, requested_id)
+end)
+
+-- AddShardModRPCHandler(modname, "RequestServerDataBroadcast", ...
+-- Broadcast server call: SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), sender_list, requester_id, requested_id)
+-- @Todo: Change to AddShardModRPCHandler(), SendModRPCToShard(), GetShardModRPC().
+AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, requester_id, requested_id)
+    print("RPC: RequestServerDataBroadcast()", "sender", sender)
+    print("RPC: RequestServerDataBroadcast()", "requester_id", requester_id)
+    print("RPC: RequestServerDataBroadcast()", "requested_id", requested_id)
 
     local player  = UserToPlayer(requested_id)
     local dataToSend = {}
@@ -140,7 +151,7 @@ AddModRPCHandler(modname, "RequestServerData", function(sender, requested_id)
 
         dumptable(dataToSend)
 
-        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), sender.userid, json.encode(dataToSend))
+        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, json.encode(dataToSend))
     else
         print(string.format("Player (%s) is not valid. Maybe the player hasn't joined the server (Master/Caves) you're in.", tostring(requested_id)))
     end

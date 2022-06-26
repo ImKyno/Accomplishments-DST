@@ -132,7 +132,7 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
     self.kaachievement_buttons = {}
     for _,playerListing in ipairs(self.player_widgets) do
         for _,client in ipairs(ClientObjs) do
-            if playerListing.userid == client.userid then
+            if playerListing.userid == client.userid and ((not playerListing.ishost) or _G.TheNet:GetServerIsClientHosted()) then
                 local button = self.kaachievement_buttons[playerListing.userid]
 
                 if button == nil then
@@ -172,15 +172,9 @@ function PlayerStatusScreen:OnUpdate(dt, ...)
         local ClientObjs = _G.TheNet:GetClientTable() or {}
 
         for _,playerListing in ipairs(self.player_widgets) do
-            for _,client in ipairs(ClientObjs) do
-                if playerListing.userid == client.userid then
-                    local button = playerListing.kaAchievementShowTrophyButton
-                    if (not playerListing.ishost) or _G.TheNet:GetServerIsClientHosted() then
-                        button:Show()
-                    else
-                        button:Hide()
-                    end
-                end
+            local button = playerListing.kaAchievementShowTrophyButton
+            if button then
+                button:Show()
             end
         end
     end

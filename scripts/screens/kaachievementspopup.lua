@@ -51,7 +51,7 @@ function KaAchievementsPopup:DoInit(userid)
     self.achievements:SetPosition(0, -30)
 
     for _,client in ipairs(TheNet:GetClientTable() or {}) do
-        if userid == client.userid then
+        if userid == client.userid and ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) then
             local player_head = self.root:AddChild(TEMPLATES.ScreenRoot())
             player_head:SetPosition(-700,0)
 
