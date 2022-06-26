@@ -15,6 +15,7 @@ local function OnKilledOther(player)
     manager:RegisterVariable("numKilledHound", 0)
     manager:RegisterVariable("numKilledPigman", 0)
     manager:RegisterVariable("numKilledBunnyman", 0)
+    manager:RegisterVariable("numDartKilledWalrus", 0)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
@@ -52,6 +53,20 @@ local function OnKilledOther(player)
             end
         end
     end)
+
+    player:ListenForEvent("ka_KilledOther", function(player, data)
+        print("player", "ka_KilledOther", player)
+        dumptable(data)
+        local victim = data.victim
+        local weapon = data.weapon
+
+        if victim then
+            if victim.prefab == "walrus" and weapon and weapon.prefab == "blowdart_pipe" then
+                manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
+                manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
+            end
+        end
+    end)
 end
 
 -- RegisterCombatAchievements(bundle)
@@ -65,6 +80,7 @@ function RegisterCombatAchievements(bundle)
     player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
     player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")
     player.kaAchievementData.numKilledBunnyman = net_shortint(player.GUID, "numKilledBunnyman")
+    player.kaAchievementData.numDartKilledWalrus = net_shortint(player.GUID, "numDartKilledWalrus")
 
     -- Server only.
     if not TheNet:GetIsClient() then
@@ -110,6 +126,13 @@ function RegisterCombatAchievementEntries(root)
             Record      = function(data) return data and data.numKilledBunnyman end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 100 or false end,
+        },
+        -- Back To You, Friend
+        {
+            name        = "walrusdart",
+            Record      = function(data) return data and data.numDartKilledWalrus end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= 1 or false end,
         },
     }
 

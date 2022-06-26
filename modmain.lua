@@ -1,6 +1,7 @@
 -- Mod Dependencies.
 local _G        = GLOBAL
 local require   = _G.require
+local dumptable = _G.dumptable
 local modname   = "KaAchievement"
 
 require("init/achievements_strings")
@@ -70,6 +71,15 @@ AddPrefabPostInitAny(function(inst)
     -- Farm seeds
     if inst:HasTag("farm_plant") then
         RegisterAchievementEntriesWithBundle({seed=inst})
+    end
+
+    if inst.prefab == "walrus" then
+        inst:ListenForEvent("attacked", function(inst, data)
+            if inst.components.health and inst.components.health:IsDead() and data.attacker then
+                data.victim = inst
+                data.attacker:PushEvent("ka_KilledOther", data)
+            end
+        end)
     end
 end)
 
