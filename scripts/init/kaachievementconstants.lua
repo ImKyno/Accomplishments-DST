@@ -11,7 +11,8 @@ TUNING.KAACHIEVEMENT =
     },
     RPC =
     {
-        SAVE_DELAY = 3,
+        SAVE_DELAY       = 3,
+        POPUP_FADE_DELAY = 5,
     },
     BOSS =
     {

@@ -105,7 +105,7 @@ AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
     local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
     local popup = KaAchievementsNotifPopUp(ThePlayer)
     local shouldKill = true
-    popup:FadeIn(data, 5, shouldKill)
+    popup:FadeIn(data, TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY, shouldKill)
 end)
 
 -- AddModRPCHandler(modname, "RequestServerData", ...
