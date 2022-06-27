@@ -108,13 +108,13 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
     -- Should not update because it's not your turn yet.
     if not shoudUpdate then return end
 
-    local cur_pos      = self.root:GetPosition()
+    local start_pos    = param.start_pos
     local erode_amount = math.min(param.time / param.fade_time, 1)
     local pos          = param.pos and (type(param.pos) == "function" and param.pos(self) or param.pos) or nil
 
     if pos then
-        self.root:SetPosition(param.ease_fn(erode_amount, cur_pos.x, pos.x-cur_pos.x, 1),
-                              param.ease_fn(erode_amount, cur_pos.y, pos.y-cur_pos.y, 1))
+        self.root:SetPosition(param.ease_fn(erode_amount, start_pos.x, pos.x-start_pos.x, 1),
+                              param.ease_fn(erode_amount, start_pos.y, pos.y-start_pos.y, 1))
     end
 
     self.alpha = param.ease_fn(erode_amount, self.alpha, param.alpha-self.alpha, 1)
@@ -164,7 +164,6 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay, shouldKill)
         self:SetData(data)
     end
 
-    self.root:SetPosition(fade_pos.x, fade_pos.y)
     self.alpha = fade_alpha
     self:SetFadeAlpha(self.alpha)
 
@@ -174,6 +173,7 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay, shouldKill)
         sound        = 0.05,
         fade_time    = 1,
         alpha        = pop_alpha,
+        start_pos    = fade_pos,
         pos          = self.GetTargetPosition,
         ease_fn      = easing.outQuad,
         isFadeOut    = false,
@@ -193,6 +193,7 @@ function KaAchievementsNotifPopUp:FadeOut(shouldKill)
         sound      = nil,
         fade_time  = 1,
         alpha      = fade_alpha,
+        start_pos  = self.root:GetPosition(),
         pos        = nil,
         ease_fn    = easing.outQuad,
         isFadeOut  = true,
