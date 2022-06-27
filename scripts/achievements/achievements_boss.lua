@@ -5,35 +5,54 @@ local categoryName = "Boss"
 
 local variables =
 {
-    "numKilledDeerclops",
     "numKilledDeerclopsYule",
-    -- "numKilledMoose",
-    -- "numKilledDragonfly",
-    -- "numKilledMalbatross",
-    -- "numKilledKlaus",
-    -- "numKilledMinotaur",
-    -- "numKilledBearger",
-    -- "numKilledBeeQueen",
-    -- "numKilledAntlion",
-    -- "numKilledToadstool",
-    -- "numKilledToadStoolMisery",
-    -- "numKilledStalkerCave",
-    -- "numKilledStalkerAtrium",
-    -- "numKilledCrabKing",
-    -- "numKilledSpiderQueen",
-    -- "numKilledEyeOfTerror",
-    -- "numKilledAlterGuardian",
-    -- "numKilledLordFruitfly",
-
-    -- Special cases
-    -- "numKilledShadowChess",
-    -- "numKilledLeif",
-    -- "numKilledTwinsOfTerror",
+    "numKilledTwinsOfTerror",
+    "numKilledShadowChess",
 }
 
--- OnKilledBoss(player)
-local function OnKilledBoss(player)
-    print(modName, "OnKilledBoss()")
+local boss_data =
+{
+    { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
+    { prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
+    { prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
+    { prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
+    { prefab = "klaus",                varName = "numKilledKlaus",            trophyName = "klaus" },
+    { prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
+    { prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
+    { prefab = "beequeen",             varName = "numKilledBeequeen",         trophyName = "beequeen" },
+    { prefab = "antlion",              varName = "numKilledAntlion",          trophyName = "antlion" },
+    { prefab = "toadstool",            varName = "numKilledToadstool",        trophyName = "toadstool" },
+    { prefab = "toadstool_dark",       varName = "numKilledToadstoolMisery",  trophyName = "mtoadstool" },
+    { prefab = "stalker",              varName = "numKilledStalker",          trophyName = "stalkercave" },
+    { prefab = "stalker_atrium",       varName = "numKilledStalkerAtrium",    trophyName = "stalkeratrium" },
+    { prefab = "crabking",             varName = "numKilledCrabking",         trophyName = "crabking" },
+    { prefab = "spiderqueen",          varName = "numKilledSpiderqueen",      trophyName = "spiderqueen" },
+    { prefab = "leif",                 varName = "numKilledLeif",             trophyName = "leif" },
+    { prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
+    { prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
+    { prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
+}
+
+local boss_prefabs = {}
+for _,v in ipairs(boss_data) do
+    table.insert(variables, v.varName)
+    boss_prefabs[v.prefab] = 1
+end
+
+-- function BroadcastEventForNearPlayers(inst, data)
+local function BroadcastEventForNearPlayers(inst, data)
+    local x,y,z = inst.Transform:GetWorldPosition()
+    local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.BOSS.AOE_RANGE)
+    for k,v in pairs(ents) do
+        if v:HasTag("player") then
+            v:PushEvent("ka_KilledBoss", data)
+        end
+    end
+end
+
+-- OnPlayerKilledBoss(player)
+local function OnPlayerKilledBoss(player)
+    print(modName, "OnPlayerKilledBoss()")
 
     local manager = player.components.kaAchievementManager
 
@@ -48,13 +67,34 @@ local function OnKilledBoss(player)
         local victim = data.victim
 
         if victim then
-            if victim.prefab == "deerclops" then
-                local x,y,z = victim.Transform:GetWorldPosition()
-                local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.BOSS.AOE_RANGE)
-                for k,v in pairs(ents) do
-                    if v:HasTag("player") then
-                        v:PushEvent("ka_KilledBoss", data)
+            if boss_prefabs[victim.prefab] ~= nil then
+                BroadcastEventForNearPlayers(victim, data)
+            elseif victim.prefab == "shadow_rook"   or
+                   victim.prefab == "shadow_knight" or
+                   victim.prefab == "shadow_bishop" then
+                if victim.level >= 3 then
+                    BroadcastEventForNearPlayers(victim, data)
+                end
+            elseif victim.prefab == "twinofterror1" or victim.prefab == "twinofterror2" then
+                local twinmanager = nil
+
+                for k,v in pairs(Ents) do
+                    if v.prefab == "twinmanager" then
+                        twinmanager = v
+                        break
                     end
+                end
+
+                if twinmanager then
+                    local et = twinmanager.components.entitytracker
+                    local t1 = et:GetEntity("twin1")
+                    local t2 = et:GetEntity("twin2")
+                    if (t1 == nil or t1.components.health:IsDead()) and
+                    (t2 == nil or t2.components.health:IsDead()) then
+                        BroadcastEventForNearPlayers(victim, data)
+                    end
+                else
+                    print("Error: twinmanager is not available.")
                 end
             end
         end
@@ -64,18 +104,31 @@ local function OnKilledBoss(player)
         print(modName, "ListenForEvent(): ka_KilledBoss")
         local victim = data.victim
 
-        -- Test
-        player.AnimState:SetAddColour(0.2, 0, 0, 1.0)
+        -- @Todo: Make the achievement delayed after a few seconds for stalker_atrium and alterguardian_phase3
+
+        -- Adai: It's the way to test if you don't have other players join to test with you.
+        -- player.AnimState:SetAddColour(0.2, 0, 0, 1.0)
 
         if victim then
-            if victim.prefab == "deerclops" then
-                manager.numKilledDeerclops = manager.numKilledDeerclops + 1
-                manager:DoAchieve({category=categoryName, name="deerclops"}, {"numKilledDeerclops"})
-
-                -- Special trophy for the Christmas Deerclops
-                if IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
+            if victim.prefab == "twinofterror1" or victim.prefab == "twinofterror2" then
+                manager.numKilledTwinsOfTerror = manager.numKilledTwinsOfTerror + 1
+                manager:DoAchieve({category=categoryName, name="twinsofterror"}, {"numKilledTwinsOfTerror"})
+            elseif victim.prefab == "shadow_rook"   or
+                   victim.prefab == "shadow_knight" or
+                   victim.prefab == "shadow_bishop" then
+                manager.numKilledShadowChess = manager.numKilledShadowChess + 1
+                manager:DoAchieve({category=categoryName, name="shadowchess"}, {"numKilledShadowChess"})
+            else
+                if victim.prefab == "deerclops" and IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
                     manager.numKilledDeerclopsYule = manager.numKilledDeerclopsYule + 1
                     manager:DoAchieve({category=categoryName, name="deerclopsyule"}, {"numKilledDeerclopsYule"})
+                end
+                for _,v in pairs(boss_data) do
+                    if victim.prefab == v.prefab then
+                        manager[v.varName] = manager[v.varName] + 1
+                        manager:DoAchieve({category=categoryName, name=v.trophyName}, {v.varName})
+                        break
+                    end
                 end
             end
         end
@@ -84,39 +137,91 @@ end
 
 -- RegisterBossAchievements(bundle)
 function RegisterBossAchievements(bundle)
-    if bundle.player == nil then return end
-    local player = bundle.player
+    if bundle.player ~= nil then
+        local player = bundle.player
 
-    -- Register network variable on both server and client sides.
-    for i,v in pairs(variables) do
-        player.kaAchievementData[v] = net_shortint(player.GUID, v)
-    end
+        -- Register network variable on both server and client sides.
+        for i,v in pairs(variables) do
+            player.kaAchievementData[v] = net_shortint(player.GUID, v)
+        end
 
-    -- Server only.
-    if not TheNet:GetIsClient() then
-        OnKilledBoss(player)
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            OnPlayerKilledBoss(player)
+        end
     end
 end
 
 -- RegisterBossAchievementEntries(root)
 function RegisterBossAchievementEntries(root)
-    local entries =
-    {
-        -- Deerclops
+    local entries = {}
+
+    for _,v in pairs(boss_data) do
+        table.insert(entries,
+            {
+                name        = v.trophyName,
+                Record      = function(data) return data and data[v.varName] end,
+                RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
+                Check       = function(data) return data and data[v.varName] and data[v.varName] > 0 or false end,
+            })
+    end
+
+    table.insert(entries,
         {
-            name        = "deerclops",
-            Record      = function(data) return data and data.numKilledDeerclops end,
+            name        = "shadowchess",
+            Record      = function(data) return data and data.numKilledShadowChess end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledDeerclops and data.numKilledDeerclops > 0 or false end,
-        },
-        -- Christmas Deerclops
+            Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
+        })
+
+    table.insert(entries,
+        {
+            name        = "twinsofterror",
+            Record      = function(data) return data and data.numKilledTwinsOfTerror end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
+        })
+
+    table.insert(entries,
         {
             name        = "deerclopsyule",
             Record      = function(data) return data and data.numKilledDeerclopsYule end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
-        },
-    }
+        })
+
+    -- GetNumCompletedTrophy(data)
+    -- @return (numDoneBosses, maxNumBosses)
+    local function GetNumCompletedTrophy(entries, data)
+        local numDoneBosses = 0
+        local maxNumBosses  = 0
+        for _,entry in ipairs(entries) do
+            if entry.name ~= "allbosses" and entry.Check then
+                if entry.Check(data) then
+                    numDoneBosses = numDoneBosses + 1
+                end
+                maxNumBosses = maxNumBosses + 1
+            end
+        end
+
+        return numDoneBosses, maxNumBosses
+    end
+
+    table.insert(entries,
+        {
+            name        = "allbosses",
+            Record      =
+                function(data)
+                    local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
+                    return string.format("%d of %d", numDoneBosses, maxNumBosses)
+                end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
+            Check       =
+                function(data)
+                    local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
+                    return numDoneBosses == maxNumBosses
+                end,
+        })
 
     local category = {}
     for k,v in pairs(entries) do
