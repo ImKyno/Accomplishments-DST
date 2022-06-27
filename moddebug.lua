@@ -67,7 +67,72 @@ end
 -- function ka_pushnotif(player, category, name)
 -- Example 1: ka_pushnotif(ThePlayer, "Food", "generic")
 _G.ka_pushnotif = function(player, category, name)
+    player = player or _G.ConsoleCommandPlayer()
     SendModRPCToClient(GetClientModRPC(modname, "ClientPopUp"), player and player.userid or _G.ThePlayer.userid, category, name)
+end
+
+-- Unlock all boss trophy
+_G.ka_unlockallbosstrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaAchievementManager
+    if manager then
+        local variables =
+        {
+            "numKilledDeerclopsYule",
+            "numKilledTwinsOfTerror",
+            "numKilledShadowChess",
+            "numKilledDeerclops",
+            "numKilledMoose",
+            "numKilledDragonfly",
+            "numKilledMalbatross",
+            "numKilledKlaus",
+            "numKilledMinotaur",
+            "numKilledBearger",
+            "numKilledBeequeen",
+            "numKilledAntlion",
+            "numKilledToadstool",
+            "numKilledToadstoolMisery",
+            "numKilledStalker",
+            "numKilledStalkerAtrium",
+            "numKilledCrabking",
+            "numKilledSpiderqueen",
+            "numKilledLeif",
+            "numKilledEyeOfTerror",
+            "numKilledAlterGuardian",
+            "numKilledLordFruitFly",
+        }
+
+        local update = false
+
+        for _,v in ipairs(variables) do
+            if manager[v] == 0 then
+                manager:DebugSet(v, 1)
+                update = true
+            end
+        end
+
+        -- Update trophy status
+        if update then
+            manager:DoAchieve()
+        end
+    end
+end
+
+-- Unlock all combat trophy
+_G.ka_unlockallcombattrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaAchievementManager
+    if manager then
+        manager:DebugSet("numKilledMob", math.max(manager["numKilledMob"], 10))
+        manager:DebugSet("numKilledBee", math.max(manager["numKilledBee"], 3))
+        manager:DebugSet("numKilledHound", math.max(manager["numKilledHound"], 300))
+        manager:DebugSet("numKilledPigman", math.max(manager["numKilledPigman"], 100))
+        manager:DebugSet("numKilledBunnyman", math.max(manager["numKilledBunnyman"], 100))
+        manager:DebugSet("numDartKilledWalrus", math.max(manager["numDartKilledWalrus"], 1))
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
 end
 
 print(modname, "loaded moddebug.lua successfully.")
