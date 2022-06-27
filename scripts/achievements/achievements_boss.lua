@@ -5,9 +5,9 @@ local categoryName = "Boss"
 
 local variables =
 {
-    "numKilledDeerclopsYule",
-    "numKilledTwinsOfTerror",
-    "numKilledShadowChess",
+    numKilledDeerclopsYule = 0,
+    numKilledTwinsOfTerror = 0,
+    numKilledShadowChess   = 0,
 }
 
 local boss_data =
@@ -28,6 +28,7 @@ local boss_data =
     { prefab = "crabking",             varName = "numKilledCrabking",         trophyName = "crabking" },
     { prefab = "spiderqueen",          varName = "numKilledSpiderqueen",      trophyName = "spiderqueen" },
     { prefab = "leif",                 varName = "numKilledLeif",             trophyName = "leif" },
+    { prefab = "leif_sparse",          varName = "numKilledLeif",             trophyName = "leif" },
     { prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
     { prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
     { prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
@@ -35,7 +36,7 @@ local boss_data =
 
 local boss_prefabs = {}
 for _,v in ipairs(boss_data) do
-    table.insert(variables, v.varName)
+    variables[v.varName] = 0
     boss_prefabs[v.prefab] = 1
 end
 
@@ -57,8 +58,8 @@ local function OnPlayerKilledBoss(player)
     local manager = player.components.kaAchievementManager
 
     -- Register the variables.
-    for i,v in pairs(variables) do
-        manager:RegisterVariable(v, 0)
+    for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
     end
 
     -- Register event callback functions.
@@ -131,6 +132,7 @@ local function OnPlayerKilledBoss(player)
                     end
                 end
             end
+            manager:DoAchieve({category=categoryName, name="allbosses"})
         end
     end)
 end
@@ -141,8 +143,8 @@ function RegisterBossAchievements(bundle)
         local player = bundle.player
 
         -- Register network variable on both server and client sides.
-        for i,v in pairs(variables) do
-            player.kaAchievementData[v] = net_shortint(player.GUID, v)
+        for k,v in pairs(variables) do
+            player.kaAchievementData[k] = net_shortint(player.GUID, k)
         end
 
         -- Server only.
@@ -155,15 +157,19 @@ end
 -- RegisterBossAchievementEntries(root)
 function RegisterBossAchievementEntries(root)
     local entries = {}
+    local trophyNames = {}
 
     for _,v in pairs(boss_data) do
-        table.insert(entries,
-            {
-                name        = v.trophyName,
-                Record      = function(data) return data and data[v.varName] end,
-                RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
-                Check       = function(data) return data and data[v.varName] and data[v.varName] > 0 or false end,
-            })
+        if trophyNames[v.trophyName] == nil  then
+            trophyNames[v.trophyName] = true
+            table.insert(entries,
+                {
+                    name        = v.trophyName,
+                    Record      = function(data) return data and data[v.varName] end,
+                    RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
+                    Check       = function(data) return data and data[v.varName] and data[v.varName] > 0 or false end,
+                })
+        end
     end
 
     table.insert(entries,
