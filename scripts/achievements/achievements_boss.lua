@@ -8,6 +8,7 @@ local variables =
     numKilledDeerclopsYule = 0,
     numKilledTwinsOfTerror = 0,
     numKilledShadowChess   = 0,
+    numKilledKlaus         = 0,
 }
 
 local boss_data =
@@ -16,7 +17,6 @@ local boss_data =
     { prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
     { prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
     { prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
-    { prefab = "klaus",                varName = "numKilledKlaus",            trophyName = "klaus" },
     { prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
     { prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
     { prefab = "beequeen",             varName = "numKilledBeequeen",         trophyName = "beequeen" },
@@ -70,6 +70,11 @@ local function OnPlayerKilledBoss(player)
         if victim then
             if boss_prefabs[victim.prefab] ~= nil then
                 BroadcastEventForNearPlayers(victim, data)
+            elseif victim.prefab == "klaus" then
+                -- Has to be phase two.
+                if victim:IsUnchained() then
+                    BroadcastEventForNearPlayers(victim, data)
+                end
             elseif victim.prefab == "shadow_rook"   or
                    victim.prefab == "shadow_knight" or
                    victim.prefab == "shadow_bishop" then
@@ -119,6 +124,9 @@ local function OnPlayerKilledBoss(player)
                    victim.prefab == "shadow_bishop" then
                 manager.numKilledShadowChess = manager.numKilledShadowChess + 1
                 manager:DoAchieve({category=categoryName, name="shadowchess"}, {"numKilledShadowChess"})
+            elseif victim.prefab == "klaus" then
+                manager.numKilledKlaus = manager.numKilledKlaus + 1
+                manager:DoAchieve({category=categoryName, name="klaus"}, {"numKilledKlaus"})
             else
                 if victim.prefab == "deerclops" and IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
                     manager.numKilledDeerclopsYule = manager.numKilledDeerclopsYule + 1
@@ -178,6 +186,14 @@ function RegisterBossAchievementEntries(root)
             Record      = function(data) return data and data.numKilledShadowChess end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
+        })
+
+    table.insert(entries,
+        {
+            name        = "klaus",
+            Record      = function(data) return data and data.numKilledKlaus end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
+            Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
         })
 
     table.insert(entries,
