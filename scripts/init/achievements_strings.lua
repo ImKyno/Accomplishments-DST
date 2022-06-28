@@ -40,23 +40,68 @@ STRINGS.ACCOMPLISHMENTS =
     {
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Defeat a total of 10 Mobs.",
-        GENERIC_LABEL = "Killed",
+        GENERIC_LABEL = "Defeated",
 
         BEE_TITLE = "BEErserker!",
         BEE_DESC = "Defeat a total of 3 Bees.",
 
         HOUND_TITLE = "Houndmaster",
-        HOUND_DESC = "Defeat a total of 300 Hounds.",
+        HOUND_DESC = "Defeat a total of 200 Hounds.",
+		
+		WORM_TITLE = "Worms Armageddon",
+		WORM_DESC = "Defeat a total of 100 Depths Worms.",
 
         PIGMAN_TITLE = "Slaughter",
-        PIGMAN_DESC = "Defeat a total of 100 Pigmen.",
+        PIGMAN_DESC = "Defeat a total of 50 Pigmen.",
 
         BUNNYMAN_TITLE = "Hop! Hop! Hop!",
-        BUNNYMAN_DESC = "Defeat a total of 100 Bunnymen.",
+        BUNNYMAN_DESC = "Defeat a total of 50 Bunnymen.",
+		
+		KRAMPUS_TITLE = "Naughty And Nice",
+		KRAMPUS_DESC = "Defeat a total of 10 Krampii.",
+		
+		ROCKY_TITLE = "It's Not A Rock!",
+		ROCKY_DESC = "Defeat a total of 5 Rock Lobsters.",
+		
+		GHOST_TITLE = "Phasmophobia",
+		GHOST_DESC = "Defeat a Ghost during a Full Moon night.",
+		
+		SHARK_TITLE = "Maneater",
+		SHARK_DESC = "Defeat a Rockjaw in the middle of the ocean.",
 
         WALRUSDART_TITLE = "Back To You, Friend",
         WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
     },
+	HUNT = 
+	{
+		GENERIC_TITLE = "Hunter",
+		GENERIC_DESC = "Hunt down a total of 10 Beasts.",
+		GENERIC_LABEL = "Hunted",
+		
+		GREATHUNTER_TITLE = "The Pridestalker", 
+		GREATHUNTER_DESC = "Hunt down a total of 20 Beasts.",
+		
+		KOALEFANTSUMMER_TITLE = "Summertime Hunting",
+		KOALEFANTSUMMER_DESC = "Hunt down a Koalefant.",
+		
+		KOALEFANTWINTER_TITLE = "It's Cold Outside",
+		KOALEFANTWINTER_DESC = "Hunt down a Winter Koalefant.",
+		
+		WARG_TITLE = "Big Puppy",
+		WARG_DESC = "Hunt down a Varg.",
+		
+		SPAT_TITLE = "Tempering Steel",
+		SPAT_DESC = "Hunt down a Ewecus.",
+		
+		LIGHTNINGGOAT_TITLE = "Lightning Bluff",
+		LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
+		
+		PHLEGM_TITLE = "Sticky Situation",
+		PHLEMG_DESC = "Free yourself from Ewecus' mucus with a external help.",
+		
+		ALLHUNT_TITLE = "The Hunt Is On!",
+		ALLHUNT_DESC = "Hunt down every Beast.",
+	},
     BOSS =
     {
         GENERIC_LABEL = "Defeated",
@@ -141,23 +186,20 @@ STRINGS.ACCOMPLISHMENTS =
     },
     TIME =
     {
-        FIRSTNIGHT_TITLE = "The Beginning",
+		FIRSTNIGHT_TITLE = "The Beginning",
         FIRSTNIGHT_DESC = "Survive the first night.",
-
-        TWENTYDAYS_TITLE = "Winter is coming!",
-        TWENTYDAYS_DESC = "Survive 20 days.",
-
-        ONEHUNDRED_TITLE = "I'm a Survivor",
-        ONEHUNDRED_DESC = "Survive 100 days.",
-
-        FIVEHUNDRED_TITLE = "Enthusiast",
-        FIVEHUNDRED_DESC = "Survive 500 days.",
-
-        ONETHOUSAND_TITLE = "Legend",
-        ONETHOUSAND_DESC = "Survive 1000 days.",
-        -- Should we add this?
-        -- HOURSMANIAC_TITLE = "What was I doing?"
-        -- HOURSMANIAC_DESC = "Survive 5000 days.",
+		
+		TWENTY_TITLE = "Not Dead Yet",
+		TWENTY_DESC = "Survive 20 consecutive days.",
+		
+		THIRTYFIVE_TITLE = "Stayin' Alive",
+		THIRTYFIVE_DESC = "Survive 35 consecutive days.",
+		
+		FIFTYFIVE_TITLE = "I Will Survive",
+		FIFTYFIVE_DESC = "Survive 55 consecutive days.",
+		
+		ONEHUNDRED_TITLE = "I'm A Survivor",
+		ONEHUNDRED_DESC = "Survive 100 consecutive days.",
 
         POWCAKE_TITLE = "*Elevator Music*",
         POWCAKE_DESC = "Spoil a Powdercake, with or without help.",
@@ -184,6 +226,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         MUSHROOMBIOME_TITLE = "Mushroom Kingdom",
         MUSHROOMBIOME_DESC = "Discover a Mushroom Forest for the first time.",
+		
+		MOONMUSHBIOME_TITLE = "Moonshine Mushrooms",
+		MOONMUSHBIOME_DESC = "Discover the Lunar Grotto for the first time.",
 
         ALLMUSHBIOME_TITLE = "Mushy Explorer",
         ALLMUSHBIOME_DESC = "Discover the three Mushroom Forests.",
@@ -206,11 +251,8 @@ STRINGS.ACCOMPLISHMENTS =
         SOWALL_DESC = "Sow every type of seed.",
         SOWALL_LABEL = "Planted",
 
-        SEEDALL_TITLE = "Seed Scientist",
-        SEEDALL_DESC = "Research every type of seed.",
-
         FERTILIZERALL_TITLE = "That Smells for Sure!",
-        FERTILIZERALL_DESC = "Research every type of fertilizer.",
+        FERTILIZERALL_DESC = "Use every type of fertilizer.",
 
         GROWCROP_TITLE = "Plant Caretaker",
         GROWCROP_DESC = "Grow up a Crop.",
@@ -221,10 +263,10 @@ STRINGS.ACCOMPLISHMENTS =
         KILLWEED_TITLE = "Evil Garden",
         KILLWEED_DESC = "Witness the strength of a Weed.",
 
-        TILLING_TITLE = "It ain't much, but...",
+        TILLING_TITLE = "It Ain't Much, But...",
         TILLING_DESC = "Till a total of 200 times.",
 
-        TILLING2_TITLE = "It's honest work",
+        TILLING2_TITLE = "It's Honest Work",
         TILLING2_DESC = "Till a total of 400 times.",
     },
     SOCIAL =
@@ -236,7 +278,10 @@ STRINGS.ACCOMPLISHMENTS =
         TENDEATH_DESC = "Died for the 10th time.",
 
         SIXPLAYERS_TITLE = "Overseer",
-        SIXPLAYERS_DESC = "Host a server for 6 Players.",
+        SIXPLAYERS_DESC = "Host a world for 6 Players.",
+		
+		SAMECHARACTER_TITLE = "Three's Company",
+		SAMECHARACTER_DESC = "Have at least 3 of the same survivor in the world.",
 
         SOAKPLAYER_TITLE = "Summer Vacation",
         SOAKPLAYER_DESC = "Soak 5 Players using Water Balloons.",
@@ -265,6 +310,12 @@ STRINGS.ACCOMPLISHMENTS =
     -- Can we make this not appear at sight?
     HIDDEN =
     {
+        FIVEHUNDRED_TITLE = "Enthusiast",
+        FIVEHUNDRED_DESC = "Survive 500 consecutive days.",
+
+        ONETHOUSAND_TITLE = "Legend",
+        ONETHOUSAND_DESC = "Survive 1000 consecutive days.",
+	
         ROTCROP_TITLE = "I Hate Plants",
         ROTCROP_DESC = "Let 10 Giant Crops to rot.",
 

@@ -166,8 +166,8 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
                     button = playerListing:AddChild(ImageButton("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_trophy1.tex"))
                 end
 
-                button:SetNormalScale(.3,.3)
-                button:SetFocusScale(.33,.33)
+                button:SetNormalScale(.7,.7)
+                button:SetFocusScale(.8,.8)
                 button:SetOnClick(function()
                     self:Close()
                     PushAchievementScreen(playerListing.userid)
