@@ -53,6 +53,17 @@ function KaAchievementManager:OnLoad(data)
     end
 end
 
+-- function GetAchievedTime()
+local function GetAchievedTime()
+    local data =
+    {
+        cycles = TheWorld.state.cycles, -- integer
+        seg    = TheWorld.state.time,   -- value range in [0, 1)
+        irl    = os.time(),
+    }
+    return data
+end
+
 -- KaAchievementManager:DoAchieve(...)
 function KaAchievementManager:DoAchieve(trophyData, varNameList)
     for _,varName in pairs(varNameList or {}) do
@@ -83,8 +94,8 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
                         print(string.format("Passed. Set %s to true", completedVarName))
                         if not self[completedVarName] then
                             SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
+                            self[completedVarName] = GetAchievedTime()
                         end
-                        self[completedVarName] = true
                     else
                         print(string.format("Reset %s to nil", completedVarName))
                         self[completedVarName] = nil

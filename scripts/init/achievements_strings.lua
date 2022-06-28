@@ -9,6 +9,8 @@ STRINGS.ACCOMPLISHMENTS =
         TITLE_MISSING = "Missing Title",
         DESC_MISSING = "Missing Description.",
         HEADER = "String Here",
+        FINISHED_TIME = "Day %s",
+        FINISHED_IRL_TIME = "%X %x",  -- https://www.lua.org/pil/22.1.html
         ACHIEVEMENT_BUTTON = "View Accomplishments",
         CLUSTER_PANEL =
         {

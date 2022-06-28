@@ -23,38 +23,20 @@ local function KaSaveInClient(save_now)
     local function _KaSaveInClient()
         saving = false
 
-        -- Read-Modify-Write: Load the current client data and update.
-        TheSim:GetPersistentString(modname, function(load_success, data)
-            if load_success and data then
-                local status, data = pcall(function() return json.decode(data) end)
+        SendModRPCToServer(GetModRPC(modname, "RequestServerData"), ThePlayer.userid)
 
-                -- Create an empty data if the client data does not exist or is not valid.
-                if not data or type(data) ~= "table" then
-                    data = {}
-                end
-
-                -- The client data-to-store.
-                -- @Todo: Save the accomplished date.
-                local kaAchievementData = {}
-                for k,v in pairs(ThePlayer.kaAchievementData) do
-                    kaAchievementData[k] = v:value()
-                end
-
-                local userData =
-                {
-                    servername   = TheNet:GetServerName(),
-                    serverdesc   = tostring(TheNet:GetServerDescription()),
-                    userid       = ThePlayer.userid,
-                    name         = ThePlayer.name,
-                    prefab       = ThePlayer.prefab,
-                    data         = kaAchievementData,
-                    last_updated = os.time(),
-                }
-
-                local masterSessionID = TheWorld.net.components.shardstate:GetMasterSessionId()
-                data[masterSessionID] = userData
-
-                TheSim:SetPersistentString(modname, json.encode(data), false)
+        local data = {}
+        local giveup_time  = 5
+        local retry_period = 0.1
+        ThePlayer.ka_load_task = ThePlayer:DoPeriodicTask(retry_period, function()
+            -- Poll KaAchievementLoader.data
+            ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
+            if KaAchievementLoader.data ~= nil then
+                TheSim:SetPersistentString(modname, json.encode(KaAchievementLoader.data), false)
+                ThePlayer.ka_load_task:Cancel()
+                ThePlayer.ka_load_task = nil
+            elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
+                assert(false and "Cannot save client data. Failed to request from server.")
             end
         end)
     end

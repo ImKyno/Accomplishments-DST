@@ -1,5 +1,6 @@
 require("init/achievements_strings")
 require("achievements/kaachievementloader")
+local KaAchievementManager = require("components/kaachievementmanager") -- For GetCompletedVarName() only
 
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
@@ -14,6 +15,7 @@ local row_h = 60;
 local scale = row_h / 60;  -- Every number was tested when row_h is 60, scale accordingly.
 local icon_size = row_h - 10;
 local reward_width = 90 * scale;
+local when_width = 120 * scale;
 local icon_spacing = 5 * scale;
 local row_spacing = 5 * scale;
 local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
@@ -78,6 +80,17 @@ local function BuildAchievementsExplorer(cliendData)
         w.recordLabel:SetPosition(recordNum_x, -13*scale)
         w.recordLabel:SetString("in record")
 
+        local when_x = recordNum_x - reward_width/2 - when_width/2
+        w.when_cycle = w:AddChild(Text(HEADERFONT, 15*scale, ""))
+        w.when_cycle:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.when_cycle:SetRegionSize(when_width, 15*scale)
+        w.when_cycle:SetPosition(when_x, 10*scale)
+
+        w.when_irl = w:AddChild(Text(HEADERFONT, 15*scale, ""))
+        w.when_irl:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.when_irl:SetRegionSize(when_width, 15*scale)
+        w.when_irl:SetPosition(when_x, -10*scale)
+
         local icon_padding = row_h - icon_size
         local icon_x = -row_w/2+icon_size/2+icon_padding
         w.icon = w:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
@@ -133,6 +146,8 @@ local function BuildAchievementsExplorer(cliendData)
                 widget.count:Show()
                 widget.divider:Show()
                 widget.frame:Hide()
+                widget.when_cycle:Hide()
+                widget.when_irl:Hide()
                 widget.recordNum:Hide()
                 widget.recordLabel:Hide()
                 widget.name:Hide()
@@ -171,6 +186,10 @@ local function BuildAchievementsExplorer(cliendData)
                     -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_arrow.tex")
                     widget.name:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
+                    widget.when_cycle:Show()
+                    widget.when_cycle:SetString(data.when_cycle)
+                    widget.when_irl:Show()
+                    widget.when_irl:SetString(data.when_irl)
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
                     widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
@@ -181,6 +200,8 @@ local function BuildAchievementsExplorer(cliendData)
                     -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_lock.tex")
                     widget.name:SetColour(UICOLOURS.GREY)
                     widget.desc:SetColour(UICOLOURS.GOLD_SELECTED)
+                    widget.when_cycle:Hide()
+                    widget.when_irl:Hide()
                     widget.recordNum:SetColour(UICOLOURS.GREY)
                     widget.recordLabel:SetColour(UICOLOURS.GREY)
                     widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex")
@@ -229,6 +250,19 @@ local function BuildAchievementsExplorer(cliendData)
                         print(category_name, string.upper(entry.name) .. "_TITLE", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_TITLE"])
                         print(category_name, string.upper(entry.name) .. "_DESC", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"])
 
+                        local when = data[KaAchievementManager.GetCompletedVarName(nil, category_name, entry.name)]
+                        local when_irl   = ""
+                        local when_cycle = "Day Unknown"
+                        if type(when) == "table" then
+                            if when.cycles then
+                                -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
+                                when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
+                            end
+                            if when.irl then
+                                when_irl = os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME, when.irl)
+                            end
+                        end
+
                         table.insert(scrollitems, {
                             is_category = false,
                             name        = entry.name,
@@ -242,6 +276,8 @@ local function BuildAchievementsExplorer(cliendData)
                             record      = entry.Record and entry.Record(data) or 0,
                             recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or "In record",
                             completed   = entry.Check and entry.Check(data) or false,
+                            when_cycle  = tostring(when_cycle),
+                            when_irl    = tostring(when_irl),
                         })
                     end
                 end
