@@ -40,24 +40,19 @@ STRINGS.ACCOMPLISHMENTS =
     },
     COMBAT =
     {
-        GENERIC_TITLE = "Hunter",
-        GENERIC_DESC = "Defeat a total of 10 Mobs.",
         GENERIC_LABEL = "Defeated",
 
-        BEE_TITLE = "BEErserker!",
-        BEE_DESC = "Defeat a total of 3 Bees.",
-
-        HOUND_TITLE = "Houndmaster",
-        HOUND_DESC = "Defeat a total of 200 Hounds.",
+        HOUND_TITLE = "The Houndmaster",
+        HOUND_DESC = "Defeat a total of 100 Hounds.",
 
         WORM_TITLE = "Worms Armageddon",
         WORM_DESC = "Defeat a total of 100 Depths Worms.",
 
-        PIGMAN_TITLE = "Slaughter",
-        PIGMAN_DESC = "Defeat a total of 50 Pigmen.",
+        PIGMAN_TITLE = "Slaughterhouse",
+        PIGMAN_DESC = "Defeat a total of 30 Pigmen.",
 
         BUNNYMAN_TITLE = "Hop! Hop! Hop!",
-        BUNNYMAN_DESC = "Defeat a total of 50 Bunnymen.",
+        BUNNYMAN_DESC = "Defeat a total of 30 Bunnymen.",
 
         KRAMPUS_TITLE = "Naughty And Nice",
         KRAMPUS_DESC = "Defeat a total of 10 Krampii.",
@@ -76,9 +71,10 @@ STRINGS.ACCOMPLISHMENTS =
     },
     HUNT =
     {
+		GENERIC_LABEL = "Hunted",
+	
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Hunt down a total of 10 Beasts.",
-        GENERIC_LABEL = "Hunted",
 
         GREATHUNTER_TITLE = "The Pridestalker",
         GREATHUNTER_DESC = "Hunt down a total of 20 Beasts.",
@@ -117,7 +113,7 @@ STRINGS.ACCOMPLISHMENTS =
         DRAGONFLY_TITLE = "No Fly Zone",
         DRAGONFLY_DESC = "Defeat a Dragonfly.",
 
-        MALBATROSS_TITLE = "Bird Hunter",
+        MALBATROSS_TITLE = "Waterfowl Hunting",
         MALBATROSS_DESC = "Defeat a Malbatross.",
 
         KLAUS_TITLE = "Merry Doom!",
@@ -138,20 +134,20 @@ STRINGS.ACCOMPLISHMENTS =
         ANTLION_TITLE = "Ant Fodder",
         ANTLION_DESC = "Defeat a Antlion.",
 
-        TOADSTOOL_TITLE = "Froggers",
+        TOADSTOOL_TITLE = "Froggers!",
         TOADSTOOL_DESC = "Defeat a Toadstool.",
 
-        MTOADSTOOL_TITLE = "Poison and Misery",
+        MTOADSTOOL_TITLE = "Toxicity",
         MTOADSTOOL_DESC = "Defeat a Misery Toadstool.",
 
-        STALKERCAVE_TITLE = "It's Not a Fossil!",
+        STALKERCAVE_TITLE = "It's Not A Fossil!",
         STALKERCAVE_DESC = "Defeat a Reanimated Skeleton",
 
-        STALKERATRIUM_TITLE = "Shadow Redemeer",
+        STALKERATRIUM_TITLE = "Shadow Redeemer",
         STALKERATRIUM_DESC = "Defeat the Ancient Fuelweaver.",
 
         CRABKING_TITLE = "Krusty Krab",
-        CRABKING_DESC = "Defeat a Crab King",
+        CRABKING_DESC = "Defeat a Crab King.",
 
         SPIDERQUEEN_TITLE = "Insecticide Regicide",
         SPIDERQUEEN_DESC = "Defeat a Spider Queen.",
@@ -166,7 +162,7 @@ STRINGS.ACCOMPLISHMENTS =
         TWINSOFTERROR_DESC = "Defeat the Twins of Terror.",
 
         ALTERGUARDIAN_TITLE = "Celestial Onslaught",
-        ALTERGUARDIAN_DESC = "Defeat the Celestial Champion",
+        ALTERGUARDIAN_DESC = "Defeat the Celestial Champion.",
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
@@ -208,7 +204,7 @@ STRINGS.ACCOMPLISHMENTS =
         ONEHUNDRED_TITLE = "I'm A Survivor",
         ONEHUNDRED_DESC = "Survive 100 consecutive days.",
 
-        POWCAKE_TITLE = "*Elevator Music*",
+        POWCAKE_TITLE = "* Elevator Music *",
         POWCAKE_DESC = "Spoil a Powdercake, with or without help.",
         POWCAKE_LABEL = "Spoiled",
     },

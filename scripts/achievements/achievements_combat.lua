@@ -133,6 +133,7 @@ function RegisterCombatAchievementEntries(root)
     local entries =
     {
         -- Hunter
+		--[[
         {
             name        = "generic",
             Record      = function(data) return data and data.numKilledMob end,
@@ -146,12 +147,13 @@ function RegisterCombatAchievementEntries(root)
             -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
         },
+		]]--
         -- Houndmaster
         {
             name        = "hound",
             Record      = function(data) return data and data.numKilledHound end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= 200 or false end,
+            Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= 100 or false end,
         },
 		-- Worms Armageddon
 		{
@@ -160,19 +162,19 @@ function RegisterCombatAchievementEntries(root)
 			RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
 			Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= 100 or false end,
 		},
-        -- Slaughter
+        -- Slaughterhouse
         {
             name        = "pigman",
             Record      = function(data) return data and data.numKilledPigman end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 50 or false end,
+            Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 30 or false end,
         },
         -- Hop! Hop! Hop!
         {
             name        = "bunnyman",
             Record      = function(data) return data and data.numKilledBunnyman end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 50 or false end,
+            Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 30 or false end,
         },
 		-- Naughty And Nice
         {
@@ -192,21 +194,21 @@ function RegisterCombatAchievementEntries(root)
         {
             name        = "ghost",
             Record      = function(data) return data and data.numKilledGhost end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledGhost and data.numKilledGhost >= 1 or false end,
         },
 		-- Maneater
         {
             name        = "shark",
             Record      = function(data) return data and data.numKilledShark end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledShark and data.numKilledShark >= 1 or false end,
         },
         -- Back To You, Friend
         {
             name        = "walrusdart",
             Record      = function(data) return data and data.numDartKilledWalrus end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
+            -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
             Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= 1 or false end,
         },
     }

@@ -108,47 +108,47 @@ function RegisterTimeAchievementEntries(root)
         {
             name        = "firstnight",
             Record      = function(data) return data.numSurvivedNight end,
-            RecordLabel = function(data) return data.numSurvivedNight > 1 and
-                                                STRINGS.ACCOMPLISHMENTS.TIME.FIRSTNIGHT_LABEL_PLURAL or
-                                                STRINGS.ACCOMPLISHMENTS.TIME.FIRSTNIGHT_LABEL end,
+            -- RecordLabel = function(data) return data.numSurvivedNight > 1 and
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.FIRSTNIGHT_LABEL_PLURAL or
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.FIRSTNIGHT_LABEL end,
             Check       = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
         },
         {
             name        = "twenty",
             Record      = function(data) return data.numSurvivedDay end,
-            RecordLabel = function(data) return data.numSurvivedNight > 1 and
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
+            -- RecordLabel = function(data) return data.numSurvivedNight > 1 and
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
+            --                                   STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
             Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 20 or false end,
         },
         {
             name        = "thirtyfive",
             Record      = function(data) return data.numSurvivedDay end,
-            RecordLabel = function(data) return data.numSurvivedNight > 1 and
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
+            -- RecordLabel = function(data) return data.numSurvivedNight > 1 and
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
             Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 35 or false end,
         },
         {
             name        = "fiftyfive",
             Record      = function(data) return data.numSurvivedDay end,
-            RecordLabel = function(data) return data.numSurvivedNight > 1 and
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
+            -- RecordLabel = function(data) return data.numSurvivedNight > 1 and
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
             Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 55 or false end,
         },
         {
             name        = "onehundred",
             Record      = function(data) return data.numSurvivedDay end,
-            RecordLabel = function(data) return data.numSurvivedNight > 1 and
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
-                                                STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
+            -- RecordLabel = function(data) return data.numSurvivedNight > 1 and
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL or
+            --                                    STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL end,
             Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 100 or false end,
         },
         {
             name        = "powcake",
             Record      = function(data) return data.numSpoiledPowcake end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.TIME.POWCAKE_LABEL,
+            -- RecordLabel = STRINGS.ACCOMPLISHMENTS.TIME.POWCAKE_LABEL,
             Check       = function(data) return data.numSpoiledPowcake and data.numSpoiledPowcake > 0 or false end,
         },
     }
