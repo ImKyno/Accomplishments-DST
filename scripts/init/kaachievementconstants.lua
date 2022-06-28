@@ -8,6 +8,7 @@ TUNING.KAACHIEVEMENT =
         "Combat",
         "Farming",
         "Boss",
+        "Time",
     },
     RPC =
     {
@@ -16,7 +17,11 @@ TUNING.KAACHIEVEMENT =
     },
     BOSS =
     {
-        AOE_RANGE = 30,
+        BROADCAST_RANGE = 30,
+    },
+    TIME =
+    {
+        BROADCAST_RANGE = 30,
     },
     ALWAYS_RELOAD_DATA = true,
 }

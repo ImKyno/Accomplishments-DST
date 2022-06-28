@@ -97,6 +97,8 @@ AddPrefabPostInitAny(function(inst)
                 data.attacker:PushEvent("ka_KilledOther", data)
             end
         end)
+    elseif inst.prefab == "powcake" then
+        RegisterAchievementEntriesWithBundle({powcake=inst})
     end
 end)
 

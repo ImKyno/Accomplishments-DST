@@ -43,7 +43,7 @@ end
 -- function BroadcastEventForNearPlayers(inst, data)
 local function BroadcastEventForNearPlayers(inst, data)
     local x,y,z = inst.Transform:GetWorldPosition()
-    local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.BOSS.AOE_RANGE)
+    local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.BOSS.BROADCAST_RANGE)
     for k,v in pairs(ents) do
         if v:HasTag("player") then
             v:PushEvent("ka_KilledBoss", data)
