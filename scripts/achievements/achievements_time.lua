@@ -25,10 +25,10 @@ local function SetupPlayerFunctions(player)
 
     player:ListenForEvent("ka_SurvivedDay", function()
         manager.numSurvivedDay = player.components.age:GetAgeInDays()
-        manager:DoAchieve({category=categoryName, name="twentydays"}, {"numSurvivedDay"})
+        manager:DoAchieve({category=categoryName, name="twenty"}, {"numSurvivedDay"})
+        manager:DoAchieve({category=categoryName, name="thirtyfive"}, {})
+        manager:DoAchieve({category=categoryName, name="fiftyfive"}, {})
         manager:DoAchieve({category=categoryName, name="onehundred"}, {})
-        manager:DoAchieve({category=categoryName, name="fivehundred"}, {})
-        manager:DoAchieve({category=categoryName, name="onethousand"}, {})
     end)
 
     player:ListenForEvent("ka_SpoiledPowcake", function()
