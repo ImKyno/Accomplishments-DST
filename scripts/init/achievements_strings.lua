@@ -71,8 +71,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     HUNT =
     {
-		GENERIC_LABEL = "Hunted",
-	
+        GENERIC_LABEL = "Hunted",
+
         GENERIC_TITLE = "Hunter",
         GENERIC_DESC = "Hunt down a total of 10 Beasts.",
 

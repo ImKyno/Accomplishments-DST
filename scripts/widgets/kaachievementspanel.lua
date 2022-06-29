@@ -74,11 +74,12 @@ local function BuildAchievementsExplorer(cliendData)
         w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
         w.recordNum:SetRegionSize(reward_width, 25*scale)
         w.recordNum:SetPosition(recordNum_x, 8*scale)
+        w.recordNum:SetString("")
         w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale, ""))
         w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
         w.recordLabel:SetRegionSize(reward_width, 16*scale)
         w.recordLabel:SetPosition(recordNum_x, -13*scale)
-        w.recordLabel:SetString("in record")
+        w.recordLabel:SetString("")
 
         local when_x = recordNum_x - reward_width/2 - when_width/2
         w.when_cycle = w:AddChild(Text(HEADERFONT, 15*scale, ""))
@@ -170,14 +171,17 @@ local function BuildAchievementsExplorer(cliendData)
                 widget.divider:Hide()
                 widget.name:SetString(data.title)
                 widget.desc:SetString(data.desc)
-                widget.recordNum:SetString(data.record)
                 if data.recordLabel then
+                    widget.recordNum:SetString(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
+                    widget.recordNum:Show()
+                    widget.recordLabel:Show()
+                else
+                    widget.recordNum:Hide()
+                    widget.recordLabel:Hide()
                 end
                 widget.name:Show()
                 widget.desc:Show()
-                widget.recordNum:Show()
-                widget.recordLabel:Show()
                 widget.icon:Show()
                 widget.frame:Show()
                 widget.ic_completed:Hide()
@@ -274,7 +278,7 @@ local function BuildAchievementsExplorer(cliendData)
                                           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"] or
                                           STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
                             record      = entry.Record and entry.Record(data) or 0,
-                            recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or "In record",
+                            recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or nil,
                             completed   = entry.Check and entry.Check(data) or false,
                             when_cycle  = tostring(when_cycle),
                             when_irl    = tostring(when_irl),
