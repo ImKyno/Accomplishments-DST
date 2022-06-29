@@ -99,7 +99,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         ALLHUNT_TITLE = "The Hunt Is On!",
         ALLHUNT_DESC = "Hunt down every Beast.",
-        ALLHUNT_LABEL = "Finished",
     },
     BOSS =
     {
