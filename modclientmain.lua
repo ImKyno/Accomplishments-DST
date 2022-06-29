@@ -1,17 +1,17 @@
 require("init/kaachievementconstants")
 
-local _G 					= GLOBAL
-local modname 				= "KaAchievement"
-local screenname 			= modname
-local KaAchievementsPanel 	= require("widgets/kaachievementspanel")
-local ClusterPanel 			= require("widgets/kaachievementsclusterpanel")
+local _G                   = GLOBAL
+local modname              = "KaAchievement"
+local screenname           = modname
+local KaAchievementsPanel  = require("widgets/kaachievementspanel")
+local ClusterPanel         = require("widgets/kaachievementsclusterpanel")
 
 -- Mod Assets.
 Assets =
 {
     Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
     Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
-	
+
     Asset("IMAGE", "images/achievementsimages/achievements_buttons.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_buttons.xml"),
 }
