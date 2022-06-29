@@ -8,6 +8,7 @@ TUNING.KAACHIEVEMENT =
         "Combat",
         "Farming",
         "Boss",
+        "Hunt",
         "Time",
     },
     RPC =

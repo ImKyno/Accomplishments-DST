@@ -1,0 +1,191 @@
+require("init/achievements_strings")
+
+local modName = "kaAchievement"
+local categoryName = "Hunt"
+
+local variables =
+{
+    numKilledBeast       = 0,
+    numKilledKoalaSummer = 0,
+    numKilledKoalaWinter = 0,
+    numKilledWarg        = 0,
+    numKilledSpat        = 0,
+    numKilledGoat        = 0,
+    numEscapedPhlegm     = 0,
+}
+
+-- function IsBeast(inst)
+local function IsBeast(inst)
+    local beast_list =
+    {
+        koalefant_summer = true,
+        koalefant_winter = true,
+        warg             = true,
+        spat             = true,
+        lightninggoat    = true,
+    }
+    return beast_list[inst.prefab] and true or false
+end
+
+-- SetupPlayerFunctions(player)
+local function SetupPlayerFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- Register the variables.
+    for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
+    end
+
+    -- Register an event callback function.
+    player:ListenForEvent("killed", function(player, data)
+        print(modName, "ListenForEvent(): killed")
+        local victim = data.victim
+
+        -- Any victim is killed, increment numKilledBeast.
+        if victim then
+            local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
+
+            if victim:HasTag("beast") then
+                manager.numKilledBeast = manager.numKilledBeast + stackCount
+                manager:DoAchieve({category=categoryName, name="generic"}, {"numKilledBeast"})
+                manager:DoAchieve({category=categoryName, name="greathunter"}, {})
+            end
+
+            if victim.prefab == "koalefant_summer" then
+                manager.numKilledKoalaSummer = manager.numKilledKoalaSummer + stackCount
+                manager:DoAchieve({category=categoryName, name="koalefantsummer"}, {"numKilledKoalaSummer"})
+            elseif victim.prefab == "koalefant_winter" then
+                manager.numKilledKoalaWinter = manager.numKilledKoalaWinter + stackCount
+                manager:DoAchieve({category=categoryName, name="koalefantwinter"}, {"numKilledKoalaWinter"})
+            elseif victim.prefab == "warg" then
+                manager.numKilledWarg = manager.numKilledWarg + stackCount
+                manager:DoAchieve({category=categoryName, name="warg"}, {"numKilledWarg"})
+            elseif victim.prefab == "spat" then
+                manager.numKilledSpat = manager.numKilledSpat + stackCount
+                manager:DoAchieve({category=categoryName, name="spat"}, {"numKilledSpat"})
+            elseif victim.prefab == "lightninggoat" then
+                manager.numKilledGoat = manager.numKilledGoat + stackCount
+                manager:DoAchieve({category=categoryName, name="lightninggoat"}, {"numKilledGoat"})
+            end
+        end
+    end)
+
+    -- Adai: Is "pinnable" component or "unpinned" event only used for phlegm?
+    player:ListenForEvent("unpinned", function()
+        manager.numEscapedPhlegm = manager.numEscapedPhlegm + 1
+        manager:DoAchieve({category=categoryName, name="phlegm"}, {"numEscapedPhlegm"})
+    end)
+end
+
+-- RegisterXxxxAchievements(inst)
+_G[string.format("Register%sAchievements", categoryName)] = function(inst)
+    if inst:HasTag("player") then
+        local player = inst
+
+        -- Register network variable on both server and client sides.
+        for k,v in pairs(variables) do
+            player.kaAchievementData[k] = net_shortint(player.GUID, k)
+        end
+
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPlayerFunctions(player)
+        end
+    end
+
+    if IsBeast(inst) then
+        inst:AddTag("beast")
+    end
+end
+
+-- RegisterXxxxAchievementEntries(root)
+local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
+_G[registerEntriesFuncName] = function(root)
+    local entries =
+    {
+        {
+            name        = "generic",
+            Record      = function(data) return data.numKilledBeast end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
+            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= 10 or false end,
+        },
+        {
+            name        = "greathunter",
+            Record      = function(data) return data.numKilledBeast end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
+            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= 20 or false end,
+        },
+        {
+            name        = "koalefantsummer",
+            Record      = function(data) return data.numKilledKoalaSummer end,
+            Check       = function(data) return data.numKilledKoalaSummer and data.numKilledKoalaSummer > 0 or false end,
+        },
+        {
+            name        = "koalefantwinter",
+            Record      = function(data) return data.numKilledKoalaWinter end,
+            Check       = function(data) return data.numKilledKoalaWinter and data.numKilledKoalaWinter > 0 or false end,
+        },
+        {
+            name        = "warg",
+            Record      = function(data) return data.numKilledWarg end,
+            Check       = function(data) return data.numKilledWarg and data.numKilledWarg > 0 or false end,
+        },
+        {
+            name        = "spat",
+            Record      = function(data) return data.numKilledSpat end,
+            Check       = function(data) return data.numKilledSpat and data.numKilledSpat > 0 or false end,
+        },
+        {
+            name        = "lightninggoat",
+            Record      = function(data) return data.numKilledGoat end,
+            Check       = function(data) return data.numKilledGoat and data.numKilledGoat > 0 or false end,
+        },
+        {
+            name        = "phlegm",
+            Record      = function(data) return data.numEscapedPhlegm end,
+            Check       = function(data) return data.numEscapedPhlegm and data.numEscapedPhlegm > 0 or false end,
+        },
+    }
+
+    -- GetNumCompletedTrophy(data)
+    -- @return (numDone, maxNum)
+    local function GetNumCompletedTrophy(entries, data)
+        local numDone = 0
+        local maxNum  = 0
+        for _,entry in ipairs(entries) do
+            if entry.name ~= "allhunt" and entry.Check then
+                if entry.Check(data) then
+                    numDone = numDone + 1
+                end
+                maxNum = maxNum + 1
+            end
+        end
+
+        return numDone, maxNum
+    end
+
+    table.insert(entries,
+        {
+            name        = "allhunt",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
+                    return numDone == maxNum
+                end,
+        })
+
+    local category = {}
+    for k,v in pairs(entries) do
+        print(modName, registerEntriesFuncName, k, v)
+        category[k] = v
+    end
+
+    print(modName, registerEntriesFuncName, categoryName)
+    root[categoryName] = category
+end

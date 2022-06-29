@@ -123,8 +123,6 @@ _G.ka_unlockallcombattrophy = function(player)
     player = player or _G.ConsoleCommandPlayer()
     local manager = player.components.kaAchievementManager
     if manager then
-        -- manager:DebugSet("numKilledMob", math.max(manager["numKilledMob"], 10))
-        -- manager:DebugSet("numKilledBee", math.max(manager["numKilledBee"], 3))
         manager:DebugSet("numKilledHound", math.max(manager["numKilledHound"], 100))
         manager:DebugSet("numKilledWorm", math.max(manager["numKilledWorm"], 100))
         manager:DebugSet("numKilledPigman", math.max(manager["numKilledPigman"], 30))

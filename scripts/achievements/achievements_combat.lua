@@ -10,8 +10,6 @@ local function OnKilledOther(player)
     local manager = player.components.kaAchievementManager
 
     -- Register a variable.
-    manager:RegisterVariable("numKilledMob", 0)
-    manager:RegisterVariable("numKilledBee", 0)
     manager:RegisterVariable("numKilledHound", 0)
     manager:RegisterVariable("numKilledWorm", 0)
     manager:RegisterVariable("numKilledPigman", 0)
@@ -27,17 +25,8 @@ local function OnKilledOther(player)
         print(modName, "ListenForEvent(): killed")
         local victim = data.victim
 
-        -- Any victim is killed, increment numKilledMob.
         if victim then
             local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
-            manager.numKilledMob = manager.numKilledMob + stackCount
-            manager:DoAchieve({category=categoryName, name="generic"}, {"numKilledMob"})
-
-            -- Any bee is killed, increment numKilledBee.
-            if victim:HasTag("bee") then
-                manager.numKilledBee = manager.numKilledBee + stackCount
-                manager:DoAchieve({category=categoryName, name="bee"}, {"numKilledBee"})
-            end
 
             -- Any hound is killed, increment numKilledHound.
             if victim:HasTag("hound") then
@@ -110,8 +99,6 @@ function RegisterCombatAchievements(inst)
         local player = inst
 
         -- Register network variable on both server and client sides.
-        player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
-        player.kaAchievementData.numKilledBee = net_shortint(player.GUID, "numKilledBee")
         player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
         player.kaAchievementData.numKilledWorm = net_shortint(player.GUID, "numKilledWorm")
         player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")

@@ -95,10 +95,11 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
 
         PHLEGM_TITLE = "Sticky Situation",
-        PHLEMG_DESC = "Free yourself from Ewecus' mucus with a external help.",
+        PHLEGM_DESC = "Free yourself from Ewecus' mucus with a external help.",
 
         ALLHUNT_TITLE = "The Hunt Is On!",
         ALLHUNT_DESC = "Hunt down every Beast.",
+        ALLHUNT_LABEL = "Finished",
     },
     BOSS =
     {
