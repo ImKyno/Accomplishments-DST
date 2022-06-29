@@ -145,10 +145,10 @@ local function OnPlayerKilledBoss(player)
     end)
 end
 
--- RegisterBossAchievements(bundle)
-function RegisterBossAchievements(bundle)
-    if bundle.player ~= nil then
-        local player = bundle.player
+-- RegisterBossAchievements(inst)
+function RegisterBossAchievements(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
         -- Register network variable on both server and client sides.
         for k,v in pairs(variables) do

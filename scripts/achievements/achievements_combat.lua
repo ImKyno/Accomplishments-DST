@@ -104,27 +104,37 @@ local function OnKilledOther(player)
     end)
 end
 
--- RegisterCombatAchievements(bundle)
-function RegisterCombatAchievements(bundle)
-    if bundle.player == nil then return end
-    local player = bundle.player
+-- RegisterCombatAchievements(inst)
+function RegisterCombatAchievements(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
-    -- Register network variable on both server and client sides.
-    player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
-    player.kaAchievementData.numKilledBee = net_shortint(player.GUID, "numKilledBee")
-    player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
-    player.kaAchievementData.numKilledWorm = net_shortint(player.GUID, "numKilledWorm")
-    player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")
-    player.kaAchievementData.numKilledBunnyman = net_shortint(player.GUID, "numKilledBunnyman")
-    player.kaAchievementData.numKilledKrampus = net_shortint(player.GUID, "numKilledKrampus")
-    player.kaAchievementData.numKilledRocky = net_shortint(player.GUID, "numKilledRocky")
-    player.kaAchievementData.numKilledGhost = net_shortint(player.GUID, "numKilledGhost")
-    player.kaAchievementData.numKilledShark = net_shortint(player.GUID, "numKilledShark")
-    player.kaAchievementData.numDartKilledWalrus = net_shortint(player.GUID, "numDartKilledWalrus")
+        -- Register network variable on both server and client sides.
+        player.kaAchievementData.numKilledMob = net_shortint(player.GUID, "numKilledMob")
+        player.kaAchievementData.numKilledBee = net_shortint(player.GUID, "numKilledBee")
+        player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
+        player.kaAchievementData.numKilledWorm = net_shortint(player.GUID, "numKilledWorm")
+        player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")
+        player.kaAchievementData.numKilledBunnyman = net_shortint(player.GUID, "numKilledBunnyman")
+        player.kaAchievementData.numKilledKrampus = net_shortint(player.GUID, "numKilledKrampus")
+        player.kaAchievementData.numKilledRocky = net_shortint(player.GUID, "numKilledRocky")
+        player.kaAchievementData.numKilledGhost = net_shortint(player.GUID, "numKilledGhost")
+        player.kaAchievementData.numKilledShark = net_shortint(player.GUID, "numKilledShark")
+        player.kaAchievementData.numDartKilledWalrus = net_shortint(player.GUID, "numDartKilledWalrus")
 
-    -- Server only.
-    if not TheNet:GetIsClient() then
-        OnKilledOther(player)
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            OnKilledOther(player)
+        end
+    end
+
+    if inst.prefab == "walrus" then
+        inst:ListenForEvent("attacked", function(inst, data)
+            if inst.components.health and inst.components.health:IsDead() and data.attacker then
+                data.victim = inst
+                data.attacker:PushEvent("ka_KilledOther", data)
+            end
+        end)
     end
 end
 
@@ -132,22 +142,6 @@ end
 function RegisterCombatAchievementEntries(root)
     local entries =
     {
-        -- Hunter
-        --[[
-        {
-            name        = "generic",
-            Record      = function(data) return data and data.numKilledMob end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledMob and data.numKilledMob >= 10 or false end,
-        },
-        -- BeeHunter
-        {
-            name        = "bee",
-            Record      = function(data) return data and data.numKilledBee end,
-            -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledBee and data.numKilledBee >= 3 or false end,
-        },
-        ]]--
         -- Houndmaster
         {
             name        = "hound",

@@ -4,10 +4,10 @@ local modName = "kaAchievement"
 local plant_defs = require("prefabs/farm_plant_defs").PLANT_DEFS
 local categoryName = "Farming"
 
--- RegisterFarmingAchievements(bundle)
-function RegisterFarmingAchievements(bundle)
-    if bundle.player ~= nil then
-        local player = bundle.player
+-- RegisterFarmingAchievements(inst)
+function RegisterFarmingAchievements(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
         -- Register network variables on both server and client sides.
         for k,v in pairs(plant_defs) do
@@ -44,8 +44,8 @@ function RegisterFarmingAchievements(bundle)
         end
     end
 
-    if bundle.seed ~= nil then
-        local seed = bundle.seed
+    if inst:HasTag("farm_plant") then
+        local seed = inst
         local function onplanted(src, data)
             -- print("onplanted src", src)
             -- print("onplanted data", data)

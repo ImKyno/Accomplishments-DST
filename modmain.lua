@@ -35,31 +35,8 @@ for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
     require("achievements/achievements_" .. string.lower(categoryName))
 end
 
--- RegisterAchievementEntriesWithBundle(bundle)
-local function RegisterAchievementEntriesWithBundle(bundle)
-    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
-        -- Call RegisterXxxxAchievementEntries()
-        _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "Achievements"](bundle)
-    end
-end
-
--- AddPlayerPostInit(...)
-AddPlayerPostInit(function(player)
-    if player.kaAchievementData == nil then player.kaAchievementData = {} end
-
-    if _G.TheNet:GetIsClient() then
-        -- Client only.
-        player.IsIntegratedBackpackOpen = function(self)
-            local backpack = self.replica.inventory:GetOverflowContainer()
-            return _G.Profile:GetIntegratedBackpack() and backpack and backpack._isopen or false
-        end
-    else
-        -- Server only.
-        player:AddComponent("kaAchievementManager")
-    end
-
-    RegisterAchievementEntriesWithBundle({player=player})
-
+-- PatchRerollFunctions(player)
+local function PatchRerollFunctions(player)
     -- Save the data before reroll-ed
     local old_SaveForReroll = player.SaveForReroll
     player.SaveForReroll = function(inst)
@@ -76,29 +53,32 @@ AddPlayerPostInit(function(player)
             inst.components.kaAchievementManager:OnLoad(data.kaAchievementManager)
         end
     end
-end)
-
--- AddPrefabPostInit("world", ...)
-AddPrefabPostInit("world", function(world)
-    RegisterAchievementEntriesWithBundle({world=world})
-end)
+end
 
 -- AddPrefabPostInitAny(...)
 AddPrefabPostInitAny(function(inst)
-    -- Farm seeds
-    if inst:HasTag("farm_plant") then
-        RegisterAchievementEntriesWithBundle({seed=inst})
+    if inst:HasTag("player") then
+        local player = inst
+
+        if player.kaAchievementData == nil then player.kaAchievementData = {} end
+
+        if _G.TheNet:GetIsClient() then
+            -- Client only.
+            player.IsIntegratedBackpackOpen = function(self)
+                local backpack = self.replica.inventory:GetOverflowContainer()
+                return _G.Profile:GetIntegratedBackpack() and backpack and backpack._isopen or false
+            end
+        else
+            -- Server only.
+            player:AddComponent("kaAchievementManager")
+        end
+
+        PatchRerollFunctions(player)
     end
 
-    if inst.prefab == "walrus" then
-        inst:ListenForEvent("attacked", function(inst, data)
-            if inst.components.health and inst.components.health:IsDead() and data.attacker then
-                data.victim = inst
-                data.attacker:PushEvent("ka_KilledOther", data)
-            end
-        end)
-    elseif inst.prefab == "powcake" then
-        RegisterAchievementEntriesWithBundle({powcake=inst})
+    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+        -- Call RegisterXxxxAchievementEntries()
+        _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "Achievements"](inst)
     end
 end)
 
@@ -131,7 +111,7 @@ local function PushAchievementScreen(userid)
 end
 
 -- function KeyHandler(key, down)
--- For debugging in-game pop-up screen
+-- For debugging
 function KeyHandler(key, down)
     if down then
         if _G.controls then
@@ -146,7 +126,7 @@ function KeyHandler(key, down)
     end
 end
 
--- For debugging in-game pop-up screen
+-- For debugging
 _G.TheInput:AddKeyHandler(KeyHandler)
 
 -- Inject DoInit in PlayerStatusScreen

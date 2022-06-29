@@ -32,18 +32,19 @@ local function OnEat(player)
     end)
 end
 
--- RegisterFoodAchievements(bundle)
-function RegisterFoodAchievements(bundle)
-    if bundle.player == nil then return end
-    local player = bundle.player
+-- RegisterFoodAchievements(inst)
+function RegisterFoodAchievements(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
-    -- Register network variable on both server and client sides.
-    player.kaAchievementData.numEatenFood  = net_shortint(player.GUID, "numEatenFood")
-    player.kaAchievementData.numEatenHoney = net_shortint(player.GUID, "numEatenHoney")
+        -- Register network variable on both server and client sides.
+        player.kaAchievementData.numEatenFood  = net_shortint(player.GUID, "numEatenFood")
+        player.kaAchievementData.numEatenHoney = net_shortint(player.GUID, "numEatenHoney")
 
-    -- Server only.
-    if not TheNet:GetIsClient() then
-        OnEat(player)
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            OnEat(player)
+        end
     end
 end
 

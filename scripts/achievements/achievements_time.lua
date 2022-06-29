@@ -65,11 +65,10 @@ local function SetupPowcakeFunctions(powcake)
     end)
 end
 
--- RegisterTimeAchievements(bundle)
-function RegisterTimeAchievements(bundle)
-    print("RegisterTimeAchievements()")
-    if bundle.player ~= nil then
-        local player = bundle.player
+-- RegisterTimeAchievements(inst)
+function RegisterTimeAchievements(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
         -- Register network variable on both server and client sides.
         for k,v in pairs(variables) do
@@ -82,8 +81,8 @@ function RegisterTimeAchievements(bundle)
         end
     end
 
-    if bundle.world ~= nil then
-        local world = bundle.world
+    if inst.prefab == "world" then
+        local world = inst
 
         -- Server only.
         if not TheNet:GetIsClient() then
@@ -91,8 +90,8 @@ function RegisterTimeAchievements(bundle)
         end
     end
 
-    if bundle.powcake ~= nil then
-        local powcake = bundle.powcake
+    if inst.prefab == "powcake" then
+        local powcake = inst
 
         -- Server only.
         if not TheNet:GetIsClient() then
