@@ -4,7 +4,8 @@ local KaAchievementsPanel = require("widgets/kaachievementspanel")
 local Screen              = require("widgets/screen")
 local TEMPLATES           = require("widgets/redux/templates")
 local Text                = require("widgets/text")
-local PlayerBadge         = require "widgets/playerbadge"
+local PlayerBadge         = require("widgets/playerbadge")
+local Widget              = require("widgets/widget")
 
 -- Class KaAchievementsPopup.
 local KaAchievementsPopup = Class(Screen, function(self, session_identifier, userid)
@@ -52,8 +53,8 @@ function KaAchievementsPopup:DoInit(userid)
 
     for _,client in ipairs(TheNet:GetClientTable() or {}) do
         if userid == client.userid and ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) then
-            local player_head = self.root:AddChild(TEMPLATES.ScreenRoot())
-            player_head:SetPosition(-700,0)
+            local player_head = self.root:AddChild(Widget("player_head"))
+            player_head:SetPosition(-520,0)
 
             player_head.badge = player_head:AddChild(PlayerBadge("", DEFAULT_PLAYER_COLOUR, false, 0))
             player_head.badge:SetScale(1)
