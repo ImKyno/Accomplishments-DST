@@ -189,5 +189,12 @@ function PlayerStatusScreen:OnUpdate(dt, ...)
     end
 end
 
+-- Hijack Klei's achievement helper function.
+local old_AwardPlayerAchievement = _G.AwardPlayerAchievement
+_G.AwardPlayerAchievement = function(name, player)
+    print(name, player)
+    old_AwardPlayerAchievement(name, player)
+end
+
 -- Register functions for debug
 modimport("moddebug.lua")
