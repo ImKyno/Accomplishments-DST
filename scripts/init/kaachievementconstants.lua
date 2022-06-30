@@ -9,6 +9,7 @@ TUNING.KAACHIEVEMENT =
         "Farming",
         "Boss",
         "Hunt",
+        "Social",
         "Time",
     },
     RPC =
@@ -23,6 +24,11 @@ TUNING.KAACHIEVEMENT =
     TIME =
     {
         BROADCAST_RANGE = 30,
+    },
+    SOCIAL =
+    {
+        GIVEPLAYER_GIVER_MIN_AGE    = 0, -- Klei says 20 (TUNING.ACHIEVEMENT_HELPOUT_GIVER_MIN_AGE)
+        GIVEPLAYER_RECEIVER_MAX_AGE = 5, -- Klei says 2  (TUNING.ACHIEVEMENT_HELPOUT_RECEIVER_MAX_AGE)
     },
     ALWAYS_RELOAD_DATA = true,
 }
