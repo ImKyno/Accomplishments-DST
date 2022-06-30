@@ -243,9 +243,12 @@ local function BuildAchievementsExplorer(cliendData)
                     end
 
                     -- Add a new category.
-                    table.insert(scrollitems, {
-                        is_category=true, title=category_name, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
-                    })
+                    table.insert(scrollitems,
+                        {
+                            is_category = true,
+                            title       = STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(category_name)] or category_name,
+                            count       = subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, { num=completed, max=count })
+                        })
 
                     -- Insert each achievement.
                     for _,entry in pairs(category_entries) do

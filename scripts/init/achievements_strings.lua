@@ -26,6 +26,7 @@ STRINGS.ACCOMPLISHMENTS =
         CATEGORY =
         {
             COMBAT = "Combat Accomplishments",
+            HUNT = "Hunt Accomplishments",
             BOSS = "Giants Accomplishments",
             FOOD = "Cooking Accomplishments",
             TIME = "Time Accomplishments",
