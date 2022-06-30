@@ -248,7 +248,7 @@ STRINGS.ACCOMPLISHMENTS =
         OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
 
         MONKEYBIOME_TITLE = "Monkey Paradise",
-        MONKEYBIOME_DESC = "Breach the Moon Quay's Island for the first time.",
+        MONKEYBIOME_DESC = "Breach the Moon Quay Island for the first time.",
     },
     FARMING =
     {
@@ -289,10 +289,10 @@ STRINGS.ACCOMPLISHMENTS =
         SAMECHARACTER_DESC = "Have at least 3 of the same survivor in the world.",
 
         SOAKPLAYER_TITLE = "Summer Vacation",
-        SOAKPLAYER_DESC = "Soak 5 Players using Water Balloons.",
+        SOAKPLAYER_DESC = "Soak a Player a total of 10 times using Water Balloons.",
 
         GIVEPLAYER_TITLE = "It's Dangerous To Go Alone!",
-        GIVEPLAYER_DESC = "Give something to another Player.",
+        GIVEPLAYER_DESC = "Give resources to a new Player after establishing yourself.",
 
         BOSSFRIEND_TITLE = "Teamwork is Dreamwork",
         BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
@@ -346,10 +346,10 @@ STRINGS.ACCOMPLISHMENTS =
         RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
 
         FAILEDDISH_TITLE = "Bad Cooker Day",
-        FAILEDDISH_DESC = "Fail a total of 20 times when cooking something.",
+        FAILEDDISH_DESC = "Fail a total of 20 times when trying to cook something.",
 
         LIVINGLOG_TITLE = "Echoing Screams",
-        LIVINGLOG_DESC = "Discover the secret behind a Living Log.",
+        LIVINGLOG_DESC = "Discover the secret behind the Living Log.",
     },
     CHARACTER =
     {
@@ -379,9 +379,9 @@ STRINGS.ACCOMPLISHMENTS =
         WX782_DESC = "Repair a Broken Clockwork.",
 
         WICKERBOTTOM1_TITLE = "Bookworm",
-        WICKERBOTTOM1_DESC = "Read a total of 50 books.",
+        WICKERBOTTOM1_DESC = "Read books a total of 50 times.",
         WICKERBOTTOM2_TITLE = "It's Bedtime",
-        WICKERBOTTOM2_DESC = "Make Wickerbottom to sleep.",
+        WICKERBOTTOM2_DESC = "Make Wickerbottom to fall asleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
         WOODIE1_DESC = "Chop down a total of 1000 trees as Werebeaver.",
@@ -389,7 +389,7 @@ STRINGS.ACCOMPLISHMENTS =
         WOODIE2_DESC = "Defeat a total of 30 mobs as Weremoose.",
 
         WAXWELL1_TITLE = "The Puppet Master",
-        WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists",
+        WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists.",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
         WAXWELL2_DESC = "Stay Insane for 5 minutes.",
 
@@ -399,7 +399,7 @@ STRINGS.ACCOMPLISHMENTS =
         WES2_DESC = "Die during an Earthquake.",
 
         WATHGRITHR1_TITLE = "The Challenger",
-        WATHGRITHR1_DESC = "Defeat a total of 30 Bosses.",
+        WATHGRITHR1_DESC = "Defeat a total of 20 Bosses.",
         WATHGRITHR2_TITLE = "My Battlecry!",
         WATHGRITHR2_DESC = "Use at least 3 different songs during a battle.",
 
@@ -409,14 +409,14 @@ STRINGS.ACCOMPLISHMENTS =
         WEBBER2_DESC = "Befriend every type of Spider.",
 
         WINONA1_TITLE = "FLEX TAPE!",
-        WINONA1_DESC = "Use the Trusty Tape to patch up a total of 50 items.",
+        WINONA1_DESC = "Use the Trusty Tape to patch up a total of 30 items.",
         WINONA2_TITLE = "I Know Your Moves!",
         WINONA2_DESC = "Avoid 5 hits from Charlie during the night.",
 
         WORTOX1_TITLE = "Dodge This!",
         WORTOX1_DESC = "Avoid getting hit by using the Soul Hop.",
         WORTOX2_TITLE = "Medic!",
-        WORTOX2_DESC = "Heal a total of 1000 health of a Player.",
+        WORTOX2_DESC = "Heal a total of 500 health of a Player.",
 
         WORMWOOD1_TITLE = "Soothing Aura",
         WORMWOOD1_DESC = "Tend a total of 100 crops while Blooming.",
@@ -431,17 +431,17 @@ STRINGS.ACCOMPLISHMENTS =
         WURT1_TITLE = "Once Upon a Time...",
         WURT1_DESC = "Read every book available.",
         WURT2_TITLE = "Merm Queen",
-        WURT2_DESC = "Have six simultaneous Merm followers. Glurgh!",
+        WURT2_DESC = "Have 6 simultaneous Merm followers. Glurgh!",
 
         WALTER1_TITLE = "Head Shot!",
-        WALTER1_DESC = "Defeat a total of 100 Mobs with the Trusty Slinghshot.",
+        WALTER1_DESC = "Defeat a total of 30 Mobs with the Trusty Slinghshot.",
         WALTER2_TITLE = "Best Friends Forever",
         WALTER2_DESC = "Carry something with Woby's help.",
 
         WANDA1_TITLE = "Twisted Tempo",
         WANDA1_DESC = "Avoid a fatal hit using the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
-        WANDA2_DESC = "Defeat a total of 100 mobs while elderly, using the Alarming Clock.",
+        WANDA2_DESC = "Defeat a total of 30 mobs while elderly, using the Alarming Clock.",
     },
     ACTIVITY =
     {
@@ -491,7 +491,7 @@ STRINGS.ACCOMPLISHMENTS =
         GREENAMULET_DESC = "Craft something with the Construction Amulet.",
 
         ALCHEMY_TITLE = "Master Of Science",
-        ALCHEMY_DESC = "Build an Alchemy Engine",
+        ALCHEMY_DESC = "Build an Alchemy Engine.",
 
         PRESTIHATI_TITLE = "Hat Trick",
         PRESTIHATI_DESC = "Build a Prestihatitator.",
@@ -536,13 +536,13 @@ STRINGS.ACCOMPLISHMENTS =
         DBEEFALO_DESC = "Domesticate a wild Beefalo.",
 
         PANDORASCHEST_TITLE = "Big Bounty!",
-        PANDORASCHEST_DESC = "Open one of the Ornate Chests",
+        PANDORASCHEST_DESC = "Open one of the Ornate Chests.",
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
         POTATOCUP_DESC = "Obtain an Potato Cup.",
 
         EYETURRET_TITLE = "Impenetrable Defense",
-        EYETURRET_DESC = "Build a Houndius Shootius",
+        EYETURRET_DESC = "Build a Houndius Shootius.",
 
         ONEHP_TITLE = "Not Even Close Baby!",
         ONEHP_DESC = "Survive an attack with 1 Heath points.",
@@ -587,7 +587,7 @@ STRINGS.ACCOMPLISHMENTS =
         WEREPIG_DESC = "Transform a Pigman into a monster.",
 
         TUMBLEWEED_TITLE = "High Noon",
-        TUMBLEWEED_DESC = "Pick a total of 20 Tumbleweeds",
+        TUMBLEWEED_DESC = "Pick a total of 20 Tumbleweeds.",
 
         LIGHTNING_TITLE = "Thor's Wrath",
         LIGHTNING_DESC = "Get struck by a Lightning.",
