@@ -68,7 +68,7 @@ end
 function KaAchievementManager:DoAchieve(trophyData, varNameList)
     for _,varName in pairs(varNameList or {}) do
         local varVal = self[varName]
-        local announceMessage = string.format("%s: %s", varName, tostring(varVal))
+        local announceMessage = string.format("%s: %s: %s", self.player.name, varName, tostring(varVal))
 
         print(announceMessage)
         TheNet:Announce(announceMessage)
