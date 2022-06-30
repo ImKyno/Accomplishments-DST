@@ -14,6 +14,11 @@ end)
 
 -- KaSaveInClient()
 local function KaSaveInClient(save_now)
+    if ThePlayer == nil then
+        print("KaSaveInClient()", "ThePlayer == nil. Skipped saving.")
+        return
+    end
+
     -- @Todo: Check if we can just delay the save, and only save when there is no new save call in 3 seconds.
 
     -- Found another saving task. Skip this one.
@@ -131,7 +136,7 @@ AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, re
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
         dataToSend = {[masterSessionId] = dataToSend}
 
-        dumptable(dataToSend)
+        dumptable(dataToSend, 1, 1)
 
         SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, json.encode(dataToSend))
     else
@@ -142,7 +147,7 @@ end)
 -- AddClientModRPCHandler(modname, "RespondServerData", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), _player.userid, data_str)
 AddClientModRPCHandler(modname, "RespondServerData", function(data_str)
-    print("RPC: RespondServerData()", "data_str", data_str)
+    print("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
     KaAchievementLoader.data = json.decode(data_str)
-    dumptable(KaAchievementLoader.data)
+    dumptable(KaAchievementLoader.data, 1, 1)
 end)
