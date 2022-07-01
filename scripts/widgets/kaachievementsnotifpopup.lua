@@ -92,15 +92,21 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
 
     -- Critical section START (DST doesn't use real thread. Should not be an issue?) --
     -- Block current update until the previous is gone.
-    if not param.isFadeOut then
-        if self.player.isShowingNotif ~= nil and self.player.isShowingNotif ~= self then
-            shoudUpdate = false
-        else
-            self.player.isShowingNotif = self
-        end
+    if self.player == nil then
+        shoudUpdate = false
+        self:Hide()
+        self:StopUpdating()
     else
-        if self.player.isShowingNotif == self then
-            self.player.isShowingNotif = nil
+        if not param.isFadeOut then
+            if self.player.isShowingNotif ~= nil and self.player.isShowingNotif ~= self then
+                shoudUpdate = false
+            else
+                self.player.isShowingNotif = self
+            end
+        else
+            if self.player.isShowingNotif == self then
+                self.player.isShowingNotif = nil
+            end
         end
     end
     -- Critical section END --
