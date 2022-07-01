@@ -295,7 +295,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "soakplayer",
             Record      = function(data) return data.numSoakedPlayer end,
-            Check       = function(data) return data.numSoakedPlayer and data.numSoakedPlayer >= 5 or false end,
+            Check       = function(data) return data.numSoakedPlayer and data.numSoakedPlayer >= 10 or false end,
         },
         {
             name        = "giveplayer",

@@ -13,6 +13,8 @@ local bool_variables =
     hasAdoptedCritter = false
 }
 
+-- We manually update this if klei adds new weapons?
+-- Exclude exclusive weapons. i.e: Wigfrid's Battle Spear
 local weapons =
 {
     batbat          = true,
@@ -32,6 +34,10 @@ local weapons =
     staff_tornado   = true,
     trident         = true,
     whip            = true,
+	bullkelp_root   = true,
+	tentaclespike   = true,
+	waterplant_bomb = true,
+	cutless         = true,
 }
 
 for k,v in pairs(weapons) do

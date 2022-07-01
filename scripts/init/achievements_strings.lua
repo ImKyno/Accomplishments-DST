@@ -25,17 +25,17 @@ STRINGS.ACCOMPLISHMENTS =
         },
         CATEGORY =
         {
-            COMBAT = "Combat Accomplishments",
-            HUNT = "Hunt Accomplishments",
-            BOSS = "Giants Accomplishments",
-            FOOD = "Cooking Accomplishments",
-            TIME = "Time Accomplishments",
-            EXPLORATION = "Exploration Accomplishments",
-            FARMING = "Farming Accomplishments",
-            SOCIAL = "Social Accomplishments",
-            HIDDEN = "Concealed Accomplishments",
-            CHARACTER = "Survivors Accomplishments",
-            ACTIVITY = "Activities Accomplishments",
+            COMBAT = "Combat",
+            HUNT = "Hunt",
+            BOSS = "Giants",
+            FOOD = "Cooking",
+            TIME = "Time",
+            EXPLORATION = "Exploration",
+            FARMING = "Farming",
+            SOCIAL = "Social",
+            HIDDEN = "Concealed",
+            CHARACTER = "Survivor",
+            ACTIVITY = "Activity",
             MOD = "Mod Accomplishments",
         },
     },
@@ -96,7 +96,7 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
 
         PHLEGM_TITLE = "Sticky Situation",
-        PHLEGM_DESC = "Free yourself from Ewecus' mucus with a external help.",
+        PHLEGM_DESC = "Free yourself from Ewecus mucus with a external help.",
 
         ALLHUNT_TITLE = "The Hunt Is On!",
         ALLHUNT_DESC = "Hunt down every Beast.",
@@ -124,7 +124,7 @@ STRINGS.ACCOMPLISHMENTS =
         SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
 
         MINOTAUR_TITLE = "Ancient History",
-        MINOTAUR_DESC = "Defeat a Ancient Guardian.",
+        MINOTAUR_DESC = "Defeat the Ancient Guardian.",
 
         BEARGER_TITLE = "BEARserker!",
         BEARGER_DESC = "Defeat a Bearger.",
@@ -133,7 +133,7 @@ STRINGS.ACCOMPLISHMENTS =
         BEEQUEEN_DESC = "Defeat a Bee Queen.",
 
         ANTLION_TITLE = "Ant Fodder",
-        ANTLION_DESC = "Defeat a Antlion.",
+        ANTLION_DESC = "Defeat the Antlion.",
 
         TOADSTOOL_TITLE = "Froggers!",
         TOADSTOOL_DESC = "Defeat a Toadstool.",
@@ -148,7 +148,7 @@ STRINGS.ACCOMPLISHMENTS =
         STALKERATRIUM_DESC = "Defeat the Ancient Fuelweaver.",
 
         CRABKING_TITLE = "Krusty Krab",
-        CRABKING_DESC = "Defeat a Crab King.",
+        CRABKING_DESC = "Defeat the Crab King.",
 
         SPIDERQUEEN_TITLE = "Insecticide Regicide",
         SPIDERQUEEN_DESC = "Defeat a Spider Queen.",
@@ -157,7 +157,7 @@ STRINGS.ACCOMPLISHMENTS =
         LEIF_DESC = "Defeat a Treeguard.",
 
         EYEOFTERROR_TITLE = "Eye On You",
-        EYEOFTERROR_DESC = "Defeat a Eye of Terror.",
+        EYEOFTERROR_DESC = "Defeat the Eye of Terror.",
 
         TWINSOFTERROR_TITLE = "Ophthalmologist",
         TWINSOFTERROR_DESC = "Defeat the Twins of Terror.",
@@ -277,10 +277,10 @@ STRINGS.ACCOMPLISHMENTS =
     SOCIAL =
     {
         FIRSTDEATH_TITLE = "Welcome!",
-        FIRSTDEATH_DESC = "Died for the first time.",
+        FIRSTDEATH_DESC = "Die for the first time.",
 
         TENDEATH_TITLE = "Again?!?!",
-        TENDEATH_DESC = "Died for the 10th time.",
+        TENDEATH_DESC = "Die for the 10th time.",
 
         SIXPLAYERS_TITLE = "Overseer",
         SIXPLAYERS_DESC = "Host a world for 6 Players.",
@@ -301,13 +301,19 @@ STRINGS.ACCOMPLISHMENTS =
         REVIVEPLAYER_DESC = "Brought a Player back from the dead.",
 
         EQUIPALL_TITLE = "Matching Attire",
-        EQUIPALL_DESC = "Equip a Armor, a Hat and a Hand Item, at the same time.",
+        EQUIPALL_DESC = "Equip a Armor, a Hat and a Hand item, at the same time.",
 
         KILLPLAYER_TITLE = "You're So Mean!",
         KILLPLAYER_DESC = "Defeat another Player.",
 
         SLEEPPLAYER_TITLE = "Soniferous",
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
+		
+		LITFLARE_TITLE = "Lights On The Sky",
+		LITFLARE_DESC = "Share your location with someone by lighting a Flare.",
+		
+		HOLDCOMPASS_TITLE = "True Explorer",
+		HOLDCOMPASS_DESC = "Hold a compass with another Player to see their location.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
@@ -427,8 +433,8 @@ STRINGS.ACCOMPLISHMENTS =
 
         WURT1_TITLE = "Once Upon a Time...",
         WURT1_DESC = "Read every book available.",
-        WURT2_TITLE = "Merm Queen",
-        WURT2_DESC = "Have 6 simultaneous Merm followers. Glurgh!",
+        WURT2_TITLE = "King Arthur?",
+        WURT2_DESC = "Meet the Merm King for the first time.",
 
         WALTER1_TITLE = "Head Shot!",
         WALTER1_DESC = "Defeat a total of 30 Mobs with the Trusty Slinghshot.",
@@ -455,7 +461,7 @@ STRINGS.ACCOMPLISHMENTS =
         FASTFISH_DESC = "Catch a ocean fish under 30 seconds.",
 
         ALLWEAPON_TITLE = "Warmaster",
-        ALLWEAPON_DESC = "Craft every weapon.",
+        ALLWEAPON_DESC = "Equip every weapon.",
         ALLWEAPON_LABEL = "Equipped",
 
         PIGKINGMG_TITLE = "Unpig Challenger",
@@ -464,8 +470,8 @@ STRINGS.ACCOMPLISHMENTS =
         CRITTER_TITLE = "A Loyal Companion",
         CRITTER_DESC = "Adopt a critter.",
 
-        BEECROWN_TITLE = "Not The Bees!",
-        BEECROWN_DESC = "Wear an Bee Queen Crown.",
+        BEECROWN_TITLE = "My Liege!",
+        BEECROWN_DESC = "Wear an Bee Queen Crown and have another Player to bow to you.",
 
         BONEHELM_TITLE = "Insanity!",
         BONEHELM_DESC = "Wear an Bone Helm.",
@@ -537,7 +543,7 @@ STRINGS.ACCOMPLISHMENTS =
         PANDORASCHEST_DESC = "Open one of the Ornate Chests.",
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
-        POTATOCUP_DESC = "Obtain an Potato Cup.",
+        POTATOCUP_DESC = "Obtain a Potato Cup.",
 
         EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius.",
@@ -549,7 +555,7 @@ STRINGS.ACCOMPLISHMENTS =
         BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
 
         OPALSTAFF_TITLE = "Corrupted by the Moon",
-        OPALSTAFF_DESC = "Witness the power of the Moon descend into a Staff.",
+        OPALSTAFF_DESC = "Witness the power of the Moon descend into a staff.",
 
         CHESTER_TITLE = "Transmutagen",
         CHESTER_DESC = "Transform Chester during a Full Moon night.",
@@ -569,7 +575,7 @@ STRINGS.ACCOMPLISHMENTS =
         GLOMMER_TITLE = "Bzzort!",
         GLOMMER_DESC = "Find Glommer's Flower during a Full Moon night.",
 
-        KRAMPUS_TITLE = "Bad Kid",
+        KRAMPUS_TITLE = "You've Been Naughty",
         KRAMPUS_DESC = "Summon Krampus for the first time.",
 
         LUNARPOTION_TITLE = "Lunar Experiment",
@@ -579,7 +585,7 @@ STRINGS.ACCOMPLISHMENTS =
         PURPLESTAFF_DESC = "Teleport yourself to a Telelocator Focus.",
 
         ROSEFLOWER_TITLE = "It's Pricky",
-        ROSEFLOWER_DESC = "Die by picking a Rose.",
+        ROSEFLOWER_DESC = "Pick up a Rose.",
 
         WEREPIG_TITLE = "The Shapeshifter",
         WEREPIG_DESC = "Transform a Pigman into a monster.",
@@ -589,6 +595,12 @@ STRINGS.ACCOMPLISHMENTS =
 
         LIGHTNING_TITLE = "Thor's Wrath",
         LIGHTNING_DESC = "Get struck by a Lightning.",
+		
+		SHAVEBEEFALO = "Haircutter",
+		SHAVEBEEFALO = "Demonstrate your formidable shaving skills on a Beefalo.",
+		
+		KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
+		KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
 
         ALLTROPHY_TITLE = "Defier Of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
