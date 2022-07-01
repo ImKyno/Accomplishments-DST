@@ -16,8 +16,8 @@ local Text                = require("widgets/text")
 -- Mod Assets.
 Assets =
 {
-    Asset("IMAGE", "images/achievementsimages/achievementsimages.tex"),
-    Asset("ATLAS", "images/achievementsimages/achievementsimages.xml"),
+    Asset("IMAGE", "images/achievementsimages/achievements_images.tex"),
+    Asset("ATLAS", "images/achievementsimages/achievements_images.xml"),
 
     Asset("IMAGE", "images/achievementsimages/achievements_buttons.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_buttons.xml"),

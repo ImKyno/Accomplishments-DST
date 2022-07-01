@@ -312,8 +312,8 @@ STRINGS.ACCOMPLISHMENTS =
 		LITFLARE_TITLE = "Lights On The Sky",
 		LITFLARE_DESC = "Share your location with someone by lighting a Flare.",
 		
-		HOLDCOMPASS_TITLE = "True Explorer",
-		HOLDCOMPASS_DESC = "Hold a compass with another Player to see their location.",
+		HOLDCOMPASS_TITLE = "Intrepid Explorer",
+		HOLDCOMPASS_DESC = "Share you location with another Player using a Compass.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
@@ -433,8 +433,8 @@ STRINGS.ACCOMPLISHMENTS =
 
         WURT1_TITLE = "Once Upon a Time...",
         WURT1_DESC = "Read every book available.",
-        WURT2_TITLE = "King Arthur?",
-        WURT2_DESC = "Meet the Merm King for the first time.",
+        WURT2_TITLE = "King Mermthur?",
+        WURT2_DESC = "See a Merm's coronation to King of the Merms.",
 
         WALTER1_TITLE = "Head Shot!",
         WALTER1_DESC = "Defeat a total of 30 Mobs with the Trusty Slinghshot.",
@@ -596,8 +596,8 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNING_TITLE = "Thor's Wrath",
         LIGHTNING_DESC = "Get struck by a Lightning.",
 		
-		SHAVEBEEFALO = "Haircutter",
-		SHAVEBEEFALO = "Demonstrate your formidable shaving skills on a Beefalo.",
+		SHAVEBEEFALO_TITLE = "Haircutter",
+		SHAVEBEEFALO_DESC = "Demonstrate your formidable shaving skills on a Beefalo.",
 		
 		KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
 		KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",

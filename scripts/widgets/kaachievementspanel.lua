@@ -94,7 +94,7 @@ local function BuildAchievementsExplorer(cliendData)
 
         local icon_padding = row_h - icon_size
         local icon_x = -row_w/2+icon_size/2+icon_padding
-        w.icon = w:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
+        w.icon = w:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
         w.icon:ScaleToSize(icon_size,icon_size)
         w.icon:SetPosition(icon_x,0)
 
@@ -196,7 +196,7 @@ local function BuildAchievementsExplorer(cliendData)
                     widget.when_irl:SetString(data.when_irl)
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-                    widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
+                    widget.icon:SetTexture("images/achievementsimages/achievements_images.xml",
                                            string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)),
                                            "achievements_empty.tex")
                 else
@@ -208,7 +208,7 @@ local function BuildAchievementsExplorer(cliendData)
                     widget.when_irl:Hide()
                     widget.recordNum:SetColour(UICOLOURS.GREY)
                     widget.recordLabel:SetColour(UICOLOURS.GREY)
-                    widget.icon:SetTexture("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex")
+                    widget.icon:SetTexture("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex")
                 end
             end
             widget:Show()

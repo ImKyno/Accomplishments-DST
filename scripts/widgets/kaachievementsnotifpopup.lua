@@ -33,7 +33,7 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
     local icon_size = 60 * scale
     local icon_padding = (rect_h - icon_size)/2
     local icon_x = -rect_w/2 + icon_size/2 + icon_padding
-    self.icon = self.root:AddChild(Image("images/achievementsimages/achievementsimages.xml", "achievements_locked.tex"))
+    self.icon = self.root:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
     self.icon:ScaleToSize(icon_size,icon_size)
     self.icon:SetPosition(icon_x,0)
 
@@ -73,7 +73,7 @@ end)
 
 -- function KaAchievementsNotifPopUp:SetData(data)
 function KaAchievementsNotifPopUp:SetData(data)
-    self.icon:SetTexture("images/achievementsimages/achievementsimages.xml",
+    self.icon:SetTexture("images/achievementsimages/achievements_images.xml",
                          string.format("achievements_%s_%s.tex", data.category, data.name),
                          "achievements_empty.tex")
     self.name:SetString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
