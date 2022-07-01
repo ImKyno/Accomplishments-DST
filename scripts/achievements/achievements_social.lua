@@ -12,9 +12,9 @@ local variables =
     numGivenToPlayer     = 0,
     numTeamKilledBoss    = 0,
     numRevivedPlayer     = 0,
-    hasEquippedAll       = 0,   -- @Todo
-    numKilledPlayer      = 0,   -- @Todo
-    numMadeAsleepPlayer  = 0,   -- @Todo
+    hasEquippedAll       = 0,
+    numKilledPlayer      = 0,
+    numMadeAsleepPlayer  = 0,
 }
 
 -- SetupPlayerFunctions(player)
@@ -106,6 +106,61 @@ local function SetupPlayerFunctions(player)
         manager.numGivenToPlayer = manager.numGivenToPlayer + 1
         manager:DoAchieve({category=categoryName, name="giveplayer"}, {"numGivenToPlayer"})
     end)
+
+    -- Has dependency with boss category
+    player:ListenForEvent("ka_TeamKilledBoss", function(player, data)
+        manager.numTeamKilledBoss = manager.numTeamKilledBoss + 1
+        manager:DoAchieve({category=categoryName, name="bossfriend"}, {"numTeamKilledBoss"})
+    end)
+
+    local function CheckEquippedAll(inventory)
+        local equippedAll = true
+        if inventory and inventory.equipslots then
+            for k,v in pairs(EQUIPSLOTS) do
+                if inventory.equipslots[v] == nil then
+                    equippedAll = false
+                    break
+                end
+            end
+        else
+            equippedAll = false
+        end
+
+        return equippedAll
+    end
+
+    -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
+    player:ListenForEvent("equip", function(player, data)
+        print("ListenForEvent(\"equip\")", player, data)
+        dumptable(data)
+        local inventory = player.components.inventory
+        if manager.hasEquippedAll ~= 1 and CheckEquippedAll(inventory) then
+            manager.hasEquippedAll = 1
+            manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
+        end
+    end)
+
+    player:ListenForEvent("killed", function(player, data)
+        local victim = data.victim
+        if victim and victim:HasTag("player") then
+            manager.numKilledPlayer = manager.numKilledPlayer + 1
+            manager:DoAchieve({category=categoryName, name="killplayer"}, {"numKilledPlayer"})
+        end
+    end)
+
+    player:ListenForEvent("knockedout", function(player)
+        for k,v in pairs(player.mandrake_effecting or {}) do
+            local doer = UserToPlayer(k)
+            if doer then
+                doer:PushEvent("ka_MadeAsleepPlayer", {player=player, cause="mandrake"})
+            end
+        end
+    end)
+
+    player:ListenForEvent("ka_MadeAsleepPlayer", function(player, data)
+        manager.numMadeAsleepPlayer = manager.numMadeAsleepPlayer + 1
+        manager:DoAchieve({category=categoryName, name="sleepplayer"}, {"numMadeAsleepPlayer"})
+    end)
 end
 
 -- SetupWaterballoonFunctions(inst)
@@ -127,6 +182,64 @@ local function SetupWaterballoonFunctions(inst)
     end
 end
 
+-- SetupMandrakeFunctions(inst)
+local function SetupMandrakeFunctions(inst)
+    local SLEEPTARGETS_CANT_TAGS = { "playerghost", "FX", "DECOR", "INLIMBO" }
+    local SLEEPTARGETS_ONEOF_TAGS = { "sleeper", "player" }
+
+    -- This is a bad implementation. Should improve if Klei gives the reason of event "knockedout" or "yawn"
+    local function doareasleep(inst, range, time)
+        local x, y, z = inst.Transform:GetWorldPosition()
+        local ents = TheSim:FindEntities(x, y, z, range, nil, SLEEPTARGETS_CANT_TAGS, SLEEPTARGETS_ONEOF_TAGS)
+        local canpvp = not inst:HasTag("player") or TheNet:GetPVPEnabled()
+        for i, v in ipairs(ents) do
+            if (v == inst or canpvp or not v:HasTag("player")) and
+                not (v.components.freezable ~= nil and v.components.freezable:IsFrozen()) and
+                not (v.components.pinnable ~= nil and v.components.pinnable:IsStuck()) and
+                not (v.components.fossilizable ~= nil and v.components.fossilizable:IsFossilized()) then
+
+                if v ~= inst and v:HasTag("player") then
+                    if v.mandrake_effecting == nil then
+                        v.mandrake_effecting = {}
+                    end
+                    v.mandrake_effecting[inst.userid] = os.time()
+                    v:DoTaskInTime(3, function()
+                        if v.mandrake_effecting and os.time() - v.mandrake_effecting[inst.userid] > 3 then
+                            v.mandrake_effecting[inst.userid] = nil
+                        end
+                    end)
+
+                    -- Just need one, but if don't break, we can count the real number of sleepen players.
+                    -- break
+                end
+            end
+        end
+    end
+
+    local edible = inst.components.edible
+    if edible then
+        local old_oneaten = edible.oneaten
+        edible.oneaten = function(inst, eater)
+            old_oneaten(inst, eater)
+            eater:DoTaskInTime(0.5, function()
+                doareasleep(eater, TUNING.MANDRAKE_SLEEP_RANGE, TUNING.MANDRAKE_SLEEP_TIME)
+            end)
+        end
+    end
+
+    local cookable = inst.components.cookable
+    if cookable then
+        local old_oncooked = cookable.oncooked
+        cookable.oncooked = function(inst, cooker, chef)
+            print(inst, cooker, chef)
+            old_oncooked(inst, cooker, chef)
+            chef:DoTaskInTime(0.5, function()
+                doareasleep(chef, TUNING.MANDRAKE_SLEEP_RANGE, TUNING.MANDRAKE_SLEEP_TIME)
+            end)
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -145,6 +258,11 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             SetupWaterballoonFunctions(inst)
+        end
+    elseif inst.prefab == "mandrake" or inst.prefab == "cookedmandrake" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupMandrakeFunctions(inst)
         end
     end
 end
@@ -189,7 +307,6 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data.numTeamKilledBoss end,
             Check       = function(data) return data.numTeamKilledBoss and data.numTeamKilledBoss > 0 or false end,
         },
-        -- @Todo Add playfriend
         {
             name        = "reviveplayer",
             Record      = function(data) return data.numRevivedPlayer end,

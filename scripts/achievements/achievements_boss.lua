@@ -44,9 +44,21 @@ end
 local function BroadcastEventForNearPlayers(inst, data)
     local x,y,z = inst.Transform:GetWorldPosition()
     local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.BOSS.BROADCAST_RANGE)
+    local numPlayers = 0
+
     for k,v in pairs(ents) do
         if v:HasTag("player") then
             v:PushEvent("ka_KilledBoss", data)
+            numPlayers = numPlayers + 1
+        end
+    end
+
+    -- For social category "bossfriend" trophy
+    if numPlayers > 1 then
+        for k,v in pairs(ents) do
+            if v:HasTag("player") then
+                v:PushEvent("ka_TeamKilledBoss", data)
+            end
         end
     end
 end

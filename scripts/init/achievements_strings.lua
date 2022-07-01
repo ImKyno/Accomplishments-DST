@@ -296,9 +296,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         BOSSFRIEND_TITLE = "Teamwork is Dreamwork",
         BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
-        -- How do we know if a player is a friend? A Steam friend?
-        PLAYFRIEND_TITLE = "We Play Together, We Die Together!",
-        PLAYFRIEND_DESC = "Play with 2 friends or more.",
 
         REVIVEPLAYER_TITLE = "A Giving Heart",
         REVIVEPLAYER_DESC = "Brought a Player back from the dead.",
