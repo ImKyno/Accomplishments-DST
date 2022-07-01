@@ -11,6 +11,7 @@ TUNING.KAACHIEVEMENT =
         "Hunt",
         "Social",
         "Time",
+        "Activity",
     },
     RPC =
     {

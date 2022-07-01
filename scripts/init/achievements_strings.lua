@@ -456,6 +456,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         ALLWEAPON_TITLE = "Warmaster",
         ALLWEAPON_DESC = "Craft every weapon.",
+        ALLWEAPON_LABEL = "Equipped",
 
         PIGKINGMG_TITLE = "Unpig Challenger",
         PIGKINGMG_DESC = "Win Pig King's minigame.",
