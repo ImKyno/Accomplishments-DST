@@ -44,7 +44,7 @@ function KaAchievementLoader:Load(userid)
 
                 self.data = data
 
-                print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
+                -- print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
             else
                 print('Failed to load persistent data', filename)
                 -- @Todo: test this path
@@ -67,7 +67,7 @@ function KaAchievementLoader:GetData(session_identifier, userid)
 
     if not loadedFromServer then
         assert(self.data ~= nil)
-        dumptable(self.data)
+        -- dumptable(self.data)
         data = {}
 
         for k,v in pairs(self.data) do
