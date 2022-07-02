@@ -66,7 +66,7 @@ function KaAchievementsPanel:BakeButtonBar()
     -- The "Show All" button
     table.insert(button_list,
         {
-            text   = "Show All",
+            text   = STRINGS.ACCOMPLISHMENTS.UI.FILTER_BUTTON_ALL,
             filter = false
         })
 
@@ -89,28 +89,27 @@ function KaAchievementsPanel:BakeButtonBar()
 
     local sort_tex =
     {
-        "achievements_buttons_numeric.tex",     -- Default
-        "achievements_buttons_alphabetic.tex",  -- Alphabetically
-        "achievements_buttons_trophy2.tex",     -- Unlocked/locked
+        "achievements_buttons_numeric.tex",        -- Default
+        "achievements_buttons_alphabetic.tex",     -- Alphabetically
+        "achievements_buttons_unlockedlocked.tex", -- Unlocked/locked
     }
 
     for i,v in ipairs(button_list) do
         local button = self.button_bar:AddChild(
-            ImageButton("images/achievementsimages/achievements_images.xml",
-                        "achievements_empty.tex"))
+			ImageButton("images/global_redux.xml", "button_carny_square_normal.tex", "button_carny_square_hover.tex"))
 
         if v.category then
-            -- The "Show All" button.
+			-- The category filter buttons.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       string.format("achievements_buttons_%s.tex", string.lower(v.category))))
 
             button.overlay_image:SetScale(1.5)
         elseif v.filter == false then
-            -- The category filter buttons.
+            -- The "Show All" button.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
-                      "achievements_buttons_settings.tex"))
+                      "achievements_buttons_showall.tex"))
 
             button.overlay_image:SetScale(1.5)
         elseif v.sort == true then
@@ -122,8 +121,8 @@ function KaAchievementsPanel:BakeButtonBar()
             button.overlay_image:SetScale(1.5)
         end
 
-        button:SetNormalScale(1,1)
-        button:SetFocusScale(1.1,1.1)
+        button:SetNormalScale(1.2,1.2)
+        button:SetFocusScale(1.3,1.3)
         button:SetOnClick(function()
             if v.filter ~= nil then
                 self.filter = v.filter

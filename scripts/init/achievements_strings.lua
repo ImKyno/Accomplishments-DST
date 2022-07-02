@@ -12,6 +12,7 @@ STRINGS.ACCOMPLISHMENTS =
         FINISHED_TIME = "Day %s",
         FINISHED_IRL_TIME = "%X %x",  -- https://www.lua.org/pil/22.1.html
         ACHIEVEMENT_BUTTON = "View Accomplishments",
+		FILTER_BUTTON_ALL = "Show All",
         CLUSTER_PANEL =
         {
             DELETE = "Delete",
