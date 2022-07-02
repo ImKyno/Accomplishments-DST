@@ -264,6 +264,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         FERTILIZERALL_TITLE = "That Smells for Sure!",
         FERTILIZERALL_DESC = "Use every type of fertilizer.",
+        FERTILIZERALL_LABEL = "Used",
 
         GROWCROP_TITLE = "Plant Caretaker",
         GROWCROP_DESC = "Grow up a Crop.",
