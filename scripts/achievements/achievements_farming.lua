@@ -54,13 +54,15 @@ function RegisterFarmingAchievements(inst)
                 local player = data.doer
 
                 -- Any seed is planted, increment numPlantedXxxxSeeds.
-                if player then
+                if player and player:HasTag("player") then
                     local manager = player.components.kaAchievementManager
-                    local product = seed.plant_def and seed.plant_def.product or "random"
-                    local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
-                    if manager[varName] then
-                        manager[varName] = manager[varName] + 1
-                        manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
+                    if manager then
+                        local product = seed.plant_def and seed.plant_def.product or "random"
+                        local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
+                        if manager[varName] then
+                            manager[varName] = manager[varName] + 1
+                            manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
+                        end
                     end
                 end
             end
