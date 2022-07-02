@@ -29,7 +29,7 @@ Assets =
     Asset("ATLAS", "images/achievementsimages/achievements_bg_black.xml"),
 }
 
--- Import all achievement files
+-- Import all achievement files.
 for i,categoryName in ipairs(_G.KAACHIEVEMENT.CATEGORIES) do
     -- require("achievements/achievements_xxxx")
     require("achievements/achievements_" .. string.lower(categoryName))
@@ -82,7 +82,7 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
--- @Todo: Rename to something special to avoid being accidentally accessed by other mods
+-- @Todo: Rename to something special to avoid being accidentally accessed by other mods.
 _G.controls = nil  -- For debugging in-game pop-up screen
 
 -- AddClassPostConstruct("widgets/controls", ...)
@@ -111,7 +111,7 @@ local function PushAchievementScreen(userid)
 end
 
 -- function KeyHandler(key, down)
--- For debugging
+-- For debugging.
 function KeyHandler(key, down)
     if down then
         if _G.controls then
@@ -126,10 +126,10 @@ function KeyHandler(key, down)
     end
 end
 
--- For debugging
+-- For debugging.
 _G.TheInput:AddKeyHandler(KeyHandler)
 
--- Inject DoInit in PlayerStatusScreen
+-- Inject DoInit in PlayerStatusScreen.
 local old_DoInit = PlayerStatusScreen.DoInit
 function PlayerStatusScreen:DoInit(ClientObjs, ...)
     old_DoInit(self, ClientObjs, ...)
@@ -168,7 +168,7 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
     self.kaAchievementRebuild = true
 end
 
--- Inject OnUpdate in PlayerStatusScreen
+-- Inject OnUpdate in PlayerStatusScreen.
 local old_PlayerStatusScreen_OnUpdate = PlayerStatusScreen.OnUpdate
 function PlayerStatusScreen:OnUpdate(dt, ...)
     old_PlayerStatusScreen_OnUpdate(self, dt, ...)
@@ -196,5 +196,5 @@ _G.AwardPlayerAchievement = function(name, player)
     old_AwardPlayerAchievement(name, player)
 end
 
--- Register functions for debug
-modimport("moddebug.lua")
+-- Register functions for debug.
+modimport("scripts/init/moddebug")
