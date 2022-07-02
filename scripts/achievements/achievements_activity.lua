@@ -239,7 +239,7 @@ local function SetupPlayerFunctions(player)
             if data.prefab == "butterfly" then
                 manager.numPlantedFlower = manager.numPlantedFlower + 1
                 manager:DoAchieve({category=categoryName, name="plantflower"}, {"numPlantedFlower"})
-            elseif data.prefab == "eyeturret" then
+            elseif data.prefab == "eyeturret_item" then
                 manager["hasBuiltEyeTurret"] = true
                 manager:DoAchieve({category=categoryName, name="eyeturret"}, {"hasBuiltEyeTurret"})
             end
