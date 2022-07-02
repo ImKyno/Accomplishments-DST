@@ -5,12 +5,32 @@ local categoryName = "Activity"
 
 local variables =
 {
-    
+    numKilledByFood          = 0,
+    numKilledByHunger        = 0,
+    numBlinked               = 0,
+    numDiscountedBuild       = 0,
+    numTradedWithPigKing     = 0,
+    numPlantedFlower         = 0,
+    maxPigFollowers          = 0,
+    maxBunnyFollowers        = 0,
+    maxRockyFollowers        = 0,
+    numTeleportedBigTentacle = 0,
+    numTeleportedWormhole    = 0,
 }
 
 local bool_variables =
 {
-    hasAdoptedCritter = false
+    hasWonMiniGame      = false,
+    hasAdoptedCritter   = false,
+    hasBeenBowedTo      = false,
+    hasWornSkeletonHat  = false,
+    hasWornEyebrellaHat = false,
+    hasWornRuinsHat     = false,
+    hasBuiltLab1        = false, -- researchlab aka Alchemy Machine
+    hasBuiltLab4        = false, -- researchlab4 aka Prestihatitator
+    hasBuiltLab3        = false, -- researchlab3 aka Shadow Manipulator
+    hasWitnessedHatch   = false,
+    hasWornLikeTurtle   = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -34,10 +54,10 @@ local weapons =
     staff_tornado   = true,
     trident         = true,
     whip            = true,
-	bullkelp_root   = true,
-	tentaclespike   = true,
-	waterplant_bomb = true,
-	cutless         = true,
+    bullkelp_root   = true,
+    tentaclespike   = true,
+    waterplant_bomb = true,
+    cutless         = true,
 }
 
 for k,v in pairs(weapons) do
@@ -60,10 +80,60 @@ local function SetupPlayerFunctions(player)
     -- Register event callback functions.
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
     player:ListenForEvent("equip", function(player, data)
-        if data.item and weapons[data.item.prefab] and data.eslot == EQUIPSLOTS.HANDS then
-            local varName = "equipped_" .. data.item.prefab
-            manager[varName] = true
-            manager:DoAchieve({category=categoryName, name="allweapon"}, {varName})
+        local item = data.item
+        if item then
+            if weapons[item.prefab] and data.eslot == EQUIPSLOTS.HANDS then
+                local varName = "equipped_" .. item.prefab
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="allweapon"}, {varName})
+            end
+
+            if item.prefab == "skeletonhat" then
+                manager["hasWornSkeletonHat"] = true
+                manager:DoAchieve({category=categoryName, name="bonehelm"}, {"hasWornSkeletonHat"})
+            elseif item.prefab == "eyebrellahat" then
+                manager["hasWornEyebrellaHat"] = true
+                manager:DoAchieve({category=categoryName, name="eyebrella"}, {"hasWornEyebrellaHat"})
+            elseif item.prefab == "ruinshat" then
+                manager["hasWornRuinsHat"] = true
+                manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
+            end
+
+            local function CheckTurtle(inventory)
+                local turtle =
+                {
+                    slurtlehat        = false,
+                    armorsnurtleshell = false,
+                }
+
+                if inventory and inventory.equipslots then
+                    for k,v in pairs(EQUIPSLOTS) do
+                        for kk,vv in pairs(turtle) do
+                            print(k, v, kk, vv)
+                            if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                turtle[kk] = true
+                            end
+                        end
+                    end
+                end
+
+                local isTurtle = true
+
+                for kk,vv in pairs(turtle) do
+                    if not vv then
+                        isTurtle = false
+                    end
+                end
+
+                return isTurtle
+            end
+
+            -- "hasWornLikeTurtle"
+            local inventory = player.components.inventory
+            if not manager.hasWornLikeTurtle and CheckTurtle(inventory) then
+                manager.hasWornLikeTurtle = true
+                manager:DoAchieve({category=categoryName, name="turtle"}, {"hasWornLikeTurtle"})
+            end
         end
     end)
 
@@ -73,17 +143,132 @@ local function SetupPlayerFunctions(player)
     --     dumptable(data)
     -- end)
 
-    -- -- self.inst:PushEvent("buildstructure", { item = prod, recipe = recipe, skin = skin })
-    -- player:ListenForEvent("buildstructure", function(player, data)
-    --     print("buildstructure")
-    --     dumptable(data)
-    -- end)
+    -- self.inst:PushEvent("buildstructure", { item = prod, recipe = recipe, skin = skin })
+    player:ListenForEvent("buildstructure", function(player, data)
+        if data and data.item then
+            local item = data.item
+            if item.prefab == "researchlab" then
+                manager["hasBuiltLab1"] = true
+                manager:DoAchieve({category=categoryName, name="alchemy"}, {"hasBuiltLab1"})
+            elseif item.prefab == "researchlab4" then
+                manager["hasBuiltLab4"] = true
+                manager:DoAchieve({category=categoryName, name="prestihati"}, {"hasBuiltLab4"})
+            elseif item.prefab == "researchlab3" then
+                manager["hasBuiltLab3"] = true
+                manager:DoAchieve({category=categoryName, name="smanipulator"}, {"hasBuiltLab3"})
+            end
+        end
+    end)
 
     player:ListenForEvent("ka_AdopttedCritter", function(player, data)
         if not manager.hasAdoptedCritter then
             manager.hasAdoptedCritter = true
             manager:DoAchieve({category=categoryName, name="critter"}, {"hasAdoptedCritter"})
         end
+    end)
+
+    -- self.inst:PushEvent("newstate", {statename = statename})
+    player:ListenForEvent("newstate", function(inst, data)
+        if data.statename == "bow" then
+            local target = inst.sg.statemem.target
+            if target then
+                target:PushEvent("ka_BowedTo", {doer=pearl})
+            end
+        end
+    end)
+
+    player:ListenForEvent("ka_BowedTo", function(inst, data)
+        manager.hasBeenBowedTo = true
+        manager:DoAchieve({category=categoryName, name="beecrown"}, {"hasBeenBowedTo"})
+    end)
+
+    -- self.inst:PushEvent("oneat", { food = food, feeder = feeder })
+    player:ListenForEvent("oneat", function(inst, data)
+        local health = player.components.health
+        if health and health:IsDead() and data.feeder and data.feeder == player then
+            manager.numKilledByFood = manager.numKilledByFood + 1
+            manager:DoAchieve({category=categoryName, name="foodkill"}, {"numKilledByFood"})
+        end
+    end)
+
+    -- self.inst:PushEvent("death", { cause = cause, afflicter = afflicter })
+    player:ListenForEvent("death", function(inst, data)
+        if data and data.cause == "hunger" then
+            manager.numKilledByHunger = manager.numKilledByHunger + 1
+            manager:DoAchieve({category=categoryName, name="starvation"}, {"numKilledByHunger"})
+        end
+    end)
+
+    player:ListenForEvent("ka_Blinked", function(inst, data)
+        manager.numBlinked = manager.numBlinked + 1
+        manager:DoAchieve({category=categoryName, name="orangestaff"}, {"numBlinked"})
+    end)
+
+    player:ListenForEvent("ka_UsedGreenAmulet", function(inst, data)
+        manager.numDiscountedBuild = manager.numDiscountedBuild + 1
+        manager:DoAchieve({category=categoryName, name="greenamulet"}, {"numDiscountedBuild"})
+    end)
+
+    player:ListenForEvent("ka_TradedWithPigking", function(inst, data)
+        manager.numTradedWithPigKing = manager.numTradedWithPigKing + 1
+        manager:DoAchieve({category=categoryName, name="pigking"}, {"numTradedWithPigKing"})
+    end)
+
+    player:ListenForEvent("ka_WonPigkingMiniGame", function(inst, data)
+        if not manager.hasWonMiniGame then
+            manager.hasWonMiniGame = true
+            manager:DoAchieve({category=categoryName, name="pigkingmg"}, {"hasWonMiniGame"})
+        end
+    end)
+
+    -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
+    player:ListenForEvent("deployitem", function(inst, data)
+        if data and data.prefab == "butterfly" then
+            manager.numPlantedFlower = manager.numPlantedFlower + 1
+            manager:DoAchieve({category=categoryName, name="plantflower"}, {"numPlantedFlower"})
+        end
+    end)
+
+    local leader = player.components.leader
+    if leader then
+        leader.CountRealPigFollowers = function(self)
+            local count = 0
+            for k,v in pairs(self.followers) do
+                if k:HasTag("pig") and k.prefab ~= "bunnyman" then
+                    count = count + 1
+                end
+            end
+            return count
+        end
+
+        local old_AddFollower = leader.AddFollower
+        leader.AddFollower = function(self, follower)
+            old_AddFollower(self, follower)
+
+            manager.maxPigFollowers = math.max(manager.maxPigFollowers, self:CountRealPigFollowers())
+            manager:DoAchieve({category=categoryName, name="pigfollower"}, {"maxPigFollowers"})
+
+            manager.maxBunnyFollowers = math.max(manager.maxBunnyFollowers, self:CountFollowers("manrabbit"))
+            manager:DoAchieve({category=categoryName, name="bunnyfollower"}, {"maxBunnyFollowers"})
+
+            manager.maxRockyFollowers = math.max(manager.maxRockyFollowers, self:CountFollowers("rocky"))
+            manager:DoAchieve({category=categoryName, name="lobsterfollower"}, {"maxRockyFollowers"})
+        end
+    end
+
+    player:ListenForEvent("ka_WitnessHatch", function(inst, data)
+        if not manager.hasWitnessedHatch then
+            manager.hasWitnessedHatch = true
+            manager:DoAchieve({category=categoryName, name="smallbird"}, {"hasWitnessedHatch"})
+        end
+    end)
+
+    player:ListenForEvent("ka_DoneTeleporting", function(inst, data)
+        manager.numTeleportedBigTentacle = manager.numTeleportedBigTentacle + 1
+        manager:DoAchieve({category=categoryName, name="bigtentacle"}, {"numTeleportedBigTentacle"})
+
+        manager.numTeleportedWormhole = manager.numTeleportedWormhole + 1
+        manager:DoAchieve({category=categoryName, name="wormhole"}, {"numTeleportedWormhole"})
     end)
 end
 
@@ -93,6 +278,127 @@ local function SetupCritterFunctions(critter)
         local leader = critter.components.follower.leader
         if leader then
             leader:PushEvent("ka_AdopttedCritter", critter)
+        end
+    end)
+end
+
+-- SetupHermitCrabFunctions(pearl)
+local function SetupHermitCrabFunctions(pearl)
+    -- self.inst:PushEvent("newstate", {statename = statename})
+    pearl:ListenForEvent("newstate", function(inst, data)
+        if data.statename == "bow" then
+            local target = inst.sg.statemem.target
+            if target then
+                target:PushEvent("ka_BowedTo", {doer=pearl})
+            end
+        end
+    end)
+end
+
+-- SetupOrangeStaffFunctions(staff)
+local function SetupOrangeStaffFunctions(staff)
+    local blinkstaff = staff.components.blinkstaff
+    if blinkstaff then
+        -- self.onblinkfn(self.inst, pt, caster)
+        local old_onblinkfn = blinkstaff.onblinkfn
+        blinkstaff.onblinkfn = function(inst, pt, caster)
+            old_onblinkfn(inst, pt, caster)
+            if caster:HasTag("player") then
+                caster:PushEvent("ka_Blinked", {blinkstaff=inst,pt=pt,caster=caster})
+            end
+        end
+    end
+end
+
+-- SetupGreenAmuletFunctions(amulet)
+local function SetupGreenAmuletFunctions(amulet)
+    local function onequip_green(inst, owner)
+        inst.ka_onitembuild = function()
+            owner:PushEvent("ka_UsedGreenAmulet", {amulet=inst})
+        end
+        inst:ListenForEvent("consumeingredients", inst.ka_onitembuild, owner)
+    end
+
+    local function onunequip_green(inst, owner)
+        inst:RemoveEventCallback("consumeingredients", inst.ka_onitembuild, owner)
+    end
+
+    local equippable = amulet.components.equippable
+    if equippable then
+        local old_onequipfn = equippable.onequipfn
+        equippable.onequipfn = function(inst, owner)
+            old_onequipfn(inst, owner)
+            onequip_green(inst, owner)
+        end
+
+        local old_onunequipfn = equippable.onunequipfn
+        equippable.onunequipfn = function(inst, owner)
+            old_onunequipfn(inst, owner)
+            onunequip_green(inst, owner)
+        end
+    end
+end
+
+-- SetupPigKingFunctions(inst)
+local function SetupPigKingFunctions(inst)
+    local trader = inst.components.trader
+    if trader then
+        local old_onaccept = trader.onaccept
+        trader.onaccept = function(inst, giver, item)
+            local is_event_item = IsSpecialEventActive(SPECIAL_EVENTS.HALLOWED_NIGHTS) and item.components.tradable.halloweencandyvalue and item.components.tradable.halloweencandyvalue > 0
+            if item.components.tradable.goldvalue > 0 or is_event_item then
+                if giver then
+                    giver:PushEvent("ka_TradedWithPigking", {giver=giver,item=item})
+                end
+            elseif item.prefab == "pig_token" then
+                -- Do nothing
+            end
+            old_onaccept(inst, giver, item)
+        end
+    end
+
+    if inst.GetMinigameScore then
+        local old_GetMinigameScore = inst.GetMinigameScore
+        inst.GetMinigameScore = function(inst)
+            local score = old_GetMinigameScore(inst)
+            if score >= TUNING.KAACHIEVEMENT.ACTIVITY.PIGKING_MINIGAME_SCORE_MIN then
+                -- FindEntity(inst, radius, fn, musttags, canttags, mustoneoftags)
+                local x,y,z = inst.Transform:GetWorldPosition()
+                local range = TUNING.PIG_MINIGAME_ARENA_RADIUS / 2
+                local players = FindPlayersInRange(x, y, z, range)
+                for i,v in ipairs(players) do
+                    v:PushEvent("ka_WonPigkingMiniGame")
+                end
+            end
+            return score
+        end
+    end
+end
+
+-- SetupSmallBirdFunctions(inst)
+local function SetupSmallBirdFunctions(inst)
+    -- Might also use "Hatchable" components to implement this if needed.
+    inst.ka_watch_for_hatch = function(inst, data)
+        if data.statename == "hatch" then
+            local x,y,z = inst.Transform:GetWorldPosition()
+            local range = TUNING.KAACHIEVEMENT.ACTIVITY.HATCH_WITNESS_RANGE
+            local players = FindPlayersInRange(x, y, z, range)
+            for i,v in ipairs(players) do
+                v:PushEvent("ka_WitnessHatch")
+            end
+            inst:RemoveEventCallback("newstate", inst.ka_watch_for_hatch)
+            inst.ka_watch_for_hatch = nil
+        end
+    end
+    -- self.inst:PushEvent("newstate", {statename = statename})
+    inst:ListenForEvent("newstate", inst.ka_watch_for_hatch)
+end
+
+-- SetupHoleFunctions(inst)
+local function SetupHoleFunctions(inst)
+    inst:ListenForEvent("doneteleporting", function(inst, obj)
+        if obj:HasTag("player") then
+            obj:PushEvent("ka_DoneTeleporting", {hole=inst})
         end
     end)
 end
@@ -119,6 +425,36 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             SetupCritterFunctions(inst)
+        end
+    elseif inst.prefab == "hermitcrab" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupHermitCrabFunctions(inst)
+        end
+    elseif inst.prefab == "orangestaff" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupOrangeStaffFunctions(inst)
+        end
+    elseif inst.prefab == "greenamulet" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupGreenAmuletFunctions(inst)
+        end
+    elseif inst.prefab == "pigking" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPigKingFunctions(inst)
+        end
+    elseif inst.prefab == "smallbird" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupSmallBirdFunctions(inst)
+        end
+    elseif inst.prefab == "tentacle_pillar_hole" or inst.prefab == "wormhole" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupHoleFunctions(inst)
         end
     end
 end
@@ -162,33 +498,118 @@ _G[registerEntriesFuncName] = function(root)
                     return numDone == maxNum
                 end,
         },
-        -- @Todo: Add "pigkingmg"
+        {
+            name        = "pigkingmg",
+            Record      = function(data) return data and data.hasWonMiniGame end,
+            Check       = function(data) return data and data.hasWonMiniGame or false end,
+        },
         {
             name        = "critter",
             Record      = function(data) return data and data.hasAdoptedCritter end,
             Check       = function(data) return data and data.hasAdoptedCritter or false end,
         },
-        -- @Todo: Add "beecrown"
-        -- @Todo: Add "bonehelm"
-        -- @Todo: Add "eyebrella"
-        -- @Todo: Add "ruinshat"
-        -- @Todo: Add "foodkill"
-        -- @Todo: Add "starvation"
-        -- @Todo: Add "orangestaff"
-        -- @Todo: Add "greenamulet"
-        -- @Todo: Add "alchemy"
-        -- @Todo: Add "prestihati"
-        -- @Todo: Add "smanipulator"
-        -- @Todo: Add "pigking"
-        -- @Todo: Add "plantflower"
-        -- @Todo: Add "pigfollower"
-        -- @Todo: Add "bunnyfollower"
-        -- @Todo: Add "lobsterfollower"
-        -- @Todo: Add "smallbird"
+        {
+            name        = "beecrown",
+            Record      = function(data) return data and data.hasBeenBowedTo end,
+            Check       = function(data) return data and data.hasBeenBowedTo or false end,
+        },
+        {
+            name        = "bonehelm",
+            Record      = function(data) return data and data.hasWornSkeletonHat end,
+            Check       = function(data) return data and data.hasWornSkeletonHat or false end,
+        },
+        {
+            name        = "eyebrella",
+            Record      = function(data) return data and data.hasWornEyebrellaHat end,
+            Check       = function(data) return data and data.hasWornEyebrellaHat or false end,
+        },
+        {
+            name        = "ruinshat",
+            Record      = function(data) return data and data.hasWornRuinsHat end,
+            Check       = function(data) return data and data.hasWornRuinsHat or false end,
+        },
+        {
+            name        = "foodkill",
+            Record      = function(data) return data and data.numKilledByFood end,
+            Check       = function(data) return data and data.numKilledByFood and data.numKilledByFood > 0 end,
+        },
+        {
+            name        = "starvation",
+            Record      = function(data) return data and data.numKilledByHunger end,
+            Check       = function(data) return data and data.numKilledByHunger and data.numKilledByHunger > 0 end,
+        },
+        {
+            name        = "orangestaff",
+            Record      = function(data) return data and data.numBlinked end,
+            Check       = function(data) return data and data.numBlinked and data.numBlinked > 0 end,
+        },
+        {
+            name        = "greenamulet",
+            Record      = function(data) return data and data.numDiscountedBuild end,
+            Check       = function(data) return data and data.numDiscountedBuild and data.numDiscountedBuild > 0 end,
+        },
+        {
+            name        = "alchemy",
+            Record      = function(data) return data and data.hasBuiltLab1 end,
+            Check       = function(data) return data and data.hasBuiltLab1 or false end,
+        },
+        {
+            name        = "prestihati",
+            Record      = function(data) return data and data.hasBuiltLab4 end,
+            Check       = function(data) return data and data.hasBuiltLab4 or false end,
+        },
+        {
+            name        = "smanipulator",
+            Record      = function(data) return data and data.hasBuiltLab3 end,
+            Check       = function(data) return data and data.hasBuiltLab3 or false end,
+        },
+        {
+            name        = "pigking",
+            Record      = function(data) return data and data.numTradedWithPigKing end,
+            Check       = function(data) return data and data.numTradedWithPigKing and data.numTradedWithPigKing > 0 end,
+        },
+        {
+            name        = "plantflower",
+            Record      = function(data) return data and data.numPlantedFlower end,
+            Check       = function(data) return data and data.numPlantedFlower and data.numPlantedFlower > 0 end,
+        },
+        {
+            name        = "pigfollower",
+            Record      = function(data) return data and data.maxPigFollowers end,
+            Check       = function(data) return data and data.maxPigFollowers and data.maxPigFollowers >= TUNING.KAACHIEVEMENT.ACTIVITY.NUM_PIG_FOLLOWERS end,
+        },
+        {
+            name        = "bunnyfollower",
+            Record      = function(data) return data and data.maxBunnyFollowers end,
+            Check       = function(data) return data and data.maxBunnyFollowers and data.maxBunnyFollowers >= TUNING.KAACHIEVEMENT.ACTIVITY.NUM_BUNNY_FOLLOWERS end,
+        },
+        {
+            name        = "lobsterfollower",
+            Record      = function(data) return data and data.maxRockyFollowers end,
+            Check       = function(data) return data and data.maxRockyFollowers and data.maxRockyFollowers >= TUNING.KAACHIEVEMENT.ACTIVITY.NUM_ROCKY_FOLLOWERS end,
+        },
+        {
+            name        = "smallbird",
+            Record      = function(data) return data and data.hasWitnessedHatch end,
+            Check       = function(data) return data and data.hasWitnessedHatch or false end,
+        },
         -- @Todo: Add "archivespower"
         -- @Todo: Add "soothtree"
-        -- @Todo: Add "bigtentacle"
-        -- @Todo: Add "wormhole"
+        {
+            name        = "bigtentacle",
+            Record      = function(data) return data and data.numTeleportedBigTentacle end,
+            Check       = function(data) return data and data.numTeleportedBigTentacle and data.numTeleportedBigTentacle > 0 end,
+        },
+        {
+            name        = "wormhole",
+            Record      = function(data) return data and data.numTeleportedWormhole end,
+            Check       = function(data) return data and data.numTeleportedWormhole and data.numTeleportedWormhole > 0 end,
+        },
+        {
+            name        = "turtle",
+            Record      = function(data) return data and data.hasWornLikeTurtle end,
+            Check       = function(data) return data and data.hasWornLikeTurtle or false end,
+        },
         -- @Todo: Add "turtle"
         -- @Todo: Add "dbeefalo"
         -- @Todo: Add "pandoraschest"
