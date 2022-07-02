@@ -131,8 +131,6 @@ local function SetupPlayerFunctions(player)
 
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
     player:ListenForEvent("equip", function(player, data)
-        print("ListenForEvent(\"equip\")", player, data)
-        dumptable(data)
         local inventory = player.components.inventory
         if manager.hasEquippedAll ~= 1 and CheckEquippedAll(inventory) then
             manager.hasEquippedAll = 1
