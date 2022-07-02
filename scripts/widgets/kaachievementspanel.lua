@@ -87,20 +87,39 @@ function KaAchievementsPanel:BakeButtonBar()
             sort   = true,
         })
 
+    local sort_tex =
+    {
+        "achievements_buttons_numeric.tex",     -- Default
+        "achievements_buttons_alphabetic.tex",  -- Alphabetically
+        "achievements_buttons_trophy2.tex",     -- Unlocked/locked
+    }
+
     for i,v in ipairs(button_list) do
-        local button = nil
+        local button = self.button_bar:AddChild(
+            ImageButton("images/achievementsimages/achievements_images.xml",
+                        "achievements_empty.tex"))
 
         if v.category then
-            -- button = self.button_bar:AddChild(
-            --     ImageButton("images/achievementsimages/achievements_buttons.xml",
-            --                 string.format("achievements_buttons_%s.tex", string.lower(category))))
-            button = self.button_bar:AddChild(
-                ImageButton("images/achievementsimages/achievements_images.xml",
-                            "achievements_locked2.tex"))
-        else
-            button = self.button_bar:AddChild(
-                ImageButton("images/achievementsimages/achievements_images.xml",
-                            "achievements_locked2.tex"))
+            -- The "Show All" button.
+            button.overlay_image = button:AddChild(
+                Image("images/achievementsimages/achievements_buttons.xml",
+                      string.format("achievements_buttons_%s.tex", string.lower(v.category))))
+
+            button.overlay_image:SetScale(1.5)
+        elseif v.filter == false then
+            -- The category filter buttons.
+            button.overlay_image = button:AddChild(
+                Image("images/achievementsimages/achievements_buttons.xml",
+                      "achievements_buttons_settings.tex"))
+
+            button.overlay_image:SetScale(1.5)
+        elseif v.sort == true then
+            -- The Sort button.
+            button.overlay_image = button:AddChild(
+                Image("images/achievementsimages/achievements_buttons.xml",
+                      sort_tex[self.sort + 1]))
+
+            button.overlay_image:SetScale(1.5)
         end
 
         button:SetNormalScale(1,1)
@@ -112,7 +131,11 @@ function KaAchievementsPanel:BakeButtonBar()
 
             if v.sort == true then
                 self.sort = math.mod(self.sort + 1, #KAACHIEVEMENT.SORT)
+
+                -- LUA uses 1-based array.
                 button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])])
+                button.overlay_image:SetTexture("images/achievementsimages/achievements_buttons.xml",
+                                                sort_tex[self.sort + 1])
             end
 
             self:LoadAndBakePage()
