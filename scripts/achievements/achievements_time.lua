@@ -43,7 +43,9 @@ local function SetupWorldFunctions(world)
         local clock_save = world.net.components.clock:OnSave()
         if clock_save and clock_save.segs.night > 0 then
             for i,v in pairs(AllPlayers) do
-                v:PushEvent("ka_SurvivedNight")
+                if not IsEntityDeadOrGhost(v) then
+                    v:PushEvent("ka_SurvivedNight")
+                end
             end
         end
 
