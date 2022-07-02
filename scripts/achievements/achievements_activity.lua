@@ -20,17 +20,21 @@ local variables =
 
 local bool_variables =
 {
-    hasWonMiniGame      = false,
-    hasAdoptedCritter   = false,
-    hasBeenBowedTo      = false,
-    hasWornSkeletonHat  = false,
-    hasWornEyebrellaHat = false,
-    hasWornRuinsHat     = false,
-    hasBuiltLab1        = false, -- researchlab aka Alchemy Machine
-    hasBuiltLab4        = false, -- researchlab4 aka Prestihatitator
-    hasBuiltLab3        = false, -- researchlab3 aka Shadow Manipulator
-    hasWitnessedHatch   = false,
-    hasWornLikeTurtle   = false,
+    hasWonMiniGame       = false,
+    hasAdoptedCritter    = false,
+    hasBeenBowedTo       = false,
+    hasWornSkeletonHat   = false,
+    hasWornEyebrellaHat  = false,
+    hasWornRuinsHat      = false,
+    hasBuiltLab2         = false, -- researchlab aka Alchemy Machine
+    hasBuiltLab4         = false, -- researchlab4 aka Prestihatitator
+    hasBuiltLab3         = false, -- researchlab3 aka Shadow Manipulator
+    hasWitnessedHatch    = false,
+    hasWornLikeTurtle    = false,
+    hasTamedBeefalo      = false,
+    hasObtainedPotatoCup = false,
+    hasBuiltEyeTurret    = false,
+    hasOneHp             = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -62,6 +66,14 @@ local weapons =
 
 for k,v in pairs(weapons) do
     bool_variables["equipped_" .. k] = false
+end
+
+local function BroadcastEvent(inst, range, event)
+    local x,y,z = inst.Transform:GetWorldPosition()
+    local players = FindPlayersInRange(x, y, z, range)
+    for i,v in ipairs(players) do
+        v:PushEvent(event)
+    end
 end
 
 -- SetupPlayerFunctions(player)
@@ -148,8 +160,8 @@ local function SetupPlayerFunctions(player)
         if data and data.item then
             local item = data.item
             if item.prefab == "researchlab" then
-                manager["hasBuiltLab1"] = true
-                manager:DoAchieve({category=categoryName, name="alchemy"}, {"hasBuiltLab1"})
+                manager["hasBuiltLab2"] = true
+                manager:DoAchieve({category=categoryName, name="alchemy"}, {"hasBuiltLab2"})
             elseif item.prefab == "researchlab4" then
                 manager["hasBuiltLab4"] = true
                 manager:DoAchieve({category=categoryName, name="prestihati"}, {"hasBuiltLab4"})
@@ -223,9 +235,14 @@ local function SetupPlayerFunctions(player)
 
     -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
     player:ListenForEvent("deployitem", function(inst, data)
-        if data and data.prefab == "butterfly" then
-            manager.numPlantedFlower = manager.numPlantedFlower + 1
-            manager:DoAchieve({category=categoryName, name="plantflower"}, {"numPlantedFlower"})
+        if data then
+            if data.prefab == "butterfly" then
+                manager.numPlantedFlower = manager.numPlantedFlower + 1
+                manager:DoAchieve({category=categoryName, name="plantflower"}, {"numPlantedFlower"})
+            elseif data.prefab == "eyeturret" then
+                manager["hasBuiltEyeTurret"] = true
+                manager:DoAchieve({category=categoryName, name="eyeturret"}, {"hasBuiltEyeTurret"})
+            end
         end
     end)
 
@@ -270,6 +287,37 @@ local function SetupPlayerFunctions(player)
         manager.numTeleportedWormhole = manager.numTeleportedWormhole + 1
         manager:DoAchieve({category=categoryName, name="wormhole"}, {"numTeleportedWormhole"})
     end)
+
+    player:ListenForEvent("ka_TamedBeefalo", function(inst)
+        if not manager.hasTamedBeefalo then
+            manager.hasTamedBeefalo = true
+            manager:DoAchieve({category=categoryName, name="dbeefalo"}, {"hasTamedBeefalo"})
+        end
+    end)
+
+    player:ListenForEvent("ka_ObtainPotatoCup", function(inst)
+        if not manager.hasObtainedPotatoCup then
+            manager.hasObtainedPotatoCup = true
+            manager:DoAchieve({category=categoryName, name="potatocup"}, {"hasObtainedPotatoCup"})
+        end
+    end)
+
+    -- self.inst:PushEvent("attacked", { attacker = attacker, damage = damage, damageresolved = damageresolved,
+    --                                   original_damage = original_damage, weapon = weapon, stimuli = stimuli,
+    --                                   redirected = damageredirecttarget, noimpactsound = self.noimpactsound })
+    player.attacked_cb = function(inst, data)
+        local health = player.components.health
+        if health and not health:IsDead() and math.floor(health.currenthealth + 0.5) == 1.0 then
+            manager.hasOneHp = true
+            manager:DoAchieve({category=categoryName, name="onehp"}, {"hasOneHp"})
+            player:RemoveEventCallback("attacked", player.attacked_cb)
+            player.attacked_cb = nil
+        end
+    end
+
+    if manager.hasOneHp == false then
+        player:ListenForEvent("attacked", player.attacked_cb)
+    end
 end
 
 -- SetupCritterFunctions(critter)
@@ -362,13 +410,7 @@ local function SetupPigKingFunctions(inst)
         inst.GetMinigameScore = function(inst)
             local score = old_GetMinigameScore(inst)
             if score >= TUNING.KAACHIEVEMENT.ACTIVITY.PIGKING_MINIGAME_SCORE_MIN then
-                -- FindEntity(inst, radius, fn, musttags, canttags, mustoneoftags)
-                local x,y,z = inst.Transform:GetWorldPosition()
-                local range = TUNING.PIG_MINIGAME_ARENA_RADIUS / 2
-                local players = FindPlayersInRange(x, y, z, range)
-                for i,v in ipairs(players) do
-                    v:PushEvent("ka_WonPigkingMiniGame")
-                end
+                BroadcastEvent(inst, TUNING.PIG_MINIGAME_ARENA_RADIUS / 2, "ka_WonPigkingMiniGame")
             end
             return score
         end
@@ -380,12 +422,7 @@ local function SetupSmallBirdFunctions(inst)
     -- Might also use "Hatchable" components to implement this if needed.
     inst.ka_watch_for_hatch = function(inst, data)
         if data.statename == "hatch" then
-            local x,y,z = inst.Transform:GetWorldPosition()
-            local range = TUNING.KAACHIEVEMENT.ACTIVITY.HATCH_WITNESS_RANGE
-            local players = FindPlayersInRange(x, y, z, range)
-            for i,v in ipairs(players) do
-                v:PushEvent("ka_WitnessHatch")
-            end
+            BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.HATCH_WITNESS_RANGE, "ka_WitnessHatch")
             inst:RemoveEventCallback("newstate", inst.ka_watch_for_hatch)
             inst.ka_watch_for_hatch = nil
         end
@@ -401,6 +438,30 @@ local function SetupHoleFunctions(inst)
             obj:PushEvent("ka_DoneTeleporting", {hole=inst})
         end
     end)
+end
+
+-- SetupBeefaloFunctions(inst)
+local function SetupBeefaloFunctions(inst)
+    -- @Todo: Make it only give trophy to the first rider?
+    -- self.inst:PushEvent("domesticated", {tendencies=self.tendencies})
+    inst:ListenForEvent("domesticated", function(inst, data)
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.BEEFALO_TAME_RANGE, "ka_TamedBeefalo")
+    end)
+end
+
+-- SetupPotatoCupFunctions(inst)
+local function SetupPotatoCupFunctions(inst)
+    local function OnPutInInventory(inst, owner)
+        if owner and owner:HasTag("player") then
+            owner:PushEvent("ka_ObtainPotatoCup")
+        end
+    end
+
+    -- self.inst:PushEvent("onputininventory", owner)
+    inst:ListenForEvent("onputininventory", OnPutInInventory)
+
+    -- item:PushEvent("onownerputininventory", owner)
+    inst:ListenForEvent("onputininventory", OnPutInInventory)
 end
 
 -- RegisterXxxxAchievements(inst)
@@ -455,6 +516,16 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             SetupHoleFunctions(inst)
+        end
+    elseif inst.prefab == "beefalo" then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupBeefaloFunctions(inst)
+        end
+    elseif inst.prefab == "trinket_26" then -- potatocup
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPotatoCupFunctions(inst)
         end
     end
 end
@@ -550,8 +621,8 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "alchemy",
-            Record      = function(data) return data and data.hasBuiltLab1 end,
-            Check       = function(data) return data and data.hasBuiltLab1 or false end,
+            Record      = function(data) return data and data.hasBuiltLab2 end,
+            Check       = function(data) return data and data.hasBuiltLab2 or false end,
         },
         {
             name        = "prestihati",
@@ -610,12 +681,27 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWornLikeTurtle end,
             Check       = function(data) return data and data.hasWornLikeTurtle or false end,
         },
-        -- @Todo: Add "turtle"
-        -- @Todo: Add "dbeefalo"
+        {
+            name        = "dbeefalo",
+            Record      = function(data) return data and data.hasTamedBeefalo end,
+            Check       = function(data) return data and data.hasTamedBeefalo or false end,
+        },
         -- @Todo: Add "pandoraschest"
-        -- @Todo: Add "potatocup"
-        -- @Todo: Add "eyeturret"
-        -- @Todo: Add "onehp"
+        {
+            name        = "potatocup",
+            Record      = function(data) return data and data.hasObtainedPotatoCup end,
+            Check       = function(data) return data and data.hasObtainedPotatoCup or false end,
+        },
+        {
+            name        = "eyeturret",
+            Record      = function(data) return data and data.hasBuiltEyeTurret end,
+            Check       = function(data) return data and data.hasBuiltEyeTurret or false end,
+        },
+        {
+            name        = "onehp",
+            Record      = function(data) return data and data.hasOneHp end,
+            Check       = function(data) return data and data.hasOneHp or false end,
+        },
         -- @Todo: Add "beebox"
         -- @Todo: Add "opalstaff"
         -- @Todo: Add "chester"
