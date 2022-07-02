@@ -38,6 +38,12 @@ STRINGS.ACCOMPLISHMENTS =
             ACTIVITY = "Activity",
             MOD = "Mod Accomplishments",
         },
+        SORT =
+        {
+            DEFAULT        = "Sort: Default",
+            ALPHABETICALLY = "Sort: Alphabetically",
+            COMPLETED      = "Sort: Unlocked/Locked",
+        },
     },
     COMBAT =
     {

@@ -6,6 +6,7 @@ local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
 local Text        = require("widgets/text")
 local TEMPLATES   = require("widgets/redux/templates")
+local ImageButton = require("widgets/imagebutton")
 
 local modname     = "KaAchievement"
 local screenname  = modname
@@ -21,15 +22,20 @@ local row_spacing = 5 * scale;
 local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
 local show_debug_frame = false
 
+local button_bar_h = 50
+
 local KaAchievementLoader = KaAchievementLoader()
 
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)
     Widget._ctor(self, "KaAchievementsPanel")
 
+    self.session_identifier = session_identifier
+    self.userid = userid
+
     self.achievements_root = self:AddChild(Widget("achievements_root"))
 
-    local dialog_h = (row_h+row_spacing)*num_visible_rows+16
+    local dialog_h = (row_h+row_spacing)*num_visible_rows+16+button_bar_h
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(row_w+16, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
     self.dialog:SetBackgroundTint(r,g,b,a)
@@ -42,12 +48,127 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
     self.title:SetPosition(0, dialog_h / 2 + 40)
 
-    print("class KaAchievementsPanel", userid)
-    self:LoadAndBakePage(session_identifier, userid)
+    self.button_bar = self.achievements_root:AddChild(Widget("button_bar"))
+    self.button_bar:SetPosition(0, dialog_h / 2 - 15)
+    self.button_bar:SetScale(0.3)
+
+    self.buttons = {}
+    self.filter  = false
+    self.sort    = 0
+    self:BakeButtonBar()
+
+    self:LoadAndBakePage()
 end)
 
+function KaAchievementsPanel:BakeButtonBar()
+    local button_list = {}
+
+    -- The "Show All" button
+    table.insert(button_list,
+        {
+            text   = "Show All",
+            filter = false
+        })
+
+    -- Filter for each category
+    for i,v in ipairs(KAACHIEVEMENT.CATEGORIES) do
+        table.insert(button_list,
+            {
+                text     = STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(v)],
+                category = v,
+                filter   = v,
+            })
+    end
+
+    -- Sort button
+    table.insert(button_list,
+        {
+            text   = STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])],
+            sort   = true,
+        })
+
+    for i,v in ipairs(button_list) do
+        local button = nil
+
+        if v.category then
+            -- button = self.button_bar:AddChild(
+            --     ImageButton("images/achievementsimages/achievements_buttons.xml",
+            --                 string.format("achievements_buttons_%s.tex", string.lower(category))))
+            button = self.button_bar:AddChild(
+                ImageButton("images/achievementsimages/achievements_images.xml",
+                            "achievements_locked2.tex"))
+        else
+            button = self.button_bar:AddChild(
+                ImageButton("images/achievementsimages/achievements_images.xml",
+                            "achievements_locked2.tex"))
+        end
+
+        button:SetNormalScale(1,1)
+        button:SetFocusScale(1.1,1.1)
+        button:SetOnClick(function()
+            if v.filter ~= nil then
+                self.filter = v.filter
+            end
+
+            if v.sort == true then
+                self.sort = math.mod(self.sort + 1, #KAACHIEVEMENT.SORT)
+                button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])])
+            end
+
+            self:LoadAndBakePage()
+        end)
+
+        local w,h = button:GetSize()
+        button:SetHoverText(v.text)
+        button:SetPosition((i-1)*(w+10) - 4.5*(w+10),0)
+
+        table.insert(self.buttons, button)
+    end
+end
+
+local function GetTrophyTitle(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_TITLE"]
+end
+
+local function GetTrophyDesc(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_DESC"]
+end
+
+local function InsertEntry(data, scrollitems, category_name, entry)
+    assert(entry.name or (entry.title and entry.desc))
+
+    print(category_name, entry.name, GetTrophyTitle(category_name,entry.name))
+    print(category_name, entry.name, GetTrophyDesc(category_name,entry.name))
+
+    local when = data[KaAchievementManager.GetCompletedVarName(nil, category_name, entry.name)]
+    local when_irl   = ""
+    local when_cycle = "Day Unknown"
+    if type(when) == "table" then
+        if when.cycles then
+            -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
+            when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
+        end
+        if when.irl then
+            when_irl = os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME, when.irl)
+        end
+    end
+
+    table.insert(scrollitems, {
+        is_category = false,
+        name        = entry.name,
+        category    = category_name,
+        title       = entry.title or GetTrophyTitle(category_name, entry.name) or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
+        desc        = entry.desc or GetTrophyDesc(category_name, entry.name) or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
+        record      = entry.Record and entry.Record(data) or 0,
+        recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or nil,
+        completed   = entry.Check and entry.Check(data) or false,
+        when_cycle  = tostring(when_cycle),
+        when_irl    = tostring(when_irl),
+    })
+end
+
 -- BuildAchievementsExplorer(...)
-local function BuildAchievementsExplorer(cliendData)
+local function BuildAchievementsExplorer(cliendData, filter, sort)
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
 
@@ -230,62 +351,62 @@ local function BuildAchievementsExplorer(cliendData)
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
                 for category_name,category_entries in pairs(KaAchievementLoader.entries) do
-                    local count = 0
-                    local completed = 0
-                    for _,entry in pairs(category_entries) do
-                        -- Count total number of achievements.
-                        count = count + 1
+                    if filter == false or filter == category_name then
+                        local count = 0
+                        local count_completed = 0
+                        for _,entry in pairs(category_entries) do
+                            -- Count total number of achievements.
+                            count = count + 1
 
-                        -- Count how many have been completed.
-                        if entry.Check and entry.Check(data) then
-                            completed = completed + 1
-                        end
-                    end
-
-                    -- Add a new category.
-                    table.insert(scrollitems,
-                        {
-                            is_category = true,
-                            title       = STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(category_name)] or category_name,
-                            count       = subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, { num=completed, max=count })
-                        })
-
-                    -- Insert each achievement.
-                    for _,entry in pairs(category_entries) do
-                        assert(entry.name or (entry.title and entry.desc))
-
-                        print(category_name, string.upper(entry.name) .. "_TITLE", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_TITLE"])
-                        print(category_name, string.upper(entry.name) .. "_DESC", STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"])
-
-                        local when = data[KaAchievementManager.GetCompletedVarName(nil, category_name, entry.name)]
-                        local when_irl   = ""
-                        local when_cycle = "Day Unknown"
-                        if type(when) == "table" then
-                            if when.cycles then
-                                -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
-                                when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
-                            end
-                            if when.irl then
-                                when_irl = os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME, when.irl)
+                            -- Count how many have been completed.
+                            if entry.Check and entry.Check(data) then
+                                count_completed = count_completed + 1
                             end
                         end
 
-                        table.insert(scrollitems, {
-                            is_category = false,
-                            name        = entry.name,
-                            category    = category_name,
-                            title       = entry.title or
-                                          STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_TITLE"] or
-                                          STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
-                            desc        = entry.desc or
-                                          STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(entry.name) .. "_DESC"] or
-                                          STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
-                            record      = entry.Record and entry.Record(data) or 0,
-                            recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or nil,
-                            completed   = entry.Check and entry.Check(data) or false,
-                            when_cycle  = tostring(when_cycle),
-                            when_irl    = tostring(when_irl),
-                        })
+                        -- Add a new category.
+                        table.insert(scrollitems,
+                            {
+                                is_category = true,
+                                title       = STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(category_name)] or category_name,
+                                count       = subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, { num=count_completed, max=count })
+                            })
+
+                        -- Sort achievements.
+                        assert(KAACHIEVEMENT.SORT[1] == "Default")
+                        assert(KAACHIEVEMENT.SORT[2] == "Alphabetically")
+                        assert(KAACHIEVEMENT.SORT[3] == "Completed")
+
+                        local entries = category_entries
+                        if sort == 1 then
+                            -- Perform deepcopy so the sorting doesn't affect the original order.
+                            entries = deepcopy(entries)
+
+                            -- Sort the title strings alphabetically
+                            table.sort(entries,
+                                function (k1, k2)
+                                    return GetTrophyTitle(category_name, k1.name) < GetTrophyTitle(category_name, k2.name)
+                                end)
+                        end
+
+                        -- Insert each achievement.
+                        for i,entry in ipairs(entries) do
+                            -- Insert only the completed achievements if sorted by unlocked/locked.
+                            local completed = entry.Check and entry.Check(data)
+                            if completed or sort ~= 2 then
+                                InsertEntry(data, scrollitems, category_name, entry)
+                            end
+                        end
+
+                        -- Insert the incompleted achievements if sorted by unlocked/locked.
+                        if sort == 2 then
+                            for i,entry in ipairs(entries) do
+                                local completed = entry.Check and entry.Check(data)
+                                if not completed then
+                                    InsertEntry(data, scrollitems, category_name, entry)
+                                end
+                            end
+                        end
                     end
                 end
             end
@@ -298,6 +419,8 @@ local function BuildAchievementsExplorer(cliendData)
             scroll_context          = {},
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,
+            -- peek_height             = 0,
+            force_peek              = true,
             num_visible_rows        = num_visible_rows,
             num_columns             = 1,
             item_ctor_fn            = ScrollWidgetsCtor,
@@ -310,10 +433,10 @@ local function BuildAchievementsExplorer(cliendData)
     return grid
 end
 
--- KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
-function KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
+-- KaAchievementsPanel:LoadAndBakePage()
+function KaAchievementsPanel:LoadAndBakePage()
     local loadedFromServer = false
-    self.data, loadedFromServer = KaAchievementLoader:GetData(session_identifier, userid)
+    self.data, loadedFromServer = KaAchievementLoader:GetData(self.session_identifier, self.userid)
 
     local function Bake()
         -- Recycle the previous grid if any.
@@ -326,8 +449,8 @@ function KaAchievementsPanel:LoadAndBakePage(session_identifier, userid)
         -- Bake page.
         local grid = nil
 
-        grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data) )
-        grid:SetPosition(-10,0)
+        grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort) )
+        grid:SetPosition(-10,-button_bar_h/2)
 
         self.grid = grid
         self.focus_forward = grid

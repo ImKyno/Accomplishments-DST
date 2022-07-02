@@ -8,7 +8,7 @@ KaAchievementLoader = Class(function(self)
     self.entries = {}
 
     -- Register all entries into loader
-    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+    for i,categoryName in ipairs(KAACHIEVEMENT.CATEGORIES) do
         -- require("achievements/achievements_xxxx")
         require("achievements/achievements_" .. string.lower(categoryName))
 

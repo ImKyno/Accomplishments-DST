@@ -43,9 +43,9 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     self.dialog:SetPosition(0, 0)
 
     self:DoInit()
-    self.encounters_scroll_list:SetPosition(-15, 0)
+    self.trophy_scroll_list:SetPosition(-15, 0)
 
-    self.focus_forward = self.encounters_scroll_list
+    self.focus_forward = self.trophy_scroll_list
 end)
 
 -- KaAchievementsClusterPanel:LoadUserData(...)
@@ -111,12 +111,12 @@ local function BuildCharacterPortrait(name)
     return base
 end
 
--- ecounter_widget_constructor(...)
-local function ecounter_widget_constructor(context, i)
+-- trophy_widget_constructor(...)
+local function trophy_widget_constructor(context, i)
     local top_y = -12
 
-    local w = Widget("control-encounter")
-    w.root = w:AddChild(Widget("encounter-hideable_root"))
+    local w = Widget("control-trophy")
+    w.root = w:AddChild(Widget("trophy-hideable_root"))
 
     local onclickdown = function() end
     local onclickup   = function()
@@ -124,11 +124,11 @@ local function ecounter_widget_constructor(context, i)
     end
 
     local bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
-    bg:SetOnGainFocus(function() context.screen.encounters_scroll_list:OnWidgetFocus(w) end)
+    bg:SetOnGainFocus(function() context.screen.trophy_scroll_list:OnWidgetFocus(w) end)
     bg:SetOnDown(onclickdown)
     -- bg.AllowOnControlWhenSelected = true -- Adai: Don't know what this does
 
-    w.widgets = w.root:AddChild(Widget("encounter-data_root"))
+    w.widgets = w.root:AddChild(Widget("trophy-data_root"))
     w.widgets:SetPosition(-row_width/2, 0)
 
     local spacing = 15
@@ -159,7 +159,7 @@ local function ecounter_widget_constructor(context, i)
                         -- PlayerHistory:RemoveUser(w.widgets.delete_btn._userid)
 
                         -- context.screen.player_history = PlayerHistory:GetRows()
-                        -- context.screen.encounters_scroll_list:SetItemsData( context.screen.player_history )
+                        -- context.screen.trophy_scroll_list:SetItemsData( context.screen.player_history )
                         TheFrontEnd:PopScreen()
                     end
                 },
@@ -207,8 +207,8 @@ local function SetTruncatedRightJustifiedString(txt, str)
     txt:SetPosition(txt._position.x - width/2, txt._position.y)
 end
 
--- encounter_widget_update(...)
-local function encounter_widget_update(context, w, data, index)
+-- trophy_widget_update(...)
+local function trophy_widget_update(context, w, data, index)
     if w == nil then
         return
     elseif data == nil then
@@ -231,7 +231,7 @@ end
 
 -- KaAchievementsClusterPanel:DoInit()
 function KaAchievementsClusterPanel:DoInit()
-    self.encounters_scroll_list = self.root:AddChild(TEMPLATES.ScrollingGrid(
+    self.trophy_scroll_list = self.root:AddChild(TEMPLATES.ScrollingGrid(
             self.data,
             {
                 scroll_context = {
@@ -241,8 +241,8 @@ function KaAchievementsClusterPanel:DoInit()
                 widget_height = row_height,
                 num_visible_rows = num_rows,
                 num_columns = 1,
-                item_ctor_fn = ecounter_widget_constructor,
-                apply_fn = encounter_widget_update,
+                item_ctor_fn = trophy_widget_constructor,
+                apply_fn = trophy_widget_update,
                 scrollbar_offset = 20,
                 scrollbar_height_offset = -60
             }))

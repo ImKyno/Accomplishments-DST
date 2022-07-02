@@ -30,7 +30,7 @@ Assets =
 }
 
 -- Import all achievement files
-for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+for i,categoryName in ipairs(_G.KAACHIEVEMENT.CATEGORIES) do
     -- require("achievements/achievements_xxxx")
     require("achievements/achievements_" .. string.lower(categoryName))
 end
@@ -76,7 +76,7 @@ AddPrefabPostInitAny(function(inst)
         PatchRerollFunctions(player)
     end
 
-    for i,categoryName in ipairs(TUNING.KAACHIEVEMENT.CATEGORIES) do
+    for i,categoryName in ipairs(_G.KAACHIEVEMENT.CATEGORIES) do
         -- Call RegisterXxxxAchievementEntries()
         _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "Achievements"](inst)
     end

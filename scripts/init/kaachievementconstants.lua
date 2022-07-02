@@ -1,18 +1,5 @@
 TUNING.KAACHIEVEMENT =
 {
-    -- Adai: Put them here for now because I don't care.
-    -- Achievement Categories
-    CATEGORIES =
-    {
-        "Food",
-        "Combat",
-        "Farming",
-        "Boss",
-        "Hunt",
-        "Social",
-        "Time",
-        "Activity",
-    },
     RPC =
     {
         SAVE_DELAY       = 3,
@@ -40,4 +27,26 @@ TUNING.KAACHIEVEMENT =
         HATCH_WITNESS_RANGE = 30,
     },
     ALWAYS_RELOAD_DATA = true,
+}
+
+KAACHIEVEMENT =
+{
+    -- Achievement categories to load
+    CATEGORIES =
+    {
+        "Food",
+        "Combat",
+        "Farming",
+        "Boss",
+        "Hunt",
+        "Social",
+        "Time",
+        "Activity",
+    },
+    SORT =
+    {
+        "Default",
+        "Alphabetically",
+        "Completed",
+    }
 }
