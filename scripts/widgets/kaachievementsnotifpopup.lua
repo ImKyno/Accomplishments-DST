@@ -14,18 +14,21 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
 
     self.player = player
 
+    -- The root should scale with the UI proportionally
     self.root = self:AddChild(Widget("ROOT"))
     self.root:SetVAnchor(ANCHOR_BOTTOM)
     self.root:SetHAnchor(ANCHOR_MIDDLE)
     self.root:SetScaleMode(SCALEMODE_PROPORTIONAL)
 
-    self.root:SetCanFadeAlpha(true)
+    -- The group is the entire group of images/buttons/rectangles, moving up and down.
+    self.group = self.root:AddChild(Widget("GROUP"))
+
     self.alpha = pop_alpha
 
     -- Adai: ImageButton will have a stupid clicking sound and the button-down animation.
     --       Instead use Image and maybe TheInput:IsMouseDown(MOUSEBUTTON_LEFT) to detect mouse event.
     local rect_w, rect_h = 429 * scale, 104 * scale
-    self.rect = self.root:AddChild(Image("images/achievementsimages/achievements_bg_black.xml", "achievements_bg_black.tex"))
+    self.rect = self.group:AddChild(Image("images/achievementsimages/achievements_bg_black.xml", "achievements_bg_black.tex"))
     self.rect:ScaleToSize(rect_w, rect_h)
     self.rect:SetTint(0,0,0,0.8)
     self.rect:SetPosition(0,0)
@@ -33,19 +36,19 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
     local icon_size = 60 * scale
     local icon_padding = (rect_h - icon_size)/2
     local icon_x = -rect_w/2 + icon_size/2 + icon_padding
-    self.icon = self.root:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
+    self.icon = self.group:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
     self.icon:ScaleToSize(icon_size,icon_size)
     self.icon:SetPosition(icon_x,0)
 
     local desc_w = rect_w - rect_h
     local desc_x = rect_h/2
-    self.name = self.root:AddChild(Text(HEADERFONT, 23*scale, ""))
+    self.name = self.group:AddChild(Text(HEADERFONT, 23*scale, ""))
     self.name:SetColour(UICOLOURS.GOLD_FOCUS)
     self.name:SetRegionSize(desc_w, 23*scale)
     self.name:SetHAlign(ANCHOR_LEFT)
     self.name:SetPosition(desc_x, 11*scale)
 
-    self.desc = self.root:AddChild(Text(CHATFONT, 23*scale, ""))
+    self.desc = self.group:AddChild(Text(CHATFONT, 23*scale, ""))
     self.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
     self.desc:SetRegionSize(desc_w, 33*scale)
     self.desc:SetHAlign(ANCHOR_LEFT)
@@ -56,12 +59,12 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
     self:SetData(data or {category="activity", name="bunnyfollower"})
 
     if false then
-        self.name_shadow = self.root:AddChild(Image("images/global.xml", "square.tex"))
+        self.name_shadow = self.group:AddChild(Image("images/global.xml", "square.tex"))
         self.name_shadow:ScaleToSize(self.name:GetRegionSize())
         self.name_shadow:SetTint(1,0,0,0.2)
         self.name_shadow:SetPosition(self.name:GetPosition())
 
-        self.desc_shadow = self.root:AddChild(Image("images/global.xml", "square.tex"))
+        self.desc_shadow = self.group:AddChild(Image("images/global.xml", "square.tex"))
         self.desc_shadow:ScaleToSize(self.desc:GetRegionSize())
         self.desc_shadow:SetTint(0,1,0,0.2)
         self.desc_shadow:SetPosition(self.desc:GetPosition())
@@ -119,7 +122,7 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
     local pos          = param.pos and (type(param.pos) == "function" and param.pos(self) or param.pos) or nil
 
     if pos then
-        self.root:SetPosition(param.ease_fn(erode_amount, start_pos.x, pos.x-start_pos.x, 1),
+        self.group:SetPosition(param.ease_fn(erode_amount, start_pos.x, pos.x-start_pos.x, 1),
                               param.ease_fn(erode_amount, start_pos.y, pos.y-start_pos.y, 1))
     end
 
@@ -157,11 +160,17 @@ end
 
 -- function KaAchievementsNotifPopUp:GetTargetPosition()
 function KaAchievementsNotifPopUp:GetTargetPosition()
-    return self.player and
-           self.player.IsIntegratedBackpackOpen and
-           self.player:IsIntegratedBackpackOpen() and
-           Vector3(0, 190 * scale) or
-           Vector3(0, 150 * scale)
+    local offset = Vector3(0, 110 * scale)
+
+    if self.player then
+        if IsEntityDeadOrGhost(self.player) then
+            offset = Vector3(0, 240 * scale)
+        elseif self.player.IsIntegratedBackpackOpen and self.player:IsIntegratedBackpackOpen() then
+            offset = Vector3(0, 150 * scale)
+        end
+    end
+
+    return offset
 end
 
 -- function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
@@ -199,7 +208,7 @@ function KaAchievementsNotifPopUp:FadeOut(shouldKill)
         sound      = nil,
         fade_time  = 1,
         alpha      = fade_alpha,
-        start_pos  = self.root:GetPosition(),
+        start_pos  = self.group:GetPosition(),
         pos        = nil,
         ease_fn    = easing.outQuad,
         isFadeOut  = true,

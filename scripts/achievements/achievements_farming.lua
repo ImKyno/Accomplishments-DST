@@ -1,130 +1,221 @@
 require("init/achievements_strings")
 
 local modName = "kaAchievement"
-local plant_defs = require("prefabs/farm_plant_defs").PLANT_DEFS
+local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
+local SORTED_FERTILIZERS = require("prefabs/fertilizer_nutrient_defs").SORTED_FERTILIZERS
 local categoryName = "Farming"
 
--- RegisterFarmingAchievements(inst)
-function RegisterFarmingAchievements(inst)
-    if inst:HasTag("player") then
-        local player = inst
+local variables = {}
+local bool_variables = {}
 
-        -- Register network variables on both server and client sides.
-        for k,v in pairs(plant_defs) do
-            if k ~= "randomseed" then
-                local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                player.kaAchievementData[varName] = net_shortint(player.GUID, varName)
-            end
-        end
-        player.kaAchievementData["numPlantedRandomSeed"] = net_shortint(player.GUID, "numPlantedRandomSeed")
+local function GetSeedVarName(productName)
+    return string.format("numPlanted%sSeed", FirstToUpper(string.lower(productName)))
+end
 
-        -- Server only
-        if not TheNet:GetIsClient() then
-            -- RegisterVariable()
-            for k,v in pairs(plant_defs) do
-                if k ~= "randomseed" then
-                    local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                    player.components.kaAchievementManager:RegisterVariable(varName, 0)
-                end
-            end
-            player.components.kaAchievementManager:RegisterVariable("numPlantedRandomSeed", 0)
+local function GetFertVarName(prefab)
+    return string.format("numUsedFert_%s", prefab)
+end
 
-            -- Adai: Could be used for pinecone, birchnut, or toothtrap
-            --[[
-            -- Event "deployitem"
-            local function ondeployitem(src, data)
-                print("ondeployitem src", src)
-                print("ondeployitem data", data)
-                dumptable(data)
-            end
+for k,v in pairs(PLANT_DEFS) do
+    variables[GetSeedVarName(k == "randomseed" and "random" or k)] = 0
+end
 
-            -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
-            player:ListenForEvent("deployitem", ondeployitem)
-            --]]
-        end
+for i,v in ipairs(SORTED_FERTILIZERS) do
+    bool_variables[GetFertVarName(v)] = false
+end
+
+-- SetupPlayerFunctions(player)
+local function SetupPlayerFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- Register the variables.
+    for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
     end
 
-    if inst:HasTag("farm_plant") then
-        local seed = inst
-        local function onplanted(src, data)
-            -- print("onplanted src", src)
-            -- print("onplanted data", data)
-            -- dumptable(data)
-            if data.doer then
-                local player = data.doer
+    for k,v in pairs(bool_variables) do
+        manager:RegisterVariable(k, v)
+    end
 
-                -- Any seed is planted, increment numPlantedXxxxSeeds.
-                if player and player:HasTag("player") then
-                    local manager = player.components.kaAchievementManager
-                    if manager then
-                        local product = seed.plant_def and seed.plant_def.product or "random"
-                        local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
-                        if manager[varName] then
-                            manager[varName] = manager[varName] + 1
-                            manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
-                        end
+    -- Adai: Could be used for pinecone, birchnut, or toothtrap
+    --[[
+    -- Event "deployitem"
+    local function ondeployitem(src, data)
+        print("ondeployitem src", src)
+        print("ondeployitem data", data)
+        dumptable(data)
+    end
+
+    -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
+    player:ListenForEvent("deployitem", ondeployitem)
+    --]]
+
+    -- doer:PushEvent("ka_UsedFertilizer", {inst=inst,final_use=final_use,doer=doer,target=target})
+    player:ListenForEvent("ka_UsedFertilizer", function(inst, data)
+        if data and data.inst and data.inst.prefab then
+            local varName = GetFertVarName(data.inst.GetFertilizerKey and data.inst:GetFertilizerKey() or data.inst.prefab)
+            if not manager[varName] then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="fertilizerall"}, {varName})
+            end
+        end
+    end)
+end
+
+-- SetupFarmPlantFunctions(inst)
+local function SetupFarmPlantFunctions(inst)
+    local seed = inst
+
+    local function onplanted(src, data)
+        if data.doer then
+            local player = data.doer
+
+            -- Any seed is planted, increment numPlantedXxxxSeeds.
+            if player and player:HasTag("player") then
+                local manager = player.components.kaAchievementManager
+                if manager then
+                    local product = seed.plant_def and seed.plant_def.product or "random"
+                    local varName = GetSeedVarName(product)
+                    if manager[varName] then
+                        manager[varName] = manager[varName] + 1
+                        manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
                     end
                 end
             end
         end
+    end
 
-        -- plant:PushEvent("on_planted", { doer = planter, seed = self.inst, in_soil = true })
-        seed:ListenForEvent("on_planted", onplanted)
+    -- plant:PushEvent("on_planted", { doer = planter, seed = self.inst, in_soil = true })
+    seed:ListenForEvent("on_planted", onplanted)
+end
+
+-- IsFertilizer(inst)
+local function IsFertilizer(inst)
+    return inst:HasTag("fertilizerresearchable")
+end
+
+-- SetupFertilizerFunctions(inst)
+local function SetupFertilizerFunctions(inst)
+    local fertilizer = inst.components.fertilizer
+    if fertilizer then
+        -- self.onappliedfn(self.inst, final_use, doer, target)
+        local old_onappliedfn = fertilizer.onappliedfn
+        fertilizer.onappliedfn = function(inst, final_use, doer, target)
+            if old_onappliedfn then old_onappliedfn(inst, final_use, doer, target) end
+            if doer and doer:HasTag("player") then
+                doer:PushEvent("ka_UsedFertilizer", {inst=inst,final_use=final_use,doer=doer,target=target})
+            end
+        end
     end
 end
 
--- RegisterFarmingAchievementEntries(root)
-function RegisterFarmingAchievementEntries(root)
-    -- GetNumTypeOfSeedsPlanted(data)
-    -- @return (numTypePlanted, maxTypeOfSeeds)
-    local function GetNumTypeOfSeedsPlanted(data)
-        local maxTypeOfSeeds = 1 -- Random seed is included
-        local numTypePlanted = 0
+-- RegisterXxxxAchievements(inst)
+_G[string.format("Register%sAchievements", categoryName)] = function(inst)
+    if inst:HasTag("player") then
+        local player = inst
 
-        -- Random seed
-        if data["numPlantedRandomSeed"] and data["numPlantedRandomSeed"] > 0 then
-            numTypePlanted = numTypePlanted + 1
+        -- Register network variable on both server and client sides.
+        for k,v in pairs(variables) do
+            player.kaAchievementData[k] = net_shortint(player.GUID, k)
         end
 
-        -- Other seeds
-        for k,v in pairs(plant_defs) do
-            if k ~= "randomseed" then
-                maxTypeOfSeeds = maxTypeOfSeeds + 1
-                local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                if data[varName] and data[varName] > 0 then
-                    numTypePlanted = numTypePlanted + 1
-                end
+        for k,v in pairs(bool_variables) do
+            player.kaAchievementData[k] = net_bool(player.GUID, k)
+        end
+
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPlayerFunctions(player)
+        end
+    elseif inst:HasTag("farm_plant") then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupFarmPlantFunctions(inst)
+        end
+    end
+
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if IsFertilizer(inst) then
+            SetupFertilizerFunctions(inst)
+        end
+    end
+end
+
+-- RegisterXxxxAchievementEntries(root)
+local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
+_G[registerEntriesFuncName] = function(root)
+
+    -- GetNumTypeOfSeedsPlanted(data)
+    local function GetNumTypeOfSeedsPlanted(data)
+        local maxCount = 0
+        local count = 0
+
+        for k,v in pairs(PLANT_DEFS) do
+            maxCount = maxCount + 1
+            local varName = GetSeedVarName(k == "randomseed" and "random" or k)
+            if data[varName] and data[varName] > 0 then
+                count = count + 1
             end
         end
 
-        return numTypePlanted, maxTypeOfSeeds
+        return count, maxCount
+    end
+
+    -- GetNumTypeOfFertsUsed(data)
+    local function GetNumTypeOfFertsUsed(data)
+        local maxCount = 0
+        local count = 0
+
+        for i,v in ipairs(SORTED_FERTILIZERS) do
+            maxCount = maxCount + 1
+            local varName = GetFertVarName(v)
+            if data[varName] == true then
+                count = count + 1
+            end
+        end
+
+        return count, maxCount
     end
 
     local entries =
     {
-        -- Sow All
         {
             name        = "sowall",
             Record      =
                 function(data)
-                    local numTypePlanted, maxTypeOfSeeds = GetNumTypeOfSeedsPlanted(data)
-                    return string.format("%d of %d", numTypePlanted, maxTypeOfSeeds)
+                    local count, maxCount = GetNumTypeOfSeedsPlanted(data)
+                    return string.format("%d of %d", count, maxCount)
                 end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_LABEL,
             Check       =
                 function(data)
-                    local numTypePlanted, maxTypeOfSeeds = GetNumTypeOfSeedsPlanted(data)
-                    return numTypePlanted == maxTypeOfSeeds
+                    local count, maxCount = GetNumTypeOfSeedsPlanted(data)
+                    return count == maxCount
+                end,
+        },
+        {
+            name        = "fertilizerall",
+            Record      =
+                function(data)
+                    local count, maxCount = GetNumTypeOfFertsUsed(data)
+                    return string.format("%d of %d", count, maxCount)
+                end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.FERTILIZERALL_LABEL,
+            Check       =
+                function(data)
+                    local count, maxCount = GetNumTypeOfFertsUsed(data)
+                    return count == maxCount
                 end,
         },
     }
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterFarmingAchievementEntries()", k, v)
+        print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, string.format("Register%sAchievementEntries()", FirstToUpper(categoryName)), categoryName)
+    print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end
