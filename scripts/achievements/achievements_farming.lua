@@ -4,77 +4,93 @@ local modName = "kaAchievement"
 local plant_defs = require("prefabs/farm_plant_defs").PLANT_DEFS
 local categoryName = "Farming"
 
--- RegisterFarmingAchievements(inst)
-function RegisterFarmingAchievements(inst)
-    if inst:HasTag("player") then
-        local player = inst
+local variables =
+{
+    numPlantedRandomSeed = 0,
+}
 
-        -- Register network variables on both server and client sides.
-        for k,v in pairs(plant_defs) do
-            if k ~= "randomseed" then
-                local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                player.kaAchievementData[varName] = net_shortint(player.GUID, varName)
-            end
-        end
-        player.kaAchievementData["numPlantedRandomSeed"] = net_shortint(player.GUID, "numPlantedRandomSeed")
+for k,v in pairs(plant_defs) do
+    if k ~= "randomseed" then
+        local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
+        variables[varName] = 0
+    end
+end
 
-        -- Server only
-        if not TheNet:GetIsClient() then
-            -- RegisterVariable()
-            for k,v in pairs(plant_defs) do
-                if k ~= "randomseed" then
-                    local varName = string.format("numPlanted%sSeed", FirstToUpper(k))
-                    player.components.kaAchievementManager:RegisterVariable(varName, 0)
-                end
-            end
-            player.components.kaAchievementManager:RegisterVariable("numPlantedRandomSeed", 0)
+-- SetupPlayerFunctions(player)
+local function SetupPlayerFunctions(player)
+    local manager = player.components.kaAchievementManager
 
-            -- Adai: Could be used for pinecone, birchnut, or toothtrap
-            --[[
-            -- Event "deployitem"
-            local function ondeployitem(src, data)
-                print("ondeployitem src", src)
-                print("ondeployitem data", data)
-                dumptable(data)
-            end
-
-            -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
-            player:ListenForEvent("deployitem", ondeployitem)
-            --]]
-        end
+    -- Register the variables.
+    for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
     end
 
-    if inst:HasTag("farm_plant") then
-        local seed = inst
-        local function onplanted(src, data)
-            -- print("onplanted src", src)
-            -- print("onplanted data", data)
-            -- dumptable(data)
-            if data.doer then
-                local player = data.doer
+    -- Adai: Could be used for pinecone, birchnut, or toothtrap
+    --[[
+    -- Event "deployitem"
+    local function ondeployitem(src, data)
+        print("ondeployitem src", src)
+        print("ondeployitem data", data)
+        dumptable(data)
+    end
 
-                -- Any seed is planted, increment numPlantedXxxxSeeds.
-                if player and player:HasTag("player") then
-                    local manager = player.components.kaAchievementManager
-                    if manager then
-                        local product = seed.plant_def and seed.plant_def.product or "random"
-                        local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
-                        if manager[varName] then
-                            manager[varName] = manager[varName] + 1
-                            manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
-                        end
+    -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
+    player:ListenForEvent("deployitem", ondeployitem)
+    --]]
+end
+
+-- SetupFarmPlantFunctions(inst)
+local function SetupFarmPlantFunctions(inst)
+    local seed = inst
+
+    local function onplanted(src, data)
+        if data.doer then
+            local player = data.doer
+
+            -- Any seed is planted, increment numPlantedXxxxSeeds.
+            if player and player:HasTag("player") then
+                local manager = player.components.kaAchievementManager
+                if manager then
+                    local product = seed.plant_def and seed.plant_def.product or "random"
+                    local varName = "numPlanted" .. FirstToUpper(string.lower(product)) .. "Seed"
+                    if manager[varName] then
+                        manager[varName] = manager[varName] + 1
+                        manager:DoAchieve({category=categoryName, name="sowall"}, {varName})
                     end
                 end
             end
         end
+    end
 
-        -- plant:PushEvent("on_planted", { doer = planter, seed = self.inst, in_soil = true })
-        seed:ListenForEvent("on_planted", onplanted)
+    -- plant:PushEvent("on_planted", { doer = planter, seed = self.inst, in_soil = true })
+    seed:ListenForEvent("on_planted", onplanted)
+end
+
+-- RegisterXxxxAchievements(inst)
+_G[string.format("Register%sAchievements", categoryName)] = function(inst)
+    if inst:HasTag("player") then
+        local player = inst
+
+        -- Register network variable on both server and client sides.
+        for k,v in pairs(variables) do
+            player.kaAchievementData[k] = net_shortint(player.GUID, k)
+        end
+
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPlayerFunctions(player)
+        end
+    elseif inst:HasTag("farm_plant") then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupFarmPlantFunctions(inst)
+        end
     end
 end
 
--- RegisterFarmingAchievementEntries(root)
-function RegisterFarmingAchievementEntries(root)
+-- RegisterXxxxAchievementEntries(root)
+local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
+_G[registerEntriesFuncName] = function(root)
     -- GetNumTypeOfSeedsPlanted(data)
     -- @return (numTypePlanted, maxTypeOfSeeds)
     local function GetNumTypeOfSeedsPlanted(data)
@@ -121,10 +137,10 @@ function RegisterFarmingAchievementEntries(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterFarmingAchievementEntries()", k, v)
+        print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, string.format("Register%sAchievementEntries()", FirstToUpper(categoryName)), categoryName)
+    print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end
