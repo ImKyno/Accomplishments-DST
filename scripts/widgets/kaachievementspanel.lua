@@ -96,10 +96,10 @@ function KaAchievementsPanel:BakeButtonBar()
 
     for i,v in ipairs(button_list) do
         local button = self.button_bar:AddChild(
-			ImageButton("images/global_redux.xml", "button_carny_square_normal.tex", "button_carny_square_hover.tex"))
+            ImageButton("images/global_redux.xml", "button_carny_square_normal.tex", "button_carny_square_hover.tex"))
 
         if v.category then
-			-- The category filter buttons.
+            -- The category filter buttons.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       string.format("achievements_buttons_%s.tex", string.lower(v.category))))

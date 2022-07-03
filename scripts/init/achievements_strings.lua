@@ -12,7 +12,7 @@ STRINGS.ACCOMPLISHMENTS =
         FINISHED_TIME = "Day %s",
         FINISHED_IRL_TIME = "%X %x",  -- https://www.lua.org/pil/22.1.html
         ACHIEVEMENT_BUTTON = "View Accomplishments",
-		FILTER_BUTTON_ALL = "Show All",
+        FILTER_BUTTON_ALL = "Show All",
         CLUSTER_PANEL =
         {
             DELETE = "Delete",
@@ -316,12 +316,12 @@ STRINGS.ACCOMPLISHMENTS =
 
         SLEEPPLAYER_TITLE = "Soniferous",
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
-		
-		LITFLARE_TITLE = "Lights On The Sky",
-		LITFLARE_DESC = "Share your location with someone by lighting a Flare.",
-		
-		HOLDCOMPASS_TITLE = "Intrepid Explorer",
-		HOLDCOMPASS_DESC = "Share you location with another Player using a Compass.",
+
+        LITFLARE_TITLE = "Lights On The Sky",
+        LITFLARE_DESC = "Share your location with someone by lighting a Flare.",
+
+        HOLDCOMPASS_TITLE = "Intrepid Explorer",
+        HOLDCOMPASS_DESC = "Share you location with another Player using a Compass.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
@@ -603,12 +603,12 @@ STRINGS.ACCOMPLISHMENTS =
 
         LIGHTNING_TITLE = "Thor's Wrath",
         LIGHTNING_DESC = "Get struck by a Lightning.",
-		
-		SHAVEBEEFALO_TITLE = "Haircutter",
-		SHAVEBEEFALO_DESC = "Demonstrate your formidable shaving skills on a Beefalo.",
-		
-		KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
-		KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
+
+        SHAVEBEEFALO_TITLE = "Haircutter",
+        SHAVEBEEFALO_DESC = "Demonstrate your formidable shaving skills on a Beefalo.",
+
+        KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
+        KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
 
         ALLTROPHY_TITLE = "Defier Of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
