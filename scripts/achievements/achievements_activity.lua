@@ -37,6 +37,7 @@ local bool_variables =
     hasOneHp             = false,
     hasPickedUpRose      = false,
     hasWitnessedWere     = false,
+    hasDoneEmote         = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -344,6 +345,23 @@ local function SetupPlayerFunctions(player)
         end
 
         player:ListenForEvent("ka_WitnessWere", player.witnessWere_cb)
+    end
+
+    -- player:PushEvent("emote", emotedef.data)
+    if manager.hasDoneEmote == false then
+        player.emote_cb = function(inst, data)
+            local x,y,z = player.Transform:GetWorldPosition()
+            local players = FindPlayersInRange(x, y, z, TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_RANGE)
+            -- Adai: Show "everyone" means at least show to some other players
+            if #players >= TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_PLAYERS then
+                manager.hasDoneEmote = true
+                manager:DoAchieve({category=categoryName, name="doemote"}, {"hasDoneEmote"})
+                player:RemoveEventCallback("emote", player.emote_cb)
+                player.emote_cb = nil
+            end
+        end
+
+        player:ListenForEvent("emote", player.emote_cb)
     end
 end
 
@@ -746,7 +764,11 @@ _G[registerEntriesFuncName] = function(root)
         -- @Todo: Add "opalstaff"
         -- @Todo: Add "chester"
         -- @Todo: Add "hutch"
-        -- @Todo: Add "doemote"
+        {
+            name        = "doemote",
+            Record      = function(data) return data and data.hasDoneEmote end,
+            Check       = function(data) return data and data.hasDoneEmote or false end,
+        },
         -- @Todo: Add "slurper"
         -- @Todo: Add "sewitem"
         -- @Todo: Add "glommer"

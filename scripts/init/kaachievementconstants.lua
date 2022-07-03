@@ -29,6 +29,8 @@ TUNING.KAACHIEVEMENT =
         HATCH_WITNESS_RANGE   = broadcast_range,
         BEEFALO_TAME_RANGE    = broadcast_range,
         WEREPIG_WITNESS_RANGE = broadcast_range,
+        DO_EMOTE_RANGE        = broadcast_range,
+        DO_EMOTE_PLAYERS      = 3,  -- including yourself
     },
     ALWAYS_RELOAD_DATA = true,
 }
