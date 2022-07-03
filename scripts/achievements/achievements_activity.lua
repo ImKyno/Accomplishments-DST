@@ -35,6 +35,8 @@ local bool_variables =
     hasObtainedPotatoCup = false,
     hasBuiltEyeTurret    = false,
     hasOneHp             = false,
+    hasPickedUpRose      = false,
+    hasWitnessedWere     = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -70,7 +72,7 @@ end
 
 local function BroadcastEvent(inst, range, event)
     local x,y,z = inst.Transform:GetWorldPosition()
-    local players = FindPlayersInRange(x, y, z, range)
+    local players = FindPlayersInRange(x, y, z, range or 30)
     for i,v in ipairs(players) do
         v:PushEvent(event)
     end
@@ -305,18 +307,43 @@ local function SetupPlayerFunctions(player)
     -- self.inst:PushEvent("attacked", { attacker = attacker, damage = damage, damageresolved = damageresolved,
     --                                   original_damage = original_damage, weapon = weapon, stimuli = stimuli,
     --                                   redirected = damageredirecttarget, noimpactsound = self.noimpactsound })
-    player.attacked_cb = function(inst, data)
-        local health = player.components.health
-        if health and not health:IsDead() and math.floor(health.currenthealth + 0.5) == 1.0 then
-            manager.hasOneHp = true
-            manager:DoAchieve({category=categoryName, name="onehp"}, {"hasOneHp"})
-            player:RemoveEventCallback("attacked", player.attacked_cb)
-            player.attacked_cb = nil
+    if manager.hasOneHp == false then
+        player.attacked_cb = function(inst, data)
+            local health = player.components.health
+            if health and not health:IsDead() and math.floor(health.currenthealth + 0.5) == 1.0 then
+                manager.hasOneHp = true
+                manager:DoAchieve({category=categoryName, name="onehp"}, {"hasOneHp"})
+                player:RemoveEventCallback("attacked", player.attacked_cb)
+                player.attacked_cb = nil
+            end
         end
+
+        player:ListenForEvent("attacked", player.attacked_cb)
     end
 
-    if manager.hasOneHp == false then
-        player:ListenForEvent("attacked", player.attacked_cb)
+    -- picker:PushEvent("picksomething", { object = self.inst, loot = loot })
+    if manager.hasPickedUpRose == false then
+        player.picksomething_cb = function(inst, data)
+            if data.object and data.object.animname == "rose" then
+                manager.hasPickedUpRose = true
+                manager:DoAchieve({category=categoryName, name="roseflower"}, {"hasPickedUpRose"})
+                player:RemoveEventCallback("picksomething", player.picksomething_cb)
+                player.picksomething_cb = nil
+            end
+        end
+
+        player:ListenForEvent("picksomething", player.picksomething_cb)
+    end
+
+    if manager.hasWitnessedWere == false then
+        player.witnessWere_cb = function(inst, data)
+            manager.hasWitnessedWere = true
+            manager:DoAchieve({category=categoryName, name="werepig"}, {"hasWitnessedWere"})
+            player:RemoveEventCallback("ka_WitnessWere", player.witnessWere_cb)
+            player.witnessWere_cb = nil
+        end
+
+        player:ListenForEvent("ka_WitnessWere", player.witnessWere_cb)
     end
 end
 
@@ -464,6 +491,14 @@ local function SetupPotatoCupFunctions(inst)
     inst:ListenForEvent("onputininventory", OnPutInInventory)
 end
 
+-- SetupPigmanFunctions(inst)
+local function SetupPigmanFunctions(inst)
+    -- self.inst:PushEvent("transformwere")
+    inst:ListenForEvent("transformwere", function(inst)
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.WEREPIG_WITNESS_RANGE, "ka_WitnessWere")
+    end)
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -526,6 +561,11 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             SetupPotatoCupFunctions(inst)
+        end
+    elseif inst:HasTag("pig") and not inst:HasTag("manrabbit") then
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPigmanFunctions(inst)
         end
     end
 end
@@ -713,8 +753,16 @@ _G[registerEntriesFuncName] = function(root)
         -- @Todo: Add "krampus"
         -- @Todo: Add "lunarpotion"
         -- @Todo: Add "purplestaff"
-        -- @Todo: Add "roseflower"
-        -- @Todo: Add "werepig"
+        {
+            name        = "roseflower",
+            Record      = function(data) return data and data.hasPickedUpRose end,
+            Check       = function(data) return data and data.hasPickedUpRose or false end,
+        },
+        {
+            name        = "werepig",
+            Record      = function(data) return data and data.hasWitnessedWere end,
+            Check       = function(data) return data and data.hasWitnessedWere or false end,
+        },
         -- @Todo: Add "tumbleweed"
         -- @Todo: Add "lightning"
         -- @Todo: Add "alltrophy"
