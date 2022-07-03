@@ -136,7 +136,7 @@ AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, re
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
         dataToSend = {[masterSessionId] = dataToSend}
 
-        dumptable(dataToSend, 1, 1)
+        -- dumptable(dataToSend, 1, 1)
 
         SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, json.encode(dataToSend))
     else
@@ -147,7 +147,7 @@ end)
 -- AddClientModRPCHandler(modname, "RespondServerData", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), _player.userid, data_str)
 AddClientModRPCHandler(modname, "RespondServerData", function(data_str)
-    print("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
+    -- print("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
     KaAchievementLoader.data = json.decode(data_str)
-    dumptable(KaAchievementLoader.data, 1, 1)
+    -- dumptable(KaAchievementLoader.data, 1, 1)
 end)
