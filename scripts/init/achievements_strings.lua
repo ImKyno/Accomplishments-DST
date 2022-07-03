@@ -278,6 +278,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         TILLING_TITLE = "It Ain't Much, But...",
         TILLING_DESC = "Till a total of 200 times.",
+        TILLING_LABEL = "Times",
 
         TILLING2_TITLE = "It's Honest Work",
         TILLING2_DESC = "Till a total of 400 times.",

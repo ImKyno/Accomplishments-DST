@@ -5,8 +5,17 @@ local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
 local SORTED_FERTILIZERS = require("prefabs/fertilizer_nutrient_defs").SORTED_FERTILIZERS
 local categoryName = "Farming"
 
-local variables = {}
-local bool_variables = {}
+local variables =
+{
+    numTilled = 0,
+}
+
+local bool_variables =
+{
+    hasGrownCrop      = false,
+    hasGrownGiantCrop = false,
+    hasBeenSnared     = false,
+}
 
 local function GetSeedVarName(productName)
     return string.format("numPlanted%sSeed", FirstToUpper(string.lower(productName)))
@@ -58,6 +67,55 @@ local function SetupPlayerFunctions(player)
                 manager[varName] = true
                 manager:DoAchieve({category=categoryName, name="fertilizerall"}, {varName})
             end
+        end
+    end)
+
+    -- picker:PushEvent("picksomething", { object = self.inst, loot = loot })
+    player:ListenForEvent("picksomething", function(inst, data)
+        local function IsPlantRotten(inst)
+            local plantregistryinfo = inst.plant_def.plantregistryinfo
+            if plantregistryinfo == nil then
+                return nil
+            end
+            local research_stage = inst:GetResearchStage()
+            local research_stage_info = plantregistryinfo[research_stage]
+
+            if research_stage_info == nil then
+                return nil
+            end
+
+            return research_stage_info and research_stage_info.is_rotten
+        end
+
+        local plant = data.object
+        if plant and plant:HasTag("farm_plant") and plant.plant_def ~= nil then
+            if not IsPlantRotten(plant) then
+                if not manager.hasGrownCrop then
+                    manager.hasGrownCrop = true
+                    manager:DoAchieve({category=categoryName, name="growcrop"}, {"hasGrownCrop"})
+                end
+
+                local oversized = plant.is_oversized
+                if oversized and not manager.hasGrownGiantCrop then
+                    manager.hasGrownGiantCrop = true
+                    manager:DoAchieve({category=categoryName, name="growgiantcrop"}, {"hasGrownGiantCrop"})
+                end
+            end
+        end
+    end)
+
+    -- doer:PushEvent("tilling")
+    player:ListenForEvent("tilling", function(inst)
+        manager.numTilled = manager.numTilled + 1
+        manager:DoAchieve({category=categoryName, name="tilling"}, {"numTilled"})
+        manager:DoAchieve({category=categoryName, name="tilling2"}, {})
+    end)
+
+    -- target:PushEvent("snared", { attacker = inst, announce = "ANNOUNCE_SNARED_IVY" })
+    player:ListenForEvent("snared", function(inst, data)
+        if not manager.hasBeenSnared then
+            manager.hasBeenSnared = true
+            manager:DoAchieve({category=categoryName, name="killweed"}, {"hasBeenSnared"})
         end
     end)
 end
@@ -207,6 +265,33 @@ _G[registerEntriesFuncName] = function(root)
                     local count, maxCount = GetNumTypeOfFertsUsed(data)
                     return count == maxCount
                 end,
+        },
+        {
+            name        = "growcrop",
+            Record      = function(data) return data and data.hasGrownCrop end,
+            Check       = function(data) return data and data.hasGrownCrop or false end,
+        },
+        {
+            name        = "growgiantcrop",
+            Record      = function(data) return data and data.hasGrownGiantCrop end,
+            Check       = function(data) return data and data.hasGrownGiantCrop or false end,
+        },
+        {
+            name        = "tilling",
+            Record      = function(data) return data and data.numTilled end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+            Check       = function(data) return data and data.numTilled and data.numTilled >= 200 or false end,
+        },
+        {
+            name        = "tilling2",
+            Record      = function(data) return data and data.numTilled end,
+            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+            Check       = function(data) return data and data.numTilled and data.numTilled >= 400 or false end,
+        },
+        {
+            name        = "killweed",
+            Record      = function(data) return data and data.hasBeenSnared end,
+            Check       = function(data) return data and data.hasBeenSnared or false end,
         },
     }
 
