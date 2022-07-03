@@ -5,39 +5,42 @@ local categoryName = "Activity"
 
 local variables =
 {
-    numKilledByFood          = 0,
-    numKilledByHunger        = 0,
-    numBlinked               = 0,
-    numDiscountedBuild       = 0,
-    numTradedWithPigKing     = 0,
-    numPlantedFlower         = 0,
-    maxPigFollowers          = 0,
-    maxBunnyFollowers        = 0,
-    maxRockyFollowers        = 0,
-    numTeleportedBigTentacle = 0,
-    numTeleportedWormhole    = 0,
+    numKilledByFood             = 0,
+    numKilledByHunger           = 0,
+    numBlinked                  = 0,
+    numDiscountedBuild          = 0,
+    numTradedWithPigKing        = 0,
+    numPlantedFlower            = 0,
+    maxPigFollowers             = 0,
+    maxBunnyFollowers           = 0,
+    maxRockyFollowers           = 0,
+    numTeleportedBigTentacle    = 0,
+    numTeleportedWormhole       = 0,
+    numPickedTumbleweed         = 0,
 }
 
 local bool_variables =
 {
-    hasWonMiniGame       = false,
-    hasAdoptedCritter    = false,
-    hasBeenBowedTo       = false,
-    hasWornSkeletonHat   = false,
-    hasWornEyebrellaHat  = false,
-    hasWornRuinsHat      = false,
-    hasBuiltLab2         = false, -- researchlab aka Alchemy Machine
-    hasBuiltLab4         = false, -- researchlab4 aka Prestihatitator
-    hasBuiltLab3         = false, -- researchlab3 aka Shadow Manipulator
-    hasWitnessedHatch    = false,
-    hasWornLikeTurtle    = false,
-    hasTamedBeefalo      = false,
-    hasObtainedPotatoCup = false,
-    hasBuiltEyeTurret    = false,
-    hasOneHp             = false,
-    hasPickedUpRose      = false,
-    hasWitnessedWere     = false,
-    hasDoneEmote         = false,
+    hasWonMiniGame              = false,
+    hasAdoptedCritter           = false,
+    hasBeenBowedTo              = false,
+    hasWornSkeletonHat          = false,
+    hasWornEyebrellaHat         = false,
+    hasWornRuinsHat             = false,
+    hasBuiltLab2                = false, -- researchlab aka Alchemy Machine
+    hasBuiltLab4                = false, -- researchlab4 aka Prestihatitator
+    hasBuiltLab3                = false, -- researchlab3 aka Shadow Manipulator
+    hasWitnessedHatch           = false,
+    hasWornLikeTurtle           = false,
+    hasTamedBeefalo             = false,
+    hasObtainedPotatoCup        = false,
+    hasBuiltEyeTurret           = false,
+    hasOneHp                    = false,
+    hasPickedUpRose             = false,
+    hasWitnessedWere            = false,
+    hasDoneEmote                = false,
+    hasPickedGlommerFlower      = false,
+    hasHarvestedBeebox          = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -363,6 +366,33 @@ local function SetupPlayerFunctions(player)
 
         player:ListenForEvent("emote", player.emote_cb)
     end
+
+    player:ListenForEvent("ka_PickedTumbleweed", function(inst)
+        manager.numPickedTumbleweed = manager.numPickedTumbleweed + 1
+        manager:DoAchieve({category=categoryName, name="tumbleweed"}, {"numPickedTumbleweed"})
+    end)
+
+    if manager.hasPickedGlommerFlower == false then
+        player.pickGlommerFlower_cb = function(inst)
+            manager.hasPickedGlommerFlower = true
+            manager:DoAchieve({category=categoryName, name="glommer"}, {"hasPickedGlommerFlower"})
+            player:RemoveEventCallback("ka_PickedStatueGlommer", player.pickGlommerFlower_cb)
+            player.pickGlommerFlower_cb = nil
+        end
+
+        player:ListenForEvent("ka_PickedStatueGlommer", player.pickGlommerFlower_cb)
+    end
+
+    if manager.hasHarvestedBeebox == false then
+        player.harvestBeebox_cb = function(inst)
+            manager.hasHarvestedBeebox = true
+            manager:DoAchieve({category=categoryName, name="glommer"}, {"hasHarvestedBeebox"})
+            player:RemoveEventCallback("ka_HarvestedBeebox", player.harvestBeebox_cb)
+            player.harvestBeebox_cb = nil
+        end
+
+        player:ListenForEvent("ka_HarvestedBeebox", player.harvestBeebox_cb)
+    end
 end
 
 -- SetupCritterFunctions(critter)
@@ -517,6 +547,40 @@ local function SetupPigmanFunctions(inst)
     end)
 end
 
+-- SetupTumbleweedFunctions(inst)
+local function SetupTumbleweedFunctions(inst)
+    -- self.inst:PushEvent("picked", { picker = picker, loot = loot, plant = self.inst })
+    inst:ListenForEvent("picked", function(inst, data)
+        if data.picker and data.picker:HasTag("player") then
+            data.picker:PushEvent("ka_PickedTumbleweed")
+        end
+    end)
+end
+
+-- SetupStatueGlommerFunctions(inst)
+local function SetupStatueGlommerFunctions(inst)
+    -- self.inst:PushEvent("picked", { picker = picker, loot = loot, plant = self.inst })
+    inst:ListenForEvent("picked", function(inst, data)
+        if data.picker and data.picker:HasTag("player") then
+            data.picker:PushEvent("ka_PickedStatueGlommer")
+        end
+    end)
+end
+
+-- SetupBeeboxFunctions(inst)
+local function SetupBeeboxFunctions(inst)
+    local harvestable = inst.components.harvestable
+    if harvestable then
+        local old_onharvestfn = harvestable.onharvestfn
+        harvestable.onharvestfn = function(inst, picker, produce)
+            if old_onharvestfn ~= nil then old_onharvestfn(inst, picker, produce) end
+            if produce == harvestable.maxproduce and picker and picker:HasTag("player") then
+                picker:PushEvent("ka_HarvestedBeebox")
+            end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -530,60 +594,38 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         for k,v in pairs(bool_variables) do
             player.kaAchievementData[k] = net_bool(player.GUID, k)
         end
+    end
 
-        -- Server only.
-        if not TheNet:GetIsClient() then
-            SetupPlayerFunctions(player)
-        end
-    elseif inst:HasTag("critter") then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if inst:HasTag("player") then
+            SetupPlayerFunctions(inst)
+        elseif inst:HasTag("critter") then
             SetupCritterFunctions(inst)
-        end
-    elseif inst.prefab == "hermitcrab" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "hermitcrab" then
             SetupHermitCrabFunctions(inst)
-        end
-    elseif inst.prefab == "orangestaff" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "orangestaff" then
             SetupOrangeStaffFunctions(inst)
-        end
-    elseif inst.prefab == "greenamulet" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "greenamulet" then
             SetupGreenAmuletFunctions(inst)
-        end
-    elseif inst.prefab == "pigking" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "pigking" then
             SetupPigKingFunctions(inst)
-        end
-    elseif inst.prefab == "smallbird" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "smallbird" then
             SetupSmallBirdFunctions(inst)
-        end
-    elseif inst.prefab == "tentacle_pillar_hole" or inst.prefab == "wormhole" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "tentacle_pillar_hole" or inst.prefab == "wormhole" then
             SetupHoleFunctions(inst)
-        end
-    elseif inst.prefab == "beefalo" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "beefalo" then
             SetupBeefaloFunctions(inst)
-        end
-    elseif inst.prefab == "trinket_26" then -- potatocup
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "trinket_26" then -- potatocup
             SetupPotatoCupFunctions(inst)
-        end
-    elseif inst:HasTag("pig") and not inst:HasTag("manrabbit") then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst:HasTag("pig") and not inst:HasTag("manrabbit") then
             SetupPigmanFunctions(inst)
+        elseif inst.prefab == "tumbleweed" then
+            SetupTumbleweedFunctions(inst)
+        elseif inst.prefab == "statueglommer" then
+            SetupStatueGlommerFunctions(inst)
+        elseif inst.prefab == "beebox" then
+            SetupBeeboxFunctions(inst)
         end
     end
 end
@@ -760,7 +802,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasOneHp end,
             Check       = function(data) return data and data.hasOneHp or false end,
         },
-        -- @Todo: Add "beebox"
+        {
+            name        = "beebox",
+            Record      = function(data) return data and data.hasHarvestedBeebox end,
+            Check       = function(data) return data and data.hasHarvestedBeebox or false end,
+        },
         -- @Todo: Add "opalstaff"
         -- @Todo: Add "chester"
         -- @Todo: Add "hutch"
@@ -771,7 +817,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         -- @Todo: Add "slurper"
         -- @Todo: Add "sewitem"
-        -- @Todo: Add "glommer"
+        {
+            name        = "glommer",
+            Record      = function(data) return data and data.hasPickedGlommerFlower end,
+            Check       = function(data) return data and data.hasPickedGlommerFlower or false end,
+        },
         -- @Todo: Add "krampus"
         -- @Todo: Add "lunarpotion"
         -- @Todo: Add "purplestaff"
@@ -785,7 +835,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWitnessedWere end,
             Check       = function(data) return data and data.hasWitnessedWere or false end,
         },
-        -- @Todo: Add "tumbleweed"
+        {
+            name        = "tumbleweed",
+            Record      = function(data) return data and data.numPickedTumbleweed end,
+            Check       = function(data) return data and data.numPickedTumbleweed and data.numPickedTumbleweed >= 20 end,
+        },
         -- @Todo: Add "lightning"
         -- @Todo: Add "alltrophy"
     }
