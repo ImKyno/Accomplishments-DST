@@ -17,6 +17,7 @@ local variables =
     numTeleportedBigTentacle    = 0,
     numTeleportedWormhole       = 0,
     numPickedTumbleweed         = 0,
+    numStruckByLightning        = 0,
 }
 
 local bool_variables =
@@ -41,6 +42,16 @@ local bool_variables =
     hasDoneEmote                = false,
     hasPickedGlommerFlower      = false,
     hasHarvestedBeebox          = false,
+    hasShavedBeefalo            = false,
+    hasWitnessedKrampusSack     = false,
+    hasOpenedPandoraChest       = false,
+    hasSpawnedKrampus           = false,
+    hasTeleportedOneself        = false,
+    hasWitnessedOpalStaff       = false,
+    hasWitnessedHutch           = false,
+    hasWitnessedChester         = false,
+    hasSewnItem                 = false,
+    hasWornSlurperOutOfCave     = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -74,11 +85,11 @@ for k,v in pairs(weapons) do
     bool_variables["equipped_" .. k] = false
 end
 
-local function BroadcastEvent(inst, range, event)
+local function BroadcastEvent(inst, range, event, data)
     local x,y,z = inst.Transform:GetWorldPosition()
     local players = FindPlayersInRange(x, y, z, range or 30)
     for i,v in ipairs(players) do
-        v:PushEvent(event)
+        v:PushEvent(event, data)
     end
 end
 
@@ -115,6 +126,11 @@ local function SetupPlayerFunctions(player)
             elseif item.prefab == "ruinshat" then
                 manager["hasWornRuinsHat"] = true
                 manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
+            elseif item.prefab == "slurper" then
+                if TheWorld and TheWorld ~= "cave" then
+                    manager["hasWornSlurperOutOfCave"] = true
+                    manager:DoAchieve({category=categoryName, name="slurper"}, {"hasWornSlurperOutOfCave"})
+                end
             end
 
             local function CheckTurtle(inventory)
@@ -127,7 +143,6 @@ local function SetupPlayerFunctions(player)
                 if inventory and inventory.equipslots then
                     for k,v in pairs(EQUIPSLOTS) do
                         for kk,vv in pairs(turtle) do
-                            print(k, v, kk, vv)
                             if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
                                 turtle[kk] = true
                             end
@@ -393,6 +408,114 @@ local function SetupPlayerFunctions(player)
 
         player:ListenForEvent("ka_HarvestedBeebox", player.harvestBeebox_cb)
     end
+
+    if manager.hasShavedBeefalo == false then
+        player.shavedBeefalo_cb = function(inst)
+            manager.hasShavedBeefalo = true
+            manager:DoAchieve({category=categoryName, name="shavebeefalo"}, {"hasShavedBeefalo"})
+            player:RemoveEventCallback("ka_ShavedBeefalo", player.shavedBeefalo_cb)
+            player.shavedBeefalo_cb = nil
+        end
+
+        player:ListenForEvent("ka_ShavedBeefalo", player.shavedBeefalo_cb)
+    end
+
+    if manager.hasWitnessedKrampusSack == false then
+        player.witnessKrampusSack_cb = function(inst)
+            manager.hasWitnessedKrampusSack = true
+            manager:DoAchieve({category=categoryName, name="krampussack"}, {"hasWitnessedKrampusSack"})
+            player:RemoveEventCallback("ka_WitnessedKrampusSack", player.witnessKrampusSack_cb)
+            player.witnessKrampusSack_cb = nil
+        end
+
+        player:ListenForEvent("ka_WitnessedKrampusSack", player.witnessKrampusSack_cb)
+    end
+
+    if manager.hasOpenedPandoraChest == false then
+        player.openedPandoraChest_cb = function(inst)
+            manager.hasOpenedPandoraChest = true
+            manager:DoAchieve({category=categoryName, name="pandoraschest"}, {"hasOpenedPandoraChest"})
+            player:RemoveEventCallback("ka_OpenedPandoraChest", player.openedPandoraChest_cb)
+            player.openedPandoraChest_cb = nil
+        end
+
+        player:ListenForEvent("ka_OpenedPandoraChest", player.openedPandoraChest_cb)
+    end
+
+    if manager.hasSpawnedKrampus == false then
+        player.spawnedKrampus_cb = function(inst)
+            manager.hasSpawnedKrampus = true
+            manager:DoAchieve({category=categoryName, name="krampus"}, {"hasSpawnedKrampus"})
+            player:RemoveEventCallback("ka_SpawnedKrampus", player.spawnedKrampus_cb)
+            player.spawnedKrampus_cb = nil
+        end
+
+        player:ListenForEvent("ka_SpawnedKrampus", player.spawnedKrampus_cb)
+    end
+
+    local playerlightningtarget = player.components.playerlightningtarget
+    if playerlightningtarget then
+        local old_onstrikefn = playerlightningtarget.onstrikefn
+        playerlightningtarget.onstrikefn = function(inst)
+            if inst.components.health ~= nil and not (inst.components.health:IsDead() or inst.components.health:IsInvincible()) then
+                if not inst.components.inventory:IsInsulated() then
+                    manager.numStruckByLightning = manager.numStruckByLightning + 1
+                    manager:DoAchieve({category=categoryName, name="lightning"}, {"numStruckByLightning"})
+                end
+            end
+            if old_onstrikefn ~= nil then old_onstrikefn(inst) end
+        end
+    end
+
+    if manager.hasTeleportedOneself == false then
+        player.teleportOneself_cb = function(inst)
+            manager.hasTeleportedOneself = true
+            manager:DoAchieve({category=categoryName, name="purplestaff"}, {"hasTeleportedOneself"})
+            player:RemoveEventCallback("ka_TeleportedOneself", player.teleportOneself_cb)
+            player.teleportOneself_cb = nil
+        end
+
+        player:ListenForEvent("ka_TeleportedOneself", player.teleportOneself_cb)
+    end
+
+    if manager.hasWitnessedOpalStaff == false then
+        player.witnessOpalStaff_cb = function(inst)
+            manager.hasWitnessedOpalStaff = true
+            manager:DoAchieve({category=categoryName, name="opalstaff"}, {"hasWitnessedOpalStaff"})
+            player:RemoveEventCallback("ka_WitnessedOpalStaff", player.witnessOpalStaff_cb)
+            player.witnessOpalStaff_cb = nil
+        end
+
+        player:ListenForEvent("ka_WitnessedOpalStaff", player.witnessOpalStaff_cb)
+    end
+
+    if manager.hasWitnessedChester == false or manager.hasWitnessedHutch == false then
+        player.witnessHutchChester_cb = function(inst, which)
+            if which == "hutch" then
+                manager.hasWitnessedHutch = true
+                manager:DoAchieve({category=categoryName, name="hutch"}, {"hasWitnessedHutch"})
+            elseif which == "chester" then
+                manager.hasWitnessedChester = true
+                manager:DoAchieve({category=categoryName, name="chester"}, {"hasWitnessedChester"})
+            end
+
+            if manager.hasWitnessedHutch == true and manager.hasWitnessedChester == true then
+                player:RemoveEventCallback("ka_WitnessedHutchChester", player.witnessHutchChester_cb)
+                player.witnessHutchChester_cb = nil
+            end
+        end
+
+        player:ListenForEvent("ka_WitnessedHutchChester", player.witnessHutchChester_cb)
+    end
+
+    if manager.hasSewnItem == false then
+        player.sewItem_cb = function(inst, which)
+            manager.hasSewnItem = true
+            manager:DoAchieve({category=categoryName, name="sewitem"}, {"hasSewnItem"})
+            player:RemoveEventCallback("repair", player.sewItem_cb)
+        end
+        player:ListenForEvent("repair", player.sewItem_cb)
+    end
 end
 
 -- SetupCritterFunctions(critter)
@@ -522,6 +645,17 @@ local function SetupBeefaloFunctions(inst)
     inst:ListenForEvent("domesticated", function(inst, data)
         BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.BEEFALO_TAME_RANGE, "ka_TamedBeefalo")
     end)
+
+    local beard = inst.components.beard
+    if beard then
+        local old_Shave = beard.Shave
+        beard.Shave = function(who, withwhat)
+            if withwhat and withwhat:HasTag("player") then
+                withwhat:PushEvent("ka_ShavedBeefalo")
+            end
+            old_Shave(who, withwhat)
+        end
+    end
 end
 
 -- SetupPotatoCupFunctions(inst)
@@ -536,7 +670,7 @@ local function SetupPotatoCupFunctions(inst)
     inst:ListenForEvent("onputininventory", OnPutInInventory)
 
     -- item:PushEvent("onownerputininventory", owner)
-    inst:ListenForEvent("onputininventory", OnPutInInventory)
+    inst:ListenForEvent("onownerputininventory", OnPutInInventory)
 end
 
 -- SetupPigmanFunctions(inst)
@@ -579,6 +713,115 @@ local function SetupBeeboxFunctions(inst)
             end
         end
     end
+end
+
+-- SetupKrampusSackFunctions(inst)
+local function SetupKrampusSackFunctions(inst)
+    -- Dropped by krampus
+    -- loot:PushEvent("on_loot_dropped", {dropper = self.inst})
+    inst:ListenForEvent("on_loot_dropped", function(inst, data)
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.KRAMPUS_SACK_WITNESS_RANGE, "ka_WitnessedKrampusSack")
+    end)
+end
+
+-- SetupBundleFunctions(inst)
+local function SetupBundleFunctions(inst)
+    -- Dropped by klaus_sack
+    local unwrappable = inst.components.unwrappable
+    if unwrappable then
+        local old_Unwrap = unwrappable.Unwrap
+        unwrappable.Unwrap = function(self, doer)
+            for i,v in ipairs(unwrappable.itemdata or {}) do
+                if v.prefab == "krampus_sack" then
+                    if doer and doer:HasTag("player") then
+                        doer:PushEvent("ka_WitnessedKrampusSack")
+                    else
+                        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.KRAMPUS_SACK_WITNESS_RANGE, "ka_WitnessedKrampusSack")
+                    end
+                    break
+                end
+            end
+            old_Unwrap(self, doer)
+        end
+    end
+end
+
+-- SetupPandoraChestFunctions(inst)
+local function SetupPandoraChestFunctions(inst)
+    -- self.inst:PushEvent("onopen", {doer = doer})
+    inst:ListenForEvent("onopen", function(inst, data)
+        local doer = data.doer
+        if doer and doer:HasTag("doer") then
+            doer:PushEvent("ka_OpenedPandoraChest")
+        end
+    end)
+end
+
+-- SetupKrampusFunctions(inst)
+local function SetupKrampusFunctions(inst)
+    inst:DoTaskInTime(0.1, function(inst)
+        local player = inst.spawnedforplayer
+        if player then
+            player:PushEvent("ka_SpawnedKrampus")
+        end
+    end)
+end
+
+-- SetupTeleStaffFunctions(inst)
+local function SetupTeleStaffFunctions(inst)
+    local spellcaster = inst.components.spellcaster
+    if spellcaster then
+        local old_spell = spellcaster.spell
+        spellcaster.spell = function(inst, target, pos)
+            local caster = inst.components.inventoryitem.owner or target
+            if caster == target then
+                caster:PushEvent("ka_TeleportedOneself")
+            end
+            old_spell(inst, target, pos)
+        end
+    end
+end
+
+-- SetupMoonBaseFunctions(inst)
+local function SetupMoonBaseFunctions(inst)
+    local pickable = inst.components.pickable
+    if pickable then
+        local old_ChangeProduct = pickable.ChangeProduct
+        pickable.ChangeProduct = function(self, newProduct)
+            if self.product == "yellowstaff" and newProduct == "opalstaff" then
+                BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.OPALSTAFF_WITNESS_RANGE, "ka_WitnessedOpalStaff")
+            end
+            old_ChangeProduct(self, newProduct)
+        end
+    end
+end
+
+local function SetupChesterAndHutchFunctions(inst)
+    -- self.inst:PushEvent("newstate", {statename = statename})
+    inst:ListenForEvent("newstate", function(inst, data)
+        if data.statename == "morph" then
+            if inst.prefab == "hutch" then
+                local current_form = inst.components.amorphous:GetCurrentForm()
+                if current_form ~= "NORMAL" then
+                    inst:DoTaskInTime(1.5, function()
+                        BroadcastEvent(inst,
+                            TUNING.KAACHIEVEMENT.ACTIVITY.HUTCH_WITNESS_RANGE,
+                            "ka_WitnessedHutchChester",
+                            inst.prefab)
+                    end)
+                end
+            end
+        elseif data.statename == "transition" then
+            if inst.prefab == "chester" then
+                inst:DoTaskInTime(2, function()
+                    BroadcastEvent(inst,
+                        TUNING.KAACHIEVEMENT.ACTIVITY.CHESTER_WITNESS_RANGE,
+                        "ka_WitnessedHutchChester",
+                        inst.prefab)
+                end)
+            end
+        end
+    end)
 end
 
 -- RegisterXxxxAchievements(inst)
@@ -626,6 +869,20 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupStatueGlommerFunctions(inst)
         elseif inst.prefab == "beebox" then
             SetupBeeboxFunctions(inst)
+        elseif inst.prefab == "krampus_sack" then
+            SetupKrampusSackFunctions(inst)
+        elseif inst.prefab == "bundle" then
+            SetupBundleFunctions(inst)
+        elseif inst.prefab == "pandorachest" then
+            SetupPandoraChestFunctions(inst)
+        elseif inst.prefab == "krampus" then
+            SetupKrampusFunctions(inst)
+        elseif inst.prefab == "telestaff" then
+            SetupTeleStaffFunctions(inst)
+        elseif inst.prefab == "moonbase" then
+            SetupMoonBaseFunctions(inst)
+        elseif inst.prefab == "hutch" or inst.prefab == "chester" then
+            SetupChesterAndHutchFunctions(inst)
         end
     end
 end
@@ -786,7 +1043,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasTamedBeefalo end,
             Check       = function(data) return data and data.hasTamedBeefalo or false end,
         },
-        -- @Todo: Add "pandoraschest"
+        {
+            name        = "pandoraschest",
+            Record      = function(data) return data and data.hasOpenedPandoraChest end,
+            Check       = function(data) return data and data.hasOpenedPandoraChest or false end,
+        },
         {
             name        = "potatocup",
             Record      = function(data) return data and data.hasObtainedPotatoCup end,
@@ -807,24 +1068,52 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasHarvestedBeebox end,
             Check       = function(data) return data and data.hasHarvestedBeebox or false end,
         },
-        -- @Todo: Add "opalstaff"
-        -- @Todo: Add "chester"
-        -- @Todo: Add "hutch"
+        {
+            name        = "opalstaff",
+            Record      = function(data) return data and data.hasWitnessedOpalStaff end,
+            Check       = function(data) return data and data.hasWitnessedOpalStaff or false end,
+        },
+        {
+            name        = "chester",
+            Record      = function(data) return data and data.hasWitnessedChester end,
+            Check       = function(data) return data and data.hasWitnessedChester or false end,
+        },
+        {
+            name        = "hutch",
+            Record      = function(data) return data and data.hasWitnessedHutch end,
+            Check       = function(data) return data and data.hasWitnessedHutch or false end,
+        },
         {
             name        = "doemote",
             Record      = function(data) return data and data.hasDoneEmote end,
             Check       = function(data) return data and data.hasDoneEmote or false end,
         },
-        -- @Todo: Add "slurper"
-        -- @Todo: Add "sewitem"
+        {
+            name        = "slurper",
+            Record      = function(data) return data and data.hasWornSlurperOutOfCave end,
+            Check       = function(data) return data and data.hasWornSlurperOutOfCave or false end,
+        },
+        {
+            name        = "sewitem",
+            Record      = function(data) return data and data.hasSewnItem end,
+            Check       = function(data) return data and data.hasSewnItem or false end,
+        },
         {
             name        = "glommer",
             Record      = function(data) return data and data.hasPickedGlommerFlower end,
             Check       = function(data) return data and data.hasPickedGlommerFlower or false end,
         },
-        -- @Todo: Add "krampus"
+        {
+            name        = "krampus",
+            Record      = function(data) return data and data.hasSpawnedKrampus end,
+            Check       = function(data) return data and data.hasSpawnedKrampus or false end,
+        },
         -- @Todo: Add "lunarpotion"
-        -- @Todo: Add "purplestaff"
+        {
+            name        = "purplestaff",
+            Record      = function(data) return data and data.hasTeleportedOneself end,
+            Check       = function(data) return data and data.hasTeleportedOneself or false end,
+        },
         {
             name        = "roseflower",
             Record      = function(data) return data and data.hasPickedUpRose end,
@@ -840,7 +1129,21 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numPickedTumbleweed end,
             Check       = function(data) return data and data.numPickedTumbleweed and data.numPickedTumbleweed >= 20 end,
         },
-        -- @Todo: Add "lightning"
+        {
+            name        = "lightning",
+            Record      = function(data) return data and data.numStruckByLightning end,
+            Check       = function(data) return data and data.numStruckByLightning and data.numStruckByLightning > 0 end,
+        },
+        {
+            name        = "shavebeefalo",
+            Record      = function(data) return data and data.hasShavedBeefalo end,
+            Check       = function(data) return data and data.hasShavedBeefalo or false end,
+        },
+        {
+            name        = "krampussack",
+            Record      = function(data) return data and data.hasWitnessedKrampusSack end,
+            Check       = function(data) return data and data.hasWitnessedKrampusSack or false end,
+        },
         -- @Todo: Add "alltrophy"
     }
 

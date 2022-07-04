@@ -23,14 +23,18 @@ TUNING.KAACHIEVEMENT =
     ACTIVITY =
     {
         PIGKING_MINIGAME_SCORE_MIN = 4, -- 1, 2, 3, 4
-        NUM_PIG_FOLLOWERS     = 6,
-        NUM_BUNNY_FOLLOWERS   = 6,
-        NUM_ROCKY_FOLLOWERS   = 4,
-        HATCH_WITNESS_RANGE   = broadcast_range,
-        BEEFALO_TAME_RANGE    = broadcast_range,
-        WEREPIG_WITNESS_RANGE = broadcast_range,
-        DO_EMOTE_RANGE        = broadcast_range,
-        DO_EMOTE_PLAYERS      = 3,  -- including yourself
+        NUM_PIG_FOLLOWERS          = 6,
+        NUM_BUNNY_FOLLOWERS        = 6,
+        NUM_ROCKY_FOLLOWERS        = 4,
+        HATCH_WITNESS_RANGE        = broadcast_range,
+        BEEFALO_TAME_RANGE         = broadcast_range,
+        WEREPIG_WITNESS_RANGE      = broadcast_range,
+        DO_EMOTE_RANGE             = broadcast_range,
+        DO_EMOTE_PLAYERS           = 3,  -- including yourself
+        KRAMPUS_SACK_WITNESS_RANGE = broadcast_range,
+        OPALSTAFF_WITNESS_RANGE    = broadcast_range,
+        CHESTER_WITNESS_RANGE      = broadcast_range,
+        HUTCH_WITNESS_RANGE        = broadcast_range,
     },
     ALWAYS_RELOAD_DATA = true,
 }
