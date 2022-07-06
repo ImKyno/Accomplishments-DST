@@ -44,7 +44,7 @@ local bool_variables =
     hasHarvestedBeebox          = false,
     hasShavedBeefalo            = false,
     hasWitnessedKrampusSack     = false,
-    hasOpenedPandoraChest       = false,
+    hasOpenedPandorasChest      = false,
     hasSpawnedKrampus           = false,
     hasTeleportedOneself        = false,
     hasWitnessedOpalStaff       = false,
@@ -431,15 +431,13 @@ local function SetupPlayerFunctions(player)
         player:ListenForEvent("ka_WitnessedKrampusSack", player.witnessKrampusSack_cb)
     end
 
-    if manager.hasOpenedPandoraChest == false then
-        player.openedPandoraChest_cb = function(inst)
-            manager.hasOpenedPandoraChest = true
-            manager:DoAchieve({category=categoryName, name="pandoraschest"}, {"hasOpenedPandoraChest"})
-            player:RemoveEventCallback("ka_OpenedPandoraChest", player.openedPandoraChest_cb)
-            player.openedPandoraChest_cb = nil
+    if manager.hasOpenedPandorasChest == false then
+        player.openedPandorasChest_cb = function(inst)
+            manager.hasOpenedPandorasChest = true
+            manager:DoAchieve({category=categoryName, name="pandoraschest"}, {"hasOpenedPandorasChest"})
         end
 
-        player:ListenForEvent("ka_OpenedPandoraChest", player.openedPandoraChest_cb)
+        player:ListenForEvent("ka_OpenedPandorasChest", player.openedPandorasChest_cb)
     end
 
     if manager.hasSpawnedKrampus == false then
@@ -746,13 +744,13 @@ local function SetupBundleFunctions(inst)
     end
 end
 
--- SetupPandoraChestFunctions(inst)
-local function SetupPandoraChestFunctions(inst)
+-- SetupPandorasChestFunctions(inst)
+local function SetupPandorasChestFunctions(inst)
     -- self.inst:PushEvent("onopen", {doer = doer})
     inst:ListenForEvent("onopen", function(inst, data)
         local doer = data.doer
-        if doer and doer:HasTag("doer") then
-            doer:PushEvent("ka_OpenedPandoraChest")
+        if doer and doer:HasTag("player") then
+            doer:PushEvent("ka_OpenedPandorasChest")
         end
     end)
 end
@@ -873,8 +871,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupKrampusSackFunctions(inst)
         elseif inst.prefab == "bundle" then
             SetupBundleFunctions(inst)
-        elseif inst.prefab == "pandorachest" then
-            SetupPandoraChestFunctions(inst)
+        elseif inst.prefab == "pandoraschest" then
+            SetupPandorasChestFunctions(inst)
         elseif inst.prefab == "krampus" then
             SetupKrampusFunctions(inst)
         elseif inst.prefab == "telestaff" then
@@ -1045,8 +1043,8 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "pandoraschest",
-            Record      = function(data) return data and data.hasOpenedPandoraChest end,
-            Check       = function(data) return data and data.hasOpenedPandoraChest or false end,
+            Record      = function(data) return data and data.hasOpenedPandorasChest end,
+            Check       = function(data) return data and data.hasOpenedPandorasChest or false end,
         },
         {
             name        = "potatocup",
