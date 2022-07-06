@@ -14,7 +14,15 @@ local KaAchievementsPopup = Class(Screen, function(self, session_identifier, use
     self:DoInit(userid)
 
     self.default_focus = self.achievements
+
+    SetAutopaused(true)
 end)
+
+-- KaAchievementsPopup:OnDestroy()
+function KaAchievementsPopup:OnDestroy()
+    SetAutopaused(false)
+    KaAchievementsPopup._base.OnDestroy(self)
+end
 
 -- KaAchievementsPopup:DoInit(userid)
 function KaAchievementsPopup:DoInit(userid)
