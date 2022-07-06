@@ -1,3 +1,5 @@
+-- We're not using this anymore. (For now)
+--[[
 require("init/achievements_strings")
 
 local modName = "kaAchievement"
@@ -77,3 +79,4 @@ function RegisterFoodAchievementEntries(root)
     print(modName, "RegisterFoodAchievementEntries()", categoryName)
     root[categoryName] = category
 end
+]]--

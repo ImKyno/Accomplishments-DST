@@ -44,13 +44,14 @@ KAACHIEVEMENT =
     -- Achievement categories to load
     CATEGORIES =
     {
-        "Food",
+        -- "Food",
+		-- "Mastery",
         "Combat",
-        "Farming",
+		"Hunt",
         "Boss",
-        "Hunt",
+		"Farming",
+		"Time",
         "Social",
-        "Time",
         "Activity",
     },
     SORT =

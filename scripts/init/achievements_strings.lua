@@ -27,10 +27,11 @@ STRINGS.ACCOMPLISHMENTS =
         },
         CATEGORY =
         {
+			MASTERY = "Mastery",
             COMBAT = "Combat",
             HUNT = "Hunt",
             BOSS = "Giants",
-            FOOD = "Cooking",
+            -- FOOD = "Cooking",
             TIME = "Time",
             EXPLORATION = "Exploration",
             FARMING = "Farming",
@@ -38,7 +39,7 @@ STRINGS.ACCOMPLISHMENTS =
             HIDDEN = "Concealed",
             CHARACTER = "Survivor",
             ACTIVITY = "Activity",
-            MOD = "Mod Accomplishments",
+            MOD = "Others",
         },
         SORT =
         {
@@ -47,6 +48,41 @@ STRINGS.ACCOMPLISHMENTS =
             COMPLETED      = "Sort: Unlocked/Locked",
         },
     },
+	MASTERY =
+	{
+		ALLTROPHY_TITLE = "Defier Of Odds",
+        ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
+		
+		ALLCOMBAT_TITLE = "The Undefeated Warrior",
+		ALLCOMBAT_DESC = "Get all the Accomplishments from Combat Category.",
+		
+		ALLHUNT_TITLE = "Professional Hunter",
+		ALLHUNT_DESC = "Get all the Accomplishments from Hunt Category.",
+		
+		ALLBOSS_TITLE = "Warlord",
+		ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
+		
+		ALLTIME_TITLE = "Time Is a Prison",
+		ALLTIME_DESC = "Get all the Accomplishments from Time Category.",
+		
+		ALLEXPLORATION_TITLE = "True Explorer",
+		ALLEXPLORATION_DESC = "Get all the Accomplishments from Exploration Category.",
+		
+		ALLFARMING_TITLE = "Sit and Relax",
+		ALLFARMING_DESC = "Get all the Accomplishments from Farming Category.",
+		
+		ALLSOCIAL_TITLE = "Social Celebrity", 
+		ALLSOCIAL_DESC = "Get all the Accomplishments from Social Category.",
+		
+		ALLHIDEN_TITLE = "It's a Secret After All",
+		ALLHIDEN_DESC = "Get all the Accomplishments from Concealed Category.",
+		
+		ALLCHARACTER_TITLE = "Jack of All Trades",
+		ALLCHARACTER_DESC = "Get all the Accomplishments from Survivor Category.",
+		
+		ALLACTIVITY_TITLE = "Master of Activities",
+		ALLACTIVITY_DESC = "Get all the Accomplishments from Activity Category.",
+	},
     COMBAT =
     {
         GENERIC_LABEL = "Defeated",
@@ -58,7 +94,7 @@ STRINGS.ACCOMPLISHMENTS =
         WORM_DESC = "Defeat a total of 100 Depths Worms.",
 
         PIGMAN_TITLE = "Slaughterhouse",
-        PIGMAN_DESC = "Defeat a total of 30 Pigmen.",
+        PIGMAN_DESC = "Defeat a total of 30 Pig Men.",
 
         BUNNYMAN_TITLE = "Hop! Hop! Hop!",
         BUNNYMAN_DESC = "Defeat a total of 30 Bunnymen.",
@@ -104,7 +140,7 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
 
         PHLEGM_TITLE = "Sticky Situation",
-        PHLEGM_DESC = "Free yourself from Ewecus mucus with a external help.",
+        PHLEGM_DESC = "Free yourself from Ewecus mucus with someone's help.",
 
         ALLHUNT_TITLE = "The Hunt Is On!",
         ALLHUNT_DESC = "Hunt down every Beast.",
@@ -180,9 +216,10 @@ STRINGS.ACCOMPLISHMENTS =
         DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
 
         ALLBOSSES_TITLE = "Conqueror of The Constant",
-        ALLBOSSES_DESC = "Defeat all bosses.",
+        ALLBOSSES_DESC = "Defeat all Giants.",
     },
-    FOOD =
+    --[[
+	FOOD =
     {
         GENERIC_TITLE = "Eater",
         GENERIC_DESC = "Eat a total of 5 foods.",
@@ -191,6 +228,7 @@ STRINGS.ACCOMPLISHMENTS =
         HONEY_TITLE = "Like a BEARger!",
         HONEY_DESC = "Eat a total of 5 Honeys.",
     },
+	]]--
     TIME =
     {
         GENERIC_LABEL = "Day",
@@ -478,7 +516,7 @@ STRINGS.ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "Win Pig King's minigame.",
 
         CRITTER_TITLE = "A Loyal Companion",
-        CRITTER_DESC = "Adopt a critter.",
+        CRITTER_DESC = "Adopt for yourself a fuzzy and cute, little critter.",
 
         BEECROWN_TITLE = "My Liege!",
         BEECROWN_DESC = "Wear an Bee Queen Crown and have another Player to bow to you.",
@@ -504,13 +542,13 @@ STRINGS.ACCOMPLISHMENTS =
         GREENAMULET_TITLE = "50% OFF!",
         GREENAMULET_DESC = "Craft something with the Construction Amulet.",
 
-        ALCHEMY_TITLE = "Master Of Science",
+        ALCHEMY_TITLE = "Master of Science",
         ALCHEMY_DESC = "Build an Alchemy Engine.",
 
         PRESTIHATI_TITLE = "Hat Trick",
         PRESTIHATI_DESC = "Build a Prestihatitator.",
 
-        SMANIPULATOR_TITLE = "Master Of Shadows",
+        SMANIPULATOR_TITLE = "Master of Shadows",
         SMANIPULATOR_DESC = "Build a Shadow Manipulator.",
 
         PIGKING_TITLE = "Golden Shower",
@@ -520,7 +558,7 @@ STRINGS.ACCOMPLISHMENTS =
         PLANTFLOWER_DESC = "Grow a pretty flower. Aww.",
 
         PIGFOLLOWER_TITLE = "Pig Pen",
-        PIGFOLLOWER_DESC = "Have 6 simultaneous Pigman followers. What a party!",
+        PIGFOLLOWER_DESC = "Have 6 simultaneous Pig Man followers. What a party!",
 
         BUNNYFOLLOWER_TITLE = "Fluffy Followers",
         BUNNYFOLLOWER_DESC = "Have 6 simultaneous Bunnyman followers. Hoppy!",
@@ -558,7 +596,7 @@ STRINGS.ACCOMPLISHMENTS =
         EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius.",
 
-        ONEHP_TITLE = "Not Even Close Baby!",
+        ONEHP_TITLE = "Not Even Close, Baby!",
         ONEHP_DESC = "Survive an attack with 1 Heath points.",
 
         BEEBOX_TITLE = "Busy Bee",
@@ -583,7 +621,7 @@ STRINGS.ACCOMPLISHMENTS =
         SEWITEM_DESC = "Demonstrate your formidable sewing skills.",
 
         GLOMMER_TITLE = "Bzzort!",
-        GLOMMER_DESC = "Find Glommer's Flower during a Full Moon night.",
+        GLOMMER_DESC = "Discover Glommer's Flower during a Full Moon night.",
 
         KRAMPUS_TITLE = "You've Been Naughty",
         KRAMPUS_DESC = "Summon Krampus for the first time.",
@@ -595,10 +633,10 @@ STRINGS.ACCOMPLISHMENTS =
         PURPLESTAFF_DESC = "Teleport yourself to a Telelocator Focus.",
 
         ROSEFLOWER_TITLE = "It's Pricky",
-        ROSEFLOWER_DESC = "Pick up a Rose.",
+        ROSEFLOWER_DESC = "Thorn your finger picking up a flower.",
 
         WEREPIG_TITLE = "The Shapeshifter",
-        WEREPIG_DESC = "Transform a Pigman into a monster.",
+        WEREPIG_DESC = "Witness a Pig Man reveal his secret identity.",
 
         TUMBLEWEED_TITLE = "High Noon",
         TUMBLEWEED_DESC = "Pick a total of 20 Tumbleweeds.",
@@ -607,12 +645,9 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNING_DESC = "Get struck by a Lightning.",
 
         SHAVEBEEFALO_TITLE = "Haircutter",
-        SHAVEBEEFALO_DESC = "Demonstrate your formidable shaving skills on a Beefalo.",
+        SHAVEBEEFALO_DESC = "Demonstrate your formidable shaving skills on a poor animal.",
 
         KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
         KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
-
-        ALLTROPHY_TITLE = "Defier Of Odds",
-        ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
     },
 }
