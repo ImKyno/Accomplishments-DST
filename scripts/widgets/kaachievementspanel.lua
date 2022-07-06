@@ -115,6 +115,13 @@ function KaAchievementsPanel:BakeButtonBar()
             sort   = true,
         })
 
+    -- Settings button
+    table.insert(button_list,
+        {
+            text     = STRINGS.ACCOMPLISHMENTS.UI.SETTINGS_BUTTON,
+            settings = true,
+        })
+
     local sort_tex =
     {
         "achievements_buttons_numeric.tex",        -- Default
@@ -145,6 +152,13 @@ function KaAchievementsPanel:BakeButtonBar()
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       sort_tex[self.sort + 1]))
+
+            button.overlay_image:SetScale(1.5)
+        elseif v.settings == true then
+            -- The Settings button.
+            button.overlay_image = button:AddChild(
+                Image("images/achievementsimages/achievements_buttons.xml",
+                      "achievements_buttons_settings4.tex"))
 
             button.overlay_image:SetScale(1.5)
         end
