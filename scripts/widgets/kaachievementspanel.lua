@@ -23,8 +23,11 @@ local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
 local show_debug_frame = false
 
 local button_bar_h = 50
-local title_bar_h = 0
+local title_bar_h = 60
 local dialog_border_h = 8
+
+local dialog_w = row_w
+local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
 
 local KaAchievementLoader = KaAchievementLoader()
 
@@ -36,10 +39,8 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     self.userid = userid
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
-    self.achievements_root:SetPosition(0, -(button_bar_h+title_bar_h)/2)
+    self.achievements_root:SetPosition(0, -(button_bar_h+title_bar_h)/2 + 5)
 
-    local dialog_w = row_w
-    local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
     self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(dialog_w, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
     self.dialog:SetBackgroundTint(r,g,b,a)
@@ -52,17 +53,17 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
 
     self.parent_default_focus = self
 
-    if title_bar_h > 0 then
-        -- STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING
-        self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
-        self.title:SetPosition(0, dialog_h / 2 + button_bar_h + title_bar_h / 2 + dialog_border_h)
+    -- if title_bar_h > 0 then
+    --     -- STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING
+    --     self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
+    --     self.title:SetPosition(0, dialog_h / 2 + button_bar_h + title_bar_h / 2 + dialog_border_h)
 
-        -- self.title_bg = self.achievements_root:AddChild(Image("images/global.xml", "square.tex"))
-        -- self.title_bg:SetPosition(self.title:GetPosition())
-        -- self.title_bg:SetTint(0,1,0,0.2)
-        -- self.title_bg:ScaleToSize(dialog_real_w, title_bar_h)
-        -- self.title:MoveToFront()
-    end
+    --     self.title_bg = self.achievements_root:AddChild(Image("images/global.xml", "square.tex"))
+    --     self.title_bg:SetPosition(self.title:GetPosition())
+    --     self.title_bg:SetTint(0,1,0,0.2)
+    --     self.title_bg:ScaleToSize(dialog_real_w, title_bar_h)
+    --     self.title:MoveToFront()
+    -- end
 
     if button_bar_h > 0 then
         self.button_bar = self.achievements_root:AddChild(Widget("button_bar"))
@@ -484,38 +485,40 @@ end
 
 -- KaAchievementsPanel:DrawPlayerHead()
 function KaAchievementsPanel:DrawPlayerHead()
+    if title_bar_h == 0 then return end
+
     for worldId, worldData in pairs(self.data or {}) do
         if worldData then
             local client = worldData.client
             if client then
-                local player_head = self.achievements_root:AddChild(Widget("player_head"))
-                player_head:SetPosition(-520,0)
+                self.player_head_root = self.achievements_root:AddChild(Widget("player_head_root"))
 
+                local player_head = self.player_head_root:AddChild(Widget("player_head"))
+                local player_head_width = 0
+
+                local badge_w = 65
                 local PlayerBadge = require("widgets/playerbadge")
                 player_head.badge = player_head:AddChild(PlayerBadge("", DEFAULT_PLAYER_COLOUR, false, 0))
                 player_head.badge:SetScale(1)
-                player_head.badge:SetPosition(0,0)
+                player_head.badge:SetPosition(badge_w/2,3)
                 player_head.badge:Set(client.prefab or "", client.colour or DEFAULT_PLAYER_COLOUR, false, client.userflags or 0, client.base_skin)
                 player_head.badge:Show()
+                player_head_width = player_head_width + badge_w
 
-                player_head.name = player_head:AddChild(Text(UIFONT, 35, ""))
-                player_head.name._align = { maxwidth = 200, maxchars = 36 }
-                player_head.name:SetTruncatedString(client.name, player_head.name._align.maxwidth, player_head.name._align.maxchars, true)
-                local w, h = player_head.name:GetRegionSize()
+                player_head.name = player_head:AddChild(Text(UIFONT, 45, ""))
+                player_head.name:SetString(subfmt(STRINGS.ACCOMPLISHMENTS.UI.PLAYER_VIEW_TITLE, {name=client.name}))
+                local name_w, name_h = player_head.name:GetRegionSize()
+                local name_padding = 14
                 player_head.name:SetScale(1)
-                player_head.name:SetPosition(0,-72)
+                player_head.name:SetPosition(badge_w + name_padding + name_w/2,0)
                 player_head.name:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
-                player_head.name:SetHAlign(ANCHOR_MIDDLE)
+                player_head.name:SetHAlign(ANCHOR_LEFT)
+                player_head_width = player_head_width + name_padding + name_w
 
-                player_head.title = player_head:AddChild(Text(UIFONT, 35, ""))
-                player_head.title._align = { maxwidth = 200, maxchars = 36 }
-                player_head.title:SetTruncatedString("The Baby", player_head.title._align.maxwidth, player_head.title._align.maxchars, true)
-                local w, h = player_head.title:GetRegionSize()
-                player_head.title:SetScale(0.95)
-                player_head.title:SetPosition(0,62)
-                player_head.title:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
-                player_head.title:SetHAlign(ANCHOR_MIDDLE)
+                player_head:SetPosition(-player_head_width / 2, 0)
 
+                self.player_head_root:SetScale(0.8)
+                self.player_head_root:SetPosition(0, dialog_h / 2 + button_bar_h + title_bar_h / 2 + dialog_border_h)
                 self.player_head = player_head
                 break
             end

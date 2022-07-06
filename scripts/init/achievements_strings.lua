@@ -4,6 +4,7 @@ STRINGS.ACCOMPLISHMENTS =
     UI =
     {
         TITLE = "Accomplishments",
+        PLAYER_VIEW_TITLE = "{name}'s Accomplishments",
         DESC = "A review of your achievements",
         UNLOCKED = "Accomplishment Unlocked!",
         TITLE_MISSING = "Missing Title",
