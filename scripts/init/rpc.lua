@@ -129,8 +129,24 @@ AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, re
             last_updated = os.time(),
         }
 
+        -- Save the player's KaAchievementManager data
         for i,v in ipairs(manager.variables) do
             dataToSend.data[v] = manager[v]
+        end
+
+        -- Save the player icon related data
+        for _,client in ipairs(TheNet:GetClientTable() or {}) do
+            if player.userid == client.userid and ((client.performance == nil) or TheNet:GetServerIsClientHosted()) then
+                dataToSend.client =
+                {
+                    prefab      = client.prefab,
+                    userflags   = client.userflags,
+                    base_skin   = client.base_skin,
+                    name        = client.name,
+                    colour      = client.colour
+                }
+                break
+            end
         end
 
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()

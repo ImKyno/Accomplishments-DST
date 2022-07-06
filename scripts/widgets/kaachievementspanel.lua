@@ -23,6 +23,8 @@ local num_visible_rows = math.min(10, math.floor(580 / (row_h + row_spacing)));
 local show_debug_frame = false
 
 local button_bar_h = 50
+local title_bar_h = 0
+local dialog_border_h = 8
 
 local KaAchievementLoader = KaAchievementLoader()
 
@@ -34,28 +36,53 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     self.userid = userid
 
     self.achievements_root = self:AddChild(Widget("achievements_root"))
+    self.achievements_root:SetPosition(0, -(button_bar_h+title_bar_h)/2)
 
-    local dialog_h = (row_h+row_spacing)*num_visible_rows+16+button_bar_h
-    self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(row_w+16, dialog_h))
+    local dialog_w = row_w
+    local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
+    self.dialog = self.achievements_root:AddChild(TEMPLATES.RectangleWindow(dialog_w, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
     self.dialog:SetBackgroundTint(r,g,b,a)
-    self.dialog:SetPosition(0, 10)
+    self.dialog:SetPosition(0,0)
     self.dialog.top:Hide() -- top crown would be behind our title.
+
+    local dialog_middle_left_w = self.dialog.elements[4]:GetSize()
+    local dialog_middle_right_w = self.dialog.elements[5]:GetSize()
+    local dialog_real_w = dialog_w + 0.7*(dialog_middle_left_w + dialog_middle_right_w)
 
     self.parent_default_focus = self
 
-    -- STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING
-    self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
-    self.title:SetPosition(0, dialog_h / 2 + 40)
+    if title_bar_h > 0 then
+        -- STRINGS.ACCOMPLISHMENTS.UI.SERVER_LIST.SERVERNAME_MISSING
+        self.title = self.achievements_root:AddChild(Text(HEADERFONT, 35, "", UICOLOURS.HIGHLIGHT_GOLD))
+        self.title:SetPosition(0, dialog_h / 2 + button_bar_h + title_bar_h / 2 + dialog_border_h)
 
-    self.button_bar = self.achievements_root:AddChild(Widget("button_bar"))
-    self.button_bar:SetPosition(0, dialog_h / 2 - 15)
-    self.button_bar:SetScale(0.3)
+        -- self.title_bg = self.achievements_root:AddChild(Image("images/global.xml", "square.tex"))
+        -- self.title_bg:SetPosition(self.title:GetPosition())
+        -- self.title_bg:SetTint(0,1,0,0.2)
+        -- self.title_bg:ScaleToSize(dialog_real_w, title_bar_h)
+        -- self.title:MoveToFront()
+    end
 
-    self.buttons = {}
+    if button_bar_h > 0 then
+        self.button_bar = self.achievements_root:AddChild(Widget("button_bar"))
+        self.button_bar:SetPosition(0, dialog_h / 2 + button_bar_h / 2 + dialog_border_h)
+        self.button_bar:SetScale(0.3)
+
+        -- self.button_bar_bg = self.achievements_root:AddChild(Image("images/global.xml", "square.tex"))
+        -- self.button_bar_bg:SetPosition(self.button_bar:GetPosition())
+        -- self.button_bar_bg:SetTint(1,0,0,0.2)
+        -- self.button_bar_bg:ScaleToSize(dialog_real_w, button_bar_h)
+        -- self.button_bar:MoveToFront()
+    end
+
     self.filter  = false
     self.sort    = 0
-    self:BakeButtonBar()
+
+    if self.button_bar then
+        self.buttons = {}
+        self:BakeButtonBar()
+    end
 
     self:LoadAndBakePage()
 end)
@@ -137,7 +164,7 @@ function KaAchievementsPanel:BakeButtonBar()
                                                 sort_tex[self.sort + 1])
             end
 
-            self:LoadAndBakePage()
+            self:Bake()
         end)
 
         local w,h = button:GetSize()
@@ -455,34 +482,78 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
     return grid
 end
 
--- KaAchievementsPanel:LoadAndBakePage()
-function KaAchievementsPanel:LoadAndBakePage()
-    local loadedFromServer = false
-    self.data, loadedFromServer = KaAchievementLoader:GetData(self.session_identifier, self.userid)
+-- KaAchievementsPanel:DrawPlayerHead()
+function KaAchievementsPanel:DrawPlayerHead()
+    for worldId, worldData in pairs(self.data or {}) do
+        if worldData then
+            local client = worldData.client
+            if client then
+                local player_head = self.achievements_root:AddChild(Widget("player_head"))
+                player_head:SetPosition(-520,0)
 
-    local function Bake()
-        -- Recycle the previous grid if any.
-        if self.grid then
-            self.dialog:RemoveChild(self.grid)
-            self.grid:Hide()
-            self.grid = nil
+                local PlayerBadge = require("widgets/playerbadge")
+                player_head.badge = player_head:AddChild(PlayerBadge("", DEFAULT_PLAYER_COLOUR, false, 0))
+                player_head.badge:SetScale(1)
+                player_head.badge:SetPosition(0,0)
+                player_head.badge:Set(client.prefab or "", client.colour or DEFAULT_PLAYER_COLOUR, false, client.userflags or 0, client.base_skin)
+                player_head.badge:Show()
+
+                player_head.name = player_head:AddChild(Text(UIFONT, 35, ""))
+                player_head.name._align = { maxwidth = 200, maxchars = 36 }
+                player_head.name:SetTruncatedString(client.name, player_head.name._align.maxwidth, player_head.name._align.maxchars, true)
+                local w, h = player_head.name:GetRegionSize()
+                player_head.name:SetScale(1)
+                player_head.name:SetPosition(0,-72)
+                player_head.name:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
+                player_head.name:SetHAlign(ANCHOR_MIDDLE)
+
+                player_head.title = player_head:AddChild(Text(UIFONT, 35, ""))
+                player_head.title._align = { maxwidth = 200, maxchars = 36 }
+                player_head.title:SetTruncatedString("The Baby", player_head.title._align.maxwidth, player_head.title._align.maxchars, true)
+                local w, h = player_head.title:GetRegionSize()
+                player_head.title:SetScale(0.95)
+                player_head.title:SetPosition(0,62)
+                player_head.title:SetColour(unpack(client.colour or DEFAULT_PLAYER_COLOUR))
+                player_head.title:SetHAlign(ANCHOR_MIDDLE)
+
+                self.player_head = player_head
+                break
+            end
         end
+    end
+end
 
-        -- Bake page.
-        local grid = nil
+-- KaAchievementsPanel:Bake()
+function KaAchievementsPanel:Bake()
+    -- Recycle the previous grid if any.
+    if self.grid then
+        self.dialog:RemoveChild(self.grid)
+        self.grid:Hide()
+        self.grid = nil
+    end
 
-        grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort) )
-        grid:SetPosition(-10,-button_bar_h/2)
+    -- Bake page.
+    local grid = nil
 
-        self.grid = grid
-        self.focus_forward = grid
-        self.default_focus = grid
+    grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort) )
+    grid:SetPosition(-10,0)
 
-        -- Should only have one
+    self.grid = grid
+    self.focus_forward = grid
+    self.default_focus = grid
+
+    -- Should only have one
+    if self.title then
         for k,v in pairs(self.data) do
             self.title:SetString(v.servername)
         end
     end
+end
+
+-- KaAchievementsPanel:LoadAndBakePage()
+function KaAchievementsPanel:LoadAndBakePage()
+    local loadedFromServer = false
+    self.data, loadedFromServer = KaAchievementLoader:GetData(self.session_identifier, self.userid)
 
     -- If data is loaded from server via RPC, we need to poll until we got response from server.
     if loadedFromServer then
@@ -498,7 +569,8 @@ function KaAchievementsPanel:LoadAndBakePage()
             self.load_task_counter = (self.load_task_counter or 0) + 1
             if KaAchievementLoader.data ~= nil or self.load_task_counter > (giveup_time / retry_period) then
                 self.data = KaAchievementLoader.data or {}
-                Bake()
+                self:DrawPlayerHead()
+                self:Bake()
                 self.load_task:Cancel()
                 self.load_task = nil
             end
@@ -506,7 +578,10 @@ function KaAchievementsPanel:LoadAndBakePage()
     else
         -- If data is too large to load, we should use a GenericWaitingPopup.
         -- Need to delay 1 frame for the data to load.
-        self.inst:DoTaskInTime(0, Bake())
+        self.inst:DoTaskInTime(0, function()
+            self:DrawPlayerHead()
+            self:Bake()
+        end)
     end
 end
 
