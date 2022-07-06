@@ -62,7 +62,7 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
 
             self.data = {}
 
-            print(modname, 'client data:', json.encode(data))
+            -- print(modname, 'client data:', json.encode(data))
 
             for k,v in pairs(data) do
                 v.session_identifier = k

@@ -79,8 +79,6 @@ local function OnKilledOther(player)
     end)
 
     player:ListenForEvent("ka_KilledOther", function(player, data)
-        print("player", "ka_KilledOther", player)
-        dumptable(data)
         local victim = data.victim
         local weapon = data.weapon
 
