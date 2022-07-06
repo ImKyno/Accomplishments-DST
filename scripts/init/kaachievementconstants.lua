@@ -45,7 +45,7 @@ KAACHIEVEMENT =
     CATEGORIES =
     {
         -- "Food",
-		-- "Mastery",
+        -- "Mastery",
         "Combat",
 		"Hunt",
         "Boss",

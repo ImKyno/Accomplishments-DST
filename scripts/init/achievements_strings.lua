@@ -27,7 +27,7 @@ STRINGS.ACCOMPLISHMENTS =
         },
         CATEGORY =
         {
-			MASTERY = "Mastery",
+            MASTERY = "Mastery",
             COMBAT = "Combat",
             HUNT = "Hunt",
             BOSS = "Giants",
@@ -48,41 +48,41 @@ STRINGS.ACCOMPLISHMENTS =
             COMPLETED      = "Sort: Unlocked/Locked",
         },
     },
-	MASTERY =
-	{
-		ALLTROPHY_TITLE = "Defier Of Odds",
+    MASTERY =
+    {
+        ALLTROPHY_TITLE = "Defier Of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
 		
-		ALLCOMBAT_TITLE = "The Undefeated Warrior",
-		ALLCOMBAT_DESC = "Get all the Accomplishments from Combat Category.",
+        ALLCOMBAT_TITLE = "The Undefeated Warrior",
+        ALLCOMBAT_DESC = "Get all the Accomplishments from Combat Category.",
 		
-		ALLHUNT_TITLE = "Professional Hunter",
-		ALLHUNT_DESC = "Get all the Accomplishments from Hunt Category.",
+        ALLHUNT_TITLE = "Professional Hunter",
+        ALLHUNT_DESC = "Get all the Accomplishments from Hunt Category.",
 		
-		ALLBOSS_TITLE = "Warlord",
-		ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
+        ALLBOSS_TITLE = "Warlord",
+        ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
 		
-		ALLTIME_TITLE = "Time Is a Prison",
+        ALLTIME_TITLE = "Time Is a Prison",
 		ALLTIME_DESC = "Get all the Accomplishments from Time Category.",
 		
-		ALLEXPLORATION_TITLE = "True Explorer",
-		ALLEXPLORATION_DESC = "Get all the Accomplishments from Exploration Category.",
+        ALLEXPLORATION_TITLE = "True Explorer",
+        ALLEXPLORATION_DESC = "Get all the Accomplishments from Exploration Category.",
 		
-		ALLFARMING_TITLE = "Sit and Relax",
-		ALLFARMING_DESC = "Get all the Accomplishments from Farming Category.",
+        ALLFARMING_TITLE = "Sit and Relax",
+        ALLFARMING_DESC = "Get all the Accomplishments from Farming Category.",
 		
-		ALLSOCIAL_TITLE = "Social Celebrity", 
-		ALLSOCIAL_DESC = "Get all the Accomplishments from Social Category.",
+        ALLSOCIAL_TITLE = "Social Celebrity", 
+        ALLSOCIAL_DESC = "Get all the Accomplishments from Social Category.",
 		
-		ALLHIDEN_TITLE = "It's a Secret After All",
-		ALLHIDEN_DESC = "Get all the Accomplishments from Concealed Category.",
+        ALLHIDEN_TITLE = "It's a Secret After All",
+        ALLHIDEN_DESC = "Get all the Accomplishments from Concealed Category.",
 		
-		ALLCHARACTER_TITLE = "Jack of All Trades",
-		ALLCHARACTER_DESC = "Get all the Accomplishments from Survivor Category.",
+        ALLCHARACTER_TITLE = "Jack of All Trades",
+        ALLCHARACTER_DESC = "Get all the Accomplishments from Survivor Category.",
 		
-		ALLACTIVITY_TITLE = "Master of Activities",
-		ALLACTIVITY_DESC = "Get all the Accomplishments from Activity Category.",
-	},
+        ALLACTIVITY_TITLE = "Master of Activities",
+        ALLACTIVITY_DESC = "Get all the Accomplishments from Activity Category.",
+    },
     COMBAT =
     {
         GENERIC_LABEL = "Defeated",
@@ -228,7 +228,7 @@ STRINGS.ACCOMPLISHMENTS =
         HONEY_TITLE = "Like a BEARger!",
         HONEY_DESC = "Eat a total of 5 Honeys.",
     },
-	]]--
+    ]]--
     TIME =
     {
         GENERIC_LABEL = "Day",
