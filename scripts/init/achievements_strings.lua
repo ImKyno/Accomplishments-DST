@@ -64,7 +64,7 @@ STRINGS.ACCOMPLISHMENTS =
         ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
 
         ALLTIME_TITLE = "Time Is a Prison",
-		ALLTIME_DESC = "Get all the Accomplishments from Time Category.",
+        ALLTIME_DESC = "Get all the Accomplishments from Time Category.",
 
         ALLEXPLORATION_TITLE = "True Explorer",
         ALLEXPLORATION_DESC = "Get all the Accomplishments from Exploration Category.",
@@ -220,7 +220,7 @@ STRINGS.ACCOMPLISHMENTS =
         ALLBOSSES_DESC = "Defeat all Giants.",
     },
     --[[
-	FOOD =
+    FOOD =
     {
         GENERIC_TITLE = "Eater",
         GENERIC_DESC = "Eat a total of 5 foods.",
