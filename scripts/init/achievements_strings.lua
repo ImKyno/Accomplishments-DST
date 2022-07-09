@@ -447,6 +447,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         WAXWELL1_TITLE = "The Puppet Master",
         WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists.",
+        WAXWELL1_LABEL = "Defeated",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
         WAXWELL2_DESC = "Stay Insane for 5 minutes.",
 
@@ -457,6 +458,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         WATHGRITHR1_TITLE = "The Challenger",
         WATHGRITHR1_DESC = "Defeat a total of 20 Bosses.",
+        WATHGRITHR1_LABEL = "Defeated",
         WATHGRITHR2_TITLE = "My Battlecry!",
         WATHGRITHR2_DESC = "Use at least 3 different songs during a battle.",
 

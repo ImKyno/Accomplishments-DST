@@ -21,6 +21,10 @@ local variables =
     -- Woodie
     numChoppedAsBeaver = 0,
     numKilledAsMoose = 0,
+
+    -- Waxwell
+    numShadowDuelistKilled = 0,
+    maxInsaneTime = 0,
 }
 
 local bool_variables =
@@ -33,6 +37,25 @@ local bool_variables =
 
     -- Wickerbottom
     hasSleptAsWicker = false,
+
+    -- Wes
+    hasDiedToBalloon = false,
+    hasDiedToDebris = false,
+
+    -- Webber
+    hasPassedWebber1 = false,
+}
+
+local spiders =
+{
+    "spider",
+    "spider_warrior",
+    "spider_hider",
+    "spider_spitter",
+    "spider_dropper",
+    "spider_moon",
+    "spider_healer",
+    "spider_water",
 }
 
 -- Wilson
@@ -125,7 +148,10 @@ local function SetupWolfgangFunctions(player)
             _DoWorkout(self, gym)
             player.ka_startWorkoutTime = os.time()
 
-            player.ka_workoutTimeTask = player:DoPeriodicTask(1, function()
+            -- @Todo Optimize this to avoid busy polling.
+            -- Adai: Do we want to record the real time? Or only to check if can get the trophy?
+            -- 3 seconds to avoid busy saving
+            player.ka_workoutTimeTask = player:DoPeriodicTask(3, function()
                 manager.maxWorkoutTime = math.max(manager.maxWorkoutTime, os.time() - player.ka_startWorkoutTime)
                 manager:DoAchieve({category=categoryName, name="wolfgang1"}, {"maxWorkoutTime"})
             end)
@@ -211,6 +237,119 @@ local function SetupWoodieFunctions(player)
     end)
 end
 
+-- Waxwell
+local function SetupWaxwellFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    player:ListenForEvent("ka_ShadowDuelistKilled", function()
+        manager.numShadowDuelistKilled = manager.numShadowDuelistKilled + 1
+        manager:DoAchieve({category=categoryName, name="waxwell1"}, {"numShadowDuelistKilled"})
+    end)
+
+    player.ka_insaneTask = nil
+
+    -- self.inst:PushEvent("goinsane")
+    player:ListenForEvent("goinsane", function()
+        player.ka_startInsaneTime = os.time()
+
+        -- 10 seconds to avoid busy saving
+        player.ka_insaneTask = player:DoPeriodicTask(10, function()
+            manager.maxInsaneTime = math.max(manager.maxInsaneTime, os.time() - player.ka_startInsaneTime)
+            manager:DoAchieve({category=categoryName, name="waxwell2"}, {"maxInsaneTime"})
+        end)
+    end)
+
+    -- self.inst:PushEvent("gosane")
+    player:ListenForEvent("gosane", function()
+        if player.ka_insaneTask ~= nil then
+            player.ka_insaneTask:Cancel()
+            player.ka_insaneTask = nil
+            player.ka_startInsaneTime = nil
+        end
+    end)
+end
+
+-- Wes
+local function SetupWesFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    local function IsQuakerDebris(prefab)
+        local quakerDebrisTable =
+        {
+            "rocks",
+            "flint",
+            "goldnugget",
+            "nitre",
+            "rabbit",
+            "mole",
+            "redgem",
+            "bluegem",
+            "marble",
+            "rocks",
+            "flint",
+            "moonglass",
+            "rock_avocado_fruit",
+            "carrat",
+        }
+
+        for i,v in ipairs(quakerDebrisTable) do
+            if v == prefab then
+                return true
+            end
+        end
+
+        return false
+    end
+
+    -- self.inst:PushEvent("death", { cause = cause, afflicter = afflicter })
+    player:ListenForEvent("death", function(inst, data)
+        if data then
+            if data.cause == "balloon" then
+                manager.hasDiedToBalloon = true
+                manager:DoAchieve({category=categoryName, name="wes1"}, {"hasDiedToBalloon"})
+            elseif IsQuakerDebris(data.cause) then
+                manager.hasDiedToDebris = true
+                manager:DoAchieve({category=categoryName, name="wes2"}, {"hasDiedToDebris"})
+            end
+        end
+    end)
+end
+
+-- Wathgrithr
+local function SetupWathgrithrFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+end
+
+-- Webber
+local function SetupWebberFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    local leader = player.components.leader
+    if leader then
+        player:ListenForEvent("killed", function(player, data)
+            local function HasSpiderFollower(leader)
+                for k,v in pairs(leader.followers) do
+                    if k:HasTag("spider") then return true end
+                end
+                return false
+            end
+
+            local victim = data.victim
+            if victim and victim.prefab == "spiderqueen" and HasSpiderFollower(leader) then
+                manager.hasPassedWebber1 = true
+                manager:DoAchieve({category=categoryName, name="webber1"}, {"hasPassedWebber1"})
+            end
+        end)
+
+        local _AddFollower = leader.AddFollower
+        leader.AddFollower = function(self, follower)
+
+            _AddFollower(self, follower)
+        end
+    end
+end
+
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
     local manager = player.components.kaAchievementManager
@@ -239,13 +378,13 @@ local function SetupPlayerFunctions(player)
     elseif player.prefab == "woodie" then
         SetupWoodieFunctions(player)
     elseif player.prefab == "waxwell" then
-
+        SetupWaxwellFunctions(player)
     elseif player.prefab == "wes" then
-
+        SetupWesFunctions(player)
     elseif player.prefab == "wathgrithr" then
-
+        SetupWathgrithrFunctions(player)
     elseif player.prefab == "webber" then
-
+        SetupWebberFunctions(player)
     elseif player.prefab == "winona" then
 
     elseif player.prefab == "wortox" then
@@ -292,6 +431,17 @@ local function SetupBookFunctions(inst)
     end
 end
 
+-- function SetupShadowDuelistFunctions(inst)
+local function SetupShadowDuelistFunctions(inst)
+
+    inst:ListenForEvent("killed", function(inst, data)
+        local leader = inst.components.follower:GetLeader()
+        if leader and data.victim then
+            leader:PushEvent("ka_ShadowDuelistKilled")
+        end
+    end)
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -318,6 +468,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupLighterFunctions(inst)
         elseif inst.components.book ~= nil then
             SetupBookFunctions(inst)
+        elseif inst.prefab == "shadowduelist" then
+            SetupShadowDuelistFunctions(inst)
         end
     end
 end
@@ -339,6 +491,43 @@ _G[registerEntriesFuncName] = function(root)
         end
 
         return numDone, maxNum
+    end
+
+    local function GetNumKilledBoss(data)
+        local bossVars =
+        {
+            "numKilledDeerclops",
+            "numKilledMoose",
+            "numKilledDragonfly",
+            "numKilledMalbatross",
+            "numKilledMinotaur",
+            "numKilledBearger",
+            "numKilledBeequeen",
+            "numKilledAntlion",
+            "numKilledToadstool",
+            "numKilledToadstoolMisery",
+            "numKilledStalker",
+            "numKilledStalkerAtrium",
+            "numKilledCrabking",
+            "numKilledSpiderqueen",
+            "numKilledLeif",
+            "numKilledEyeOfTerror",
+            "numKilledAlterGuardian",
+            "numKilledLordFruitFly",
+            "numKilledTwinsOfTerror",
+            "numKilledShadowChess",
+            "numKilledKlaus",
+        }
+
+        local numKilledBoss = 0
+
+        for i,v in ipairs(bossVars) do
+            if type(data[v]) == "number" then
+                numKilledBoss = numKilledBoss + data[v]
+            end
+        end
+
+        return numKilledBoss
     end
 
     local entries =
@@ -398,13 +587,37 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numKilledAsMoose end,
             Check       = function(data) return data and data.numKilledAsMoose and data.numKilledAsMoose >= 30 end,
         },
-        -- @Todo: Add "waxwell1"
-        -- @Todo: Add "waxwell2"
-        -- @Todo: Add "wes1"
-        -- @Todo: Add "wes2"
-        -- @Todo: Add "wathgrithr1"
+        {
+            name        = "waxwell1",
+            Record      = function(data) return data and data.numShadowDuelistKilled end,
+            Check       = function(data) return data and data.numShadowDuelistKilled and data.numShadowDuelistKilled >= 10 end,
+        },
+        {
+            name        = "waxwell2",
+            Record      = function(data) return data and data.maxInsaneTime end,
+            Check       = function(data) return data and data.maxInsaneTime and data.maxInsaneTime >= 300 end,
+        },
+        {
+            name        = "wes1",
+            Record      = function(data) return data and data.hasDiedToBalloon end,
+            Check       = function(data) return data and data.hasDiedToBalloon or false end,
+        },
+        {
+            name        = "wes2",
+            Record      = function(data) return data and data.hasDiedToDebris end,
+            Check       = function(data) return data and data.hasDiedToDebris or false end,
+        },
+        {
+            name        = "wathgrithr1",
+            Record      = function(data) return data and GetNumKilledBoss(data) end,
+            Check       = function(data) return data and GetNumKilledBoss(data) >= 20 end,
+        },
         -- @Todo: Add "wathgrithr2"
-        -- @Todo: Add "webber1"
+        {
+            name        = "webber1",
+            Record      = function(data) return data and data.hasPassedWebber1 end,
+            Check       = function(data) return data and data.hasPassedWebber1 or false end,
+        },
         -- @Todo: Add "webber2"
         -- @Todo: Add "winona1"
         -- @Todo: Add "winona2"

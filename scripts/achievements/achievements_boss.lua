@@ -3,6 +3,7 @@ require("init/achievements_strings")
 local modName = "kaAchievement"
 local categoryName = "Boss"
 
+-- @Note: Wigfrid trophy has dependency on these variables.
 local variables =
 {
     numKilledDeerclopsYule = 0,
@@ -11,6 +12,7 @@ local variables =
     numKilledKlaus         = 0,
 }
 
+-- @Note: Wigfrid trophy has dependency on these variables.
 local boss_data =
 {
     { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
