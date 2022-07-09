@@ -164,7 +164,7 @@ function KaAchievementsNotifPopUp:GetTargetPosition()
 
     if self.player then
         if IsEntityDeadOrGhost(self.player) then
-            offset = Vector3(0, 240 * scale)
+            offset = Vector3(0, 200 * scale)
         elseif self.player.IsIntegratedBackpackOpen and self.player:IsIntegratedBackpackOpen() then
             offset = Vector3(0, 150 * scale)
         end
