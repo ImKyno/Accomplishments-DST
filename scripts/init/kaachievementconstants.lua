@@ -11,6 +11,11 @@ TUNING.KAACHIEVEMENT =
     {
         BROADCAST_RANGE = 30,
     },
+    CHARACTER =
+    {
+        WILLOW_BURN_TIME        = 60,
+        WILLOW_BURN_RESET_DELAY = 1,
+    },
     TIME =
     {
         BROADCAST_RANGE = 30,
@@ -44,15 +49,16 @@ KAACHIEVEMENT =
     -- Achievement categories to load
     CATEGORIES =
     {
-        -- "Food",
         -- "Mastery",
-        "Combat",
-        "Hunt",
-        "Boss",
-        "Farming",
-        "Time",
-        "Social",
         "Activity",
+        "Boss",
+        "Character",
+        "Combat",
+        "Farming",
+        "Hunt",
+        "Social",
+        "Time",
+        -- "Food",
     },
     SORT =
     {

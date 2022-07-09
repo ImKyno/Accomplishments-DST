@@ -412,6 +412,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         WILLOW1_TITLE = "Inflammable",
         WILLOW1_DESC = "Cook a total of 100 items using Willow's Lighter.",
+        WILLOW1_LABEL = "Cooked",
         WILLOW2_TITLE = "This Is Fine",
         WILLOW2_DESC = "Get caught on fire for 1 minute.",
 
@@ -419,6 +420,7 @@ STRINGS.ACCOMPLISHMENTS =
         WOLFGANG1_DESC = "Use the Mighty Gym for 3 minutes.",
         WOLFGANG2_TITLE = "Empty Stomach",
         WOLFGANG2_DESC = "Defeat a total of 100 mobs while on Wimpy Form.",
+        WOLFGANG2_LABEL = "Killed",
 
         WENDY1_TITLE = "Casper Meets Wendy",
         WENDY1_DESC = "Help a total of 10 Pipspooks.",
@@ -432,13 +434,16 @@ STRINGS.ACCOMPLISHMENTS =
 
         WICKERBOTTOM1_TITLE = "Bookworm",
         WICKERBOTTOM1_DESC = "Read books a total of 50 times.",
+        WICKERBOTTOM1_LABEL = "Read",
         WICKERBOTTOM2_TITLE = "It's Bedtime",
         WICKERBOTTOM2_DESC = "Make Wickerbottom to fall asleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
         WOODIE1_DESC = "Chop down a total of 1000 trees as Werebeaver.",
+        WOODIE1_LABEL = "Chopped",
         WOODIE2_TITLE = "Round 1, Fight!",
         WOODIE2_DESC = "Defeat a total of 30 mobs as Weremoose.",
+        WOODIE2_LABEL = "Killed",
 
         WAXWELL1_TITLE = "The Puppet Master",
         WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists.",

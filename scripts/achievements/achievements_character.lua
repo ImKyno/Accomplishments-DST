@@ -1,0 +1,433 @@
+require("init/achievements_strings")
+
+local modName = "kaAchievement"
+local categoryName = "Character"
+
+local variables =
+{
+    -- Wilson
+    maxBeardedDay = 0,
+
+    -- Willow
+    numCookedWithLighter = 0,
+
+    -- Wolfgang
+    numKilledWhenWimpy = 0,
+    maxWorkoutTime = 0,
+
+    -- Wickerbottom
+    numReadBook = 0,
+
+    -- Woodie
+    numChoppedAsBeaver = 0,
+    numKilledAsMoose = 0,
+}
+
+local bool_variables =
+{
+    -- Wilson
+    beardlessWinter = false,
+
+    -- Willow
+    hasPassedWillow2 = false,
+
+    -- Wickerbottom
+    hasSleptAsWicker = false,
+}
+
+-- Wilson
+local function SetupWilsonFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    local beard = player.components.beard
+    if beard then
+        beard:WatchWorldState("cycles", function(beard)
+            manager.maxBeardedDay = math.max(manager.maxBeardedDay, beard.daysgrowth)
+            manager:DoAchieve({category=categoryName, name="wilson1"}, {"maxBeardedDay"})
+        end)
+
+        -- Initialize this when player joins the world.
+        player.ka_isWinter = TheWorld.state.iswinter
+
+        player.WatcherIsWinter = function()
+            if TheWorld.state.iswinter then
+                player.ka_isWinter = true
+            else
+                -- Was winter and now it's not.
+                if player.ka_isWinter == true and beard.daysgrowth == 0 and not IsEntityDeadOrGhost(player) then
+                    manager.beardlessWinter = true
+                    manager:DoAchieve({category=categoryName, name="wilson2"}, {"beardlessWinter"})
+                    player:StopWatchingWorldState("iswinter", player.WatcherIsWinter)
+                end
+                player.ka_isWinter = false
+            end
+        end
+        player:WatchWorldState("iswinter", player.WatcherIsWinter)
+    end
+end
+
+-- Willow
+local function SetupWillowFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- chef:PushEvent("ka_CookedWithLighter", {product=product, chef=chef})
+    player:ListenForEvent("ka_CookedWithLighter", function(inst, data)
+        manager.numCookedWithLighter = manager.numCookedWithLighter + 1
+        manager:DoAchieve({category=categoryName, name="willow1"}, {"numCookedWithLighter"})
+    end)
+
+    if not manager.hasPassedWillow2 then
+        player.ka_startBurningTime = nil
+        player.ka_burningCounterTask = nil
+
+        -- self.inst:PushEvent("onignite", {doer = doer})
+        player.onignite_cb = function(inst, data)
+            if player.ka_startBurningTime == nil then
+                player.ka_startBurningTime = os.time()
+            end
+
+            if player.ka_burningCounterTask ~= nil then
+                player.ka_burningCounterTask:Cancel()
+                player.ka_burningCounterTask = nil
+            end
+        end
+        player:ListenForEvent("onignite", player.onignite_cb)
+
+        -- inst:PushEvent("onburnt")
+        player.onburnt_cb = function(inst)
+            if player.ka_startBurningTime ~= nil then
+                if os.time() - player.ka_startBurningTime >= TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_TIME then
+                    manager.hasPassedWillow2 = true
+                    manager:DoAchieve({category=categoryName, name="willow2"}, {"hasPassedWillow2"})
+                    player:RemoveEventCallback("onignite", player.onignite_cb)
+                    player:RemoveEventCallback("onburnt", player.onburnt_cb)
+                end
+            end
+
+            player.ka_burningCounterTask = player:DoTaskInTime(TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_RESET_DELAY, function()
+                player.ka_startBurningTime = nil
+                player.ka_burningCounterTask = nil
+            end)
+        end
+        player:ListenForEvent("onburnt", player.onburnt_cb)
+    end
+end
+
+-- Wolfgang
+local function SetupWolfgangFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    local strongman = player.components.strongman
+    if strongman then
+        -- Strongman:DoWorkout(gym)
+        local _DoWorkout = strongman.DoWorkout
+        strongman.DoWorkout = function(self, gym)
+            _DoWorkout(self, gym)
+            player.ka_startWorkoutTime = os.time()
+
+            player.ka_workoutTimeTask = player:DoPeriodicTask(1, function()
+                manager.maxWorkoutTime = math.max(manager.maxWorkoutTime, os.time() - player.ka_startWorkoutTime)
+                manager:DoAchieve({category=categoryName, name="wolfgang1"}, {"maxWorkoutTime"})
+            end)
+        end
+
+        -- Strongman:StopWorkout()
+        local _StopWorkout = strongman.StopWorkout
+        strongman.StopWorkout = function(self, gym)
+            _StopWorkout(self, gym)
+
+            if player.ka_workoutTimeTask ~= nil then
+                player.ka_workoutTimeTask:Cancel()
+                player.ka_workoutTimeTask = nil
+                player.ka_startWorkoutTime = nil
+            end
+        end
+    end
+
+    local mightiness = player.components.mightiness
+    if mightiness then
+        player:ListenForEvent("killed", function(player, data)
+            if mightiness:IsWimpy() then
+                local victim = data.victim
+                if victim then
+                    local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
+                    manager.numKilledWhenWimpy = manager.numKilledWhenWimpy + stackCount
+                    manager:DoAchieve({category=categoryName, name="wolfgang2"}, {"numKilledWhenWimpy"})
+                end
+            end
+        end)
+    end
+end
+
+-- Wendy
+local function SetupWendyFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+end
+
+-- WX78
+local function SetupWX78Functions(player)
+    local manager = player.components.kaAchievementManager
+
+end
+
+-- Wickerbottom
+local function SetupWickerbottomFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- reader:PushEvent("ka_ReadBook", {book=inst})
+    player:ListenForEvent("ka_ReadBook", function(player, data)
+        manager.numReadBook = manager.numReadBook + 1
+        manager:DoAchieve({category=categoryName, name="wickerbottom1"}, {"numReadBook"})
+    end)
+
+    player:ListenForEvent("knockedout", function()
+        manager.hasSleptAsWicker = true
+        manager:DoAchieve({category=categoryName, name="wickerbottom2"}, {"hasSleptAsWicker"})
+    end)
+end
+
+-- Woodie
+local function SetupWoodieFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- worker:PushEvent("finishedwork", { target = self.inst, action = self.action })
+    player:ListenForEvent("finishedwork", function(inst, data)
+        if player:HasTag("beaver") and data.target and data.target:HasTag("tree") then
+            manager.numChoppedAsBeaver = manager.numChoppedAsBeaver + 1
+            manager:DoAchieve({category=categoryName, name="woodie1"}, {"numChoppedAsBeaver"})
+        end
+    end)
+
+    player:ListenForEvent("killed", function(player, data)
+        if player:HasTag("weremoose") then
+            local victim = data.victim
+            if victim then
+                local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
+                manager.numKilledAsMoose = manager.numKilledAsMoose + stackCount
+                manager:DoAchieve({category=categoryName, name="woodie2"}, {"numKilledAsMoose"})
+            end
+        end
+    end)
+end
+
+-- SetupPlayerFunctions(player)
+local function SetupPlayerFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- Register the variables.
+    for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
+    end
+
+    for k,v in pairs(bool_variables) do
+        manager:RegisterVariable(k, v)
+    end
+
+    if player.prefab == "wilson" then
+        SetupWilsonFunctions(player)
+    elseif player.prefab == "willow" then
+        SetupWillowFunctions(player)
+    elseif player.prefab == "wolfgang" then
+        SetupWolfgangFunctions(player)
+    elseif player.prefab == "wendy" then
+        SetupWendyFunctions(player)
+    elseif player.prefab == "wx78" then
+        SetupWX78Functions(player)
+    elseif player.prefab == "wickerbottom" then
+        SetupWickerbottomFunctions(player)
+    elseif player.prefab == "woodie" then
+        SetupWoodieFunctions(player)
+    elseif player.prefab == "waxwell" then
+
+    elseif player.prefab == "wes" then
+
+    elseif player.prefab == "wathgrithr" then
+
+    elseif player.prefab == "webber" then
+
+    elseif player.prefab == "winona" then
+
+    elseif player.prefab == "wortox" then
+
+    elseif player.prefab == "wormwood" then
+
+    elseif player.prefab == "warly" then
+
+    elseif player.prefab == "wurt" then
+
+    elseif player.prefab == "walter" then
+
+    elseif player.prefab == "wanda" then
+
+    end
+end
+
+-- function SetupLighterFunctions(inst)
+local function SetupLighterFunctions(inst)
+    local cooker = inst.components.cooker
+    if cooker then
+        local _oncookfn = cooker.oncookfn
+        cooker.oncookfn = function(inst, product, chef)
+            if _oncookfn then _oncookfn(inst, product, chef) end
+            if chef and chef.prefab == "willow" then
+                chef:PushEvent("ka_CookedWithLighter", {product=product, chef=chef})
+            end
+        end
+    end
+end
+
+-- function SetupBookFunctions(inst)
+local function SetupBookFunctions(inst)
+    local book = inst.components.book
+    if book then
+        local _onread = book.onread
+        book.onread = function(inst, reader)
+            print("onread", inst, reader)
+            if reader and reader.prefab == "wickerbottom" then
+                reader:PushEvent("ka_ReadBook", {book=inst})
+            end
+            if _onread then _onread(inst, reader) end
+        end
+    end
+end
+
+-- RegisterXxxxAchievements(inst)
+_G[string.format("Register%sAchievements", categoryName)] = function(inst)
+    if inst:HasTag("player") then
+        local player = inst
+
+        -- Register network variable on both server and client sides.
+        for k,v in pairs(variables) do
+            player.kaAchievementData[k] = net_shortint(player.GUID, k)
+        end
+
+        for k,v in pairs(bool_variables) do
+            player.kaAchievementData[k] = net_bool(player.GUID, k)
+        end
+
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupPlayerFunctions(inst)
+        end
+    end
+
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if inst.prefab == "lighter" then
+            SetupLighterFunctions(inst)
+        elseif inst.components.book ~= nil then
+            SetupBookFunctions(inst)
+        end
+    end
+end
+
+-- RegisterXxxxAchievementEntries(root)
+local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
+_G[registerEntriesFuncName] = function(root)
+    -- GetNumEquippedWeapons(data)
+    -- @return (numDone, maxNum)
+    local function GetNumEquippedWeapons(data)
+        local numDone = 0
+        local maxNum  = 0
+
+        for k,v in pairs(weapons) do
+            if data["equipped_" .. k] then
+                numDone = numDone + 1
+            end
+            maxNum = maxNum + 1
+        end
+
+        return numDone, maxNum
+    end
+
+    local entries =
+    {
+        {
+            name        = "wilson1",
+            Record      = function(data) return data and data.maxBeardedDay end,
+            Check       = function(data) return data and data.maxBeardedDay and data.maxBeardedDay >= 20 end,
+        },
+        {
+            name        = "wilson2",
+            Record      = function(data) return data and data.beardlessWinter end,
+            Check       = function(data) return data and data.beardlessWinter or false end,
+        },
+        {
+            name        = "willow1",
+            Record      = function(data) return data and data.numCookedWithLighter end,
+            Check       = function(data) return data and data.numCookedWithLighter and data.numCookedWithLighter >= 100 end,
+        },
+        {
+            name        = "willow2",
+            Record      = function(data) return data and data.hasPassedWillow2 end,
+            Check       = function(data) return data and data.hasPassedWillow2 or false end,
+        },
+        {
+            name        = "wolfgang1",
+            Record      = function(data) return data and data.maxWorkoutTime end,
+            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= 180 end,
+        },
+        {
+            name        = "wolfgang2",
+            Record      = function(data) return data and data.numKilledWhenWimpy end,
+            Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= 100 end,
+        },
+        -- @Todo: Add "wolfgang2"
+        -- @Todo: Add "wendy1"
+        -- @Todo: Add "wendy2"
+        -- @Todo: Add "wx781"
+        -- @Todo: Add "wx782"
+        {
+            name        = "wickerbottom1",
+            Record      = function(data) return data and data.numReadBook end,
+            Check       = function(data) return data and data.numReadBook and data.numReadBook >= 5 end,
+        },
+        {
+            name        = "wickerbottom2",
+            Record      = function(data) return data and data.hasSleptAsWicker end,
+            Check       = function(data) return data and data.hasSleptAsWicker or false end,
+        },
+        {
+            name        = "woodie1",
+            Record      = function(data) return data and data.numChoppedAsBeaver end,
+            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= 1000 end,
+        },
+        {
+            name        = "woodie2",
+            Record      = function(data) return data and data.numKilledAsMoose end,
+            Check       = function(data) return data and data.numKilledAsMoose and data.numKilledAsMoose >= 30 end,
+        },
+        -- @Todo: Add "waxwell1"
+        -- @Todo: Add "waxwell2"
+        -- @Todo: Add "wes1"
+        -- @Todo: Add "wes2"
+        -- @Todo: Add "wathgrithr1"
+        -- @Todo: Add "wathgrithr2"
+        -- @Todo: Add "webber1"
+        -- @Todo: Add "webber2"
+        -- @Todo: Add "winona1"
+        -- @Todo: Add "winona2"
+        -- @Todo: Add "wortox1"
+        -- @Todo: Add "wortox2"
+        -- @Todo: Add "wormwood1"
+        -- @Todo: Add "wormwood2"
+        -- @Todo: Add "warly1"
+        -- @Todo: Add "warly2"
+        -- @Todo: Add "wurt1"
+        -- @Todo: Add "wurt2"
+        -- @Todo: Add "walter1"
+        -- @Todo: Add "walter2"
+        -- @Todo: Add "wanda1"
+        -- @Todo: Add "wanda2"
+    }
+
+    local category = {}
+    for k,v in pairs(entries) do
+        print(modName, registerEntriesFuncName, k, v)
+        category[k] = v
+    end
+
+    print(modName, registerEntriesFuncName, categoryName)
+    root[categoryName] = category
+end

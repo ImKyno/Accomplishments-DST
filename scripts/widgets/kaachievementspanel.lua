@@ -198,6 +198,10 @@ local function GetTrophyDesc(category_name, trophy_name)
     return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_DESC"]
 end
 
+local function GetTrophyLabel(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"]
+end
+
 local function InsertEntry(data, scrollitems, category_name, entry)
     assert(entry.name or (entry.title and entry.desc))
 
@@ -224,7 +228,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
         title       = entry.title or GetTrophyTitle(category_name, entry.name) or STRINGS.ACCOMPLISHMENTS.UI.TITLE_MISSING,
         desc        = entry.desc or GetTrophyDesc(category_name, entry.name) or STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING,
         record      = entry.Record and entry.Record(data) or 0,
-        recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or nil,
+        recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or GetTrophyLabel(category_name, entry.name),
         completed   = entry.Check and entry.Check(data) or false,
         when_cycle  = tostring(when_cycle),
         when_irl    = tostring(when_irl),
