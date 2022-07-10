@@ -25,6 +25,10 @@ local variables =
     -- Waxwell
     numShadowDuelistKilled = 0,
     maxInsaneTime = 0,
+
+    -- Winona
+    numUsedSewingTape = 0,
+    numResistedGrue = 0,
 }
 
 local bool_variables =
@@ -57,6 +61,10 @@ local spiders =
     "spider_healer",
     "spider_water",
 }
+
+for i,v in ipairs(spiders) do
+    bool_variables["hasBefriended_" .. v] = false
+end
 
 -- Wilson
 local function SetupWilsonFunctions(player)
@@ -344,10 +352,30 @@ local function SetupWebberFunctions(player)
 
         local _AddFollower = leader.AddFollower
         leader.AddFollower = function(self, follower)
-
+            local varName = "hasBefriended_" .. tostring(follower.prefab)
+            if manager[varName] ~= nil then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="webber2"}, {varName})
+            end
             _AddFollower(self, follower)
         end
     end
+end
+
+-- Winona
+local function SetupWinonaFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    player:ListenForEvent("ka_UsedSewingTape", function()
+        manager.numUsedSewingTape = manager.numUsedSewingTape + 1
+        manager:DoAchieve({category=categoryName, name="winona1"}, {"numUsedSewingTape"})
+    end)
+
+    -- self.inst:PushEvent("resistedgrue")
+    player:ListenForEvent("resistedgrue", function()
+        manager.numResistedGrue = manager.numResistedGrue + 1
+        manager:DoAchieve({category=categoryName, name="winona2"}, {"numResistedGrue"})
+    end)
 end
 
 -- SetupPlayerFunctions(player)
@@ -386,7 +414,7 @@ local function SetupPlayerFunctions(player)
     elseif player.prefab == "webber" then
         SetupWebberFunctions(player)
     elseif player.prefab == "winona" then
-
+        SetupWinonaFunctions(player)
     elseif player.prefab == "wortox" then
 
     elseif player.prefab == "wormwood" then
@@ -442,6 +470,21 @@ local function SetupShadowDuelistFunctions(inst)
     end)
 end
 
+-- function SetupSewingTapeFunctions(inst)
+local function SetupSewingTapeFunctions(inst)
+    -- self.onsewn(self.inst, target, doer)
+    local sewing = inst.components.sewing
+    if sewing then
+        local _onsewn = sewing.onsewn
+        sewing.onsewn = function(inst, target, doer)
+            if _onsewn then _onsewn(inst, target, doer) end
+            if doer and doer.prefab == "winona" then
+                doer:PushEvent("ka_UsedSewingTape")
+            end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -470,6 +513,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupBookFunctions(inst)
         elseif inst.prefab == "shadowduelist" then
             SetupShadowDuelistFunctions(inst)
+        elseif inst.prefab == "sewing_tape" then
+            SetupSewingTapeFunctions(inst)
         end
     end
 end
@@ -528,6 +573,18 @@ _G[registerEntriesFuncName] = function(root)
         end
 
         return numKilledBoss
+    end
+
+    local function GetNumBefriendedSpiders(data)
+        local numDone = 0
+        local maxNum = 0
+        for i,v in ipairs(spiders) do
+            maxNum = maxNum + 1
+            if data["hasBefriended_" .. v] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
     end
 
     local entries =
@@ -618,9 +675,29 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasPassedWebber1 end,
             Check       = function(data) return data and data.hasPassedWebber1 or false end,
         },
-        -- @Todo: Add "webber2"
-        -- @Todo: Add "winona1"
-        -- @Todo: Add "winona2"
+        {
+            name        = "webber2",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumBefriendedSpiders(data)
+                    return numDone
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumBefriendedSpiders(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+        },
+        {
+            name        = "winona1",
+            Record      = function(data) return data and data.numUsedSewingTape end,
+            Check       = function(data) return data and data.numUsedSewingTape and data.numUsedSewingTape >= 30 end,
+        },
+        {
+            name        = "winona2",
+            Record      = function(data) return data and data.numResistedGrue end,
+            Check       = function(data) return data and data.numResistedGrue and data.numResistedGrue >= 5 end,
+        },
         -- @Todo: Add "wortox1"
         -- @Todo: Add "wortox2"
         -- @Todo: Add "wormwood1"
