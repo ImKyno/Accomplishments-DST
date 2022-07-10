@@ -29,6 +29,12 @@ local variables =
     -- Winona
     numUsedSewingTape = 0,
     numResistedGrue = 0,
+
+    -- Wortox
+    numHealedHp = 0,
+
+    -- Wormwood
+    numTendedToCropWithBloom = 0,
 }
 
 local bool_variables =
@@ -48,6 +54,9 @@ local bool_variables =
 
     -- Webber
     hasPassedWebber1 = false,
+
+    -- Wormwood
+    fullBloomSpring = false,
 }
 
 local spiders =
@@ -378,6 +387,81 @@ local function SetupWinonaFunctions(player)
     end)
 end
 
+-- Wortox
+local function SetupWortoxFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    player:ListenForEvent("dropitem", function(inst, data)
+        if data.item ~= nil and data.item.prefab == "wortox_soul" then
+            local soul = data.item
+            local targets = {}
+            local x, y, z = soul.Transform:GetWorldPosition()
+            for i, v in ipairs(AllPlayers) do
+                if not (v.components.health:IsDead() or v:HasTag("playerghost")) and
+                    v.entity:IsVisible() and
+                    v:GetDistanceSqToPoint(x, y, z) < TUNING.WORTOX_SOULHEAL_RANGE * TUNING.WORTOX_SOULHEAL_RANGE then
+                    table.insert(targets, v)
+                end
+            end
+
+            if #targets > 0 then
+                local amt = TUNING.HEALING_MED - math.min(8, #targets) + 1
+
+                manager.numHealedHp = manager.numHealedHp + amt * #targets
+                manager:DoAchieve({category=categoryName, name="wortox2"}, {"numHealedHp"})
+            end
+        end
+    end)
+end
+
+-- Wormwood
+local function SetupWormwoodFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    player:ListenForEvent("ka_TendToCropWithBloom", function()
+        manager.numTendedToCropWithBloom = manager.numTendedToCropWithBloom + 1
+        manager:DoAchieve({category=categoryName, name="wormwood1"}, {"numTendedToCropWithBloom"})
+    end)
+
+    -- Initialize this when player joins the world.
+    player.ka_isSpring = TheWorld.state.isspring
+
+    player.WatcherIsSpring = function()
+        if TheWorld.state.isspring then
+            player.ka_isSpring = true
+        else
+            -- Was spring and now it's not.
+            if player.ka_isSpring == true and player.fullbloom == true and not IsEntityDeadOrGhost(player) then
+                manager.fullBloomSpring = true
+                manager:DoAchieve({category=categoryName, name="wormwood2"}, {"fullBloomSpring"})
+                player:StopWatchingWorldState("isspring", player.WatcherIsSpring)
+            end
+            player.ka_isSpring = false
+        end
+    end
+    player:WatchWorldState("isspring", player.WatcherIsSpring)
+end
+
+-- Warly
+local function SetupWarlyFunctions(player)
+    local manager = player.components.kaAchievementManager
+end
+
+-- Wurt
+local function SetupWurtFunctions(player)
+    local manager = player.components.kaAchievementManager
+end
+
+-- Walter
+local function SetupWalterFunctions(player)
+    local manager = player.components.kaAchievementManager
+end
+
+-- Wanda
+local function SetupWandaFunctions(player)
+    local manager = player.components.kaAchievementManager
+end
+
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
     local manager = player.components.kaAchievementManager
@@ -416,9 +500,9 @@ local function SetupPlayerFunctions(player)
     elseif player.prefab == "winona" then
         SetupWinonaFunctions(player)
     elseif player.prefab == "wortox" then
-
+        SetupWortoxFunctions(player)
     elseif player.prefab == "wormwood" then
-
+        SetupWormwoodFunctions(player)
     elseif player.prefab == "warly" then
 
     elseif player.prefab == "wurt" then
@@ -485,6 +569,24 @@ local function SetupSewingTapeFunctions(inst)
     end
 end
 
+-- function SetupFarmPlantFunctions(inst)
+local function SetupFarmPlantFunctions(inst)
+    -- Debug only: to force player bloom
+    -- ThePlayer.components.bloomness.onlevelchangedfn(ThePlayer, 3)
+
+    -- inst.components.farmplanttendable.ontendtofn = ontendto
+    local farmplanttendable = inst.components.farmplanttendable
+    if farmplanttendable then
+        local _ontendtofn = farmplanttendable.ontendtofn
+        farmplanttendable.ontendtofn = function(inst, doer)
+            if doer and doer.prefab == "wormwood" and doer.fullbloom == true then
+                doer:PushEvent("ka_TendToCropWithBloom")
+            end
+            return _ontendtofn(inst, doer)
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -515,6 +617,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupShadowDuelistFunctions(inst)
         elseif inst.prefab == "sewing_tape" then
             SetupSewingTapeFunctions(inst)
+        elseif inst:HasTag("farm_plant") then
+            SetupFarmPlantFunctions(inst)
         end
     end
 end
@@ -699,9 +803,21 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.numResistedGrue and data.numResistedGrue >= 5 end,
         },
         -- @Todo: Add "wortox1"
-        -- @Todo: Add "wortox2"
-        -- @Todo: Add "wormwood1"
-        -- @Todo: Add "wormwood2"
+        {
+            name        = "wortox2",
+            Record      = function(data) return data and data.numHealedHp end,
+            Check       = function(data) return data and data.numHealedHp and data.numHealedHp >= 50 end,
+        },
+        {
+            name        = "wormwood1",
+            Record      = function(data) return data and data.numTendedToCropWithBloom end,
+            Check       = function(data) return data and data.numTendedToCropWithBloom and data.numTendedToCropWithBloom >= 100 end,
+        },
+        {
+            name        = "wormwood2",
+            Record      = function(data) return data and data.fullBloomSpring end,
+            Check       = function(data) return data and data.fullBloomSpring or false end,
+        },
         -- @Todo: Add "warly1"
         -- @Todo: Add "warly2"
         -- @Todo: Add "wurt1"
