@@ -15,6 +15,7 @@ TUNING.KAACHIEVEMENT =
     {
         WILLOW_BURN_TIME        = 60,
         WILLOW_BURN_RESET_DELAY = 1,
+        WURT_MERMKING_RANGE     = broadcast_range,
     },
     TIME =
     {

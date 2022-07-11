@@ -35,6 +35,12 @@ local variables =
 
     -- Wormwood
     numTendedToCropWithBloom = 0,
+
+    -- Walter
+    numKilledWithSlingShot = 0,
+
+    -- Wanda
+    numKilledWithAlarm = 0,
 }
 
 local bool_variables =
@@ -57,6 +63,15 @@ local bool_variables =
 
     -- Wormwood
     fullBloomSpring = false,
+
+    -- Wurt
+    hasCreatedMermKing = false,
+
+    -- Walter
+    hasHeavyLiftedWithWoby = false,
+
+    -- Wanda
+    hasAvoidedFatalHit = false,
 }
 
 local spiders =
@@ -73,6 +88,33 @@ local spiders =
 
 for i,v in ipairs(spiders) do
     bool_variables["hasBefriended_" .. v] = false
+end
+
+local books =
+{
+    "book_tentacles",
+    "book_birds",
+    "book_brimstone",
+    "book_sleep",
+    "book_gardening",
+    "book_silviculture",
+    -- "book_horticulture",  -- Was removed in game.
+}
+
+for i,v in ipairs(books) do
+    bool_variables["hasPerused_" .. v] = false
+end
+
+local preparedfoods = require("preparedfoods")
+
+for k,v in pairs(preparedfoods) do
+    bool_variables["hasEaten_" .. k] = false
+end
+
+local preparedfoods_warly = require("preparedfoods_warly")
+
+for k,v in pairs(preparedfoods_warly) do
+    bool_variables["hasCookedWarly_" .. k] = false
 end
 
 -- Wilson
@@ -445,21 +487,109 @@ end
 -- Warly
 local function SetupWarlyFunctions(player)
     local manager = player.components.kaAchievementManager
+
+    player:ListenForEvent("oneat", function(inst, data)
+        local product = (data ~= nil and data.food ~= nil and data.food:HasTag("preparedfood")) and data.food.prefab or nil
+        if product ~= nil then
+            local varName = "hasEaten_" .. product
+            if manager[varName] ~= nil then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="warly1"}, {varName})
+            end
+        end
+    end)
+
+    player:ListenForEvent("learncookbookrecipe", function(inst, data)
+        -- data.product, data.ingredients
+        local varName = "hasCookedWarly_" .. data.product
+        if manager[varName] ~= nil then
+            manager[varName] = true
+            manager:DoAchieve({category=categoryName, name="warly2"}, {varName})
+        end
+    end)
 end
 
 -- Wurt
 local function SetupWurtFunctions(player)
     local manager = player.components.kaAchievementManager
+
+    -- reader:PushEvent("ka_PeruseBook", {book=inst})
+    player:ListenForEvent("ka_PeruseBook", function(player, data)
+        local varName = "hasPerused_" .. data.book.prefab
+        if manager[varName] ~= nil then
+            manager[varName] = true
+            manager:DoAchieve({category=categoryName, name="wurt1"}, {varName})
+        end
+    end)
+
+    -- TheWorld:PushEvent("onmermkingcreated", {king = self.king, throne = self:GetMainThrone()})
+    player:ListenForEvent("onmermkingcreated", function(inst, data)
+        if player:IsNear(data.king, TUNING.KAACHIEVEMENT.CHARACTER.WURT_MERMKING_RANGE) then
+            manager.hasCreatedMermKing = true
+            manager:DoAchieve({category=categoryName, name="wurt2"}, {"hasCreatedMermKing"})
+        end
+    end, TheWorld)
 end
 
 -- Walter
 local function SetupWalterFunctions(player)
     local manager = player.components.kaAchievementManager
+
+    -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
+    player:ListenForEvent("ka_KilledOtherWithWeapon", function(player, data)
+        local function IsSlingShotAmmo(t)
+            local s = "slingshotammo"
+            return tostring(t):sub(1,#s) == s
+        end
+
+        local weapon = data.weapon
+        if IsSlingShotAmmo(weapon.prefab) then
+            manager.numKilledWithSlingShot = manager.numKilledWithSlingShot + 1
+            manager:DoAchieve({category=categoryName, name="walter1"}, {"numKilledWithSlingShot"})
+        end
+    end)
+
+    player.ka_CheckIsHeavyLiftingWithWoby = function(self)
+        if self.components.inventory:IsHeavyLifting() and self.components.rider:GetMount() == "wobybig" then
+            manager.hasHeavyLiftedWithWoby = true
+            manager:DoAchieve({category=categoryName, name="walter2"}, {"hasHeavyLiftedWithWoby"})
+        end
+    end
+
+    player:ListenForEvent("ka_RideOnWoby", function(player, data)
+        player:ka_CheckIsHeavyLiftingWithWoby()
+    end)
+
+    player:ListenForEvent("equip", function(player, data)
+        player:ka_CheckIsHeavyLiftingWithWoby()
+    end)
 end
 
 -- Wanda
 local function SetupWandaFunctions(player)
     local manager = player.components.kaAchievementManager
+
+    local oldager = player.components.oldager
+    local health = player.components.health
+    if oldager then
+        local _StopDamageOverTime = oldager.StopDamageOverTime
+        oldager.StopDamageOverTime = function(self)
+            if health.currenthealth - self.damage_remaining <= 0 then
+                manager.hasAvoidedFatalHit = true
+                manager:DoAchieve({category=categoryName, name="wanda1"}, {"hasAvoidedFatalHit"})
+            end
+            _StopDamageOverTime(self)
+        end
+    end
+
+    -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
+    player:ListenForEvent("ka_KilledOtherWithWeapon", function(player, data)
+        local weapon = data.weapon
+        if weapon and weapon.prefab == "pocketwatch_weapon" and player.age_state == "old" then
+            manager.numKilledWithAlarm = manager.numKilledWithAlarm + 1
+            manager:DoAchieve({category=categoryName, name="wanda2"}, {"numKilledWithAlarm"})
+        end
+    end)
 end
 
 -- SetupPlayerFunctions(player)
@@ -504,13 +634,13 @@ local function SetupPlayerFunctions(player)
     elseif player.prefab == "wormwood" then
         SetupWormwoodFunctions(player)
     elseif player.prefab == "warly" then
-
+        SetupWarlyFunctions(player)
     elseif player.prefab == "wurt" then
-
+        SetupWurtFunctions(player)
     elseif player.prefab == "walter" then
-
+        SetupWalterFunctions(player)
     elseif player.prefab == "wanda" then
-
+        SetupWandaFunctions(player)
     end
 end
 
@@ -534,18 +664,24 @@ local function SetupBookFunctions(inst)
     if book then
         local _onread = book.onread
         book.onread = function(inst, reader)
-            print("onread", inst, reader)
             if reader and reader.prefab == "wickerbottom" then
                 reader:PushEvent("ka_ReadBook", {book=inst})
             end
             if _onread then _onread(inst, reader) end
+        end
+
+        local _onperuse = book.onperuse
+        book.onperuse = function(inst, reader)
+            if _onperuse then _onperuse(inst, reader) end
+            if reader and reader.prefab == "wurt" then
+                reader:PushEvent("ka_PeruseBook", {book=inst})
+            end
         end
     end
 end
 
 -- function SetupShadowDuelistFunctions(inst)
 local function SetupShadowDuelistFunctions(inst)
-
     inst:ListenForEvent("killed", function(inst, data)
         local leader = inst.components.follower:GetLeader()
         if leader and data.victim then
@@ -587,6 +723,16 @@ local function SetupFarmPlantFunctions(inst)
     end
 end
 
+-- function SetupWobyFunctions(inst)
+local function SetupWobyFunctions(inst)
+    -- self.inst:PushEvent("riderchanged", { oldrider = oldrider, newrider = self.rider })
+    inst:ListenForEvent("riderchanged", function(inst, data)
+        if data.newrider and data.newrider.prefab == "walter" then
+            data.newrider:PushEvent("ka_RideOnWoby")
+        end
+    end)
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -619,6 +765,18 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupSewingTapeFunctions(inst)
         elseif inst:HasTag("farm_plant") then
             SetupFarmPlantFunctions(inst)
+        elseif inst.prefab == "wobybig" then
+            SetupWobyFunctions(inst)
+        end
+
+        -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
+        if inst.components.combat ~= nil and inst.components.health ~= nil then
+            inst:ListenForEvent("attacked", function(inst, data)
+                if inst.components.health:IsDead() and data.attacker then
+                    data.victim = inst
+                    data.attacker:PushEvent("ka_KilledOtherWithWeapon", data)
+                end
+            end)
         end
     end
 end
@@ -685,6 +843,45 @@ _G[registerEntriesFuncName] = function(root)
         for i,v in ipairs(spiders) do
             maxNum = maxNum + 1
             if data["hasBefriended_" .. v] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
+    end
+
+    local function GetNumPerusedBooks(data)
+        local numDone = 0
+        local maxNum = 0
+        for i,v in ipairs(books) do
+            maxNum = maxNum + 1
+            local varName = "hasPerused_" .. v
+            if data[varName] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
+    end
+
+    local function GetNumEatenPreparedFoods(data)
+        local numDone = 0
+        local maxNum = 0
+        for k,v in pairs(preparedfoods) do
+            maxNum = maxNum + 1
+            local varName = "hasEaten_" .. k
+            if data[varName] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
+    end
+
+    local function GetNumCookedWarlyPreparedFoods(data)
+        local numDone = 0
+        local maxNum = 0
+        for k,v in pairs(preparedfoods_warly) do
+            maxNum = maxNum + 1
+            local varName = "hasCookedWarly_" .. k
+            if data[varName] == true then
                 numDone = numDone + 1
             end
         end
@@ -784,7 +981,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumBefriendedSpiders(data)
-                    return numDone
+                    return string.format("%d of %d", numDone, maxNum)
                 end,
             Check       =
                 function(data)
@@ -818,14 +1015,70 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.fullBloomSpring end,
             Check       = function(data) return data and data.fullBloomSpring or false end,
         },
-        -- @Todo: Add "warly1"
-        -- @Todo: Add "warly2"
-        -- @Todo: Add "wurt1"
-        -- @Todo: Add "wurt2"
-        -- @Todo: Add "walter1"
-        -- @Todo: Add "walter2"
-        -- @Todo: Add "wanda1"
-        -- @Todo: Add "wanda2"
+        {
+            name        = "warly1",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumEatenPreparedFoods(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumEatenPreparedFoods(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+        },
+        {
+            name        = "warly2",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumCookedWarlyPreparedFoods(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumCookedWarlyPreparedFoods(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+        },
+        {
+            name        = "wurt1",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumPerusedBooks(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumPerusedBooks(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+        },
+        {
+            name        = "wurt2",
+            Record      = function(data) return data and data.hasCreatedMermKing end,
+            Check       = function(data) return data and data.hasCreatedMermKing or false end,
+        },
+        {
+            name        = "walter1",
+            Record      = function(data) return data and data.numKilledWithSlingShot end,
+            Check       = function(data) return data and data.numKilledWithSlingShot and data.numKilledWithSlingShot >= 30 end,
+        },
+        {
+            name        = "walter2",
+            Record      = function(data) return data and data.hasHeavyLiftedWithWoby end,
+            Check       = function(data) return data and data.hasHeavyLiftedWithWoby or false end,
+        },
+        {
+            name        = "wanda1",
+            Record      = function(data) return data and data.hasAvoidedFatalHit end,
+            Check       = function(data) return data and data.hasAvoidedFatalHit or false end,
+        },
+        {
+            name        = "wanda2",
+            Record      = function(data) return data and data.numKilledWithAlarm end,
+            Check       = function(data) return data and data.numKilledWithAlarm and data.numKilledWithAlarm >= 30 end,
+        },
     }
 
     local category = {}

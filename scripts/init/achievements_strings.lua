@@ -484,8 +484,10 @@ STRINGS.ACCOMPLISHMENTS =
 
         WARLY1_TITLE = "Delightful Taste",
         WARLY1_DESC = "Eat every dish available in the menu.",
+        WARLY1_LABEL = "Eaten",
         WARLY2_TITLE = "Chef's Hour",
         WARLY2_DESC = "Cook every exclusive dish.",
+        WARLY2_LABEL = "Cooked",
 
         WURT1_TITLE = "Once Upon a Time...",
         WURT1_DESC = "Read every book available.",
