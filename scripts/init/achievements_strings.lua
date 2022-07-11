@@ -236,7 +236,7 @@ STRINGS.ACCOMPLISHMENTS =
         GENERIC_LABEL_PLURAL = "Days",
 
         FIRSTNIGHT_TITLE = "The Beginning",
-        FIRSTNIGHT_DESC = "Survive the first night.",
+        FIRSTNIGHT_DESC = "Survive your first night.",
         FIRSTNIGHT_LABEL = "Night",
         FIRSTNIGHT_LABEL_PLURAL = "Nights",
 
@@ -411,21 +411,21 @@ STRINGS.ACCOMPLISHMENTS =
         WILSON2_DESC = "Survive the Winter without Wilson's beard.",
 
         WILLOW1_TITLE = "Inflammable",
-        WILLOW1_DESC = "Cook a total of 100 items using Willow's Lighter.",
+        WILLOW1_DESC = "Cook a total of 30 items using Willow's Lighter.",
         WILLOW1_LABEL = "Cooked",
         WILLOW2_TITLE = "This Is Fine",
         WILLOW2_DESC = "Get caught on fire for 1 minute.",
 
         WOLFGANG1_TITLE = "I am Mighty!",
-        WOLFGANG1_DESC = "Use the Mighty Gym for 3 minutes.",
+        WOLFGANG1_DESC = "Use the Mighty Gym for 1 minutes.",
         WOLFGANG2_TITLE = "Empty Stomach",
-        WOLFGANG2_DESC = "Defeat a total of 100 mobs while on Wimpy Form.",
+        WOLFGANG2_DESC = "Defeat a total of 30 mobs while on Wimpy Form.",
         WOLFGANG2_LABEL = "Killed",
 
         WENDY1_TITLE = "Casper Meets Wendy",
         WENDY1_DESC = "Help a total of 10 Pipspooks.",
         WENDY2_TITLE = "Battle Sisters",
-        WENDY2_DESC = "Defeat a total 100 mobs with Abigail's help.",
+        WENDY2_DESC = "Defeat a total of 30 mobs with Abigail's help.",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
         WX781_DESC = "Scan every creature with the Bio Scanalyzer.",
@@ -433,19 +433,19 @@ STRINGS.ACCOMPLISHMENTS =
         WX782_DESC = "Repair a Broken Clockwork.",
 
         WICKERBOTTOM1_TITLE = "Bookworm",
-        WICKERBOTTOM1_DESC = "Read books a total of 50 times.",
+        WICKERBOTTOM1_DESC = "Read books a total of 30 times.",
         WICKERBOTTOM1_LABEL = "Read",
         WICKERBOTTOM2_TITLE = "It's Bedtime",
         WICKERBOTTOM2_DESC = "Make Wickerbottom to fall asleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
-        WOODIE1_DESC = "Chop down a total of 1000 trees as Werebeaver.",
+        WOODIE1_DESC = "Chop down a total of 500 trees as the Werebeaver.",
         WOODIE1_LABEL = "Chopped",
         WOODIE2_TITLE = "Round 1, Fight!",
-        WOODIE2_DESC = "Defeat a total of 30 mobs as Weremoose.",
+        WOODIE2_DESC = "Defeat a total of 30 mobs as the Weremoose.",
         WOODIE2_LABEL = "Killed",
 
-        WAXWELL1_TITLE = "The Puppet Master",
+        WAXWELL1_TITLE = "The Puppetmaster",
         WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists.",
         WAXWELL1_LABEL = "Defeated",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
@@ -486,7 +486,7 @@ STRINGS.ACCOMPLISHMENTS =
         WARLY1_DESC = "Eat every dish available in the menu.",
         WARLY1_LABEL = "Eaten",
         WARLY2_TITLE = "Chef's Hour",
-        WARLY2_DESC = "Cook every exclusive dish.",
+        WARLY2_DESC = "Cook every Warly's exclusive dishes.",
         WARLY2_LABEL = "Cooked",
 
         WURT1_TITLE = "Once Upon a Time...",

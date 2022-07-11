@@ -903,7 +903,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "willow1",
             Record      = function(data) return data and data.numCookedWithLighter end,
-            Check       = function(data) return data and data.numCookedWithLighter and data.numCookedWithLighter >= 100 end,
+            Check       = function(data) return data and data.numCookedWithLighter and data.numCookedWithLighter >= 30 end,
         },
         {
             name        = "willow2",
@@ -913,12 +913,12 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wolfgang1",
             Record      = function(data) return data and data.maxWorkoutTime end,
-            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= 180 end,
+            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= 60 end,
         },
         {
             name        = "wolfgang2",
             Record      = function(data) return data and data.numKilledWhenWimpy end,
-            Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= 100 end,
+            Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= 30 end,
         },
         -- @Todo: Add "wolfgang2"
         -- @Todo: Add "wendy1"
@@ -928,7 +928,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wickerbottom1",
             Record      = function(data) return data and data.numReadBook end,
-            Check       = function(data) return data and data.numReadBook and data.numReadBook >= 5 end,
+            Check       = function(data) return data and data.numReadBook and data.numReadBook >= 30 end,
         },
         {
             name        = "wickerbottom2",
@@ -938,7 +938,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "woodie1",
             Record      = function(data) return data and data.numChoppedAsBeaver end,
-            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= 1000 end,
+            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= 500 end,
         },
         {
             name        = "woodie2",
@@ -1003,7 +1003,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wortox2",
             Record      = function(data) return data and data.numHealedHp end,
-            Check       = function(data) return data and data.numHealedHp and data.numHealedHp >= 50 end,
+            Check       = function(data) return data and data.numHealedHp and data.numHealedHp >= 500 end,
         },
         {
             name        = "wormwood1",
