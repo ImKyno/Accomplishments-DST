@@ -138,4 +138,45 @@ _G.ka_unlockallcombattrophy = function(player)
     end
 end
 
+_G.ka_giveallfood = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local preparedfoods = require("preparedfoods")
+    for k,v in pairs(preparedfoods) do
+        local inst = _G.DebugSpawn(k)
+        if inst ~= nil then
+            player.components.inventory:GiveItem(inst)
+        end
+    end
+end
+
+_G.ka_warly1 = function(player, unlock)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaAchievementManager
+    if manager then
+        local preparedfoods = require("preparedfoods")
+        for k,v in pairs(preparedfoods) do
+            local varName = "hasEaten_" .. k
+            manager:DebugSet(varName, unlock == true)
+        end
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+_G.ka_warly2 = function(player, unlock)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaAchievementManager
+    if manager then
+        local preparedfoods_warly = require("preparedfoods_warly")
+        for k,v in pairs(preparedfoods_warly) do
+            local varName = "hasCookedWarly_" .. k
+            manager:DebugSet(varName, unlock == true)
+        end
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
 print(modname, "loaded moddebug.lua successfully.")
