@@ -41,7 +41,8 @@ local function KaSaveInClient(save_now)
                 ThePlayer.ka_load_task:Cancel()
                 ThePlayer.ka_load_task = nil
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
-                assert(false and "Cannot save client data. Failed to request from server.")
+                -- assert(false and "Cannot save client data. Failed to request from server.")
+                print("[Error] KaAchievementLoader: Cannot save client data. Failed to request from server.")
             end
         end)
     end
