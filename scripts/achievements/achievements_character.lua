@@ -15,6 +15,10 @@ local variables =
     numKilledWhenWimpy = 0,
     maxWorkoutTime = 0,
 
+    -- Wendy
+    numHelpedSmallGhost = 0,
+    numKilledWithAbi = 0,
+
     -- Wickerbottom
     numReadBook = 0,
 
@@ -25,6 +29,9 @@ local variables =
     -- Waxwell
     numShadowDuelistKilled = 0,
     maxInsaneTime = 0,
+
+    -- Wathgrithr
+    maxSingingSongs = 0,
 
     -- Winona
     numUsedSewingTape = 0,
@@ -51,6 +58,9 @@ local bool_variables =
     -- Willow
     hasPassedWillow2 = false,
 
+    -- WX78
+    hasRepairedChessJunk = false,
+
     -- Wickerbottom
     hasSleptAsWicker = false,
 
@@ -60,6 +70,9 @@ local bool_variables =
 
     -- Webber
     hasPassedWebber1 = false,
+
+    -- Wortox
+    hasSoulHopDoudged = false,
 
     -- Wormwood
     fullBloomSpring = false,
@@ -115,6 +128,12 @@ local preparedfoods_warly = require("preparedfoods_warly")
 
 for k,v in pairs(preparedfoods_warly) do
     bool_variables["hasCookedWarly_" .. k] = false
+end
+
+local module_defs = require("wx78_moduledefs").module_definitions
+
+for i,def in ipairs(module_defs) do
+    bool_variables["hasLearned_wx78module_" .. def.name] = false
 end
 
 -- Wilson
@@ -248,12 +267,39 @@ end
 local function SetupWendyFunctions(player)
     local manager = player.components.kaAchievementManager
 
+    player:ListenForEvent("ka_HelpSmallGhost", function()
+        manager.numHelpedSmallGhost = manager.numHelpedSmallGhost + 1
+        manager:DoAchieve({category=categoryName, name="wendy1"}, {"numHelpedSmallGhost"})
+    end)
+
+    player:ListenForEvent("ka_AbigailKilled", function()
+        manager.numKilledWithAbi = manager.numKilledWithAbi + 1
+        manager:DoAchieve({category=categoryName, name="wendy2"}, {"numKilledWithAbi"})
+    end)
 end
 
 -- WX78
 local function SetupWX78Functions(player)
     local manager = player.components.kaAchievementManager
 
+    -- learner:PushEvent("learnrecipe", { teacher = inst, recipe = inst.components.teacher.recipe })
+    player:ListenForEvent("learnrecipe", function(inst, data)
+        local function IsWX78ModuleRecipe(t)
+            local s = "wx78module_"
+            return tostring(t):sub(1,#s) == s
+        end
+
+        if IsWX78ModuleRecipe(data.recipe or "") then
+            local varName = "hasLearned_" .. data.recipe
+            manager[varName] = true
+            manager:DoAchieve({category=categoryName, name="wx781"}, {varName})
+        end
+    end)
+
+    player:ListenForEvent("ka_RepairChessJunk", function()
+        manager.hasRepairedChessJunk = true
+        manager:DoAchieve({category=categoryName, name="wx782"}, {"hasRepairedChessJunk"})
+    end)
 end
 
 -- Wickerbottom
@@ -378,6 +424,14 @@ end
 local function SetupWathgrithrFunctions(player)
     local manager = player.components.kaAchievementManager
 
+    -- self.inst:PushEvent("inspirationsongchanged", {songdata = songdata, slotnum = slot})
+    player:ListenForEvent("inspirationsongchanged", function(player, data)
+        local singinginspiration = player.components.singinginspiration
+        if singinginspiration then
+            manager.maxSingingSongs = math.max(manager.maxSingingSongs, #singinginspiration.active_songs)
+            manager:DoAchieve({category=categoryName, name="wathgrithr2"}, {"maxSingingSongs"})
+        end
+    end)
 end
 
 -- Webber
@@ -452,6 +506,30 @@ local function SetupWortoxFunctions(player)
                 manager.numHealedHp = manager.numHealedHp + amt * #targets
                 manager:DoAchieve({category=categoryName, name="wortox2"}, {"numHealedHp"})
             end
+        end
+    end)
+
+    player.ka_soulHopped = nil
+    player.ka_soulHopTask = nil
+
+    player:ListenForEvent("soulhop", function()
+        player.ka_soulHopped = true
+
+        if player.ka_soulHopTask ~= nil then
+            player.ka_soulHopTask:Cancel()
+            player.ka_soulHopTask = nil
+        end
+
+        player.ka_soulHopTask = player:DoTaskInTime(1, function()
+            player.ka_soulHopped = nil
+        end)
+    end)
+
+    -- target:PushEvent("ka_DodgeAttack")
+    player:ListenForEvent("ka_DodgeAttack", function()
+        if player.ka_soulHopped == true then
+            manager.hasSoulHopDoudged = true
+            manager:DoAchieve({category=categoryName, name="wortox1"}, {"hasSoulHopDoudged"})
         end
     end)
 end
@@ -550,7 +628,8 @@ local function SetupWalterFunctions(player)
     end)
 
     player.ka_CheckIsHeavyLiftingWithWoby = function(self)
-        if self.components.inventory:IsHeavyLifting() and self.components.rider:GetMount() == "wobybig" then
+        local mount = self.components.rider:GetMount()
+        if mount and mount.prefab == "wobybig" and self.components.inventory:IsHeavyLifting() then
             manager.hasHeavyLiftedWithWoby = true
             manager:DoAchieve({category=categoryName, name="walter2"}, {"hasHeavyLiftedWithWoby"})
         end
@@ -733,6 +812,58 @@ local function SetupWobyFunctions(inst)
     end)
 end
 
+-- function SetupMobMissFunctions(inst)
+local function SetupMobMissFunctions(inst)
+    -- Adai: Doesn't seem to work for bishop (projectile attack?)
+    -- self.inst:PushEvent("onmissother", { target = targ, weapon = weapon })
+    inst:ListenForEvent("onmissother", function(inst, data)
+        local target = data.target
+        if target and target.prefab == "wortox" then
+            target:PushEvent("ka_DodgeAttack")
+        end
+    end)
+end
+
+-- function SetupSmallGhostFunctions(inst)
+local function SetupSmallGhostFunctions(inst)
+    -- self.inst:PushEvent("newstate", {statename = statename})
+    inst:ListenForEvent("newstate", function(inst, data)
+        if data.statename == "quest_finished" then
+            if inst.ka_linkedPlayer ~= nil and inst.ka_linkedPlayer.prefab == "wendy" then
+                inst.ka_linkedPlayer:PushEvent("ka_HelpSmallGhost")
+            end
+            inst.ka_linkedPlayer = nil
+        elseif data.statename == "quest_begin" then
+            inst.ka_linkedPlayer = inst._playerlink
+        end
+    end)
+end
+
+-- function SetupAbigailFunctions(inst)
+local function SetupAbigailFunctions(inst)
+    inst:ListenForEvent("killed", function(player, data)
+        local leader = inst.components.follower.leader
+        if leader then
+            -- Must be Wendy though.
+            leader:PushEvent("ka_AbigailKilled")
+        end
+    end)
+end
+
+-- function SetupChessJunkFunctions(inst)
+local function SetupChessJunkFunctions(inst)
+    local repairable = inst.components.repairable
+    if repairable then
+        local _onrepaired = repairable.onrepaired
+        repairable.onrepaired = function(inst, doer)
+            if _onrepaired then _onrepaired(inst,doer) end
+            if inst.repaired == true and doer and doer.prefab == "wx78" then
+                doer:PushEvent("ka_RepairChessJunk")
+            end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -767,6 +898,14 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupFarmPlantFunctions(inst)
         elseif inst.prefab == "wobybig" then
             SetupWobyFunctions(inst)
+        elseif inst.prefab == "smallghost" then
+            SetupSmallGhostFunctions(inst)
+        elseif inst.prefab == "abigail" then
+            SetupAbigailFunctions(inst)
+        elseif inst.prefab == "chessjunk1" or
+               inst.prefab == "chessjunk2" or
+               inst.prefab == "chessjunk3" then
+            SetupChessJunkFunctions(inst)
         end
 
         -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
@@ -777,6 +916,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
                     data.attacker:PushEvent("ka_KilledOtherWithWeapon", data)
                 end
             end)
+
+            SetupMobMissFunctions(inst)
         end
     end
 end
@@ -888,6 +1029,18 @@ _G[registerEntriesFuncName] = function(root)
         return numDone, maxNum
     end
 
+    local function GetNumLearnedWX78Modules(data)
+        local numDone = 0
+        local maxNum = 0
+        for i,def in ipairs(module_defs) do
+            maxNum = maxNum + 1
+            if data["hasLearned_wx78module_" .. def.name] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
+    end
+
     local entries =
     {
         {
@@ -920,11 +1073,34 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numKilledWhenWimpy end,
             Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= 100 end,
         },
-        -- @Todo: Add "wolfgang2"
-        -- @Todo: Add "wendy1"
-        -- @Todo: Add "wendy2"
-        -- @Todo: Add "wx781"
-        -- @Todo: Add "wx782"
+        {
+            name        = "wendy1",
+            Record      = function(data) return data and data.numHelpedSmallGhost end,
+            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= 10 end,
+        },
+        {
+            name        = "wendy2",
+            Record      = function(data) return data and data.numKilledWithAbi end,
+            Check       = function(data) return data and data.numKilledWithAbi and data.numKilledWithAbi >= 100 end,
+        },
+        {
+            name        = "wx781",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumLearnedWX78Modules(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumLearnedWX78Modules(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+        },
+        {
+            name        = "wx782",
+            Record      = function(data) return data and data.hasRepairedChessJunk end,
+            Check       = function(data) return data and data.hasRepairedChessJunk or false end,
+        },
         {
             name        = "wickerbottom1",
             Record      = function(data) return data and data.numReadBook end,
@@ -970,7 +1146,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and GetNumKilledBoss(data) end,
             Check       = function(data) return data and GetNumKilledBoss(data) >= 20 end,
         },
-        -- @Todo: Add "wathgrithr2"
+        {
+            name        = "wathgrithr2",
+            Record      = function(data) return data and data.maxSingingSongs end,
+            Check       = function(data) return data and data.maxSingingSongs and data.maxSingingSongs >= 3 end,
+        },
         {
             name        = "webber1",
             Record      = function(data) return data and data.hasPassedWebber1 end,
@@ -999,7 +1179,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numResistedGrue end,
             Check       = function(data) return data and data.numResistedGrue and data.numResistedGrue >= 5 end,
         },
-        -- @Todo: Add "wortox1"
+        {
+            name        = "wortox1",
+            Record      = function(data) return data and data.hasSoulHopDoudged end,
+            Check       = function(data) return data and data.hasSoulHopDoudged or false end,
+        },
         {
             name        = "wortox2",
             Record      = function(data) return data and data.numHealedHp end,

@@ -424,11 +424,14 @@ STRINGS.ACCOMPLISHMENTS =
 
         WENDY1_TITLE = "Casper Meets Wendy",
         WENDY1_DESC = "Help a total of 10 Pipspooks.",
+        WENDY1_LABEL = "Helped",
         WENDY2_TITLE = "Battle Sisters",
         WENDY2_DESC = "Defeat a total 100 mobs with Abigail's help.",
+        WENDY2_LABEL = "Defeated",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
         WX781_DESC = "Scan every creature with the Bio Scanalyzer.",
+        WX781_LABEL = "Scanned",
         WX782_TITLE = "IT'S ALIVE!!!",
         WX782_DESC = "Repair a Broken Clockwork.",
 
