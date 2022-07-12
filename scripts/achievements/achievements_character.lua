@@ -1081,7 +1081,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wendy2",
             Record      = function(data) return data and data.numKilledWithAbi end,
-            Check       = function(data) return data and data.numKilledWithAbi and data.numKilledWithAbi >= 100 end,
+            Check       = function(data) return data and data.numKilledWithAbi and data.numKilledWithAbi >= 30 end,
         },
         {
             name        = "wx781",
