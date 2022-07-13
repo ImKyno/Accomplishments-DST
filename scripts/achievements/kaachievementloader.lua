@@ -17,39 +17,45 @@ KaAchievementLoader = Class(function(self)
     end
 end)
 
+function KaAchievementLoader:LoadFromClient()
+    print("KaAchievementLoader:LoadFromClient()")
+
+    local filename = modname
+    local dataToReturn = nil
+
+    -- Read client persistent data and store in the class.
+    TheSim:GetPersistentString(filename, function(load_success, data)
+        if load_success and data then
+            local status, data = pcall(function() return json.decode(data) end)
+
+            -- Create an empty data if the client data does not exist or is not valid
+            if not data or type(data) ~= "table" then
+                data = {}
+            end
+
+            dataToReturn = data
+
+            -- print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
+        else
+            print('Failed to load persistent data', filename)
+            -- @Todo: test this path
+        end
+    end)
+
+    return dataToReturn
+end
+
 -- KaAchievementLoader:Load()
 -- @return TRUE if data is loaded from server.
 function KaAchievementLoader:Load(userid)
     self.data = nil
 
-    -- Doesn't need to request from server if requesting data of oneself.
-    if (ThePlayer == nil or ThePlayer.userid ~= userid) and TheWorld then
+    if TheWorld then
         print("KaAchievementLoader:Load() from server")
         SendModRPCToServer(GetModRPC(modname, "RequestServerData"), userid)
         return true
     else
-        -- Load from client save
-        print("KaAchievementLoader:Load() from client")
-        local filename = modname
-
-        -- Read client persistent data and store in the class.
-        TheSim:GetPersistentString(filename, function(load_success, data)
-            if load_success and data then
-                local status, data = pcall(function() return json.decode(data) end)
-
-                -- Create an empty data if the client data does not exist or is not valid
-                if not data or type(data) ~= "table" then
-                    data = {}
-                end
-
-                self.data = data
-
-                -- print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
-            else
-                print('Failed to load persistent data', filename)
-                -- @Todo: test this path
-            end
-        end)
+        self.data = self:LoadFromClient()
     end
 end
 

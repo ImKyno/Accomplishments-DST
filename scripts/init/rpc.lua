@@ -45,8 +45,16 @@ local function KaSaveInClient(save_now)
             -- Poll KaAchievementLoader.data
             ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if KaAchievementLoader.data ~= nil then
+                local dataFromServer = KaAchievementLoader.data
+                local dataFromClient = KaAchievementLoader:LoadFromClient()
+
+                -- Merge with the old client save before we store them back
+                for k,v in pairs(dataFromServer or {}) do
+                    dataFromClient[k] = v
+                end
+
                 local compress = false
-                TheSim:SetPersistentString(modname, json.encode(KaAchievementLoader.data), compress)
+                TheSim:SetPersistentString(modname, json.encode(dataFromClient), compress)
                 ThePlayer.ka_load_task:Cancel()
                 ThePlayer.ka_load_task = nil
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
