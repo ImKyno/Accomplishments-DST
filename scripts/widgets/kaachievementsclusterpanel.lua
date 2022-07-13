@@ -70,7 +70,7 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
             end
         else
             print('Failed to load persistent data', filename)
-            -- @Todo: test this path
+            self.data = {}
         end
     end)
 end
