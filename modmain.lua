@@ -98,8 +98,6 @@ local function PushAchievementScreen(userid)
     local TheWorld = _G.TheWorld
     local TheFrontEnd = _G.TheFrontEnd
     if ThePlayer and TheWorld and TheFrontEnd then
-        _G.KaUnifiedClientSave(ThePlayer);
-
         if TheFrontEnd.achievementScreen then
             TheFrontEnd:PopScreen(TheFrontEnd.achievementScreen)
             TheFrontEnd.achievementScreen = nil

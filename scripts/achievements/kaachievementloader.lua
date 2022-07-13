@@ -22,8 +22,8 @@ end)
 function KaAchievementLoader:Load(userid)
     self.data = nil
 
-    if TheWorld then
-        -- Load from server via RPC if TheWorld is available
+    -- Doesn't need to request from server if requesting data of oneself.
+    if (ThePlayer == nil or ThePlayer.userid ~= userid) and TheWorld then
         print("KaAchievementLoader:Load() from server")
         SendModRPCToServer(GetModRPC(modname, "RequestServerData"), userid)
         return true
