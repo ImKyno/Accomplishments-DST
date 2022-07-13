@@ -45,7 +45,8 @@ local function KaSaveInClient(save_now)
             -- Poll KaAchievementLoader.data
             ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if KaAchievementLoader.data ~= nil then
-                TheSim:SetPersistentString(modname, json.encode(KaAchievementLoader.data), false)
+                local compress = false
+                TheSim:SetPersistentString(modname, json.encode(KaAchievementLoader.data), compress)
                 ThePlayer.ka_load_task:Cancel()
                 ThePlayer.ka_load_task = nil
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
