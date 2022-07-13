@@ -107,13 +107,13 @@ _G[registerEntriesFuncName] = function(root)
             name        = "generic",
             Record      = function(data) return data.numKilledBeast end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
-            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= 10 or false end,
+            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         {
             name        = "greathunter",
             Record      = function(data) return data.numKilledBeast end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
-            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= 20 or false end,
+            Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {
             name        = "koalefantsummer",

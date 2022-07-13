@@ -114,7 +114,7 @@ function RegisterTimeAchievementEntries(root)
         {
             name   = "twenty",
             Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 20 or false end,
+            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {
             name   = "thirtyfive",
@@ -129,7 +129,7 @@ function RegisterTimeAchievementEntries(root)
         {
             name   = "onehundred",
             Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 100 or false end,
+            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
         {
             name   = "powcake",

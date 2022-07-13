@@ -278,7 +278,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "tendeath",
             Record      = function(data) return data.numDeath end,
-            Check       = function(data) return data.numDeath and data.numDeath >= 10 or false end,
+            Check       = function(data) return data.numDeath and data.numDeath >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         {
             name        = "sixplayers",
@@ -293,7 +293,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "soakplayer",
             Record      = function(data) return data.numSoakedPlayer end,
-            Check       = function(data) return data.numSoakedPlayer and data.numSoakedPlayer >= 10 or false end,
+            Check       = function(data) return data.numSoakedPlayer and data.numSoakedPlayer >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         {
             name        = "giveplayer",

@@ -42,6 +42,26 @@ TUNING.KAACHIEVEMENT =
         CHESTER_WITNESS_RANGE      = broadcast_range,
         HUTCH_WITNESS_RANGE        = broadcast_range,
     },
+    VALUE =
+    {
+        AMOUNT_TINY                = 1,
+        AMOUNT_SMALL               = 5,
+        AMOUNT_MEDSMALL            = 10,
+        AMOUNT_MED                 = 20,
+        AMOUNT_MEDLARGE            = 30,
+        AMOUNT_LARGE               = 50,
+        AMOUNT_HUGE                = 100,
+        AMOUNT_SUPERHUGE           = 500,
+
+        MINUTE_TINY                = 60,
+        MINUTE_SMALL               = 120,
+        MINUTE_MEDSMALL            = 180,
+        MINUTE_MED                 = 240,
+        MINUTE_MEDLARGE            = 300,
+        MINUTE_LARGE               = 360,
+        MINUTE_HUGE                = 420,
+        MINUTE_SUPERHUGE           = 500,
+    },
     ALWAYS_RELOAD_DATA = true,
 }
 

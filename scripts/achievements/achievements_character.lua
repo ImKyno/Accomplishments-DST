@@ -1046,7 +1046,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wilson1",
             Record      = function(data) return data and data.maxBeardedDay end,
-            Check       = function(data) return data and data.maxBeardedDay and data.maxBeardedDay >= 20 end,
+            Check       = function(data) return data and data.maxBeardedDay and data.maxBeardedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
         },
         {
             name        = "wilson2",
@@ -1056,7 +1056,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "willow1",
             Record      = function(data) return data and data.numCookedWithLighter end,
-            Check       = function(data) return data and data.numCookedWithLighter and data.numCookedWithLighter >= 30 end,
+            Check       = function(data) return data and data.numCookedWithLighter and data.numCookedWithLighter >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "willow2",
@@ -1066,22 +1066,22 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wolfgang1",
             Record      = function(data) return data and data.maxWorkoutTime end,
-            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= 60 end,
+            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= TUNING.KAACHIEVEMENT.VALUE.MINUTE_TINY end,
         },
         {
             name        = "wolfgang2",
             Record      = function(data) return data and data.numKilledWhenWimpy end,
-            Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= 30 end,
+            Check       = function(data) return data and data.numKilledWhenWimpy and data.numKilledWhenWimpy >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "wendy1",
             Record      = function(data) return data and data.numHelpedSmallGhost end,
-            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= 10 end,
+            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL end,
         },
         {
             name        = "wendy2",
             Record      = function(data) return data and data.numKilledWithAbi end,
-            Check       = function(data) return data and data.numKilledWithAbi and data.numKilledWithAbi >= 30 end,
+            Check       = function(data) return data and data.numKilledWithAbi and data.numKilledWithAbi >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "wx781",
@@ -1104,7 +1104,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wickerbottom1",
             Record      = function(data) return data and data.numReadBook end,
-            Check       = function(data) return data and data.numReadBook and data.numReadBook >= 30 end,
+            Check       = function(data) return data and data.numReadBook and data.numReadBook >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "wickerbottom2",
@@ -1114,22 +1114,22 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "woodie1",
             Record      = function(data) return data and data.numChoppedAsBeaver end,
-            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= 500 end,
+            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE end,
         },
         {
             name        = "woodie2",
             Record      = function(data) return data and data.numKilledAsMoose end,
-            Check       = function(data) return data and data.numKilledAsMoose and data.numKilledAsMoose >= 30 end,
+            Check       = function(data) return data and data.numKilledAsMoose and data.numKilledAsMoose >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "waxwell1",
             Record      = function(data) return data and data.numShadowDuelistKilled end,
-            Check       = function(data) return data and data.numShadowDuelistKilled and data.numShadowDuelistKilled >= 10 end,
+            Check       = function(data) return data and data.numShadowDuelistKilled and data.numShadowDuelistKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "waxwell2",
             Record      = function(data) return data and data.maxInsaneTime end,
-            Check       = function(data) return data and data.maxInsaneTime and data.maxInsaneTime >= 300 end,
+            Check       = function(data) return data and data.maxInsaneTime and data.maxInsaneTime >= TUNING.KAACHIEVEMENT.VALUE.MINUTE_MEDSMALL end,
         },
         {
             name        = "wes1",
@@ -1144,7 +1144,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wathgrithr1",
             Record      = function(data) return data and GetNumKilledBoss(data) end,
-            Check       = function(data) return data and GetNumKilledBoss(data) >= 20 end,
+            Check       = function(data) return data and GetNumKilledBoss(data) >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
         },
         {
             name        = "wathgrithr2",
@@ -1172,12 +1172,12 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "winona1",
             Record      = function(data) return data and data.numUsedSewingTape end,
-            Check       = function(data) return data and data.numUsedSewingTape and data.numUsedSewingTape >= 30 end,
+            Check       = function(data) return data and data.numUsedSewingTape and data.numUsedSewingTape >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "winona2",
             Record      = function(data) return data and data.numResistedGrue end,
-            Check       = function(data) return data and data.numResistedGrue and data.numResistedGrue >= 5 end,
+            Check       = function(data) return data and data.numResistedGrue and data.numResistedGrue >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SMALL end,
         },
         {
             name        = "wortox1",
@@ -1187,12 +1187,12 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wortox2",
             Record      = function(data) return data and data.numHealedHp end,
-            Check       = function(data) return data and data.numHealedHp and data.numHealedHp >= 500 end,
+            Check       = function(data) return data and data.numHealedHp and data.numHealedHp >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE end,
         },
         {
             name        = "wormwood1",
             Record      = function(data) return data and data.numTendedToCropWithBloom end,
-            Check       = function(data) return data and data.numTendedToCropWithBloom and data.numTendedToCropWithBloom >= 100 end,
+            Check       = function(data) return data and data.numTendedToCropWithBloom and data.numTendedToCropWithBloom >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
         },
         {
             name        = "wormwood2",
@@ -1246,7 +1246,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "walter1",
             Record      = function(data) return data and data.numKilledWithSlingShot end,
-            Check       = function(data) return data and data.numKilledWithSlingShot and data.numKilledWithSlingShot >= 30 end,
+            Check       = function(data) return data and data.numKilledWithSlingShot and data.numKilledWithSlingShot >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "walter2",
@@ -1261,7 +1261,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wanda2",
             Record      = function(data) return data and data.numKilledWithAlarm end,
-            Check       = function(data) return data and data.numKilledWithAlarm and data.numKilledWithAlarm >= 30 end,
+            Check       = function(data) return data and data.numKilledWithAlarm and data.numKilledWithAlarm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
     }
 

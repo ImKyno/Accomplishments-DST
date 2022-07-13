@@ -448,10 +448,10 @@ STRINGS.ACCOMPLISHMENTS =
         WOODIE2_LABEL = "Killed",
 
         WAXWELL1_TITLE = "The Puppetmaster",
-        WAXWELL1_DESC = "Defeat a total of 10 mobs with the Shadow Duelists.",
+        WAXWELL1_DESC = "Defeat a total of 30 mobs with the Shadow Duelists.",
         WAXWELL1_LABEL = "Defeated",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
-        WAXWELL2_DESC = "Stay Insane for 5 minutes.",
+        WAXWELL2_DESC = "Stay Insane for 3 minutes.",
 
         WES1_TITLE = "Balloonmized!",
         WES1_DESC = "Die by a Balloon.",

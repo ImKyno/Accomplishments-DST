@@ -132,63 +132,63 @@ function RegisterCombatAchievementEntries(root)
             name        = "hound",
             Record      = function(data) return data and data.numKilledHound end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= 100 or false end,
+            Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
         -- Worms Armageddon
         {
             name        = "worm",
             Record      = function(data) return data and data.numKilledWorm end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= 100 or false end,
+            Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
         -- Slaughterhouse
         {
             name        = "pigman",
             Record      = function(data) return data and data.numKilledPigman end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= 30 or false end,
+            Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE or false end,
         },
         -- Hop! Hop! Hop!
         {
             name        = "bunnyman",
             Record      = function(data) return data and data.numKilledBunnyman end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= 30 or false end,
+            Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE or false end,
         },
         -- Naughty And Nice
         {
             name        = "krampus",
             Record      = function(data) return data and data.numKilledKrampus end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledKrampus and data.numKilledKrampus >= 10 or false end,
+            Check       = function(data) return data and data.numKilledKrampus and data.numKilledKrampus >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         -- It's Not A Rock!
         {
             name        = "rocky",
             Record      = function(data) return data and data.numKilledRocky end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledRocky and data.numKilledRocky >= 5 or false end,
+            Check       = function(data) return data and data.numKilledRocky and data.numKilledRocky >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SMALL or false end,
         },
         -- Phasmophobia
         {
             name        = "ghost",
             Record      = function(data) return data and data.numKilledGhost end,
             -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledGhost and data.numKilledGhost >= 1 or false end,
+            Check       = function(data) return data and data.numKilledGhost and data.numKilledGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
         -- Maneater
         {
             name        = "shark",
             Record      = function(data) return data and data.numKilledShark end,
             -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numKilledShark and data.numKilledShark >= 1 or false end,
+            Check       = function(data) return data and data.numKilledShark and data.numKilledShark >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
         -- Back To You, Friend
         {
             name        = "walrusdart",
             Record      = function(data) return data and data.numDartKilledWalrus end,
             -- RecordLabel = STRINGS.ACCOMPLISHMENTS.COMBAT.GENERIC_LABEL,
-            Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= 1 or false end,
+            Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
     }
 
