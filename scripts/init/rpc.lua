@@ -84,7 +84,7 @@ function KaUnifiedClientSave(player, save_now)
         for i, _player in ipairs(AllPlayers) do
             if player == nil or player.userid == _player.userid then
                 SendModRPCToClient(GetClientModRPC(modname, "Say"), _player.userid, _player, _player.name)
-                SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), _player.userid)
+                SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), _player.userid, save_now)
             end
         end
     end

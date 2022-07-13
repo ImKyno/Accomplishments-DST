@@ -118,7 +118,8 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
     print("[KaAchievementManager] self.isDirty", self.isDirty)
 
     if self.isDirty == true then
-        KaUnifiedClientSave(self.player)
+        local save_now = false
+        KaUnifiedClientSave(self.player, save_now)
     end
 
     self.isDirty = false
