@@ -817,7 +817,7 @@ local function SetupMobMissFunctions(inst)
     -- Adai: Doesn't seem to work for bishop (projectile attack?)
     -- self.inst:PushEvent("onmissother", { target = targ, weapon = weapon })
     inst:ListenForEvent("onmissother", function(inst, data)
-        local target = data.target
+        local target = data and data.target
         if target and target.prefab == "wortox" then
             target:PushEvent("ka_DodgeAttack")
         end
