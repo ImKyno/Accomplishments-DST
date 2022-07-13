@@ -3,6 +3,14 @@ require("init/kaachievementconstants")
 local modname = "KaAchievement"
 local saving = false
 
+_G.KA_DEBUG_RPC = true
+
+local function DebugRpcPrint(...)
+    if _G.KA_DEBUG_RPC then
+        print(...)
+    end
+end
+
 -- AddClientModRPCHandler(modname, "Say", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modname, "Say"), _player.userid, _player, _player.name)
 AddClientModRPCHandler(modname, "Say", function(player, name)
@@ -49,8 +57,10 @@ local function KaSaveInClient(save_now)
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
     if save_now or delay == 0 then
+        print("KaSaveInClient()", "Save now.")
         _KaSaveInClient()
     else
+        print("KaSaveInClient()", "Save in 3 seconds.")
         ThePlayer:DoTaskInTime(delay, _KaSaveInClient)
     end
 end
@@ -96,75 +106,126 @@ AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
     popup:FadeIn(data, TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY, shouldKill)
 end)
 
--- AddModRPCHandler(modname, "RequestServerData", ...
+local function GetDataToSend(player)
+    assert(player ~= nil)
+
+    local manager = player.components.kaAchievementManager
+
+    local dataToSend =
+    {
+        servername   = TheNet:GetServerName(),
+        serverdesc   = tostring(TheNet:GetServerDescription()),
+        userid       = player.userid,
+        name         = player.name,
+        prefab       = player.prefab,
+        data         = {},
+        last_updated = os.time(),
+    }
+
+    -- Save the player's KaAchievementManager data
+    for i,v in ipairs(manager.variables) do
+        dataToSend.data[v] = manager[v]
+    end
+
+    -- Save the player icon related data
+    for _,client in ipairs(TheNet:GetClientTable() or {}) do
+        if player.userid == client.userid and ((client.performance == nil) or TheNet:GetServerIsClientHosted()) then
+            dataToSend.client =
+            {
+                prefab      = client.prefab,
+                userflags   = client.userflags,
+                base_skin   = client.base_skin,
+                name        = client.name,
+                colour      = client.colour
+            }
+            break
+        end
+    end
+
+    local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
+    dataToSend = {[masterSessionId] = dataToSend}
+
+    -- dumptable(dataToSend, 1, 1)
+
+    return dataToSend
+end
+
+-- AddModRPCHandler(modname, "RequestServerData", ...)
 -- Client side call: SendModRPCToServer(GetModRPC(modname, "RequestServerData"), requested_id)
--- @Todo: Change to AddShardModRPCHandler(), SendModRPCToShard(), GetShardModRPC().
 AddModRPCHandler(modname, "RequestServerData", function(requester_player, requested_id)
-    print("RPC: RequestServerData()", "requester_player", requester_player)
-    print("RPC: RequestServerData()", "requested_id", requested_id)
-    SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), nil, requester_player.userid, requested_id)
+    DebugRpcPrint("RPC: RequestServerData()", "requester_player", requester_player)
+    DebugRpcPrint("RPC: RequestServerData()", "requested_id", requested_id)
+
+    local player = UserToPlayer(requested_id)
+    if player then
+        DebugRpcPrint("RPC: RequestServerData()", string.format("Player (%s) is found. Return directly.", tostring(requested_id)))
+        local dataToSend = GetDataToSend(player)
+        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_player.userid, json.encode(dataToSend))
+    else
+        DebugRpcPrint("RPC: RequestServerData()", string.format("Player (%s) is not found. Broadcast the request to all shards.", tostring(requested_id)))
+        SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), nil, requester_player.userid, requested_id)
+    end
 end)
 
--- AddShardModRPCHandler(modname, "RequestServerDataBroadcast", ...
+-- AddShardModRPCHandler(modname, "RequestServerDataBroadcast", ...)
 -- Broadcast server call: SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), sender_list, requester_id, requested_id)
--- @Todo: Change to AddShardModRPCHandler(), SendModRPCToShard(), GetShardModRPC().
 AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, requester_id, requested_id)
-    print("RPC: RequestServerDataBroadcast()", "sender", sender)
-    print("RPC: RequestServerDataBroadcast()", "requester_id", requester_id)
-    print("RPC: RequestServerDataBroadcast()", "requested_id", requested_id)
+    DebugRpcPrint("RPC: RequestServerDataBroadcast()", "sender", sender)
+    DebugRpcPrint("RPC: RequestServerDataBroadcast()", "requester_id", requester_id)
+    DebugRpcPrint("RPC: RequestServerDataBroadcast()", "requested_id", requested_id)
 
     local player  = UserToPlayer(requested_id)
-    local dataToSend = {}
 
     if player then
-        local manager = player.components.kaAchievementManager
-
-        dataToSend =
-        {
-            servername   = TheNet:GetServerName(),
-            serverdesc   = tostring(TheNet:GetServerDescription()),
-            userid       = player.userid,
-            name         = player.name,
-            prefab       = player.prefab,
-            data         = {},
-            last_updated = os.time(),
-        }
-
-        -- Save the player's KaAchievementManager data
-        for i,v in ipairs(manager.variables) do
-            dataToSend.data[v] = manager[v]
-        end
-
-        -- Save the player icon related data
-        for _,client in ipairs(TheNet:GetClientTable() or {}) do
-            if player.userid == client.userid and ((client.performance == nil) or TheNet:GetServerIsClientHosted()) then
-                dataToSend.client =
-                {
-                    prefab      = client.prefab,
-                    userflags   = client.userflags,
-                    base_skin   = client.base_skin,
-                    name        = client.name,
-                    colour      = client.colour
-                }
-                break
-            end
-        end
-
-        local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
-        dataToSend = {[masterSessionId] = dataToSend}
-
-        -- dumptable(dataToSend, 1, 1)
-
-        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, json.encode(dataToSend))
+        DebugRpcPrint("RPC: RequestServerDataBroadcast()", string.format("Player (%s) is found in shard (%s). Respond to the requester shard (%s).", tostring(requested_id), tostring(TheShard:GetShardId()), tostring(sender)))
+        local dataToSend = GetDataToSend(player)
+        SendModRPCToShard(GetShardModRPC(modname, "RespondServerDataBroadcast"), sender, requester_id, json.encode(dataToSend))
     else
-        print(string.format("Player (%s) is not valid. Maybe the player hasn't joined the server (Master/Caves) you're in.", tostring(requested_id)))
+        DebugRpcPrint("RPC: RequestServerDataBroadcast()", string.format("Player (%s) is not found in shard (%s). Drop in this shard.", tostring(requested_id), tostring(TheShard:GetShardId())))
     end
+end)
+
+-- AddShardModRPCHandler(modname, "RespondServerDataBroadcast", ...)
+-- Responder server call: SendModRPCToShard(GetShardModRPC(modname, "RespondServerDataBroadcast"), sender, requester_id, data_str)
+-- @Note: Specifying "sender" because we only need to respond to the sender shard where the requester is in. There is no need to broadcast to all.
+AddShardModRPCHandler(modname, "RespondServerDataBroadcast", function(sender, requester_id, data_str)
+    DebugRpcPrint("RPC: RespondServerDataBroadcast()", "sender", sender)
+    DebugRpcPrint("RPC: RespondServerDataBroadcast()", "requester_id", requester_id)
+    SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, data_str)
 end)
 
 -- AddClientModRPCHandler(modname, "RespondServerData", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), _player.userid, data_str)
 AddClientModRPCHandler(modname, "RespondServerData", function(data_str)
-    -- print("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
+    DebugRpcPrint("RPC: RespondServerData()", "data_str")
+    -- DebugRpcPrint("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
     KaAchievementLoader.data = json.decode(data_str)
     -- dumptable(KaAchievementLoader.data, 1, 1)
 end)
+
+
+--[[
+Senario: Player A client asks for the stats of Player B who is in the other shard:
+
+1. Player A client -> Shard #0: RequestServerData()
+2. Shard #0 checks Player B is not available, broadcast the request.
+3. Shard #0 -> All Shards: RequestServerDataBroadcast()
+4. Shard #X drops the request since the player is not available.
+5. Shard #1 generates packet.
+6. Shard #1 -> Shard #0: RespondServerDataBroadcast()
+7. Shard #0 -> Player A client: RespondServerData()
+
+                          Player A
+                             | ^
+        RequestServerData()  | | RespondServerData()
+                             | |
+                             v |        RequestServerDataBroadcast()
+                         Shard #0  ----------------------------------->  Shard #X (Drop it since the player is not available.)
+                             | ^
+                             | |
+RequestServerDataBroadcast() | |  RespondServerDataBroadcast()
+                             | |
+                             v |
+                         Shard #1 (where Player B is)
+
+--]]
