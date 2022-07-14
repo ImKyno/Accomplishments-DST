@@ -197,4 +197,4 @@ _G.AwardPlayerAchievement = function(name, player)
 end
 
 -- Register functions for debug.
-modimport("scripts/init/moddebug")
+modimport("scripts/moddebug")
