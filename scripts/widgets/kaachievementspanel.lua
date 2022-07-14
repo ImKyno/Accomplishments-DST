@@ -77,8 +77,8 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
         -- self.button_bar:MoveToFront()
     end
 
-    self.filter  = false
-    self.sort    = 0
+    self.filter = TUNING.KAACHIEVEMENT.PANEL.FAILTER or false
+    self.sort   = TUNING.KAACHIEVEMENT.PANEL.SORT or 0
 
     if self.button_bar then
         self.buttons = {}
@@ -168,10 +168,12 @@ function KaAchievementsPanel:BakeButtonBar()
         button:SetOnClick(function()
             if v.filter ~= nil then
                 self.filter = v.filter
+                TUNING.KAACHIEVEMENT.PANEL.FAILTER = self.filter
             end
 
             if v.sort == true then
                 self.sort = math.mod(self.sort + 1, #KAACHIEVEMENT.SORT)
+                TUNING.KAACHIEVEMENT.PANEL.SORT = self.sort
 
                 -- LUA uses 1-based array.
                 button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])])

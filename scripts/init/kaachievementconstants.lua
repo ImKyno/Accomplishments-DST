@@ -63,6 +63,13 @@ TUNING.KAACHIEVEMENT =
         MINUTE_SUPERHUGE           = 500,
     },
     ALWAYS_RELOAD_DATA = true,
+
+    -- Adai: These are not constants, works as global variable.
+    PANEL =
+    {
+        FILTER = false,
+        SORT   = 0,
+    },
 }
 
 KAACHIEVEMENT =
