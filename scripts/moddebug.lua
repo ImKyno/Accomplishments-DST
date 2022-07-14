@@ -1,8 +1,6 @@
 local modname = "KaAchievement"
 local _G = GLOBAL
-
-require("achievements/kaachievementloader")
-local KaAchievementLoader = _G.KaAchievementLoader()
+local KaAchievementLoader = _G.TheKaAchievementLoader
 
 -- function ka_resettrophy(player, category, name)
 -- Reset trophies for the player

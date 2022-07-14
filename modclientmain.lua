@@ -1,10 +1,11 @@
+require("init/achievements_strings")
 require("init/kaachievementconstants")
 
 local _G                   = GLOBAL
 local modname              = "KaAchievement"
 local screenname           = modname
-local KaAchievementsPanel  = require("widgets/kaachievementspanel")
-local ClusterPanel         = require("widgets/kaachievementsclusterpanel")
+
+_G.TheKaAchievementLoader = require("kaachievementloader")()
 
 -- Mod Assets.
 Assets =
@@ -20,7 +21,7 @@ Assets =
 AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     local menubutton = self.subscreener:MenuButton(_G.STRINGS.ACCOMPLISHMENTS.UI.TITLE, screenname, _G.STRINGS.ACCOMPLISHMENTS.UI.DESC, self.tooltip)
 
-    local panel = ClusterPanel()
+    local panel = require("widgets/kaachievementsclusterpanel")()
     panel:Hide()
 
     self.subscreener.sub_screens[screenname] = self.panel_root:AddChild(panel)

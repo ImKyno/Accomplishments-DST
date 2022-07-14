@@ -1,8 +1,7 @@
-require("init/rpc")
-require("achievements/kaachievementloader")
+require("rpc")
 
 local modName = "KaAchievement"
-local KaAchievementLoader = KaAchievementLoader()
+local KaAchievementLoader = TheKaAchievementLoader
 
 -- Class KaAchievementManager
 local KaAchievementManager = Class(

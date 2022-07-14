@@ -85,3 +85,5 @@ function KaAchievementLoader:GetData(session_identifier, userid)
 
     return data, loadedFromServer
 end
+
+return KaAchievementLoader

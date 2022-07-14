@@ -4,9 +4,11 @@ local require   = _G.require
 local dumptable = _G.dumptable
 local modname   = "KaAchievement"
 
+_G.TheKaAchievementLoader = require("kaachievementloader")()
+
 require("init/achievements_strings")
 require("init/kaachievementconstants")
-require("init/rpc")
+require("rpc")
 
 local KaAchievementsPopup = require("screens/kaachievementspopup");
 local PlayerStatusScreen  = require("screens/playerstatusscreen")

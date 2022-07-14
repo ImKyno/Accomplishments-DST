@@ -1,5 +1,5 @@
 require("init/achievements_strings")
-require("achievements/kaachievementloader")
+
 local KaAchievementManager = require("components/kaachievementmanager") -- For GetCompletedVarName() only
 
 local Image       = require("widgets/image")
@@ -29,7 +29,7 @@ local dialog_border_h = 8
 local dialog_w = row_w
 local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
 
-local KaAchievementLoader = KaAchievementLoader()
+local KaAchievementLoader = TheKaAchievementLoader
 
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)

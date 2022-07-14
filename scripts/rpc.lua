@@ -2,6 +2,7 @@ require("init/kaachievementconstants")
 
 local modname = "KaAchievement"
 local saving = false
+local KaAchievementLoader = _G.TheKaAchievementLoader
 
 _G.KA_DEBUG_RPC = true
 
