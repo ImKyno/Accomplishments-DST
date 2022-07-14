@@ -284,6 +284,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         ALLMUSHBIOME_TITLE = "Mushy Explorer",
         ALLMUSHBIOME_DESC = "Discover the three Mushroom Forests.",
+        ALLMUSHBIOME_LABEL = "Discovered",
 
         LUNARBIOME_TITLE = "Fly Me to the Moon",
         LUNARBIOME_DESC = "Breach the Lunar Island for your first time.",

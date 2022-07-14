@@ -82,6 +82,7 @@ KAACHIEVEMENT =
         "Boss",
         "Character",
         "Combat",
+        "Exploration",
         "Farming",
         "Hunt",
         "Social",
