@@ -38,7 +38,6 @@ function KaAchievementLoader:LoadFromClient()
             -- print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
         else
             print('Failed to load persistent data', filename)
-            -- @Todo: test this path
         end
     end)
 
