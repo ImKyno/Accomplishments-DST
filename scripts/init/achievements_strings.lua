@@ -502,6 +502,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         COOKBOOK_TITLE = "Hell's Kitchen",
         COOKBOOK_DESC = "Cook every dish.",
+        COOKBOOK_LABEL = "Cooked",
 
         CATCHFISH_TITLE = "Masterfisher",
         CATCHFISH_DESC = "Catch every fish.",

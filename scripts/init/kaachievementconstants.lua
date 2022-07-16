@@ -9,7 +9,7 @@ TUNING.KAACHIEVEMENT =
     },
     BOSS =
     {
-        BROADCAST_RANGE = 30,
+        BROADCAST_RANGE = broadcast_range,
     },
     CHARACTER =
     {
@@ -19,7 +19,7 @@ TUNING.KAACHIEVEMENT =
     },
     TIME =
     {
-        BROADCAST_RANGE = 30,
+        BROADCAST_RANGE = broadcast_range,
     },
     SOCIAL =
     {
@@ -28,6 +28,7 @@ TUNING.KAACHIEVEMENT =
     },
     ACTIVITY =
     {
+        BROADCAST_RANGE            = broadcast_range,
         PIGKING_MINIGAME_SCORE_MIN = 4, -- 1, 2, 3, 4
         NUM_PIG_FOLLOWERS          = 6,
         NUM_BUNNY_FOLLOWERS        = 6,

@@ -177,4 +177,16 @@ _G.ka_warly2 = function(player, unlock)
     end
 end
 
+_G.ka_cookbook = function(player, unlock)
+    for k,_ in pairs(require("preparedfoods")) do
+        _G.ka_setvar(player,"hasCooked_" .. k, unlock)
+    end
+end
+
+_G.ka_catchfish = function(player, unlock)
+    for k,_ in pairs(require("prefabs/oceanfishdef").fish) do
+        _G.ka_setvar(player,"hasCaught_" .. k, unlock)
+    end
+end
+
 print(modname, "loaded moddebug.lua successfully.")

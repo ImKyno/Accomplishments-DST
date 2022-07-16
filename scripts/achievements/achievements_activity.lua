@@ -18,10 +18,12 @@ local variables =
     numTeleportedWormhole       = 0,
     numPickedTumbleweed         = 0,
     numStruckByLightning        = 0,
+    timeFastFished              = 0,
 }
 
 local bool_variables =
 {
+    hasHeldPearl                = false,
     hasWonMiniGame              = false,
     hasAdoptedCritter           = false,
     hasBeenBowedTo              = false,
@@ -32,6 +34,7 @@ local bool_variables =
     hasBuiltLab4                = false, -- researchlab4 aka Prestihatitator
     hasBuiltLab3                = false, -- researchlab3 aka Shadow Manipulator
     hasWitnessedHatch           = false,
+    hasActivatedArchives        = false,
     hasWornLikeTurtle           = false,
     hasTamedBeefalo             = false,
     hasObtainedPotatoCup        = false,
@@ -52,6 +55,7 @@ local bool_variables =
     hasWitnessedChester         = false,
     hasSewnItem                 = false,
     hasWornSlurperOutOfCave     = false,
+    hasPacifiedForest           = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -81,8 +85,20 @@ local weapons =
     cutless         = true,
 }
 
-for k,v in pairs(weapons) do
+for k,_ in pairs(weapons) do
     bool_variables["equipped_" .. k] = false
+end
+
+local preparedFoods = require("preparedfoods")
+
+for k,_ in pairs(preparedFoods) do
+    bool_variables["hasCooked_" .. k] = false
+end
+
+local fish_defs = require("prefabs/oceanfishdef").fish
+
+for k,_ in pairs(fish_defs) do
+    bool_variables["hasCaught_" .. k] = false
 end
 
 local function BroadcastEvent(inst, range, event, data)
@@ -514,6 +530,80 @@ local function SetupPlayerFunctions(player)
         end
         player:ListenForEvent("repair", player.sewItem_cb)
     end
+
+    -- harvester:PushEvent("learncookbookrecipe",
+    --    {product = self.product, ingredients = self.ingredient_prefabs})
+    player:ListenForEvent("learncookbookrecipe", function(inst, data)
+        if data and type(data.product) == "string" then
+            local varName = "hasCooked_" .. data.product
+            if manager[varName] ~= nil then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="cookbook"}, {varName})
+            end
+        end
+    end)
+
+    -- self.inst:PushEvent("itemget", { item = inst, slot = nil })
+    player:ListenForEvent("itemget", function(inst, data)
+        if data and data.item then
+            if data.item.prefab == "hermit_cracked_pearl" or data.item.prefab == "hermit_pearl" then
+                manager["hasHeldPearl"] = true
+                manager:DoAchieve({category=categoryName, name="hermitquest"}, {"hasHeldPearl"})
+            end
+        end
+    end)
+
+    -- player:PushEvent("ka_DoneFishing", {target=target,reason=reason})
+    player:ListenForEvent("ka_DoneFishing", function(inst, data)
+        if data.reason == "success" and data.target then
+            local varName = "hasCaught_" .. data.target.prefab
+            if manager[varName] ~= nil then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="catchfish"}, {varName})
+            end
+
+            manager.timeFastFished = os.time() - player.ka_startFishingTime
+            manager:DoAchieve({category=categoryName, name="fastfish"}, {"timeFastFished"})
+        end
+
+        player.ka_startFishingTime = nil
+    end)
+
+    player.ka_startFishingTime = nil
+    -- fisher:PushEvent("ka_StartFishing", {target=target})
+    player:ListenForEvent("ka_StartFishing", function(inst, data)
+        if player.ka_startFishingTime == nil then
+            player.ka_startFishingTime = os.time()
+        end
+    end)
+
+    -- hasActivatedArchives
+    player:ListenForEvent("arhivepoweron", function(inst)
+        local x,y,z = player.Transform:GetWorldPosition()
+        local ents = TheSim:FindEntities(x,y,z, TUNING.KAACHIEVEMENT.ACTIVITY.BROADCAST_RANGE or 30)
+        for _,v in pairs(ents) do
+            if v.prefab == "archive_switch_base" then
+                manager.hasActivatedArchives = true
+                manager:DoAchieve({category=categoryName, name="archivespower"}, {"hasActivatedArchives"})
+                break
+            end
+        end
+    end, TheWorld)
+
+    -- @Todo: Think of a way to implement it officially instead of hacking Klei's achievements.
+    local _AwardPlayerAchievement = AwardPlayerAchievement
+    AwardPlayerAchievement = function(name, _player)
+        if name == "pacify_forest" and _player == player then
+            manager.hasPacifiedForest = true
+            manager:DoAchieve({category=categoryName, name="soothtree"}, {"hasPacifiedForest"})
+        end
+        _AwardPlayerAchievement(name, _player)
+    end
+
+    player:ListenForEvent("ka_UseHalloweenPotionMoon", function(inst)
+        manager.hasUsedHalloweenPotionMoon = true
+        manager:DoAchieve({category=categoryName, name="lunarpotion"}, {"hasUsedHalloweenPotionMoon"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -822,6 +912,40 @@ local function SetupChesterAndHutchFunctions(inst)
     end)
 end
 
+local function SetupOceanFishingRodFunctions(inst)
+    local oceanfishingrod = inst.components.oceanfishingrod
+    if oceanfishingrod then
+        local _ondonefishing = oceanfishingrod.ondonefishing
+        oceanfishingrod.ondonefishing = function(inst, reason, lose_tackle, fisher, target)
+            if fisher and fisher:HasTag("player") then
+                fisher:PushEvent("ka_DoneFishing", {target=target,reason=reason})
+            end
+            if _ondonefishing ~= nil then _ondonefishing(inst, reason, lose_tackle, fisher, target) end
+        end
+
+        local _oncastfn = oceanfishingrod.oncastfn
+        oceanfishingrod.oncastfn = function(inst, fisher, target)
+            if fisher and fisher:HasTag("player") then
+                fisher:PushEvent("ka_StartFishing", {target=target})
+            end
+            if _oncastfn ~= nil then _oncastfn(inst, fisher, target) end
+        end
+    end
+end
+
+local function SetupHalloweenPotionMoonFunctions(inst)
+    local halloweenpotionmoon = inst.components.halloweenpotionmoon
+    if halloweenpotionmoon then
+        local _onusefn = halloweenpotionmoon.onusefn
+        halloweenpotionmoon.onusefn = function(inst, doer, target, success, transformed_inst, container)
+            if success and doer and doer:HasTag("player") then
+                doer:PushEvent("ka_UseHalloweenPotionMoon")
+            end
+            if _onusefn then _onusefn(inst, doer, target, success, transformed_inst, container) end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -881,6 +1005,10 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupMoonBaseFunctions(inst)
         elseif inst.prefab == "hutch" or inst.prefab == "chester" then
             SetupChesterAndHutchFunctions(inst)
+        elseif inst.prefab == "oceanfishingrod" then
+            SetupOceanFishingRodFunctions(inst)
+        elseif inst.prefab == "halloweenpotion_moon" then
+            SetupHalloweenPotionMoonFunctions(inst)
         end
     end
 end
@@ -904,12 +1032,81 @@ _G[registerEntriesFuncName] = function(root)
         return numDone, maxNum
     end
 
+    local function GetNumCookedPreparedFoods(data)
+        local numDone = 0
+        local maxNum  = 0
+
+        for k,v in pairs(preparedFoods) do
+            if data["hasCooked_" .. k] then
+                numDone = numDone + 1
+            end
+            maxNum = maxNum + 1
+        end
+
+        return numDone, maxNum
+    end
+
+    local function GetNumCaughtOceanFish(data)
+        local numDone = 0
+        local maxNum  = 0
+
+        for k,v in pairs(fish_defs) do
+            if data["hasCaught_" .. k] then
+                numDone = numDone + 1
+            end
+            maxNum = maxNum + 1
+        end
+
+        return numDone, maxNum
+    end
+
     local entries =
     {
-        -- @Todo: Add "hermitquest"
-        -- @Todo: Add "cookbook"
-        -- @Todo: Add "catchfish"
-        -- @Todo: Add "fastfish"
+        {
+            name        = "hermitquest",
+            Record      = function(data) return data and data.hasHeldPearl end,
+            Check       = function(data) return data and data.hasHeldPearl or false end,
+        },
+        {
+            name        = "cookbook",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumCookedPreparedFoods(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumCookedPreparedFoods(data)
+                    return numDone == maxNum
+                end,
+        },
+        {
+            name        = "catchfish",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumCaughtOceanFish(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumCaughtOceanFish(data)
+                    return numDone == maxNum
+                end,
+        },
+        {
+            name        = "fastfish",
+            Record      = function(data) return data and data.timeFastFished end,
+            RecordLabel =
+                function(data)
+                    return data and data.timeFastFished ~= 0 and
+                        data.timeFastFished > 1 and "Seconds" or "Second"
+                end,
+            Check       =
+                function(data)
+                    return data and data.timeFastFished and
+                        data.timeFastFished <= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE
+                end,
+        },
         {
             name        = "allweapon",
             Record      =
@@ -1019,8 +1216,16 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWitnessedHatch end,
             Check       = function(data) return data and data.hasWitnessedHatch or false end,
         },
-        -- @Todo: Add "archivespower"
-        -- @Todo: Add "soothtree"
+        {
+            name        = "archivespower",
+            Record      = function(data) return data and data.hasActivatedArchives end,
+            Check       = function(data) return data and data.hasActivatedArchives or false end,
+        },
+        {
+            name        = "soothtree",
+            Record      = function(data) return data and data.hasPacifiedForest end,
+            Check       = function(data) return data and data.hasPacifiedForest or false end,
+        },
         {
             name        = "bigtentacle",
             Record      = function(data) return data and data.numTeleportedBigTentacle end,
@@ -1106,7 +1311,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasSpawnedKrampus end,
             Check       = function(data) return data and data.hasSpawnedKrampus or false end,
         },
-        -- @Todo: Add "lunarpotion"
+        {
+            name        = "lunarpotion",
+            Record      = function(data) return data and data.hasUsedHalloweenPotionMoon end,
+            Check       = function(data) return data and data.hasUsedHalloweenPotionMoon or false end,
+        },
         {
             name        = "purplestaff",
             Record      = function(data) return data and data.hasTeleportedOneself end,
@@ -1142,7 +1351,6 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWitnessedKrampusSack end,
             Check       = function(data) return data and data.hasWitnessedKrampusSack or false end,
         },
-        -- @Todo: Add "alltrophy"
     }
 
     local category = {}
