@@ -87,7 +87,6 @@ KAACHIEVEMENT =
         "Hunt",
         "Social",
         "Time",
-        -- "Food",
     },
     SORT =
     {

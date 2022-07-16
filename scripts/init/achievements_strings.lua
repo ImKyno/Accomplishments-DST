@@ -32,7 +32,6 @@ STRINGS.ACCOMPLISHMENTS =
             COMBAT = "Combat",
             HUNT = "Hunt",
             BOSS = "Giants",
-            -- FOOD = "Cooking",
             TIME = "Time",
             EXPLORATION = "Exploration",
             FARMING = "Farming",
@@ -219,17 +218,6 @@ STRINGS.ACCOMPLISHMENTS =
         ALLBOSSES_TITLE = "Conqueror of The Constant",
         ALLBOSSES_DESC = "Defeat all Giants.",
     },
-    --[[
-    FOOD =
-    {
-        GENERIC_TITLE = "Eater",
-        GENERIC_DESC = "Eat a total of 5 foods.",
-        GENERIC_LABEL = "Eaten",
-
-        HONEY_TITLE = "Like a BEARger!",
-        HONEY_DESC = "Eat a total of 5 Honeys.",
-    },
-    ]]--
     TIME =
     {
         GENERIC_LABEL = "Day",
