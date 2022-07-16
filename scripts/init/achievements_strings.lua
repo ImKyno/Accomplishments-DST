@@ -50,6 +50,8 @@ STRINGS.ACCOMPLISHMENTS =
     },
     MASTERY =
     {
+        GENERAL_LABEL = "Accomplished",
+
         ALLTROPHY_TITLE = "Defier Of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
 

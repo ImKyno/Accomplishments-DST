@@ -17,13 +17,13 @@ _G.ka_resettrophy = function(player, category, name)
                 if category == nil or category == category_name then
                     for _,v in ipairs(category_entries) do
                         if v.name then
-                            manager:DebugReset(manager:GetCompletedVarName(category_name, v.name))
+                            manager:DebugReset(GetCompletedVarName(category_name, v.name))
                         end
                     end
                 end
             end
         else
-            manager:DebugReset(manager:GetCompletedVarName(category, name))
+            manager:DebugReset(GetCompletedVarName(category, name))
         end
     end
 end

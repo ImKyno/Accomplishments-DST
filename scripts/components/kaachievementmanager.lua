@@ -16,7 +16,7 @@ local KaAchievementManager = Class(
         for category_name,category_entries in pairs(KaAchievementLoader.entries) do
             for _,v in ipairs(category_entries) do
                 if v.name then
-                    local completedVarName = self:GetCompletedVarName(category_name, v.name)
+                    local completedVarName = GetCompletedVarName(category_name, v.name)
                     table.insert(self.variables, completedVarName)
                     print(completedVarName)
                 end
@@ -25,11 +25,6 @@ local KaAchievementManager = Class(
     end,
     {}
 )
-
--- KaAchievementManager:GetCompletedVarName()
-function KaAchievementManager:GetCompletedVarName(category_name, achievement_name)
-    return string.format("completed_%s_%s", category_name, achievement_name)
-end
 
 -- KaAchievementManager:OnSave()
 function KaAchievementManager:OnSave()
@@ -84,7 +79,7 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
         if trophyData.category == nil or trophyData.category == kk then
             for _,v in ipairs(vv) do
                 if trophyData.name == nil or v.name == trophyData.name then
-                    local completedVarName = self:GetCompletedVarName(kk, v.name)
+                    local completedVarName = GetCompletedVarName(kk, v.name)
 
                     local pass = v.Check(self)
                     print("[KaAchievementManager] Check (before, after):", self[completedVarName], pass)

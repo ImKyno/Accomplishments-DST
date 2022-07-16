@@ -1,7 +1,5 @@
 require("init/achievements_strings")
 
-local KaAchievementManager = require("components/kaachievementmanager") -- For GetCompletedVarName() only
-
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
 local Text        = require("widgets/text")
@@ -186,7 +184,7 @@ function KaAchievementsPanel:BakeButtonBar()
 
         local w,h = button:GetSize()
         button:SetHoverText(v.text)
-        button:SetPosition((i-1)*(w+10) - 4.5*(w+10),0)
+        button:SetPosition((i-1)*(w+10) - (#KAACHIEVEMENT.CATEGORIES + 2)/2*(w+10),0)
 
         table.insert(self.buttons, button)
     end
@@ -201,7 +199,8 @@ local function GetTrophyDesc(category_name, trophy_name)
 end
 
 local function GetTrophyLabel(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"]
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"] or
+           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERAL_LABEL"]
 end
 
 local function InsertEntry(data, scrollitems, category_name, entry)
@@ -210,7 +209,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
     -- print(category_name, entry.name, GetTrophyTitle(category_name,entry.name))
     -- print(category_name, entry.name, GetTrophyDesc(category_name,entry.name))
 
-    local when = data[KaAchievementManager.GetCompletedVarName(nil, category_name, entry.name)]
+    local when = data[GetCompletedVarName(category_name, entry.name)]
     local when_irl   = ""
     local when_cycle = "Day Unknown"
     if type(when) == "table" then
@@ -234,6 +233,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
         completed   = entry.Check and entry.Check(data) or false,
         when_cycle  = tostring(when_cycle),
         when_irl    = tostring(when_irl),
+        hideTime    = entry.hideTime,
     })
 end
 
@@ -381,8 +381,12 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                     -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_arrow.tex")
                     widget.name:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-                    widget.when_cycle:Show()
-                    widget.when_cycle:SetString(data.when_cycle)
+                    if not data.hideTime then
+                        widget.when_cycle:Show()
+                        widget.when_cycle:SetString(data.when_cycle)
+                    else
+                        widget.when_cycle:Hide()
+                    end
                     widget.when_irl:Show()
                     widget.when_irl:SetString(data.when_irl)
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)

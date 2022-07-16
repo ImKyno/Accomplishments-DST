@@ -176,7 +176,7 @@ _G[registerEntriesFuncName] = function(root)
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumCompletedTrophy(entries, data)
-                    return numDone == maxNum
+                    return maxNum ~= 0 and numDone == maxNum
                 end,
         })
 

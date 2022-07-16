@@ -1077,7 +1077,7 @@ _G[registerEntriesFuncName] = function(root)
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumCookedPreparedFoods(data)
-                    return numDone == maxNum
+                    return maxNum ~= 0 and numDone == maxNum
                 end,
         },
         {
@@ -1090,7 +1090,7 @@ _G[registerEntriesFuncName] = function(root)
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumCaughtOceanFish(data)
-                    return numDone == maxNum
+                    return maxNum ~= 0 and numDone == maxNum
                 end,
         },
         {
@@ -1118,7 +1118,7 @@ _G[registerEntriesFuncName] = function(root)
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumEquippedWeapons(data)
-                    return numDone == maxNum
+                    return maxNum ~= 0 and numDone == maxNum
                 end,
         },
         {

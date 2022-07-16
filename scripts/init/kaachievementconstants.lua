@@ -78,7 +78,7 @@ KAACHIEVEMENT =
     -- Achievement categories to load
     CATEGORIES =
     {
-        -- "Mastery",
+        "Mastery",
         "Activity",
         "Boss",
         "Character",
@@ -96,3 +96,8 @@ KAACHIEVEMENT =
         "Completed",
     }
 }
+
+-- @Todo: Put it somewhere else?
+function GetCompletedVarName(category_name, achievement_name)
+    return string.format("completed_%s_%s", category_name, achievement_name)
+end
