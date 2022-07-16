@@ -253,12 +253,12 @@ local function SetupPlayerFunctions(player)
         if data.statename == "bow" then
             local target = inst.sg.statemem.target
             if target then
-                target:PushEvent("ka_BowedTo", {doer=pearl})
+                target:PushEvent("ka_BowedTo")
             end
         end
     end)
 
-    player:ListenForEvent("ka_BowedTo", function(inst, data)
+    player:ListenForEvent("ka_BowedTo", function()
         manager.hasBeenBowedTo = true
         manager:DoAchieve({category=categoryName, name="beecrown"}, {"hasBeenBowedTo"})
     end)
@@ -655,7 +655,7 @@ local function SetupHermitCrabFunctions(pearl)
         if data.statename == "bow" then
             local target = inst.sg.statemem.target
             if target then
-                target:PushEvent("ka_BowedTo", {doer=pearl})
+                target:PushEvent("ka_BowedTo")
             end
         end
     end)
