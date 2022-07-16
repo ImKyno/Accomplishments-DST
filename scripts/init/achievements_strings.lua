@@ -30,7 +30,7 @@ STRINGS.ACCOMPLISHMENTS =
         {
             MASTERY = "Mastery",
             COMBAT = "Combat",
-            HUNT = "Hunt",
+            HUNT = "Hunting",
             BOSS = "Giants",
             TIME = "Time",
             EXPLORATION = "Exploration",
@@ -96,10 +96,10 @@ STRINGS.ACCOMPLISHMENTS =
         WORM_DESC = "Defeat a total of 100 Depths Worms.",
 
         PIGMAN_TITLE = "Slaughterhouse",
-        PIGMAN_DESC = "Defeat a total of 30 Pig Men.",
+        PIGMAN_DESC = "Defeat a total of 40 Pig Men.",
 
         BUNNYMAN_TITLE = "Hop! Hop! Hop!",
-        BUNNYMAN_DESC = "Defeat a total of 30 Bunnymen.",
+        BUNNYMAN_DESC = "Defeat a total of 40 Bunnymen.",
 
         KRAMPUS_TITLE = "Naughty And Nice",
         KRAMPUS_DESC = "Defeat a total of 10 Krampii.",
@@ -142,7 +142,7 @@ STRINGS.ACCOMPLISHMENTS =
         LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
 
         PHLEGM_TITLE = "Sticky Situation",
-        PHLEGM_DESC = "Free yourself from Ewecus mucus with someone's help.",
+        PHLEGM_DESC = "Free yourself from Ewecus mucus with someone's assistance.",
 
         ALLHUNT_TITLE = "The Hunt Is On!",
         ALLHUNT_DESC = "Hunt down every Beast.",
@@ -243,16 +243,16 @@ STRINGS.ACCOMPLISHMENTS =
         ONEHUNDRED_DESC = "Survive 100 consecutive days.",
 
         POWCAKE_TITLE = "* Elevator Music *",
-        POWCAKE_DESC = "Spoil a Powdercake, with or without help.",
+        POWCAKE_DESC = "Spoil a Powdercake, with or without assistance.",
         POWCAKE_LABEL = "Spoiled",
     },
     EXPLORATION =
     {
         CAVESBIOME_TITLE = "To the Mines!",
-        CAVESBIOME_DESC = "Go to the Caves for your first time.",
+        CAVESBIOME_DESC = "Go to the Caves for the first time.",
 
         RUINSBIOME_TITLE = "Ruins Raider",
-        RUINSBIOME_DESC = "Breach the Ruins for your first time.",
+        RUINSBIOME_DESC = "Breach the Ruins for the first time.",
 
         ARCHIVESBIOME_TITLE = "Forbidden Knowledge",
         ARCHIVESBIOME_DESC = "Breach the Archives for the first time.",
@@ -276,8 +276,8 @@ STRINGS.ACCOMPLISHMENTS =
         ALLMUSHBIOME_DESC = "Discover the three Mushroom Forests.",
         ALLMUSHBIOME_LABEL = "Discovered",
 
-        LUNARBIOME_TITLE = "Fly Me to the Moon",
-        LUNARBIOME_DESC = "Breach the Lunar Island for your first time.",
+        LUNARBIOME_TITLE = "Fly Me To The Moon",
+        LUNARBIOME_DESC = "Discover the Lunar Island for the first time.",
 
         HERMITBIOME_TITLE = "A Lonely Crab",
         HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
@@ -294,7 +294,7 @@ STRINGS.ACCOMPLISHMENTS =
         SOWALL_DESC = "Sow every type of seed.",
         SOWALL_LABEL = "Planted",
 
-        FERTILIZERALL_TITLE = "That Smells for Sure!",
+        FERTILIZERALL_TITLE = "That Smells For Sure!",
         FERTILIZERALL_DESC = "Use every type of fertilizer.",
         FERTILIZERALL_LABEL = "Used",
 
@@ -397,105 +397,105 @@ STRINGS.ACCOMPLISHMENTS =
     CHARACTER =
     {
         WILSON1_TITLE = "The Beard Monster",
-        WILSON1_DESC = "Don't shave Wilson's beard during 20 days.",
+        WILSON1_DESC = "As Wilson, don't shave your beard during 20 days.",
         WILSON2_TITLE = "Beardless",
-        WILSON2_DESC = "Survive the Winter without Wilson's beard.",
+        WILSON2_DESC = "As Wilson, survive the Winter without your beard.",
 
         WILLOW1_TITLE = "Inflammable",
-        WILLOW1_DESC = "Cook a total of 30 items using Willow's Lighter.",
+        WILLOW1_DESC = "As Willow, cook a total of 40 items using Willow's Lighter.",
         WILLOW1_LABEL = "Cooked",
         WILLOW2_TITLE = "This Is Fine",
-        WILLOW2_DESC = "Get caught on fire for 1 minute.",
+        WILLOW2_DESC = "As Willow, get caught on fire for 1 minute.",
 
         WOLFGANG1_TITLE = "I am Mighty!",
-        WOLFGANG1_DESC = "Use the Mighty Gym for 1 minutes.",
+        WOLFGANG1_DESC = "Use the Mighty Gym for 2 minutes.",
         WOLFGANG2_TITLE = "Empty Stomach",
-        WOLFGANG2_DESC = "Defeat a total of 30 mobs while on Wimpy Form.",
-        WOLFGANG2_LABEL = "Killed",
+        WOLFGANG2_DESC = "Defeat a total of 40 mobs while on Wimpy Form.",
+        WOLFGANG2_LABEL = "Defeated",
 
         WENDY1_TITLE = "Casper Meets Wendy",
-        WENDY1_DESC = "Help a total of 10 Pipspooks.",
-        WENDY1_LABEL = "Helped",
+        WENDY1_DESC = "As Wendy, assist a total of 20 Pipspooks.",
+        WENDY1_LABEL = "Assisted",
         WENDY2_TITLE = "Battle Sisters",
-        WENDY2_DESC = "Defeat a total of 30 mobs with Abigail's help.",
+        WENDY2_DESC = "Defeat a total of 40 mobs with Abigail's assistance.",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
-        WX781_DESC = "Scan every creature with the Bio Scanalyzer.",
+        WX781_DESC = "As WX-78, scan every creature possible with the Bio Scanalyzer.",
         WX781_LABEL = "Scanned",
         WX782_TITLE = "IT'S ALIVE!!!",
-        WX782_DESC = "Repair a Broken Clockwork.",
+        WX782_DESC = "As WX-78, repair a Broken Clockwork.",
 
         WICKERBOTTOM1_TITLE = "Bookworm",
-        WICKERBOTTOM1_DESC = "Read books a total of 30 times.",
+        WICKERBOTTOM1_DESC = "As Wickerbottom, read books a total of 40 times.",
         WICKERBOTTOM1_LABEL = "Read",
         WICKERBOTTOM2_TITLE = "It's Bedtime",
-        WICKERBOTTOM2_DESC = "Make Wickerbottom to fall asleep.",
+        WICKERBOTTOM2_DESC = "As Wickerbottom, fall asleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
-        WOODIE1_DESC = "Chop down a total of 500 trees as the Werebeaver.",
+        WOODIE1_DESC = "As Woodie, chop down a total of 500 trees with the Werebeaver.",
         WOODIE1_LABEL = "Chopped",
         WOODIE2_TITLE = "Round 1, Fight!",
-        WOODIE2_DESC = "Defeat a total of 30 mobs as the Weremoose.",
-        WOODIE2_LABEL = "Killed",
+        WOODIE2_DESC = "As Woodie, defeat a total of 40 mobs with the Weremoose.",
+        WOODIE2_LABEL = "Defeated",
 
         WAXWELL1_TITLE = "The Puppetmaster",
-        WAXWELL1_DESC = "Defeat a total of 30 mobs with the Shadow Duelists.",
+        WAXWELL1_DESC = "As Maxwell, defeat a total of 40 mobs with the Shadow Duelists.",
         WAXWELL1_LABEL = "Defeated",
         WAXWELL2_TITLE = "Total Shadow Mayhem",
-        WAXWELL2_DESC = "Stay Insane for 3 minutes.",
+        WAXWELL2_DESC = "As Maxwell, stay Insane for 3 minutes.",
 
         WES1_TITLE = "Balloonmized!",
-        WES1_DESC = "Die by a Balloon.",
+        WES1_DESC = "As Wes, die by a Balloon.",
         WES2_TITLE = "Quakin' in My Boots",
-        WES2_DESC = "Die during an Earthquake.",
+        WES2_DESC = "As Wes, die during an Earthquake.",
 
         WATHGRITHR1_TITLE = "The Challenger",
-        WATHGRITHR1_DESC = "Defeat a total of 20 Bosses.",
+        WATHGRITHR1_DESC = "As Wigfrid, defeat a total of 20 Bosses.",
         WATHGRITHR1_LABEL = "Defeated",
         WATHGRITHR2_TITLE = "My Battlecry!",
-        WATHGRITHR2_DESC = "Use at least 3 different songs during a battle.",
+        WATHGRITHR2_DESC = "As Wigfrid, use at least 3 different songs during a battle.",
 
         WEBBER1_TITLE = "Deadly Family",
-        WEBBER1_DESC = "Defeat a Spider Queen using Spiders.",
+        WEBBER1_DESC = "As Webber, defeat a Spider Queen using Spiders.",
         WEBBER2_TITLE = "Fuzzy Friends",
-        WEBBER2_DESC = "Befriend every type of Spider.",
+        WEBBER2_DESC = "As Webber, befriend every type of Spider.",
 
         WINONA1_TITLE = "FLEX TAPE!",
-        WINONA1_DESC = "Use the Trusty Tape to patch up a total of 30 items.",
+        WINONA1_DESC = "As Winona, use the Trusty Tape to patch up a total of 40 items.",
         WINONA2_TITLE = "I Know Your Moves!",
-        WINONA2_DESC = "Avoid 5 hits from Charlie during the night.",
+        WINONA2_DESC = "As Winona, avoid 5 hits from Charlie.",
 
         WORTOX1_TITLE = "Dodge This!",
-        WORTOX1_DESC = "Avoid getting hit by using the Soul Hop.",
+        WORTOX1_DESC = "As Wortox, avoid getting hit using your teleportation skills.",
         WORTOX2_TITLE = "Medic!",
-        WORTOX2_DESC = "Heal a total of 500 health of a Player.",
+        WORTOX2_DESC = "As Wortox, heal a total of 1000 health of a Player.",
 
         WORMWOOD1_TITLE = "Soothing Aura",
-        WORMWOOD1_DESC = "Tend a total of 100 crops while Blooming.",
+        WORMWOOD1_DESC = "As Wormwood, tend a total of 100 crops while Blooming.",
         WORMWOOD2_TITLE = "Spring Is Now",
-        WORMWOOD2_DESC = "Bloom out of Spring season.",
+        WORMWOOD2_DESC = "As Wormwood, bloom out of Spring season.",
 
         WARLY1_TITLE = "Delightful Taste",
-        WARLY1_DESC = "Eat every dish available in the menu.",
+        WARLY1_DESC = "As Warly, eat every dish available in the menu.",
         WARLY1_LABEL = "Eaten",
         WARLY2_TITLE = "Chef's Hour",
-        WARLY2_DESC = "Cook every Warly's exclusive dishes.",
+        WARLY2_DESC = "As Warly, cook every of the exclusive dishes.",
         WARLY2_LABEL = "Cooked",
 
         WURT1_TITLE = "Once Upon a Time...",
-        WURT1_DESC = "Read every book available.",
+        WURT1_DESC = "As Wurt, read every fairy story book possible.",
         WURT2_TITLE = "King Mermthur?",
-        WURT2_DESC = "See a Merm's coronation to King of the Merms.",
+        WURT2_DESC = "As Wurt, witness a Merm's coronation to King of the Merms.",
 
         WALTER1_TITLE = "Head Shot!",
-        WALTER1_DESC = "Defeat a total of 30 Mobs with the Trusty Slinghshot.",
+        WALTER1_DESC = "As Walter, defeat a total of 40 Mobs with the Trusty Slinghshot.",
         WALTER2_TITLE = "Best Friends Forever",
-        WALTER2_DESC = "Carry something with Woby's help.",
+        WALTER2_DESC = "As Walter, carry something with Woby's assistance.",
 
         WANDA1_TITLE = "Twisted Tempo",
-        WANDA1_DESC = "Avoid a fatal hit using the Ageless Watch.",
+        WANDA1_DESC = "As Wanda, avoid a fatal hit with the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
-        WANDA2_DESC = "Defeat a total of 30 mobs while elderly, using the Alarming Clock.",
+        WANDA2_DESC = "Defeat a total of 40 mobs while elderly, using the Alarming Clock.",
     },
     ACTIVITY =
     {
@@ -503,17 +503,17 @@ STRINGS.ACCOMPLISHMENTS =
         HERMITQUEST_DESC = "Complete every task from Crabby Hermit.",
 
         COOKBOOK_TITLE = "Hell's Kitchen",
-        COOKBOOK_DESC = "Cook every dish.",
+        COOKBOOK_DESC = "Cook every dish possible.",
         COOKBOOK_LABEL = "Cooked",
 
         CATCHFISH_TITLE = "Masterfisher",
-        CATCHFISH_DESC = "Catch every fish.",
+        CATCHFISH_DESC = "Catch every fish possible.",
 
         FASTFISH_TITLE = "Fast and Fishious",
         FASTFISH_DESC = "Catch a ocean fish under 30 seconds.",
 
         ALLWEAPON_TITLE = "Warmaster",
-        ALLWEAPON_DESC = "Equip every weapon.",
+        ALLWEAPON_DESC = "Equip every weapon possible.",
         ALLWEAPON_LABEL = "Equipped",
 
         PIGKINGMG_TITLE = "Unpig Challenger",
@@ -523,7 +523,7 @@ STRINGS.ACCOMPLISHMENTS =
         CRITTER_DESC = "Adopt for yourself a fuzzy and cute, little critter.",
 
         BEECROWN_TITLE = "My Liege!",
-        BEECROWN_DESC = "Wear an Bee Queen Crown and have another Player to bow to you.",
+        BEECROWN_DESC = "Wear an Bee Queen Crown and have someone to bow to you.",
 
         BONEHELM_TITLE = "Insanity!",
         BONEHELM_DESC = "Wear an Bone Helm.",
@@ -531,8 +531,8 @@ STRINGS.ACCOMPLISHMENTS =
         EYEBRELLA_TITLE = "Eye To The Sky!",
         EYEBRELLA_DESC = "Wear an Eyebrella.",
 
-        RUINSHAT_TITLE = "I'm Royalty",
-        RUINSHAT_DESC = "Wear a Thulecite Crown.",
+        RUINSHAT_TITLE = "I am Royalty",
+        RUINSHAT_DESC = "Wear an Thulecite Suit and an Thulecite Crown at the same time.",
 
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
@@ -541,7 +541,7 @@ STRINGS.ACCOMPLISHMENTS =
         STARVATION_DESC = "Die by starvation.",
 
         ORANGESTAFF_TITLE = "And... Poof!",
-        ORANGESTAFF_DESC = "Telepoof yourself using a Lazy Explorer.",
+        ORANGESTAFF_DESC = "Telepoof yourself with The Lazy Explorer.",
 
         GREENAMULET_TITLE = "50% OFF!",
         GREENAMULET_DESC = "Craft something with the Construction Amulet.",
@@ -565,7 +565,7 @@ STRINGS.ACCOMPLISHMENTS =
         PIGFOLLOWER_DESC = "Have 6 simultaneous Pig Man followers. What a party!",
 
         BUNNYFOLLOWER_TITLE = "Fluffy Followers",
-        BUNNYFOLLOWER_DESC = "Have 6 simultaneous Bunnyman followers. Hoppy!",
+        BUNNYFOLLOWER_DESC = "Have 6 simultaneous Bunnyman followers. Chaotic!",
 
         LOBSTERFOLLOWER_TITLE = "Tough Crowd",
         LOBSTERFOLLOWER_DESC = "Have 4 simultaneos Rock Lobster followers. Snappy!",
@@ -592,10 +592,10 @@ STRINGS.ACCOMPLISHMENTS =
         DBEEFALO_DESC = "Domesticate a wild Beefalo.",
 
         PANDORASCHEST_TITLE = "Big Bounty!",
-        PANDORASCHEST_DESC = "Open one of the Ornate Chests.",
+        PANDORASCHEST_DESC = "Open one of the Chests found in the Ruins Maze.",
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
-        POTATOCUP_DESC = "Obtain a Potato Cup.",
+        POTATOCUP_DESC = "Obtain the legendary Potato Cup.",
 
         EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius.",
@@ -606,8 +606,8 @@ STRINGS.ACCOMPLISHMENTS =
         BEEBOX_TITLE = "Busy Bee",
         BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
 
-        OPALSTAFF_TITLE = "Corrupted by the Moon",
-        OPALSTAFF_DESC = "Witness the power of the Moon descend into a staff.",
+        OPALSTAFF_TITLE = "Corrupted by The Moon",
+        OPALSTAFF_DESC = "Witness the power of The Moon descend into a staff.",
 
         CHESTER_TITLE = "Transmutagen",
         CHESTER_DESC = "Transform Chester during a Full Moon night.",
@@ -619,9 +619,9 @@ STRINGS.ACCOMPLISHMENTS =
         DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
 
         SLURPER_TITLE = "Living Hat",
-        SLURPER_DESC = "Bring a Slurper from the caves to the surface.",
+        SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",
 
-        SEWITEM_TITLE = "Quick and Thimble",
+        SEWITEM_TITLE = "Quick And Thimble",
         SEWITEM_DESC = "Demonstrate your formidable sewing skills.",
 
         GLOMMER_TITLE = "Bzzort!",

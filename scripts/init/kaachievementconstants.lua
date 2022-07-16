@@ -49,10 +49,11 @@ TUNING.KAACHIEVEMENT =
         AMOUNT_SMALL               = 5,
         AMOUNT_MEDSMALL            = 10,
         AMOUNT_MED                 = 20,
-        AMOUNT_MEDLARGE            = 30,
-        AMOUNT_LARGE               = 50,
+        AMOUNT_MEDLARGE            = 40, -- Was 30.
+        AMOUNT_LARGE               = 60, -- Was 50.
         AMOUNT_HUGE                = 100,
-        AMOUNT_SUPERHUGE           = 500,
+        AMOUNT_MEDHUGE             = 500,
+        AMOUNT_SUPERHUGE           = 1000, -- Was 500.
 
         MINUTE_TINY                = 60,
         MINUTE_SMALL               = 120,

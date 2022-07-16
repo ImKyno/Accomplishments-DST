@@ -139,9 +139,6 @@ local function SetupPlayerFunctions(player)
             elseif item.prefab == "eyebrellahat" then
                 manager["hasWornEyebrellaHat"] = true
                 manager:DoAchieve({category=categoryName, name="eyebrella"}, {"hasWornEyebrellaHat"})
-            elseif item.prefab == "ruinshat" then
-                manager["hasWornRuinsHat"] = true
-                manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
             elseif item.prefab == "slurper" then
                 if TheWorld and TheWorld ~= "cave" then
                     manager["hasWornSlurperOutOfCave"] = true
@@ -182,6 +179,41 @@ local function SetupPlayerFunctions(player)
             if not manager.hasWornLikeTurtle and CheckTurtle(inventory) then
                 manager.hasWornLikeTurtle = true
                 manager:DoAchieve({category=categoryName, name="turtle"}, {"hasWornLikeTurtle"})
+            end
+
+            local function CheckRoyalty(inventory)
+                local royalty =
+                {
+                    ruinshat        = false,
+                    armorruins      = false,
+                }
+
+                if inventory and inventory.equipslots then
+                    for k,v in pairs(EQUIPSLOTS) do
+                        for kk,vv in pairs(royalty) do
+                            if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                royalty[kk] = true
+                            end
+                        end
+                    end
+                end
+
+                local isRoyalty = true
+
+                for kk,vv in pairs(royalty) do
+                    if not vv then
+                        isRoyalty = false
+                    end
+                end
+
+                return isRoyalty
+            end
+
+            -- "hasWornRuinsHat"
+            local inventory = player.components.inventory
+            if not manager.hasWornRuinsHat and CheckRoyalty(inventory) then
+                manager.hasWornRuinsHat = true
+                manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
             end
         end
     end)
@@ -1104,7 +1136,7 @@ _G[registerEntriesFuncName] = function(root)
             Check       =
                 function(data)
                     return data and data.timeFastFished and
-                        data.timeFastFished <= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE
+                        data.timeFastFished <= 30 -- MEDLARGE is now 40.
                 end,
         },
         {

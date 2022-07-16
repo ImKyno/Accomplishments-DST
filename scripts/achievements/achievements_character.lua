@@ -1076,7 +1076,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wendy1",
             Record      = function(data) return data and data.numHelpedSmallGhost end,
-            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL end,
+            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
         },
         {
             name        = "wendy2",
@@ -1114,7 +1114,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "woodie1",
             Record      = function(data) return data and data.numChoppedAsBeaver end,
-            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE end,
+            Check       = function(data) return data and data.numChoppedAsBeaver and data.numChoppedAsBeaver >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDHUGE end,
         },
         {
             name        = "woodie2",

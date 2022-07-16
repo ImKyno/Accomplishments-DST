@@ -167,7 +167,7 @@
 		<Element name="achievements_locked2.tex" u1="0.756859375" u2="0.81784765625" v2="0.3691171875" v1="0.30812890625" variant="" />
 		<Element name="achievements_mastery_allactivity.tex" u1="0.81984765625" u2="0.8808359375" v2="0.3691171875" v1="0.30812890625" variant="" />
 		<Element name="achievements_mastery_allboss.tex" u1="0.8828359375" u2="0.94382421875" v2="0.3691171875" v1="0.30812890625" variant="" />
-		<Element name="achievements_mastery_allcharacters.tex" u1="0.001" u2="0.06198828125" v2="0.30612890625" v1="0.245140625" variant="" />
+		<Element name="achievements_mastery_allcharacter.tex" u1="0.001" u2="0.06198828125" v2="0.30612890625" v1="0.245140625" variant="" />
 		<Element name="achievements_mastery_allcombat.tex" u1="0.06398828125" u2="0.1249765625" v2="0.30612890625" v1="0.245140625" variant="" />
 		<Element name="achievements_mastery_allexploration.tex" u1="0.1269765625" u2="0.18796484375" v2="0.30612890625" v1="0.245140625" variant="" />
 		<Element name="achievements_mastery_allfarming.tex" u1="0.18996484375" u2="0.250953125" v2="0.30612890625" v1="0.245140625" variant="" />
