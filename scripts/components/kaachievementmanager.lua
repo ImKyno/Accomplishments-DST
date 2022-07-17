@@ -73,34 +73,34 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
     end
 
     trophyData = trophyData or {}
-    print("[KaAchievementManager] DoAchieve()", trophyData.category, trophyData.name)
+    print("[KaAchievementManager]", "DoAchieve()", trophyData.category, trophyData.name)
 
     for kk,vv in pairs(KaAchievementLoader.entries) do
-        if trophyData.category == nil or trophyData.category == kk then
+        if trophyData.category == nil or trophyData.category == kk or kk == "Mastery" then
             for _,v in ipairs(vv) do
-                if trophyData.name == nil or v.name == trophyData.name then
+                if trophyData.name == nil or v.name == trophyData.name or kk == "Mastery" then
                     local completedVarName = GetCompletedVarName(kk, v.name)
 
                     local pass = v.Check(self)
-                    print("[KaAchievementManager] Check (before, after):", self[completedVarName], pass)
+                    print("[KaAchievementManager]", "Check " .. tostring(v.name) .. " (before, after):", self[completedVarName], pass)
 
                     -- If haven't passed ever, check if pass this time.
                     if pass then
                         if not self[completedVarName] then
-                            print(string.format("Passed. Set %s to true", completedVarName))
+                            print("[KaAchievementManager]", string.format("Passed. Set %s to true", completedVarName))
                             SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
                             self[completedVarName] = GetAchievedTime()
                             self.isDirty = true
                         end
                     else
                         if self[completedVarName] ~= nil then
-                            print(string.format("Reset %s to nil", completedVarName))
+                            print("[KaAchievementManager]", string.format("Reset %s to nil", completedVarName))
                             self[completedVarName] = nil
                             self.isDirty = true
                         end
                     end
 
-                    if trophyData.name ~= nil then
+                    if trophyData.name ~= nil and kk ~= "Mastery" then
                         -- No need to search. Break the loop.
                         break
                     end
@@ -109,7 +109,7 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
         end
     end
 
-    print("[KaAchievementManager] self.isDirty", self.isDirty)
+    print("[KaAchievementManager]", "self.isDirty", self.isDirty)
 
     if self.isDirty == true then
         local save_now = false
@@ -136,15 +136,15 @@ end
 function KaAchievementManager:DebugSet(name, value)
     if self[name] ~= nil then
         self[name] = value
-        print("KaAchievementManager", string.format("\"%s\" is set to %s.", name, tostring(value)))
+        print("[KaAchievementManager]", string.format("\"%s\" is set to %s.", name, tostring(value)))
     else
-        print("KaAchievementManager", string.format("\"%s\" is not a valid variable name.", name))
+        print("[KaAchievementManager]", string.format("\"%s\" is not a valid variable name.", name))
     end
 end
 
 -- KaAchievementManager:RegisterVariable(...)
 function KaAchievementManager:RegisterVariable(name, initVal)
-    print(modName, "RegisterVariable()", name)
+    print("[KaAchievementManager]", "RegisterVariable()", name)
 
     table.insert(self.variables, name)
     self._[name] =
