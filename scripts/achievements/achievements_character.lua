@@ -746,15 +746,25 @@ local function SetupBookFunctions(inst)
             if reader and reader.prefab == "wickerbottom" then
                 reader:PushEvent("ka_ReadBook", {book=inst})
             end
-            if _onread then _onread(inst, reader) end
+
+            if _onread ~= nil then
+                return _onread(inst, reader)
+            end
+
+            return true
         end
 
         local _onperuse = book.onperuse
         book.onperuse = function(inst, reader)
-            if _onperuse then _onperuse(inst, reader) end
             if reader and reader.prefab == "wurt" then
                 reader:PushEvent("ka_PeruseBook", {book=inst})
             end
+
+            if _onperuse ~= nil then
+                return _onperuse(inst, reader)
+            end
+
+            return true
         end
     end
 end
