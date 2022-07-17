@@ -454,7 +454,7 @@ local function SetupPlayerFunctions(player)
     if manager.hasHarvestedBeebox == false then
         player.harvestBeebox_cb = function(inst)
             manager.hasHarvestedBeebox = true
-            manager:DoAchieve({category=categoryName, name="glommer"}, {"hasHarvestedBeebox"})
+            manager:DoAchieve({category=categoryName, name="beebox"}, {"hasHarvestedBeebox"})
             player:RemoveEventCallback("ka_HarvestedBeebox", player.harvestBeebox_cb)
             player.harvestBeebox_cb = nil
         end
