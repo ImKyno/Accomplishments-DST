@@ -349,12 +349,17 @@ local function SetupPlayerFunctions(player)
         end
     end)
 
+    -- obj:PushEvent("ka_DoneTeleporting", {hole=inst})
     player:ListenForEvent("ka_DoneTeleporting", function(inst, data)
-        manager.numTeleportedBigTentacle = manager.numTeleportedBigTentacle + 1
-        manager:DoAchieve({category=categoryName, name="bigtentacle"}, {"numTeleportedBigTentacle"})
-
-        manager.numTeleportedWormhole = manager.numTeleportedWormhole + 1
-        manager:DoAchieve({category=categoryName, name="wormhole"}, {"numTeleportedWormhole"})
+        if data then
+            if data.hole == "tentacle_pillar_hole" then
+                manager.numTeleportedBigTentacle = manager.numTeleportedBigTentacle + 1
+                manager:DoAchieve({category=categoryName, name="bigtentacle"}, {"numTeleportedBigTentacle"})
+            elseif data.hole == "wormhole" then
+                manager.numTeleportedWormhole = manager.numTeleportedWormhole + 1
+                manager:DoAchieve({category=categoryName, name="wormhole"}, {"numTeleportedWormhole"})
+            end
+        end
     end)
 
     player:ListenForEvent("ka_TamedBeefalo", function(inst)
