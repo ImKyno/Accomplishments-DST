@@ -927,7 +927,7 @@ local function SetupChesterAndHutchFunctions(inst)
         if data.statename == "morph" then
             if inst.prefab == "hutch" then
                 local current_form = inst.components.amorphous:GetCurrentForm()
-                if current_form ~= "NORMAL" then
+                if current_form == "MUSIC" then
                     inst:DoTaskInTime(1.5, function()
                         BroadcastEvent(inst,
                             TUNING.KAACHIEVEMENT.ACTIVITY.HUTCH_WITNESS_RANGE,
