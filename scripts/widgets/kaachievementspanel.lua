@@ -122,9 +122,12 @@ function KaAchievementsPanel:BakeButtonBar()
 
     local sort_tex =
     {
-        "achievements_buttons_numeric.tex",        -- Default
-        "achievements_buttons_alphabetic.tex",     -- Alphabetically
-        "achievements_buttons_unlockedlocked.tex", -- Unlocked/locked
+        "achievements_buttons_numeric.tex",         -- Default
+        "achievements_buttons_alphabetic.tex",      -- Alphabetically
+        "achievements_buttons_unlockedonly.tex",    -- Unlocked Only
+        "achievements_buttons_lockedonly.tex",      -- Locked Only
+        "achievements_buttons_unlocked.tex",        -- Unlocked/Locked
+        "achievements_buttons_locked.tex",          -- Locked/Unlocked
     }
 
     for i,v in ipairs(button_list) do
@@ -161,6 +164,8 @@ function KaAchievementsPanel:BakeButtonBar()
             button.overlay_image:SetScale(1.5)
         end
 
+        local hoverParam = { offset_x = 0, offset_y = -70 }
+
         button:SetNormalScale(1.2,1.2)
         button:SetFocusScale(1.3,1.3)
         button:SetOnClick(function()
@@ -174,7 +179,7 @@ function KaAchievementsPanel:BakeButtonBar()
                 TUNING.KAACHIEVEMENT.PANEL.SORT = self.sort
 
                 -- LUA uses 1-based array.
-                button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])])
+                button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])], hoverParam)
                 button.overlay_image:SetTexture("images/achievementsimages/achievements_buttons.xml",
                                                 sort_tex[self.sort + 1])
             end
@@ -183,7 +188,7 @@ function KaAchievementsPanel:BakeButtonBar()
         end)
 
         local w,h = button:GetSize()
-        button:SetHoverText(v.text)
+        button:SetHoverText(v.text, hoverParam)
         button:SetPosition((i-1)*(w+10) - (#KAACHIEVEMENT.CATEGORIES + 2)/2*(w+10),0)
 
         table.insert(self.buttons, button)
@@ -449,7 +454,8 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                         -- Sort achievements.
                         assert(KAACHIEVEMENT.SORT[1] == "Default")
                         assert(KAACHIEVEMENT.SORT[2] == "Alphabetically")
-                        assert(KAACHIEVEMENT.SORT[3] == "Completed")
+                        assert(KAACHIEVEMENT.SORT[3] == "Unlocked_Locked")
+                        assert(KAACHIEVEMENT.SORT[4] == "Locked_Unlocked")
 
                         local entries = category_entries
                         if sort == 1 then
@@ -463,16 +469,26 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                                 end)
                         end
 
+                        -- Insert the incompleted achievements at first
+                        if sort == 3 then
+                            for i,entry in ipairs(entries) do
+                                local completed = entry.Check and entry.Check(data)
+                                if not completed then
+                                    InsertEntry(data, scrollitems, category_name, entry)
+                                end
+                            end
+                        end
+
                         -- Insert each achievement.
                         for i,entry in ipairs(entries) do
                             -- Insert only the completed achievements if sorted by unlocked/locked.
                             local completed = entry.Check and entry.Check(data)
-                            if completed or sort ~= 2 then
+                            if completed or (sort ~= 2 and sort ~= 3) then
                                 InsertEntry(data, scrollitems, category_name, entry)
                             end
                         end
 
-                        -- Insert the incompleted achievements if sorted by unlocked/locked.
+                        -- Insert the incompleted achievements at the end
                         if sort == 2 then
                             for i,entry in ipairs(entries) do
                                 local completed = entry.Check and entry.Check(data)

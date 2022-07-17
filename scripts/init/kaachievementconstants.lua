@@ -94,7 +94,8 @@ KAACHIEVEMENT =
     {
         "Default",
         "Alphabetically",
-        "Completed",
+        "Unlocked_Locked",
+        "Locked_Unlocked",
     }
 }
 

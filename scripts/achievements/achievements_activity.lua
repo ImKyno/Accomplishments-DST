@@ -1140,7 +1140,7 @@ _G[registerEntriesFuncName] = function(root)
                 end,
             Check       =
                 function(data)
-                    return data and data.timeFastFished and
+                    return data and data.timeFastFished and data.timeFastFished ~= 0 and
                         data.timeFastFished <= 30 -- MEDLARGE is now 40.
                 end,
         },

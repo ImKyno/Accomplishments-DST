@@ -43,9 +43,10 @@ STRINGS.ACCOMPLISHMENTS =
         },
         SORT =
         {
-            DEFAULT        = "Sort: Default",
-            ALPHABETICALLY = "Sort: Alphabetically",
-            COMPLETED      = "Sort: Unlocked/Locked",
+            DEFAULT         = "Sort: Default",
+            ALPHABETICALLY  = "Sort: Alphabetically",
+            UNLOCKED_LOCKED = "Sort: Unlocked/Locked",
+            LOCKED_UNLOCKED = "Sort: Locked/Unlocked",
         },
     },
     MASTERY =
