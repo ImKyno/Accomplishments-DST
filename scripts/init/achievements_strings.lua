@@ -420,6 +420,7 @@ STRINGS.ACCOMPLISHMENTS =
         WENDY1_LABEL = "Assisted",
         WENDY2_TITLE = "Battle Sisters",
         WENDY2_DESC = "Defeat a total of 40 mobs with Abigail's assistance.",
+        WENDY2_LABEL = "Defeated",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
         WX781_DESC = "As WX-78, scan every creature possible with the Bio Scanalyzer.",
