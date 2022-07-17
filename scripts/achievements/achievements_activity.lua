@@ -914,7 +914,8 @@ local function SetupMoonBaseFunctions(inst)
     if pickable then
         local old_ChangeProduct = pickable.ChangeProduct
         pickable.ChangeProduct = function(self, newProduct)
-            if self.product == "yellowstaff" and newProduct == "opalstaff" then
+            -- @Note: If the yellowstaff has skin, self.product will be changed to nil instead of "yellowstaff".
+            if newProduct == "opalstaff" then
                 BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.OPALSTAFF_WITNESS_RANGE, "ka_WitnessedOpalStaff")
             end
             old_ChangeProduct(self, newProduct)
