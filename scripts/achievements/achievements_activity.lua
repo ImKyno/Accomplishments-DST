@@ -228,7 +228,7 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("buildstructure", function(player, data)
         if data and data.item then
             local item = data.item
-            if item.prefab == "researchlab" then
+            if item.prefab == "researchlab2" then
                 manager["hasBuiltLab2"] = true
                 manager:DoAchieve({category=categoryName, name="alchemy"}, {"hasBuiltLab2"})
             elseif item.prefab == "researchlab4" then
