@@ -47,7 +47,7 @@ local function KaSaveInClient(save_now)
             ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if KaAchievementLoader.data ~= nil then
                 local dataFromServer = KaAchievementLoader.data
-                local dataFromClient = KaAchievementLoader:LoadFromClient()
+                local dataFromClient = KaAchievementLoader:LoadFromClient() or {}
 
                 -- Merge with the old client save before we store them back
                 for k,v in pairs(dataFromServer or {}) do
