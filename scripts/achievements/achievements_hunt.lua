@@ -67,6 +67,8 @@ local function SetupPlayerFunctions(player)
                 manager.numKilledGoat = manager.numKilledGoat + stackCount
                 manager:DoAchieve({category=categoryName, name="lightninggoat"}, {"numKilledGoat"})
             end
+
+            manager:DoAchieve({category=categoryName, name="allhunt"}, {})
         end
     end)
 
@@ -74,6 +76,7 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("unpinned", function()
         manager.numEscapedPhlegm = manager.numEscapedPhlegm + 1
         manager:DoAchieve({category=categoryName, name="phlegm"}, {"numEscapedPhlegm"})
+        manager:DoAchieve({category=categoryName, name="allhunt"}, {})
     end)
 end
 
@@ -145,40 +148,26 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data.numEscapedPhlegm end,
             Check       = function(data) return data.numEscapedPhlegm and data.numEscapedPhlegm > 0 or false end,
         },
-    }
-
-    -- GetNumCompletedTrophy(data)
-    -- @return (numDone, maxNum)
-    local function GetNumCompletedTrophy(entries, data)
-        local numDone = 0
-        local maxNum  = 0
-        for _,entry in ipairs(entries) do
-            if entry.name ~= "allhunt" and entry.Check then
-                if entry.Check(data) then
-                    numDone = numDone + 1
-                end
-                maxNum = maxNum + 1
-            end
-        end
-
-        return numDone, maxNum
-    end
-
-    table.insert(entries,
         {
             name        = "allhunt",
             Record      =
                 function(data)
-                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return string.format("%d of 5", (data.numKilledKoalaSummer > 0 and 1 or 0) +
+                                                    (data.numKilledKoalaWinter > 0 and 1 or 0) +
+                                                    (data.numKilledWarg > 0 and 1 or 0) +
+                                                    (data.numKilledSpat > 0 and 1 or 0) +
+                                                    (data.numKilledGoat > 0 and 1 or 0))
                 end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
             Check       =
                 function(data)
-                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
-                    return maxNum ~= 0 and numDone == maxNum
+                    return ((data.numKilledKoalaSummer > 0 and 1 or 0) +
+                            (data.numKilledKoalaWinter > 0 and 1 or 0) +
+                            (data.numKilledWarg > 0 and 1 or 0) +
+                            (data.numKilledSpat > 0 and 1 or 0) +
+                            (data.numKilledGoat > 0 and 1 or 0)) == 5
                 end,
-        })
+        },
+    }
 
     local category = {}
     for k,v in pairs(entries) do
