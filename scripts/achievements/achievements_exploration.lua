@@ -22,6 +22,24 @@ local bool_variables =
     hasBeenInMonkeyBiome        = false,
 }
 
+local function IsNearPrefabs(inst, prefabList, radius)
+    local x,y,z = inst:GetPosition():Get()
+    local ents = TheSim:FindEntities(x,y,z, radius or TUNING.KAACHIEVEMENT.EXPLORATION.BROADCAST_RANGE)
+    if type(prefabList) == "string" then prefabList = {prefabList} end
+    for k,v in pairs(ents) do
+        for _,prefab in pairs(prefabList) do
+            if v.prefab == prefab then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function IsOnLand(inst)
+    return TheWorld.Map:IsVisualGroundAtPoint(inst.Transform:GetWorldPosition())
+end
+
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
     local manager = player.components.kaAchievementManager
@@ -31,6 +49,25 @@ local function SetupPlayerFunctions(player)
         manager:RegisterVariable(k, v)
     end
 
+    player:ListenForEvent("onhop", function(inst)
+        player:DoTaskInTime(1, function()
+            if IsOnLand(player) then
+                if IsNearPrefabs(player, {"hermithouse",
+                                          "hermithouse_construction1",
+                                          "hermithouse_construction2",
+                                          "hermithouse_construction3"}) then
+                    manager["hasBeenInHermitBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
+                elseif IsNearPrefabs(player, "monkeyqueen") then
+                    manager["hasBeenInMonkeyBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
+                end
+            end
+        end)
+    end)
+
+    -- @Note: "changearea" does not guarentee that it's in the correct biome.
+    --        There must be some inconsistency in Klei's code.
     player:ListenForEvent("changearea", function(inst, data)
         local id = data and data.id
         if id then
@@ -72,17 +109,23 @@ local function SetupPlayerFunctions(player)
                 manager["hasBeenInMoonMushroomBiome"] = true
                 manager:DoAchieve({category=categoryName, name="moonmushbiome"}, {"hasBeenInMoonMushroomBiome"})
             elseif string.find(id, "MoonIsland") then   -- luna
-                manager["hasBeenInLunarBiome"] = true
-                manager:DoAchieve({category=categoryName, name="lunarbiome"}, {"hasBeenInLunarBiome"})
+                if IsNearPrefabs(player, "moon_fissure") then
+                    manager["hasBeenInLunarBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="lunarbiome"}, {"hasBeenInLunarBiome"})
+                end
             elseif string.find(id, "Hermit") then       -- hermit
-                manager["hasBeenInHermitBiome"] = true
-                manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
-            elseif string.find(id, "Oasis") then        -- oasis
+                if IsNearPrefabs(player, {"hermithouse", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
+                    manager["hasBeenInHermitBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
+                end
+            elseif string.find(id, "LightningBluffOasis") then  -- oasis
                 manager["hasBeenInOasisBiome"] = true
                 manager:DoAchieve({category=categoryName, name="oasisbiome"}, {"hasBeenInOasisBiome"})
             elseif string.find(id, "MonkeyIsland") then -- monkey
-                manager["hasBeenInMonkeyBiome"] = true
-                manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
+                if IsNearPrefabs(player, "monkeyqueen") then
+                    manager["hasBeenInMonkeyBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
+                end
             end
         end
     end)

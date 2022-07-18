@@ -11,6 +11,10 @@ TUNING.KAACHIEVEMENT =
     {
         BROADCAST_RANGE = broadcast_range,
     },
+    EXPLORATION =
+    {
+        BROADCAST_RANGE = broadcast_range,
+    },
     CHARACTER =
     {
         WILLOW_BURN_TIME        = 60,

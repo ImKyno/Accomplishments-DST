@@ -17,13 +17,13 @@ _G.ka_resettrophy = function(player, category, name)
                 if category == nil or category == category_name then
                     for _,v in ipairs(category_entries) do
                         if v.name then
-                            manager:DebugReset(GetCompletedVarName(category_name, v.name))
+                            manager:DebugReset(_G.GetCompletedVarName(category_name, v.name))
                         end
                     end
                 end
             end
         else
-            manager:DebugReset(GetCompletedVarName(category, name))
+            manager:DebugReset(_G.GetCompletedVarName(category, name))
         end
     end
 end
@@ -187,6 +187,24 @@ _G.ka_catchfish = function(player, unlock)
     for k,_ in pairs(require("prefabs/oceanfishdef").fish) do
         _G.ka_setvar(player,"hasCaught_" .. k, unlock)
     end
+end
+
+_G.ka_exploration = function(player, unlock)
+    _G.ka_setvar(player, "hasBeenInCavesBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInRuinsBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInArchivesBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInDeciduousBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInMosaicBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInSwampBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInRedMushroomBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInGreenMushroomBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInBlueMushroomBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInMoonMushroomBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInAllmushBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInLunarBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInHermitBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInOasisBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInMonkeyBiome", unlock)
 end
 
 print(modname, "loaded moddebug.lua successfully.")
