@@ -43,8 +43,8 @@ STRINGS.ACCOMPLISHMENTS =
         },
         SORT =
         {
-            DEFAULT         = "Sort: Default",
-            ALPHABETICALLY  = "Sort: Alphabetically",
+            DEFAULT = "Sort: Default",
+            ALPHABETICALLY = "Sort: Alphabetically",
             UNLOCKED_LOCKED = "Sort: Unlocked/Locked",
             LOCKED_UNLOCKED = "Sort: Locked/Unlocked",
         },
@@ -60,7 +60,7 @@ STRINGS.ACCOMPLISHMENTS =
         ALLCOMBAT_DESC = "Get all the Accomplishments from Combat Category.",
 
         ALLHUNT_TITLE = "Professional Hunter",
-        ALLHUNT_DESC = "Get all the Accomplishments from Hunt Category.",
+        ALLHUNT_DESC = "Get all the Accomplishments from Hunting Category.",
 
         ALLBOSS_TITLE = "Warlord",
         ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
@@ -216,7 +216,7 @@ STRINGS.ACCOMPLISHMENTS =
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
 
-        DEERCLOPSYULE_TITLE = "It's Glowing Red",
+        DEERCLOPSYULE_TITLE = "I See Red",
         DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
 
         ALLBOSSES_TITLE = "Conqueror of The Constant",
@@ -285,10 +285,16 @@ STRINGS.ACCOMPLISHMENTS =
         HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
 
         OASISBIOME_TITLE = "Wonderwall",
-        OASISBIOME_DESC = "Find a mysterious pond in the middle of a desert.",
+        OASISBIOME_DESC = "Find a mysterious lake in the middle of a desert.",
 
         MONKEYBIOME_TITLE = "Monkey Paradise",
         MONKEYBIOME_DESC = "Breach the Moon Quay Island for the first time.",
+
+        WATERLOGBIOME_TITLE = "Drifting Woods",
+        WATERLOGBIOME_DESC = "Find a drifting forest in the middle of the ocean.",
+
+        ATRIUMBIOME_TITLE = "What Lies Beyond?",
+        ATRIUMBIOME_DESC = "Breach the Atrium for the first time.",
     },
     FARMING =
     {
@@ -336,7 +342,7 @@ STRINGS.ACCOMPLISHMENTS =
         GIVEPLAYER_TITLE = "It's Dangerous To Go Alone!",
         GIVEPLAYER_DESC = "Give resources to a new Player after establishing yourself.",
 
-        BOSSFRIEND_TITLE = "Teamwork is Dreamwork",
+        BOSSFRIEND_TITLE = "Teamwork Is Dreamwork",
         BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
 
         REVIVEPLAYER_TITLE = "A Giving Heart",
@@ -352,10 +358,10 @@ STRINGS.ACCOMPLISHMENTS =
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
 
         LITFLARE_TITLE = "Lights On The Sky",
-        LITFLARE_DESC = "Share your location with someone by lighting a Flare.",
+        LITFLARE_DESC = "Show everyone your current location with a Flare.",
 
         HOLDCOMPASS_TITLE = "Intrepid Explorer",
-        HOLDCOMPASS_DESC = "Share you location with another Player using a Compass.",
+        HOLDCOMPASS_DESC = "Share your location with someone with a Compass.",
     },
     -- Can we make this not appear at sight?
     HIDDEN =
@@ -379,7 +385,7 @@ STRINGS.ACCOMPLISHMENTS =
         WINTERHEAT_DESC = "Die by heat during the Winter.",
 
         TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
-        TOADSTOOLAXE_DESC = "Defeat a Toadstool using axes.",
+        TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
         GRIMGALETTE_TITLE = "The Undertaker",
         GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
@@ -404,7 +410,7 @@ STRINGS.ACCOMPLISHMENTS =
         WILSON2_DESC = "As Wilson, survive the Winter without your beard.",
 
         WILLOW1_TITLE = "Inflammable",
-        WILLOW1_DESC = "As Willow, cook a total of 40 items using Willow's Lighter.",
+        WILLOW1_DESC = "As Willow, cook a total of 40 items with Willow's Lighter.",
         WILLOW1_LABEL = "Cooked",
         WILLOW2_TITLE = "This Is Fine",
         WILLOW2_DESC = "As Willow, get caught on fire for 1 minute.",
@@ -459,7 +465,7 @@ STRINGS.ACCOMPLISHMENTS =
         WATHGRITHR2_DESC = "As Wigfrid, use at least 3 different songs during a battle.",
 
         WEBBER1_TITLE = "Deadly Family",
-        WEBBER1_DESC = "As Webber, defeat a Spider Queen using Spiders.",
+        WEBBER1_DESC = "As Webber, defeat a Spider Queen with Spiders.",
         WEBBER2_TITLE = "Fuzzy Friends",
         WEBBER2_DESC = "As Webber, befriend every type of Spider.",
 
@@ -498,7 +504,7 @@ STRINGS.ACCOMPLISHMENTS =
         WANDA1_TITLE = "Twisted Tempo",
         WANDA1_DESC = "As Wanda, avoid a fatal hit with the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
-        WANDA2_DESC = "Defeat a total of 40 mobs while elderly, using the Alarming Clock.",
+        WANDA2_DESC = "Defeat a total of 40 mobs while elderly, with the Alarming Clock.",
     },
     ACTIVITY =
     {
