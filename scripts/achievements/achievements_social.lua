@@ -17,12 +17,22 @@ local variables =
     numMadeAsleepPlayer  = 0,
 }
 
+local bool_variables =
+{
+    hasLitFlare      = false,
+    hasPairedCompass = false,
+}
+
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
     local manager = player.components.kaAchievementManager
 
     -- Register the variables.
     for k,v in pairs(variables) do
+        manager:RegisterVariable(k, v)
+    end
+
+    for k,v in pairs(bool_variables) do
         manager:RegisterVariable(k, v)
     end
 
@@ -159,6 +169,16 @@ local function SetupPlayerFunctions(player)
         manager.numMadeAsleepPlayer = manager.numMadeAsleepPlayer + 1
         manager:DoAchieve({category=categoryName, name="sleepplayer"}, {"numMadeAsleepPlayer"})
     end)
+
+    player:ListenForEvent("ka_LightFlare", function(player)
+        manager.hasLitFlare = true
+        manager:DoAchieve({category=categoryName, name="litflare"}, {"hasLitFlare"})
+    end)
+
+    player:ListenForEvent("ka_PairCompass", function(player)
+        manager.hasPairedCompass = true
+        manager:DoAchieve({category=categoryName, name="holdcompass"}, {"hasPairedCompass"})
+    end)
 end
 
 -- SetupWaterballoonFunctions(inst)
@@ -238,6 +258,62 @@ local function SetupMandrakeFunctions(inst)
     end
 end
 
+local function IsHoldingCompass(player)
+    local inventory = player.components.inventory
+    if inventory then
+        for k, v in pairs(inventory.equipslots) do
+            if v:HasTag("compass") then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+-- SetupCompassFunctions(inst)
+local function SetupCompassFunctions(inst)
+    local equippable = inst.components.equippable
+    if equippable then
+        local _onequipfn = equippable.onequipfn
+        equippable.onequipfn = function(inst, owner, from_ground)
+            if _onequipfn ~= nil then _onequipfn(inst, owner, from_ground) end
+
+            inst:DoTaskInTime(1, function()
+                local players = {}
+
+                for k,v in pairs(Ents) do
+                    if v:HasTag("player") and IsHoldingCompass(v) then
+                        table.insert(players, v)
+                    end
+                end
+
+                if #players >= 2 then
+                    for _,player in pairs(players) do
+                        player:PushEvent("ka_PairCompass")
+                    end
+                end
+            end)
+        end
+    end
+end
+
+local function BroadcastEvent(inst, range, event, data)
+    local x,y,z = inst.Transform:GetWorldPosition()
+    local players = FindPlayersInRange(x, y, z, range or 30)
+    for i,v in ipairs(players) do
+        v:PushEvent(event, data)
+    end
+end
+
+-- SetupFlareFunctions(inst)
+local function SetupFlareFunctions(inst)
+    -- @Note: Klei didn't put arguments in self:Ignite() in burnable, so we get no doer.
+    -- self.inst:PushEvent("onignite", {doer = doer})
+    inst:ListenForEvent("onignite", function(inst)
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.SOCIAL.LIGHT_FLARE_RANGE, "ka_LightFlare")
+    end)
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -248,19 +324,26 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             player.kaAchievementData[k] = net_shortint(player.GUID, k)
         end
 
+        for k,v in pairs(bool_variables) do
+            player.kaAchievementData[k] = net_bool(player.GUID, k)
+        end
+
         -- Server only.
         if not TheNet:GetIsClient() then
             SetupPlayerFunctions(player)
         end
-    elseif inst.prefab == "waterballoon" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+    end
+
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if inst.prefab == "waterballoon" then
             SetupWaterballoonFunctions(inst)
-        end
-    elseif inst.prefab == "mandrake" or inst.prefab == "cookedmandrake" then
-        -- Server only.
-        if not TheNet:GetIsClient() then
+        elseif inst.prefab == "mandrake" or inst.prefab == "cookedmandrake" then
             SetupMandrakeFunctions(inst)
+        elseif inst:HasTag("compass") then
+            SetupCompassFunctions(inst)
+        elseif inst.prefab == "miniflare" then
+            SetupFlareFunctions(inst)
         end
     end
 end
@@ -324,6 +407,16 @@ _G[registerEntriesFuncName] = function(root)
             name        = "sleepplayer",
             Record      = function(data) return data.numMadeAsleepPlayer end,
             Check       = function(data) return data.numMadeAsleepPlayer and data.numMadeAsleepPlayer > 0 or false end,
+        },
+        {
+            name        = "litflare",
+            Record      = function(data) return data.hasLitFlare end,
+            Check       = function(data) return data.hasLitFlare or false end,
+        },
+        {
+            name        = "holdcompass",
+            Record      = function(data) return data.hasPairedCompass end,
+            Check       = function(data) return data.hasPairedCompass or false end,
         },
     }
 
