@@ -29,6 +29,8 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="thirtyfive"}, {})
         manager:DoAchieve({category=categoryName, name="fiftyfive"}, {})
         manager:DoAchieve({category=categoryName, name="onehundred"}, {})
+        manager:DoAchieve({category=categoryName, name="fivehundred"}, {})
+        manager:DoAchieve({category=categoryName, name="onethousand"}, {})
     end)
 
     player:ListenForEvent("ka_SpoiledPowcake", function()
@@ -107,34 +109,46 @@ function RegisterTimeAchievementEntries(root)
     local entries =
     {
         {
-            name   = "firstnight",
-            Record = function(data) return data.numSurvivedNight end,
-            Check  = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
+            name     = "firstnight",
+            Record   = function(data) return data.numSurvivedNight end,
+            Check    = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
         },
         {
-            name   = "twenty",
-            Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+            name     = "twenty",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {
-            name   = "thirtyfive",
-            Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 35 or false end,
+            name     = "thirtyfive",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 35 or false end,
         },
         {
-            name   = "fiftyfive",
-            Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 55 or false end,
+            name     = "fiftyfive",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 55 or false end,
         },
         {
-            name   = "onehundred",
-            Record = function(data) return data.numSurvivedDay end,
-            Check  = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
+            name     = "onehundred",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
         {
-            name   = "powcake",
-            Record = function(data) return data.numSpoiledPowcake end,
-            Check  = function(data) return data.numSpoiledPowcake and data.numSpoiledPowcake > 0 or false end,
+            name     = "fivehundred",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDHUGE or false end,
+            IsHidden = true,
+        },
+        {
+            name     = "onethousand",
+            Record   = function(data) return data.numSurvivedDay end,
+            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE or false end,
+            IsHidden = true,
+        },
+        {
+            name     = "powcake",
+            Record   = function(data) return data.numSpoiledPowcake end,
+            Check    = function(data) return data.numSpoiledPowcake and data.numSpoiledPowcake > 0 or false end,
         },
     }
 

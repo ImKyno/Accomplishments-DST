@@ -7,6 +7,8 @@ local variables =
 {
     numKilledByFood             = 0,
     numKilledByHunger           = 0,
+    numKilledByFreeze           = 0,
+    numKilledByHeat             = 0,
     numBlinked                  = 0,
     numDiscountedBuild          = 0,
     numTradedWithPigKing        = 0,
@@ -278,6 +280,12 @@ local function SetupPlayerFunctions(player)
         if data and data.cause == "hunger" then
             manager.numKilledByHunger = manager.numKilledByHunger + 1
             manager:DoAchieve({category=categoryName, name="starvation"}, {"numKilledByHunger"})
+        elseif data and data.cause == "freezing" then
+            manager.numKilledByFreeze = manager.numKilledByFreeze + 1
+            manager:DoAchieve({category=categoryName, name="summerfreeze"}, {"numKilledByFreeze"})
+        elseif data and data.cause == "overheating" then
+            manager.numKilledByHeat = manager.numKilledByHeat + 1
+            manager:DoAchieve({category=categoryName, name="winterheat"}, {"numKilledByHeat"})
         end
     end)
 
@@ -1119,6 +1127,7 @@ _G[registerEntriesFuncName] = function(root)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
         },
+        -- @Todo: faileddish
         {
             name        = "catchfish",
             Record      =
@@ -1195,10 +1204,23 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numKilledByFood end,
             Check       = function(data) return data and data.numKilledByFood and data.numKilledByFood > 0 end,
         },
+        -- @Todo: grimgalette
         {
             name        = "starvation",
             Record      = function(data) return data and data.numKilledByHunger end,
             Check       = function(data) return data and data.numKilledByHunger and data.numKilledByHunger > 0 end,
+        },
+        {
+            name        = "winterheat",
+            Record      = function(data) return data and data.numKilledByHeat end,
+            Check       = function(data) return data and data.numKilledByHeat and data.numKilledByHeat > 0 end,
+            IsHidden    = true,
+        },
+        {
+            name        = "summerfreeze",
+            Record      = function(data) return data and data.numKilledByFreeze end,
+            Check       = function(data) return data and data.numKilledByFreeze and data.numKilledByFreeze > 0 end,
+            IsHidden    = true,
         },
         {
             name        = "orangestaff",
@@ -1390,6 +1412,8 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWitnessedKrampusSack end,
             Check       = function(data) return data and data.hasWitnessedKrampusSack or false end,
         },
+        -- @Todo: livinglog
+        -- @Todo: allrelic
     }
 
     local category = {}

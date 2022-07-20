@@ -18,6 +18,7 @@ local boss_data =
     { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
     { prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
     { prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
+    -- @Todo: ragedragonfly
     { prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
     { prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
     { prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
@@ -209,6 +210,7 @@ function RegisterBossAchievementEntries(root)
             RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
         })
+    --@Todo: rageklaus
 
     table.insert(entries,
         {

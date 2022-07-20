@@ -276,6 +276,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasGrownGiantCrop end,
             Check       = function(data) return data and data.hasGrownGiantCrop or false end,
         },
+        -- @Todo: rotcrop
         {
             name        = "tilling",
             Record      = function(data) return data and data.numTilled end,
