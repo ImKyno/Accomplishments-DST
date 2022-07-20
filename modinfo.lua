@@ -3,13 +3,11 @@ version                     = "1.0-A"
 description                 = [[
 󰀭 This mod adds an entire Achievements system to the game!
 
-󰀃 Ever wanted such thing in the game? Now you can have it!
-Play the game like never before. Gather resources, prepare yourself
-and set out on a adventure to get all the Achievements out there.
+󰀃 Trivial and dangeours tasks of the game are now filled with many Achievements to unlock! Dare you prove yourself to get all of them and be the Defier of Odds? The Constant is waiting.
 
-󰀏 Each world has its own Achievements, that means you can have multiple worlds with different Achievements to unlock! Increasing the replayability of the game, enjoy!
+󰀏 Each world has its own Achievements, that means you can have multiple worlds with different Achievements to unlock! Increasing the replayability of the game!
 
-󰀏 Achievements can be viewed in-game at the Scoreboard or in Main Menu at the Compendium if you're using the Mods in Menu API.
+󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
 󰀌 Mod Version: 1.0-A
 󰀧 Update: None

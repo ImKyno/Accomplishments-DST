@@ -9,6 +9,8 @@ STRINGS.ACCOMPLISHMENTS =
         UNLOCKED = "Accomplishment Unlocked!",
         TITLE_MISSING = "Missing Title",
         DESC_MISSING = "Missing Description.",
+        TITLE_HIDDEN = "Concealed Accomplishment",
+        DESC_HIDDEN = "This accomplishment is yet to be discovered.",
         HEADER = "String Here",
         FINISHED_TIME = "Day %s",
         FINISHED_IRL_TIME = "%X %x",  -- https://www.lua.org/pil/22.1.html
@@ -36,7 +38,7 @@ STRINGS.ACCOMPLISHMENTS =
             EXPLORATION = "Exploration",
             FARMING = "Farming",
             SOCIAL = "Social",
-            HIDDEN = "Concealed",
+            -- HIDDEN = "Concealed", Deprecated.
             CHARACTER = "Survivor",
             ACTIVITY = "Activity",
             MOD = "Others",
@@ -53,7 +55,7 @@ STRINGS.ACCOMPLISHMENTS =
     {
         GENERAL_LABEL = "Accomplished",
 
-        ALLTROPHY_TITLE = "Defier Of Odds",
+        ALLTROPHY_TITLE = "Defier of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
 
         ALLCOMBAT_TITLE = "The Undefeated Warrior",
@@ -77,8 +79,9 @@ STRINGS.ACCOMPLISHMENTS =
         ALLSOCIAL_TITLE = "Social Celebrity",
         ALLSOCIAL_DESC = "Get all the Accomplishments from Social Category.",
 
-        ALLHIDEN_TITLE = "It's a Secret After All",
-        ALLHIDEN_DESC = "Get all the Accomplishments from Concealed Category.",
+        -- Deprecated.
+        -- ALLHIDDEN_TITLE = "It's a Secret After All",
+        -- ALLHIDDEN_DESC = "Get all the Accomplishments from Concealed Category.",
 
         ALLCHARACTER_TITLE = "Jack of All Trades",
         ALLCHARACTER_DESC = "Get all the Accomplishments from Survivor Category.",
@@ -162,11 +165,17 @@ STRINGS.ACCOMPLISHMENTS =
         DRAGONFLY_TITLE = "No Fly Zone",
         DRAGONFLY_DESC = "Defeat a Dragonfly.",
 
+        RAGEDRAGONFLY_TITLE = "Fire Force",
+        RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
+
         MALBATROSS_TITLE = "Waterfowl Hunting",
         MALBATROSS_DESC = "Defeat a Malbatross.",
 
         KLAUS_TITLE = "Merry Doom!",
         KLAUS_DESC = "Defeat a Klaus.",
+
+        RAGEKLAUS_TITLE = "Gifted to Death",
+        RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
 
         SHADOWCHESS_TITLE = "Checkmate!",
         SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
@@ -188,6 +197,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         MTOADSTOOL_TITLE = "Toxicity",
         MTOADSTOOL_DESC = "Defeat a Misery Toadstool.",
+        -- I personally thought this was a good idea, no fun.
+        -- TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
+        -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
         STALKERCAVE_TITLE = "It's Not A Fossil!",
         STALKERCAVE_DESC = "Defeat a Reanimated Skeleton",
@@ -244,6 +256,12 @@ STRINGS.ACCOMPLISHMENTS =
         ONEHUNDRED_TITLE = "I'm A Survivor",
         ONEHUNDRED_DESC = "Survive 100 consecutive days.",
 
+        FIVEHUNDRED_TITLE = "Enthusiast",
+        FIVEHUNDRED_DESC = "Survive 500 consecutive days.",
+
+        ONETHOUSAND_TITLE = "Legend",
+        ONETHOUSAND_DESC = "Survive 1000 consecutive days.",
+
         POWCAKE_TITLE = "* Elevator Music *",
         POWCAKE_DESC = "Spoil a Powdercake, with or without assistance.",
         POWCAKE_LABEL = "Spoiled",
@@ -262,7 +280,7 @@ STRINGS.ACCOMPLISHMENTS =
         DECIDUOUSBIOME_TITLE = "Birchnutter",
         DECIDUOUSBIOME_DESC = "Discover the Deciduous Forest for the first time.",
 
-        MOSAICBIOME_TITLE = "Rocks N' Rolls",
+        MOSAICBIOME_TITLE = "Rocks n' Rolls",
         MOSAICBIOME_DESC = "Discover the Mosaic for the first time.",
 
         SWAMPBIOME_TITLE = "Tentacles and Mosquitos!",
@@ -321,6 +339,9 @@ STRINGS.ACCOMPLISHMENTS =
 
         TILLING2_TITLE = "It's Honest Work",
         TILLING2_DESC = "Till a total of 400 times.",
+
+        ROTCROP_TITLE = "I Hate Plants",
+        ROTCROP_DESC = "Let 10 Giant Crops to rot.",
     },
     SOCIAL =
     {
@@ -362,45 +383,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         HOLDCOMPASS_TITLE = "Intrepid Explorer",
         HOLDCOMPASS_DESC = "Share your location with someone with a Compass.",
-    },
-    -- Can we make this not appear at sight?
-    HIDDEN =
-    {
-        FIVEHUNDRED_TITLE = "Enthusiast",
-        FIVEHUNDRED_DESC = "Survive 500 consecutive days.",
-
-        ONETHOUSAND_TITLE = "Legend",
-        ONETHOUSAND_DESC = "Survive 1000 consecutive days.",
-
-        ROTCROP_TITLE = "I Hate Plants",
-        ROTCROP_DESC = "Let 10 Giant Crops to rot.",
-
-        ALLRELIC_TITLE = "Relic Collector",
-        ALLRELIC_DESC = "Get all the blueprints for the Ruins Relics.",
-
-        SUMMERFREEZE_TITLE = "Cool It!",
-        SUMMERFREEZE_DESC = "Die by freezing during the Summer.",
-
-        WINTERHEAT_TITLE = "Too Warm!",
-        WINTERHEAT_DESC = "Die by heat during the Winter.",
-
-        TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
-        TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
-
-        GRIMGALETTE_TITLE = "The Undertaker",
-        GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
-
-        RAGEKLAUS_TITLE = "Gifted to Death",
-        RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
-
-        RAGEDRAGONFLY_TITLE = "Fire Force",
-        RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
-
-        FAILEDDISH_TITLE = "Bad Cooker Day",
-        FAILEDDISH_DESC = "Fail a total of 20 times when trying to cook something.",
-
-        LIVINGLOG_TITLE = "Echoing Screams",
-        LIVINGLOG_DESC = "Discover the secret behind the Living Log.",
     },
     CHARACTER =
     {
@@ -515,6 +497,9 @@ STRINGS.ACCOMPLISHMENTS =
         COOKBOOK_DESC = "Cook every dish possible.",
         COOKBOOK_LABEL = "Cooked",
 
+        FAILEDDISH_TITLE = "Bad Cooker Day",
+        FAILEDDISH_DESC = "Fail a total of 20 times when trying to cook something.",
+
         CATCHFISH_TITLE = "Masterfisher",
         CATCHFISH_DESC = "Catch every fish possible.",
 
@@ -546,8 +531,17 @@ STRINGS.ACCOMPLISHMENTS =
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
 
-        STARVATION_TITLE = "Don't Starve!",
+        STARVATION_TITLE = "Don't Starve",
         STARVATION_DESC = "Die by starvation.",
+
+        WINTERHEAT_TITLE = "Too Warm!",
+        WINTERHEAT_DESC = "Die by heat during the Winter.",
+
+        SUMMERFREEZE_TITLE = "Cool It!",
+        SUMMERFREEZE_DESC = "Die by freezing during the Summer.",
+
+        GRIMGALETTE_TITLE = "The Undertaker",
+        GRIMGALETTE_DESC = "Die by eating a Grim Galette.",
 
         ORANGESTAFF_TITLE = "And... Poof!",
         ORANGESTAFF_DESC = "Telepoof yourself with The Lazy Explorer.",
@@ -662,5 +656,11 @@ STRINGS.ACCOMPLISHMENTS =
 
         KRAMPUSSACK_TITLE = "Ma' Lucky Day!",
         KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
+
+        ALLRELIC_TITLE = "Relic Collector",
+        ALLRELIC_DESC = "Get all the blueprints for the Ruins Relics.",
+
+        LIVINGLOG_TITLE = "Echoing Screams",
+        LIVINGLOG_DESC = "Discover the secret behind the Living Log.",
     },
 }

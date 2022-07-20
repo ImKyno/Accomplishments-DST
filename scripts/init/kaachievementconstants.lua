@@ -86,14 +86,14 @@ KAACHIEVEMENT =
     {
         "Mastery",
         "Activity",
-        "Boss",
-        "Character",
+        "Hunt",
         "Combat",
+        "Boss",
         "Exploration",
         "Farming",
-        "Hunt",
         "Social",
         "Time",
+        "Character",
     },
     SORT =
     {
