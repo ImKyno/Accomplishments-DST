@@ -1,4 +1,4 @@
-require("rpc")
+require("kaachievement_utils/rpc")
 
 local modName = "KaAchievement"
 local KaAchievementLoader = TheKaAchievementLoader

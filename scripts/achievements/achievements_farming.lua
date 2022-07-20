@@ -1,4 +1,4 @@
-require("init/achievements_strings")
+require("kaachievement_utils/utils")
 
 local modName = "kaAchievement"
 local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS

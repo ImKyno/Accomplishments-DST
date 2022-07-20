@@ -1,5 +1,4 @@
-require("init/achievements_strings")
-require("init/kaachievementconstants")
+require("kaachievement_utils/utils")
 
 local _G                   = GLOBAL
 local modname              = "KaAchievement"

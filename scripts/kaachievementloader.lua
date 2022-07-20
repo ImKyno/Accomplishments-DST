@@ -1,4 +1,4 @@
-require("init/kaachievementconstants")
+require("kaachievement_utils/utils")
 
 local modname = "KaAchievement"
 

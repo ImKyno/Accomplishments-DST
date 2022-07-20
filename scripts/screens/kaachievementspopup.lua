@@ -1,4 +1,4 @@
-require("init/achievements_strings")
+require("kaachievement_utils/utils")
 
 local KaAchievementsPanel = require("widgets/kaachievementspanel")
 local Screen              = require("widgets/screen")

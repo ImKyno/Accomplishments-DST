@@ -6,9 +6,8 @@ local modname   = "KaAchievement"
 
 _G.TheKaAchievementLoader = require("kaachievementloader")()
 
-require("init/achievements_strings")
-require("init/kaachievementconstants")
-require("rpc")
+require("kaachievement_utils/utils")
+require("kaachievement_utils/rpc")
 
 local KaAchievementsPopup = require("screens/kaachievementspopup");
 local PlayerStatusScreen  = require("screens/playerstatusscreen")
@@ -197,4 +196,4 @@ _G.AwardPlayerAchievement = function(name, player)
 end
 
 -- Register functions for debug.
-modimport("scripts/moddebug")
+modimport("scripts/kaachievement_utils/moddebug")

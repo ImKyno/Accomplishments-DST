@@ -1,4 +1,4 @@
-require("init/achievements_strings")
+require("kaachievement_utils/utils")
 
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
