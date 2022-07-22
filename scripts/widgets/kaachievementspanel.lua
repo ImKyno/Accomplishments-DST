@@ -92,8 +92,9 @@ function KaAchievementsPanel:BakeButtonBar()
     -- The "Show All" button
     table.insert(button_list,
         {
-            text   = STRINGS.ACCOMPLISHMENTS.UI.FILTER_BUTTON_ALL,
-            filter = false
+            text    = STRINGS.ACCOMPLISHMENTS.UI.FILTER_BUTTON_ALL,
+            filter  = false,
+            default = true,
         })
 
     -- Filter for each category
@@ -109,15 +110,17 @@ function KaAchievementsPanel:BakeButtonBar()
     -- Sort button
     table.insert(button_list,
         {
-            text   = STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])],
-            sort   = true,
+            text      = STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])],
+            sort      = true,
+            nodisable = true,
         })
 
     -- Settings button
     table.insert(button_list,
         {
-            text     = STRINGS.ACCOMPLISHMENTS.UI.SETTINGS_BUTTON,
-            settings = true,
+            text      = STRINGS.ACCOMPLISHMENTS.UI.SETTINGS_BUTTON,
+            settings  = true,
+            nodisable = true,
         })
 
     local sort_tex =
@@ -132,7 +135,14 @@ function KaAchievementsPanel:BakeButtonBar()
 
     for i,v in ipairs(button_list) do
         local button = self.button_bar:AddChild(
-            ImageButton("images/global_redux.xml", "button_carny_square_normal.tex", "button_carny_square_hover.tex"))
+            ImageButton("images/global_redux.xml",           -- atlas
+                        "button_carny_square_normal.tex",    -- normal
+                        "button_carny_square_hover.tex",     -- focus
+                        "button_carny_square_disabled.tex",  -- disabled
+                        "button_carny_square_down.tex",      -- down
+                        "button_carny_square_disabled.tex")) -- selected
+
+        local overlay_image_scale = 1.5
 
         if v.category then
             -- The category filter buttons.
@@ -140,28 +150,28 @@ function KaAchievementsPanel:BakeButtonBar()
                 Image("images/achievementsimages/achievements_buttons.xml",
                       string.format("achievements_buttons_%s.tex", string.lower(v.category))))
 
-            button.overlay_image:SetScale(1.5)
+            button.overlay_image:SetScale(overlay_image_scale)
         elseif v.filter == false then
             -- The "Show All" button.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       "achievements_buttons_showall.tex"))
 
-            button.overlay_image:SetScale(1.5)
+            button.overlay_image:SetScale(overlay_image_scale)
         elseif v.sort == true then
             -- The Sort button.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       sort_tex[self.sort + 1]))
 
-            button.overlay_image:SetScale(1.5)
+            button.overlay_image:SetScale(overlay_image_scale)
         elseif v.settings == true then
             -- The Settings button.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
                       "achievements_buttons_settings4.tex"))
 
-            button.overlay_image:SetScale(1.5)
+            button.overlay_image:SetScale(overlay_image_scale)
         end
 
         local hoverParam = { offset_x = 0, offset_y = -70 }
@@ -184,12 +194,26 @@ function KaAchievementsPanel:BakeButtonBar()
                                                 sort_tex[self.sort + 1])
             end
 
+            if v.nodisable ~= true then
+                if self.select_button ~= nil then
+                    self.select_button:Unselect()
+                end
+
+                self.select_button = button
+                self.select_button:Select()
+            end
+
             self:Bake()
         end)
 
         local w,h = button:GetSize()
         button:SetHoverText(v.text, hoverParam)
         button:SetPosition((i-1)*(w+10) - (#KAACHIEVEMENT.CATEGORIES + 2)/2*(w+10),0)
+
+        if v.default then
+            self.select_button = button
+            self.select_button:Select()
+        end
 
         table.insert(self.buttons, button)
     end
