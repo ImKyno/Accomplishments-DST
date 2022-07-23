@@ -140,7 +140,7 @@ function KaAchievementsPanel:BakeButtonBar()
                         "button_carny_square_hover.tex",     -- focus
                         "button_carny_square_disabled.tex",  -- disabled
                         "button_carny_square_down.tex",      -- down
-                        "button_carny_square_disabled.tex")) -- selected
+                        "button_carny_square_down.tex"))     -- selected
 
         local overlay_image_scale = 1.5
 
