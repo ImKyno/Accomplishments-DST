@@ -48,6 +48,20 @@ function KaAchievementManager:OnLoad(data)
     end
 end
 
+-- KaAchievementManager:Reset()
+function KaAchievementManager:Reset()
+    print(modName, "Reset()")
+    for i,v in ipairs(self.variables) do
+        if self.initVals[v] ~= nil then
+            print(i, v, string.format("%s is reset to %s", tostring(v), tostring(self.initVals[v])))
+            self[v] = self.initVals[v]
+        else
+            print(i, v, string.format("%s does not have initial value. Set to nil.", tostring(v)))
+            self[v] = nil
+        end
+    end
+end
+
 -- function GetAchievedTime()
 local function GetAchievedTime()
     local data =

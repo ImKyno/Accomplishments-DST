@@ -37,6 +37,13 @@ local function KaSaveInClient(save_now)
     local function _KaSaveInClient()
         saving = false
 
+        -- Before we save in client. We need to load
+        local clientData = KaAchievementLoader:LoadFromClient() or {}
+        local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
+        if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
+            SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
+        end
+
         SendModRPCToServer(GetModRPC(modname, "RequestServerData"), ThePlayer.userid)
 
         local data = {}
@@ -47,7 +54,7 @@ local function KaSaveInClient(save_now)
             ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if KaAchievementLoader.data ~= nil then
                 local dataFromServer = KaAchievementLoader.data
-                local dataFromClient = KaAchievementLoader:LoadFromClient() or {}
+                local dataFromClient = clientData
 
                 -- Merge with the old client save before we store them back
                 for k,v in pairs(dataFromServer or {}) do
@@ -159,6 +166,18 @@ local function GetDataToSend(player)
 
     return dataToSend
 end
+
+-- AddModRPCHandler(modname, "ResetServerData", ...)
+-- Client side call: SendModRPCToServer(GetModRPC(modname, "ResetServerData"), requested_id)
+AddModRPCHandler(modname, "ResetServerData", function(requester_player, requested_id)
+    DebugRpcPrint("RPC: ResetServerData()", "requester_player", requester_player)
+    DebugRpcPrint("RPC: ResetServerData()", "requested_id", requested_id)
+
+    assert(requester_player.userid == requested_id)
+
+    requester_player.components.kaAchievementManager:Reset()
+    DebugRpcPrint("RPC: ResetServerData()", string.format("Player (%s) is reset.", tostring(requested_id)))
+end)
 
 -- AddModRPCHandler(modname, "RequestServerData", ...)
 -- Client side call: SendModRPCToServer(GetModRPC(modname, "RequestServerData"), requested_id)

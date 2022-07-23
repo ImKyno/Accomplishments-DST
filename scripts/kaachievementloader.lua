@@ -49,12 +49,23 @@ end
 function KaAchievementLoader:Load(userid)
     self.data = nil
 
+    local clientData = self:LoadFromClient() or {}
+
     if TheWorld then
+        local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
+
+        print("masterSessionId", masterSessionId)
+        print("mark_deleted", clientData[masterSessionId].mark_deleted)
+
+        if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
+            SendModRPCToServer(GetModRPC(modname, "ResetServerData"), userid)
+        end
+
         print("KaAchievementLoader:Load() from server")
         SendModRPCToServer(GetModRPC(modname, "RequestServerData"), userid)
         return true
     else
-        self.data = self:LoadFromClient()
+        self.data = clientData
     end
 end
 
