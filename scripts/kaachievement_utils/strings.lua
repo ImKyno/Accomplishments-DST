@@ -17,6 +17,10 @@ STRINGS.ACCOMPLISHMENTS =
         ACHIEVEMENT_BUTTON = "View Accomplishments",
         FILTER_BUTTON_ALL = "Show All",
         SETTINGS_BUTTON = "Settings",
+        PANEL =
+        {
+            DELETE = "Delete your progress",
+        },
         CLUSTER_PANEL =
         {
             DELETE = "Delete",
