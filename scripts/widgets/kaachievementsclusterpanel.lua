@@ -29,12 +29,7 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     -- Load user data
     self:LoadUserData(modname)
 
-    for k,v in pairs(self.data or {}) do
-        print(k,v)
-        for kk,vv in pairs(v or {}) do
-            print(kk,vv)
-        end
-    end
+    dumptable(self.data or {})
 
     self.root = self:AddChild(Widget("ROOT"))
     self.root:SetPosition(0,0)
@@ -60,19 +55,18 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
                 data = {}
             end
 
-            self.data = {}
-
-            -- print(modname, 'client data:', json.encode(data))
-
-            for k,v in pairs(data) do
-                v.session_identifier = k
-                table.insert(self.data, v)
-            end
+            self.data = data
         else
             print('Failed to load persistent data', filename)
             self.data = {}
         end
     end)
+end
+
+-- KaAchievementsClusterPanel:SaveUserData(...)
+function KaAchievementsClusterPanel:SaveUserData(filename)
+    local compress = false
+    TheSim:SetPersistentString(modname, json.encode(self.data), compress)
 end
 
 -- get_character_icon(...)
@@ -120,13 +114,13 @@ local function trophy_widget_constructor(context, i)
 
     local onclickdown = function() end
     local onclickup   = function()
-        TheFrontEnd:PushScreen(KaAchievementsPopup(context.screen.data[i].session_identifier))
+        TheFrontEnd:PushScreen(KaAchievementsPopup(context.screen.trophy_scroll_list.items[i].session_identifier))
     end
 
-    local bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
-    bg:SetOnGainFocus(function() context.screen.trophy_scroll_list:OnWidgetFocus(w) end)
-    bg:SetOnDown(onclickdown)
-    -- bg.AllowOnControlWhenSelected = true -- Adai: Don't know what this does
+    w.bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
+    w.bg:SetOnGainFocus(function() context.screen.trophy_scroll_list:OnWidgetFocus(w) end)
+    w.bg:SetOnDown(onclickdown)
+    -- w.bg.AllowOnControlWhenSelected = true -- Adai: Don't know what this does
 
     w.widgets = w.root:AddChild(Widget("trophy-data_root"))
     w.widgets:SetPosition(-row_width/2, 0)
@@ -149,37 +143,55 @@ local function trophy_widget_constructor(context, i)
 
     local button_x = row_width - spacing - 20
 
-    w.widgets.delete_btn = w.widgets:AddChild(TEMPLATES.IconButton("images/button_icons.xml", "delete.tex", STRINGS.UI.PLAYERSTATUSSCREEN.CLEAR, false, false,
-        function()
-            TheFrontEnd:PushScreen(PopupDialogScreen( "Delete?", "Are you sure you want to delete this data?",
-            {
-                {
-                    text = STRINGS.UI.CONTROLSSCREEN.YES,
-                    cb = function()
-                        -- PlayerHistory:RemoveUser(w.widgets.delete_btn._userid)
-
-                        -- context.screen.player_history = PlayerHistory:GetRows()
-                        -- context.screen.trophy_scroll_list:SetItemsData( context.screen.player_history )
-                        TheFrontEnd:PopScreen()
-                    end
-                },
-                {
-                    text = STRINGS.UI.CONTROLSSCREEN.NO,
-                    cb = function()
-                        TheFrontEnd:PopScreen()
-                    end
-                }
+    w.widgets.delete_btn = w.widgets:AddChild(
+        TEMPLATES.IconButton(
+            "images/button_icons.xml",                         -- iconAtlas
+            "delete.tex",                                      -- iconTexture
+            STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE,   -- labelText
+            false,                                             -- sideLabel
+            false,                                             -- alwaysShowLabel
+            nil,                                               -- onclick
+            {                                                  -- textinfo
+                font         = nil,
+                size         = nil,
+                colour       = nil,
+                focus_colour = nil,
+                bg           = nil,
+                offset_x     = 0,
+                offset_y     = 20,
             }))
-        end,
-        {
-            offset_x = 0,
-            offset_y = 20,
-        }))
     w.widgets.delete_btn:SetPosition(button_x, 0)
     w.widgets.delete_btn:SetScale(0.8)
-    w.widgets.delete_btn:SetHelpTextMessage("Delete data")
+    w.widgets.delete_btn:SetFocusChangeDir(MOVE_LEFT, w.bg)
 
-    w.widgets.delete_btn:SetFocusChangeDir(MOVE_LEFT, bg)
+    local function DeleteAccomplishment()
+        TheFrontEnd:PushScreen(
+            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_TITLE,
+                              STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_DESC,
+        {
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.YES,
+                cb = function()
+                    local item = context.screen.trophy_scroll_list.items[i]
+                    item.mark_deleted = true
+                    context.screen.data[item.session_identifier].mark_deleted = true
+                    context.screen:SaveUserData(modname)
+
+                    TheFrontEnd:PopScreen()
+
+                    context.screen.trophy_scroll_list:RefreshView()
+                end
+            },
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.NO,
+                cb = function()
+                    TheFrontEnd:PopScreen()
+                end
+            }
+        }))
+    end
+
+    w.widgets.delete_btn:SetOnClick(DeleteAccomplishment)
 
     button_x = button_x - spacing - 20
 
@@ -188,7 +200,7 @@ local function trophy_widget_constructor(context, i)
         right:SetFocusChangeDir(MOVE_LEFT, left)
     end
 
-    w.focus_forward = bg
+    w.focus_forward = w.bg
 
     return w
 end
@@ -211,7 +223,7 @@ end
 local function trophy_widget_update(context, w, data, index)
     if w == nil then
         return
-    elseif data == nil then
+    elseif data == nil or data.mark_deleted == true then
         w.root:Hide()
         return
     else
@@ -231,8 +243,15 @@ end
 
 -- KaAchievementsClusterPanel:DoInit()
 function KaAchievementsClusterPanel:DoInit()
+    self.arrayData = {}
+    for k,v in pairs(self.data) do
+        local worldData = deepcopy(v)
+        worldData.session_identifier = k
+        table.insert(self.arrayData, worldData)
+    end
+
     self.trophy_scroll_list = self.root:AddChild(TEMPLATES.ScrollingGrid(
-            self.data,
+            self.arrayData,
             {
                 scroll_context = {
                     screen = self,

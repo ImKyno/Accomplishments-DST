@@ -21,7 +21,7 @@ STRINGS.ACCOMPLISHMENTS =
         {
             DELETE = "Delete",
             DELETE_TITLE = "Delete?",
-            DELETE_DESC = "Are you sure you want to delete this data?\n(Can only retrieve when you re-join the server.)",
+            DELETE_DESC = "Are you sure you want to delete this data?\n(This will also notify the server to reset your data\nwhen you next time join the server.)",
         },
         SERVER_LIST =
         {
