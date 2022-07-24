@@ -71,8 +71,8 @@ local function CreateDeleteButton(panel)
         local PopupDialogScreen = require("screens/redux/popupdialog")
 
         TheFrontEnd:PushScreen(
-            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_TITLE,
-                              STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_DESC,
+            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE_TITLE,
+                              STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE_DESC,
         {
             {
                 text = STRINGS.UI.CONTROLSSCREEN.YES,

@@ -31,6 +31,8 @@ STRINGS.ACCOMPLISHMENTS =
 
             DELETE = "Reset Data",
             DELETE_HOVER = "Reset achievement data.",
+            DELETE_TITLE = "Reset?",
+            DELETE_DESC = "Are you sure you want to reset the achievement data?\n(This action cannot be undone.)",
         },
         CLUSTER_PANEL =
         {
