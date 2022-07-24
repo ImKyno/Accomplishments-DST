@@ -114,11 +114,11 @@ local function trophy_widget_constructor(context, i)
 
     local onclickdown = function() end
     local onclickup   = function()
-        TheFrontEnd:PushScreen(KaAchievementsPopup(context.screen.trophy_scroll_list.items[i].session_identifier))
+        TheFrontEnd:PushScreen(KaAchievementsPopup(context.clusterPanel.trophy_scroll_list.items[i].session_identifier))
     end
 
     w.bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
-    w.bg:SetOnGainFocus(function() context.screen.trophy_scroll_list:OnWidgetFocus(w) end)
+    w.bg:SetOnGainFocus(function() context.clusterPanel.trophy_scroll_list:OnWidgetFocus(w) end)
     w.bg:SetOnDown(onclickdown)
     -- w.bg.AllowOnControlWhenSelected = true -- Adai: Don't know what this does
 
@@ -172,14 +172,14 @@ local function trophy_widget_constructor(context, i)
             {
                 text = STRINGS.UI.CONTROLSSCREEN.YES,
                 cb = function()
-                    local item = context.screen.trophy_scroll_list.items[i]
+                    local item = context.clusterPanel.trophy_scroll_list.items[i]
                     item.mark_deleted = true
-                    context.screen.data[item.session_identifier].mark_deleted = true
-                    context.screen:SaveUserData(modname)
+                    context.clusterPanel.data[item.session_identifier].mark_deleted = true
+                    context.clusterPanel:SaveUserData(modname)
 
                     TheFrontEnd:PopScreen()
 
-                    context.screen.trophy_scroll_list:RefreshView()
+                    context.clusterPanel.trophy_scroll_list:RefreshView()
                 end
             },
             {
@@ -254,7 +254,7 @@ function KaAchievementsClusterPanel:DoInit()
             self.arrayData,
             {
                 scroll_context = {
-                    screen = self,
+                    clusterPanel = self,
                 },
                 widget_width  = row_width,
                 widget_height = row_height,

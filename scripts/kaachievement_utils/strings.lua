@@ -28,6 +28,9 @@ STRINGS.ACCOMPLISHMENTS =
 
             SHOW_COUNTER = "Show Progress",
             SHOW_COUNTER_HOVER = "Show achievement progress.",
+
+            DELETE = "Reset Data",
+            DELETE_HOVER = "Reset achievement data.",
         },
         CLUSTER_PANEL =
         {

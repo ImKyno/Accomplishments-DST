@@ -2,27 +2,30 @@ require("kaachievement_utils/utils")
 
 local Widget      = require("widgets/widget")
 local TEMPLATES   = require("widgets/redux/templates")
+local Image       = require("widgets/image")
 local ImageButton = require("widgets/imagebutton")
 local Text        = require("widgets/text")
 
 local modname     = "KaAchievement"
 local screenname  = modname
 
+local text_width         = 120
+local height             = 36
+local row_spacing        = 10
+local divider_h          = 5
+local checkbox_size      = 50
+local real_checkbox_size = checkbox_size * 0.5
+local spacing            = 0
+local font_size          = 20
+local padding_x          = 10
+local padding_y          = 5
+local total_width        = text_width + real_checkbox_size + 3*padding_x
+local total_offset       = -total_width/2
+local bg_w               = total_width
+local bg_h               = height + padding_y
+
 local function CreateCheckBox(labeltext, hovertext, onclicked, checked)
     local wdg = Widget("labelbutton")
-
-    local text_width         = 120
-    local height             = 36
-    local checkbox_size      = 50
-    local real_checkbox_size = checkbox_size * 0.5
-    local spacing            = 0
-    local font_size          = 20
-    local padding_x          = 10
-    local padding_y          = 5
-    local total_width        = text_width + real_checkbox_size + 3*padding_x
-    local total_offset       = -total_width/2
-    local bg_w               = total_width
-    local bg_h               = height + padding_y
 
     wdg.label = wdg:AddChild(Text(CHATFONT, font_size, labeltext))
     wdg.label:SetPosition(padding_x+real_checkbox_size+padding_x+text_width/2+total_offset, 0)
@@ -48,6 +51,79 @@ local function CreateCheckBox(labeltext, hovertext, onclicked, checked)
     return wdg
 end
 
+local function CreateDeleteButton(panel)
+    local button =
+        ImageButton("images/global_redux.xml",           -- atlas
+                    "button_carny_square_normal.tex",    -- normal
+                    "button_carny_square_hover.tex",     -- focus
+                    "button_carny_square_disabled.tex",  -- disabled
+                    "button_carny_square_down.tex",      -- down
+                    "button_carny_square_down.tex")      -- selected
+
+    button.overlay_image = button:AddChild(
+        Image("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_delete.tex"))
+    button.overlay_image:SetScale(1.2)
+
+    button:SetPosition(0, -60)
+    button:SetScale(0.25)
+
+    local function DeleteAccomplishment()
+        local PopupDialogScreen = require("screens/redux/popupdialog")
+
+        TheFrontEnd:PushScreen(
+            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_TITLE,
+                              STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_DESC,
+        {
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.YES,
+                cb = function()
+                    SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
+                    TheFrontEnd:PopScreen()
+                    panel:LoadAndBakePage()
+                end
+            },
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.NO,
+                cb = function()
+                    TheFrontEnd:PopScreen()
+                end
+            }
+        }))
+    end
+
+    if TheWorld then
+        button:SetOnClick(DeleteAccomplishment)
+    end
+
+    return button
+end
+
+local function CreateDeleteWidget(labeltext, hovertext, panel)
+    local wdg = Widget("labelbutton")
+
+    wdg.label = wdg:AddChild(Text(CHATFONT, font_size, labeltext))
+    wdg.label:SetPosition(padding_x+real_checkbox_size+padding_x+text_width/2+total_offset, 0)
+    wdg.label:SetRegionSize(text_width, height)
+    wdg.label:SetHAlign(ANCHOR_LEFT)
+    wdg.label:SetColour(UICOLOURS.GOLD_UNIMPORTANT)
+
+    wdg.button = wdg:AddChild(CreateDeleteButton(panel))
+    wdg.button:SetPosition(padding_x+real_checkbox_size/2+total_offset, 0)
+
+    wdg.bg = wdg:AddChild(TEMPLATES.ListItemBackground(bg_w, bg_h))
+    wdg.bg:SetPosition(bg_w/2+total_offset, 0)
+    wdg.bg:MoveToBack()
+
+    wdg.focus_forward = wdg.button
+
+    wdg:SetHoverText(hovertext,
+        {
+            font = NEWFONT_OUTLINE,
+            offset_y = 60,
+        })
+    return wdg
+end
+
 -- Class KaAchievementsPanelSetting
 local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     Widget._ctor(self, "KaAchievementsPanelSetting")
@@ -55,7 +131,11 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.root = self:AddChild(Widget("root"))
 
     local dialog_w = 110
-    local dialog_h = 190
+    local dialog_h = 160
+
+    if not TheWorld then
+        dialog_h = 100
+    end
 
     self.dialog = self.root:AddChild(TEMPLATES.RectangleWindow(dialog_w, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
@@ -63,11 +143,11 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.dialog:SetPosition(0,0)
     -- self.dialog.top:Hide() -- top crown
 
-    -- self.check = self.root:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
-    -- self.check:ScaleToSize(20, 20)
-    -- self.check:SetPosition(0, 0)
+    self.group = self.root:AddChild(Widget("group"))
+    local group_h = 0
 
-    self.cboxShowTimeStamp = self.root:AddChild(
+    -- Checkbox for timestamp
+    self.cboxShowTimeStamp = self.group:AddChild(
         CreateCheckBox(
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_TIME,
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_TIME_HOVER,
@@ -81,10 +161,11 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         return self.checked
     end
 
-    self.cboxShowTimeStamp:SetPosition(0, 60)
+    self.cboxShowTimeStamp:SetPosition(0, -0.5*height)
+    group_h = group_h + height
 
-
-    self.cboxShowCounter = self.root:AddChild(
+    -- Checkbox for counter
+    self.cboxShowCounter = self.group:AddChild(
         CreateCheckBox(
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_COUNTER,
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_COUNTER_HOVER,
@@ -98,7 +179,28 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         return self.checked
     end
 
-    self.cboxShowCounter:SetPosition(0, 10)
+    self.cboxShowCounter:SetPosition(0, -1.5*height -row_spacing)
+    group_h = group_h + row_spacing + height
+
+    if TheWorld then
+        -- Divider
+        self.divider = self.group:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
+        self.divider:ScaleToSize(dialog_w * 1.5, divider_h)
+        self.divider:SetPosition(0, -2*height -0.5*divider_h -2*row_spacing)
+        group_h = group_h + row_spacing + divider_h
+
+        -- Button for delete
+        self.deleteButton = self.group:AddChild(
+            CreateDeleteWidget(
+                STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE,
+                STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE_HOVER,
+                panel))
+
+        self.deleteButton:SetPosition(0, -2.5*height -0.5*divider_h -3*row_spacing)
+        group_h = group_h + row_spacing + height
+    end
+
+    self.group:SetPosition(0, 0.5*group_h)
 end)
 
 return KaAchievementsPanelSetting

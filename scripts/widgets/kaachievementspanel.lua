@@ -85,7 +85,6 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
         self:BakeButtonBar()
     end
 
-    self:CreateDeleteButton()
     self:CreateSettingWidget()
     self:LoadAndBakePage()
 end)
@@ -650,10 +649,6 @@ function KaAchievementsPanel:Bake()
             self.title:SetString(v.servername)
         end
     end
-
-    if TheWorld then
-        self.delete_button:Show()
-    end
 end
 
 -- KaAchievementsPanel:LoadAndBakePage()
@@ -689,54 +684,6 @@ function KaAchievementsPanel:LoadAndBakePage()
             self:Bake()
         end)
     end
-end
-
--- KaAchievementsPanel:CreateDeleteButton()
-function KaAchievementsPanel:CreateDeleteButton()
-    local button =
-        self.achievements_root:AddChild(
-            ImageButton("images/global_redux.xml",           -- atlas
-                        "button_carny_square_normal.tex",    -- normal
-                        "button_carny_square_hover.tex",     -- focus
-                        "button_carny_square_disabled.tex",  -- disabled
-                        "button_carny_square_down.tex",      -- down
-                        "button_carny_square_down.tex"))     -- selected
-
-    button.overlay_image = button:AddChild(
-        Image("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_delete.tex"))
-
-    button:SetPosition(-560, 360)
-    button:SetScale(0.5)
-    button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.PANEL.DELETE)
-
-    local function DeleteAccomplishment()
-        local PopupDialogScreen = require("screens/redux/popupdialog")
-
-        TheFrontEnd:PushScreen(
-            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_TITLE,
-                              STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_DESC,
-        {
-            {
-                text = STRINGS.UI.CONTROLSSCREEN.YES,
-                cb = function()
-                    SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
-                    TheFrontEnd:PopScreen()
-                    self:LoadAndBakePage()
-                end
-            },
-            {
-                text = STRINGS.UI.CONTROLSSCREEN.NO,
-                cb = function()
-                    TheFrontEnd:PopScreen()
-                end
-            }
-        }))
-    end
-
-    button:SetOnClick(DeleteAccomplishment)
-    button:Hide()
-
-    self.delete_button = button
 end
 
 -- KaAchievementsPanel:CreateSettingWidget()
