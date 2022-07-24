@@ -231,7 +231,6 @@ function KaAchievementsPanel:BakeButtonBar()
 
         local w,h = button:GetSize()
         button:SetHoverText(v.text, hoverParam)
-        button:SetPosition((i-1)*(w+10) - (#KAACHIEVEMENT.CATEGORIES + 2)/2*(w+10),0)
 
         if v.default then
             self.select_button = button
@@ -239,6 +238,22 @@ function KaAchievementsPanel:BakeButtonBar()
         end
 
         table.insert(self.buttons, button)
+    end
+
+    -- Calculate the positions
+    for i,v in ipairs(button_list) do
+        local button = self.buttons[i]
+
+        local w,h = button:GetSize()
+        local spacing = 10
+
+        local extra_offset = 0
+
+        if v.filter == nil then
+            extra_offset = w
+        end
+
+        button:SetPosition((i-1)*(w+spacing) -(#KAACHIEVEMENT.CATEGORIES+3)/2*(w+spacing) +extra_offset, 0)
     end
 end
 
