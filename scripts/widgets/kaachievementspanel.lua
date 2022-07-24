@@ -1,5 +1,7 @@
 require("kaachievement_utils/utils")
 
+local KaAchievementsPanelSetting = require("widgets/KaAchievementsPanelSetting")
+
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
 local Text        = require("widgets/text")
@@ -84,6 +86,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     end
 
     self:CreateDeleteButton()
+    self:CreateSettingWidget()
     self:LoadAndBakePage()
 end)
 
@@ -204,6 +207,26 @@ function KaAchievementsPanel:BakeButtonBar()
                 self.select_button:Select()
             end
 
+            if v.settings ~= nil then
+                if self.settingWidget:IsVisible() then
+                    self.settingWidget:Hide()
+                    button:SetTextures("images/global_redux.xml",           -- atlas
+                                       "button_carny_square_normal.tex",    -- normal
+                                       "button_carny_square_hover.tex",     -- focus
+                                       "button_carny_square_disabled.tex",  -- disabled
+                                       "button_carny_square_down.tex",      -- down
+                                       "button_carny_square_down.tex")      -- selected
+                else
+                    self.settingWidget:Show()
+                    button:SetTextures("images/global_redux.xml",           -- atlas
+                                       "button_carny_square_down.tex",      -- normal
+                                       "button_carny_square_hover.tex",     -- focus
+                                       "button_carny_square_disabled.tex",  -- disabled
+                                       "button_carny_square_down.tex",      -- down
+                                       "button_carny_square_down.tex")      -- selected
+                end
+            end
+
             self:Bake()
         end)
 
@@ -268,7 +291,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
 end
 
 -- BuildAchievementsExplorer(...)
-local function BuildAchievementsExplorer(cliendData, filter, sort)
+local function BuildAchievementsExplorer(cliendData, filter, sort, panel)
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
 
@@ -392,7 +415,9 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                 widget.divider:Hide()
                 widget.name:SetString(data.title)
                 widget.desc:SetString(data.desc)
-                if data.recordLabel then
+
+                -- Counter
+                if data.recordLabel and not context.settings.hideCounter then
                     widget.recordNum:SetString(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
                     widget.recordNum:Show()
@@ -401,6 +426,7 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                     widget.recordNum:Hide()
                     widget.recordLabel:Hide()
                 end
+
                 widget.name:Show()
                 widget.desc:Show()
                 widget.icon:Show()
@@ -411,14 +437,18 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
                     -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_arrow.tex")
                     widget.name:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-                    if not data.hideTime then
+
+                    -- Time stamp
+                    if not data.hideTime and not context.settings.hideTime then
                         widget.when_cycle:Show()
                         widget.when_cycle:SetString(data.when_cycle)
+                        widget.when_irl:Show()
+                        widget.when_irl:SetString(data.when_irl)
                     else
                         widget.when_cycle:Hide()
+                        widget.when_irl:Hide()
                     end
-                    widget.when_irl:Show()
-                    widget.when_irl:SetString(data.when_irl)
+
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
                     widget.icon:SetTexture("images/achievementsimages/achievements_images.xml",
@@ -531,7 +561,7 @@ local function BuildAchievementsExplorer(cliendData, filter, sort)
     local grid = TEMPLATES.ScrollingGrid(
         scrollitems,
         {
-            scroll_context          = {},
+            scroll_context          = {settings = panel.settings},
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,
             -- peek_height             = 0,
@@ -603,7 +633,7 @@ function KaAchievementsPanel:Bake()
     -- Bake page.
     local grid = nil
 
-    grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort) )
+    grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort, self) )
     grid:SetPosition(-10,0)
 
     self.grid = grid
@@ -681,6 +711,22 @@ function KaAchievementsPanel:CreateDeleteButton()
 
     self.delete_button = button
     self.delete_button:Hide()
+end
+
+-- KaAchievementsPanel:CreateSettingWidget()
+function KaAchievementsPanel:CreateSettingWidget()
+    self.settings =
+    {
+        hideTime = true,
+        hideCounter = true,
+    }
+
+    local settingWidget = self.achievements_root:AddChild(KaAchievementsPanelSetting(self))
+
+    settingWidget:SetPosition(530, 0)
+    settingWidget:Hide()
+
+    self.settingWidget = settingWidget
 end
 
 return KaAchievementsPanel

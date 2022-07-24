@@ -21,6 +21,14 @@ STRINGS.ACCOMPLISHMENTS =
         {
             DELETE = "Delete your progress",
         },
+        PANEL_SETTING =
+        {
+            SHOW_TIME = "Show Timestamp",
+            SHOW_TIME_HOVER = "Show accomplished time.",
+
+            SHOW_COUNTER = "Show Progress",
+            SHOW_COUNTER_HOVER = "Show achievement progress.",
+        },
         CLUSTER_PANEL =
         {
             DELETE = "Delete",
