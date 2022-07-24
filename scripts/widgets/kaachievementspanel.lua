@@ -652,10 +652,6 @@ function KaAchievementsPanel:Bake()
     end
 
     if TheWorld then
-        self.delete_button:SetOnClick(function()
-            SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
-            TheFrontEnd:PopScreen()
-        end)
         self.delete_button:Show()
     end
 end
@@ -713,8 +709,34 @@ function KaAchievementsPanel:CreateDeleteButton()
     button:SetScale(0.5)
     button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.PANEL.DELETE)
 
+    local function DeleteAccomplishment()
+        local PopupDialogScreen = require("screens/redux/popupdialog")
+
+        TheFrontEnd:PushScreen(
+            PopupDialogScreen(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_TITLE,
+                              STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.DELETE_DESC,
+        {
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.YES,
+                cb = function()
+                    SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
+                    TheFrontEnd:PopScreen()
+                    self:LoadAndBakePage()
+                end
+            },
+            {
+                text = STRINGS.UI.CONTROLSSCREEN.NO,
+                cb = function()
+                    TheFrontEnd:PopScreen()
+                end
+            }
+        }))
+    end
+
+    button:SetOnClick(DeleteAccomplishment)
+    button:Hide()
+
     self.delete_button = button
-    self.delete_button:Hide()
 end
 
 -- KaAchievementsPanel:CreateSettingWidget()
