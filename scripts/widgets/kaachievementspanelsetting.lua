@@ -54,8 +54,8 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
 
     self.root = self:AddChild(Widget("root"))
 
-    local dialog_w = 150
-    local dialog_h = 200
+    local dialog_w = 110
+    local dialog_h = 190
 
     self.dialog = self.root:AddChild(TEMPLATES.RectangleWindow(dialog_w, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)

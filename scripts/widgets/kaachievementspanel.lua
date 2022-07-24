@@ -723,7 +723,7 @@ function KaAchievementsPanel:CreateSettingWidget()
 
     local settingWidget = self.achievements_root:AddChild(KaAchievementsPanelSetting(self))
 
-    settingWidget:SetPosition(530, 0)
+    settingWidget:SetPosition(520, 0)
     settingWidget:Hide()
 
     self.settingWidget = settingWidget
