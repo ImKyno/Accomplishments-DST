@@ -291,7 +291,11 @@ local function InsertEntry(data, scrollitems, category_name, entry)
 end
 
 -- BuildAchievementsExplorer(...)
-local function BuildAchievementsExplorer(cliendData, filter, sort, panel)
+local function BuildAchievementsExplorer(panel)
+    local cliendData = panel.data
+    local filter     = panel.filter
+    local sort       = panel.sort
+
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
 
@@ -633,7 +637,7 @@ function KaAchievementsPanel:Bake()
     -- Bake page.
     local grid = nil
 
-    grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self.data, self.filter, self.sort, self) )
+    grid = self.dialog:InsertWidget( BuildAchievementsExplorer(self) )
     grid:SetPosition(-10,0)
 
     self.grid = grid
