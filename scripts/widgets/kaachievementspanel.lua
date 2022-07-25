@@ -277,16 +277,13 @@ local function InsertEntry(data, scrollitems, category_name, entry)
     -- print(category_name, entry.name, GetTrophyDesc(category_name,entry.name))
 
     local when = data[GetCompletedVarName(category_name, entry.name)]
-    local when_irl   = ""
-    local when_cycle = "Day Unknown"
+    local when_irl = nil
+    local when_cycle = nil
     if type(when) == "table" then
-        if when.cycles then
         -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
         when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
-        end
-        if when.irl then
-            when_irl = os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME, when.irl)
-        end
+
+        when_irl = when.irl
     end
 
     table.insert(scrollitems, {
@@ -298,8 +295,8 @@ local function InsertEntry(data, scrollitems, category_name, entry)
         record      = entry.Record and entry.Record(data) or 0,
         recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or GetTrophyLabel(category_name, entry.name),
         completed   = entry.Check and entry.Check(data) or false,
-        when_cycle  = tostring(when_cycle),
-        when_irl    = tostring(when_irl),
+        when_cycle  = when_cycle,
+        when_irl    = when_irl,
         hideTime    = entry.hideTime,
         isHidden    = entry.isHidden,
     })
@@ -400,8 +397,24 @@ local function BuildAchievementsExplorer(panel)
         w.ic_hidden:ScaleToSize(ic_hidden_size,ic_hidden_size)
         w.ic_hidden:SetPosition(icon_x +ic_hidden_offset[1], ic_hidden_offset[2])
 
-        return w
+        local ic_new_offset = {icon_size*0.43, icon_size*0.43}
+        local ic_new_size   = icon_size*0.45
+        w.ic_new = w:AddChild(Image("images/quagmire_recipebook.xml", "cookbook_new.tex"))
+        w.ic_new:ScaleToSize(ic_new_size,ic_new_size)
+        w.ic_new:SetPosition(icon_x +ic_new_offset[1], ic_new_offset[2])
 
+        -- @Todo: Support click-to-hide on the "new" icon.
+        -- w.ic_new:SetClickable(true)
+        -- local _OnControl = w.ic_new.OnControl
+        -- w.ic_new.OnControl = function(self, control, down)
+        --     _OnControl(self, control, down)
+        --     if down and control == CONTROL_ACCEPT then
+        --         w.ic_new.clicked = true
+        --         w.ic_new:Hide()
+        --     end
+        -- end
+
+        return w
     end
 
     local function ScrollWidgetApply(context, widget, data, index)
@@ -421,6 +434,7 @@ local function BuildAchievementsExplorer(panel)
                 widget.desc:Hide()
                 widget.icon:Hide()
                 widget.ic_hidden:Hide()
+                widget.ic_new:Hide()
             else
                 --[[
                 widget:SetHoverText("Hover Text",
@@ -454,6 +468,12 @@ local function BuildAchievementsExplorer(panel)
                 widget.icon:Show()
                 widget.frame:Show()
 
+                if data.when_irl ~= nil and (os.time() - data.when_irl) <= TUNING.TOTAL_DAY_TIME then
+                    widget.ic_new:Show()
+                else
+                    widget.ic_new:Hide()
+                end
+
                 if data.isHidden == true then
                     widget.ic_hidden:Show()
                 else
@@ -469,9 +489,14 @@ local function BuildAchievementsExplorer(panel)
                     -- Time stamp
                     if not data.hideTime and not context.settings.hideTime then
                         widget.when_cycle:Show()
-                        widget.when_cycle:SetString(data.when_cycle)
+                        widget.when_cycle:SetString(data.when_cycle or STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN)
+
                         widget.when_irl:Show()
-                        widget.when_irl:SetString(data.when_irl)
+                        if data.when_irl then
+                            widget.when_irl:SetString(os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, data.when_irl))
+                        else
+                            widget.when_irl:SetString(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN)
+                        end
                     else
                         widget.when_cycle:Hide()
                         widget.when_irl:Hide()
