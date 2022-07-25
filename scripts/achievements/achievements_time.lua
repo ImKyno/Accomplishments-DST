@@ -137,13 +137,13 @@ function RegisterTimeAchievementEntries(root)
             name     = "fivehundred",
             Record   = function(data) return data.numSurvivedDay end,
             Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDHUGE or false end,
-            IsHidden = true,
+            isHidden = true,
         },
         {
             name     = "onethousand",
             Record   = function(data) return data.numSurvivedDay end,
             Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE or false end,
-            IsHidden = true,
+            isHidden = true,
         },
         {
             name     = "powcake",

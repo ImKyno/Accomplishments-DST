@@ -281,8 +281,8 @@ local function InsertEntry(data, scrollitems, category_name, entry)
     local when_cycle = "Day Unknown"
     if type(when) == "table" then
         if when.cycles then
-            -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
-            when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
+        -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
+        when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
         end
         if when.irl then
             when_irl = os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME, when.irl)
@@ -301,6 +301,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
         when_cycle  = tostring(when_cycle),
         when_irl    = tostring(when_irl),
         hideTime    = entry.hideTime,
+        isHidden    = entry.isHidden,
     })
 end
 
@@ -392,9 +393,12 @@ local function BuildAchievementsExplorer(panel)
             w.desc_shadow:SetPosition(w.desc:GetPosition())
         end
 
-        w.ic_completed = w:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
-        w.ic_completed:ScaleToSize(icon_size/2.2,icon_size/2.2)
-        w.ic_completed:SetPosition(-306,-17)
+        local ic_hidden_offset = {icon_size*0.43, -icon_size*0.43}
+        local ic_hidden_size   = icon_size*0.4
+        -- w.ic_hidden = w:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex")) -- This is the "check" icon
+        w.ic_hidden = w:AddChild(Image("images/quagmire_recipebook.xml", "coin1.tex"))
+        w.ic_hidden:ScaleToSize(ic_hidden_size,ic_hidden_size)
+        w.ic_hidden:SetPosition(icon_x +ic_hidden_offset[1], ic_hidden_offset[2])
 
         return w
 
@@ -416,7 +420,7 @@ local function BuildAchievementsExplorer(panel)
                 widget.name:Hide()
                 widget.desc:Hide()
                 widget.icon:Hide()
-                widget.ic_completed:Hide()
+                widget.ic_hidden:Hide()
             else
                 --[[
                 widget:SetHoverText("Hover Text",
@@ -449,7 +453,13 @@ local function BuildAchievementsExplorer(panel)
                 widget.desc:Show()
                 widget.icon:Show()
                 widget.frame:Show()
-                widget.ic_completed:Hide()
+
+                if data.isHidden == true then
+                    widget.ic_hidden:Show()
+                else
+                    widget.ic_hidden:Hide()
+                end
+
                 if data.completed then
                     -- widget.ic_completed:Show()
                     -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_arrow.tex")
@@ -473,8 +483,11 @@ local function BuildAchievementsExplorer(panel)
                                            string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)),
                                            "achievements_empty.tex")
                 else
-                    -- widget.ic_completed:Show()
-                    -- widget.ic_completed:SetTexture("images/frontend_redux.xml", "accountitem_frame_lock.tex")
+                    if data.isHidden == true then
+                        widget.name:SetString(STRINGS.ACCOMPLISHMENTS.UI.TITLE_HIDDEN)
+                        widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)
+                    end
+
                     widget.name:SetColour(UICOLOURS.GREY)
                     widget.desc:SetColour(UICOLOURS.GOLD_SELECTED)
                     widget.when_cycle:Hide()

@@ -1214,13 +1214,13 @@ _G[registerEntriesFuncName] = function(root)
             name        = "winterheat",
             Record      = function(data) return data and data.numKilledByHeat end,
             Check       = function(data) return data and data.numKilledByHeat and data.numKilledByHeat > 0 end,
-            IsHidden    = true,
+            isHidden    = true,
         },
         {
             name        = "summerfreeze",
             Record      = function(data) return data and data.numKilledByFreeze end,
             Check       = function(data) return data and data.numKilledByFreeze and data.numKilledByFreeze > 0 end,
-            IsHidden    = true,
+            isHidden    = true,
         },
         {
             name        = "orangestaff",
