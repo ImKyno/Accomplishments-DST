@@ -5,12 +5,13 @@ STRINGS.ACCOMPLISHMENTS =
     {
         TITLE = "Accomplishments",
         PLAYER_VIEW_TITLE = "{name}'s Accomplishments",
+        ACHIEVEMENT_VIEW_TITLE = "View {name}'s Accomplishments",
         DESC = "A review of your achievements",
         UNLOCKED = "Accomplishment Unlocked!",
         TITLE_MISSING = "Missing Title",
         DESC_MISSING = "Missing Description.",
-        TITLE_HIDDEN = "** Concealed Accomplishment **",
-        DESC_HIDDEN = "** This accomplishment is yet to be discovered. **",
+        TITLE_HIDDEN = "Concealed Accomplishment",
+        DESC_HIDDEN = "This accomplishment is yet to be discovered.",
         HEADER = "String Here",
         FINISHED_TIME = "Day %s",
         FINISHED_TIME_UNKNOWN = "Day Unknown",
@@ -25,16 +26,16 @@ STRINGS.ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
-            SHOW_TIME = "Show Timestamp",
-            SHOW_TIME_HOVER = "Show accomplished time.",
+            SHOW_TIME = "Show Timestamps",
+            SHOW_TIME_HOVER = "Show accomplished time",
 
             SHOW_COUNTER = "Show Progress",
-            SHOW_COUNTER_HOVER = "Show achievement progress.",
+            SHOW_COUNTER_HOVER = "Show accomplishment progress",
 
-            DELETE = "Reset Data",
-            DELETE_HOVER = "Reset achievement data.",
+            DELETE = "Reset Progress",
+            DELETE_HOVER = "Reset accomplishment progress",
             DELETE_TITLE = "Reset?",
-            DELETE_DESC = "Are you sure you want to reset the achievement data?\n(This action cannot be undone.)",
+            DELETE_DESC = "Are you sure you want to reset your accomplishments data?\n(This action cannot be undone.)",
         },
         CLUSTER_PANEL =
         {
@@ -77,13 +78,13 @@ STRINGS.ACCOMPLISHMENTS =
         ALLTROPHY_TITLE = "Defier of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",
 
-        ALLCOMBAT_TITLE = "The Undefeated Warrior",
+        ALLCOMBAT_TITLE = "Undefeated Warrior",
         ALLCOMBAT_DESC = "Get all the Accomplishments from Combat Category.",
 
         ALLHUNT_TITLE = "Professional Hunter",
         ALLHUNT_DESC = "Get all the Accomplishments from Hunting Category.",
 
-        ALLBOSS_TITLE = "Warlord",
+        ALLBOSS_TITLE = "Slayer of Worlds",
         ALLBOSS_DESC = "Get all the Accomplishments from Giants Category.",
 
         ALLTIME_TITLE = "Time Is a Prison",
@@ -397,6 +398,9 @@ STRINGS.ACCOMPLISHMENTS =
         SLEEPPLAYER_TITLE = "Soniferous",
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
 
+        DOEMOTE_TITLE = "Express Yourself",
+        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+
         LITFLARE_TITLE = "Lights On The Sky",
         LITFLARE_DESC = "Show everyone your current location with a Flare.",
 
@@ -459,10 +463,10 @@ STRINGS.ACCOMPLISHMENTS =
         WES2_TITLE = "Quakin' in My Boots",
         WES2_DESC = "As Wes, die during an Earthquake.",
 
-        WATHGRITHR1_TITLE = "The Challenger",
+        WATHGRITHR1_TITLE = "Valhalla Combatant",
         WATHGRITHR1_DESC = "As Wigfrid, defeat a total of 20 Bosses.",
         WATHGRITHR1_LABEL = "Defeated",
-        WATHGRITHR2_TITLE = "My Battlecry!",
+        WATHGRITHR2_TITLE = "Brunhild's Battlecry",
         WATHGRITHR2_DESC = "As Wigfrid, use at least 3 different songs during a battle.",
 
         WEBBER1_TITLE = "Deadly Family",
@@ -506,6 +510,11 @@ STRINGS.ACCOMPLISHMENTS =
         WANDA1_DESC = "As Wanda, avoid a fatal hit with the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
         WANDA2_DESC = "Defeat a total of 40 mobs while elderly, with the Alarming Clock.",
+
+        WONKEY1_TITLE = "Nanas! Nanas!",
+        WONKEY1_DESC = "As Wonkey, eat a total of 40 Bananas.",
+        WONKEY2_TITLE = "Jack's Run",
+        WONKEY2_DESC = "As Wonkey, run for 1 minute wearing a Pirate's Bandana and a Cutless.",
     },
     ACTIVITY =
     {
@@ -536,16 +545,16 @@ STRINGS.ACCOMPLISHMENTS =
         CRITTER_DESC = "Adopt for yourself a fuzzy and cute, little critter.",
 
         BEECROWN_TITLE = "My Liege!",
-        BEECROWN_DESC = "Wear an Bee Queen Crown and have someone to bow to you.",
+        BEECROWN_DESC = "Wear a Bee Queen Crown and have someone to bow to you.",
 
         BONEHELM_TITLE = "Insanity!",
-        BONEHELM_DESC = "Wear an Bone Helm.",
+        BONEHELM_DESC = "Wear a Bone Helm.",
 
         EYEBRELLA_TITLE = "Eye To The Sky!",
         EYEBRELLA_DESC = "Wear an Eyebrella.",
 
         RUINSHAT_TITLE = "I am Royalty",
-        RUINSHAT_DESC = "Wear an Thulecite Suit and an Thulecite Crown at the same time.",
+        RUINSHAT_DESC = "Wear a Thulecite Suit and a Thulecite Crown at the same time.",
 
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
@@ -608,7 +617,7 @@ STRINGS.ACCOMPLISHMENTS =
         WORMHOLE_DESC = "Jump down a gross hole.",
 
         TURTLE_TITLE = "Turtle Turtling!",
-        TURTLE_DESC = "Wear an Snurtle Shell Armor and an Shelmet at the same time.",
+        TURTLE_DESC = "Wear a Snurtle Shell Armor and a Shelmet at the same time.",
 
         DBEEFALO_TITLE = "Beast of the Bottomless Stomach",
         DBEEFALO_DESC = "Domesticate a wild Beefalo.",
@@ -637,9 +646,6 @@ STRINGS.ACCOMPLISHMENTS =
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transform Hutch into a walking music box.",
 
-        DOEMOTE_TITLE = "Express Yourself",
-        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
-
         SLURPER_TITLE = "Living Hat",
         SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",
 
@@ -656,7 +662,7 @@ STRINGS.ACCOMPLISHMENTS =
         LUNARPOTION_DESC = "Transform something using the Steeped Lunar Essence.",
 
         PURPLESTAFF_TITLE = "Travelling Through Space",
-        PURPLESTAFF_DESC = "Teleport yourself to a Telelocator Focus.",
+        PURPLESTAFF_DESC = "Teleport yourself with the Telelocator Staff.",
 
         ROSEFLOWER_TITLE = "It's Pricky",
         ROSEFLOWER_DESC = "Thorn your finger picking up a flower.",
