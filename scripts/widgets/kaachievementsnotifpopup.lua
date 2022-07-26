@@ -9,11 +9,11 @@ local pop_alpha = 1.0
 local fade_alpha = 0.0
 
 -- Class KaAchievementsNotifPopUp
-local KaAchievementsNotifPopUp = Class(Widget, function(self, parent, player, data)
+local KaAchievementsNotifPopUp = Class(Widget, function(self, player)
     Widget._ctor(self, "KaAchievementsNotifPopUp")
 
-    self.parent = parent
     self.player = player
+    self.queue = {}
 
     -- The root should scale with the UI proportionally
     self.root = self:AddChild(Widget("ROOT"))
@@ -56,9 +56,6 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, parent, player, da
     self.desc:EnableWordWrap(true)
     self.desc:SetPosition(desc_x, -14*scale)
 
-    -- Set self.data and update icon and text
-    self:SetData(data or {category="activity", name="bunnyfollower"})
-
     if false then
         self.name_shadow = self.group:AddChild(Image("images/global.xml", "square.tex"))
         self.name_shadow:ScaleToSize(self.name:GetRegionSize())
@@ -92,32 +89,6 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
 
     local param = self.update_param
 
-    local shoudUpdate = true
-
-    -- Critical section START (DST doesn't use real thread. Should not be an issue?) --
-    -- Block current update until the previous is gone.
-    if self.parent == nil then
-        shoudUpdate = false
-        self:Hide()
-        self:StopUpdating()
-    else
-        if not param.isFadeOut then
-            if self.parent.isShowingNotif ~= nil and self.parent.isShowingNotif ~= self then
-                shoudUpdate = false
-            else
-                self.parent.isShowingNotif = self
-            end
-        else
-            if self.parent.isShowingNotif == self then
-                self.parent.isShowingNotif = nil
-            end
-        end
-    end
-    -- Critical section END --
-
-    -- Should not update because it's not your turn yet.
-    if not shoudUpdate then return end
-
     local start_pos    = param.start_pos
     local erode_amount = math.min(param.time / param.fade_time, 1)
     local pos          = param.pos and (type(param.pos) == "function" and param.pos(self) or param.pos) or nil
@@ -142,19 +113,12 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
     end
 
     -- At an end
-    if erode_amount == 1 then
+    if erode_amount == 1 or self.alpha <= 0.1 then
         if param.isFadeOut then
-            self:Hide()
-            self:StopUpdating()
-
-            if param.shouldKill then
-                self:Kill()
-            end
-        elseif param.fadeOutDelay then
-            TheFocalPoint:DoTaskInTime(param.fadeOutDelay, function()
-                self:FadeOut(param.shouldKill)
-            end)
+            self:PopAndNext()
+        elseif param.time >= param.fadeOutDelay and self.fake_stay ~= true then
             param.fadeOutDelay = nil
+            self:FadeOut()
         end
     end
 end
@@ -163,7 +127,7 @@ end
 function KaAchievementsNotifPopUp:GetTargetPosition()
     local offset = Vector3(0, 110 * scale)
 
-    if self.player then
+    if self.player ~= nil then
         if IsEntityDeadOrGhost(self.player) then
             offset = Vector3(0, 200 * scale)
         elseif self.player.IsIntegratedBackpackOpen and self.player:IsIntegratedBackpackOpen() then
@@ -174,14 +138,50 @@ function KaAchievementsNotifPopUp:GetTargetPosition()
     return offset
 end
 
--- function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay)
-function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay, shouldKill)
-    if data then
-        self:SetData(data)
+-- function KaAchievementsNotifPopUp:PushFake()
+function KaAchievementsNotifPopUp:PushFake()
+    if self.fake_stay == true then
+        self:FadeOut()
+    end
+
+    local fake_data = {category="activity", name="bunnyfollower"}
+    self.fake_stay = true
+    self:PushBack(fake_data)
+end
+
+-- function KaAchievementsNotifPopUp:PushBack(data)
+function KaAchievementsNotifPopUp:PushBack(data)
+    table.insert(self.queue, data)
+
+    if #self.queue == 1 then
+        self:FadeIn(TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY)
+    end
+end
+
+-- function KaAchievementsNotifPopUp:PopAndNext()
+function KaAchievementsNotifPopUp:PopAndNext()
+    table.remove(self.queue, 1)
+
+    if #self.queue == 0 then
+        self:StopUpdating()
+        self.fake_stay = false
+        self:Hide()
+    else
+        self:FadeIn(TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY)
+    end
+end
+
+-- function KaAchievementsNotifPopUp:FadeIn(...)
+function KaAchievementsNotifPopUp:FadeIn(fadeOutDelay)
+    if #self.queue == 0 then
+        self:StopUpdating()
+        self:Hide()
+        return
     end
 
     self.alpha = fade_alpha
     self:SetFadeAlpha(self.alpha)
+    self:SetData(self.queue[1])
 
     self.update_param =
     {
@@ -193,7 +193,6 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay, shouldKill)
         pos          = self.GetTargetPosition,
         ease_fn      = easing.outQuad,
         isFadeOut    = false,
-        shouldKill   = false,
         fadeOutDelay = fadeOutDelay,
     }
 
@@ -202,7 +201,7 @@ function KaAchievementsNotifPopUp:FadeIn(data, fadeOutDelay, shouldKill)
 end
 
 -- function KaAchievementsNotifPopUp:FadeOut()
-function KaAchievementsNotifPopUp:FadeOut(shouldKill)
+function KaAchievementsNotifPopUp:FadeOut()
     self.update_param =
     {
         time       = 0,
@@ -211,11 +210,11 @@ function KaAchievementsNotifPopUp:FadeOut(shouldKill)
         alpha      = fade_alpha,
         start_pos  = self.group:GetPosition(),
         pos        = nil,
-        ease_fn    = easing.outQuad,
+        ease_fn    = easing.inQuad,
         isFadeOut  = true,
-        shouldKill = shouldKill,
     }
 
+    self:Show()
     self:StartUpdating()
 end
 

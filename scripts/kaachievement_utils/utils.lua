@@ -30,11 +30,11 @@ function KaAchievementKeyHandler(key, down)
         if TheFrontEnd then
             if TheFrontEnd.kaAchievementsNotifPopUp == nil then
                 local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-                TheFrontEnd.kaAchievementsNotifPopUp = KaAchievementsNotifPopUp(TheFrontEnd, ThePlayer)
+                TheFrontEnd.kaAchievementsNotifPopUp = KaAchievementsNotifPopUp(ThePlayer)
             end
 
             if key == KEY_F1 then
-                TheFrontEnd.kaAchievementsNotifPopUp:FadeIn()
+                TheFrontEnd.kaAchievementsNotifPopUp:PushFake()
             elseif key == KEY_F2 then
                 TheFrontEnd.kaAchievementsNotifPopUp:FadeOut()
             elseif key == KEY_F4 then
