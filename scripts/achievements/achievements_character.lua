@@ -951,43 +951,6 @@ _G[registerEntriesFuncName] = function(root)
         return numDone, maxNum
     end
 
-    local function GetNumKilledBoss(data)
-        local bossVars =
-        {
-            "numKilledDeerclops",
-            "numKilledMoose",
-            "numKilledDragonfly",
-            "numKilledMalbatross",
-            "numKilledMinotaur",
-            "numKilledBearger",
-            "numKilledBeequeen",
-            "numKilledAntlion",
-            "numKilledToadstool",
-            "numKilledToadstoolMisery",
-            "numKilledStalker",
-            "numKilledStalkerAtrium",
-            "numKilledCrabking",
-            "numKilledSpiderqueen",
-            "numKilledLeif",
-            "numKilledEyeOfTerror",
-            "numKilledAlterGuardian",
-            "numKilledLordFruitFly",
-            "numKilledTwinsOfTerror",
-            "numKilledShadowChess",
-            "numKilledKlaus",
-        }
-
-        local numKilledBoss = 0
-
-        for i,v in ipairs(bossVars) do
-            if type(data[v]) == "number" then
-                numKilledBoss = numKilledBoss + data[v]
-            end
-        end
-
-        return numKilledBoss
-    end
-
     local function GetNumBefriendedSpiders(data)
         local numDone = 0
         local maxNum = 0
@@ -1152,9 +1115,10 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasDiedToDebris or false end,
         },
         {
+            -- Variable "numKilledBossAsWigfrid" is declared in the Boss category.
             name        = "wathgrithr1",
-            Record      = function(data) return data and GetNumKilledBoss(data) end,
-            Check       = function(data) return data and GetNumKilledBoss(data) >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
+            Record      = function(data) return data and data.numKilledBossAsWigfrid end,
+            Check       = function(data) return data and data.numKilledBossAsWigfrid >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
         },
         {
             name        = "wathgrithr2",

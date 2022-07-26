@@ -3,16 +3,17 @@ require("kaachievement_utils/utils")
 local modName = "kaAchievement"
 local categoryName = "Boss"
 
--- @Note: Wigfrid trophy has dependency on these variables.
+-- @Note: "wathgrithr1" trophy has dependency on these variables.
 local variables =
 {
+    numKilledBossAsWigfrid = 0,
     numKilledDeerclopsYule = 0,
     numKilledTwinsOfTerror = 0,
     numKilledShadowChess   = 0,
     numKilledKlaus         = 0,
 }
 
--- @Note: Wigfrid trophy has dependency on these variables.
+-- @Note: "wathgrithr1" trophy has dependency on these variables.
 local boss_data =
 {
     { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
@@ -130,32 +131,47 @@ local function OnPlayerKilledBoss(player)
         -- Adai: It's the way to test if you don't have other players join to test with you.
         -- player.AnimState:SetAddColour(0.2, 0, 0, 1.0)
 
+        local killedBoss = false
+
         if victim then
             if victim.prefab == "twinofterror1" or victim.prefab == "twinofterror2" then
                 manager.numKilledTwinsOfTerror = manager.numKilledTwinsOfTerror + 1
                 manager:DoAchieve({category=categoryName, name="twinsofterror"}, {"numKilledTwinsOfTerror"})
+                killedBoss = true
             elseif victim.prefab == "shadow_rook"   or
                    victim.prefab == "shadow_knight" or
                    victim.prefab == "shadow_bishop" then
                 manager.numKilledShadowChess = manager.numKilledShadowChess + 1
                 manager:DoAchieve({category=categoryName, name="shadowchess"}, {"numKilledShadowChess"})
+                killedBoss = true
             elseif victim.prefab == "klaus" then
                 manager.numKilledKlaus = manager.numKilledKlaus + 1
                 manager:DoAchieve({category=categoryName, name="klaus"}, {"numKilledKlaus"})
+                killedBoss = true
             else
                 if victim.prefab == "deerclops" and IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
                     manager.numKilledDeerclopsYule = manager.numKilledDeerclopsYule + 1
                     manager:DoAchieve({category=categoryName, name="deerclopsyule"}, {"numKilledDeerclopsYule"})
+                    killedBoss = true
                 end
                 for _,v in pairs(boss_data) do
                     if victim.prefab == v.prefab then
                         manager[v.varName] = manager[v.varName] + 1
                         manager:DoAchieve({category=categoryName, name=v.trophyName}, {v.varName})
+                        killedBoss = true
                         break
                     end
                 end
             end
-            manager:DoAchieve({category=categoryName, name="allbosses"})
+
+            if killedBoss then
+                manager:DoAchieve({category=categoryName, name="allbosses"})
+
+                if player.prefab == "wathgrithr" then
+                    manager.numKilledBossAsWigfrid = manager.numKilledBossAsWigfrid + 1
+                    manager:DoAchieve({category="Character", name="wathgrithr1"}, {"numKilledBossAsWigfrid"})
+                end
+            end
         end
     end)
 end
