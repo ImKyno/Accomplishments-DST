@@ -1375,7 +1375,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "lunarpotion",
             Record      = function(data) return data and data.hasUsedHalloweenPotionMoon end,
-            Check       = function(data) print("data.hasUsedHalloweenPotionMoon", data.hasUsedHalloweenPotionMoon) return data and data.hasUsedHalloweenPotionMoon or false end,
+            Check       = function(data) return data and data.hasUsedHalloweenPotionMoon or false end,
         },
         {
             name        = "purplestaff",
