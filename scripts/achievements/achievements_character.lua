@@ -1118,7 +1118,7 @@ _G[registerEntriesFuncName] = function(root)
             -- Variable "numKilledBossAsWigfrid" is declared in the Boss category.
             name        = "wathgrithr1",
             Record      = function(data) return data and data.numKilledBossAsWigfrid end,
-            Check       = function(data) return data and data.numKilledBossAsWigfrid >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
+            Check       = function(data) return data and data.numKilledBossAsWigfrid and data.numKilledBossAsWigfrid >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
         },
         {
             name        = "wathgrithr2",
