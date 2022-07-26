@@ -65,7 +65,7 @@ AddPrefabPostInitAny(function(inst)
         if _G.TheNet:GetIsClient() then
             -- Client only.
             player.IsIntegratedBackpackOpen = function(self)
-                local backpack = self.replica.inventory:GetOverflowContainer()
+                local backpack = self.replica.inventory and self.replica.inventory:GetOverflowContainer()
                 return _G.Profile:GetIntegratedBackpack() and backpack and backpack._isopen or false
             end
         else
