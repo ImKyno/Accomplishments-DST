@@ -5,9 +5,10 @@ local categoryName = "Time"
 
 local variables =
 {
-    numSurvivedNight  = 0,
-    numSurvivedDay    = 0,
-    numSpoiledPowcake = 0,
+    numSurvivedDayBase = -1,
+    numSurvivedNight   = 0,
+    numSurvivedDay     = 0,
+    numSpoiledPowcake  = 0,
 }
 
 local function SetupPlayerFunctions(player)
@@ -24,7 +25,11 @@ local function SetupPlayerFunctions(player)
     end)
 
     player:ListenForEvent("ka_SurvivedDay", function()
-        manager.numSurvivedDay = player.components.age:GetAgeInDays()
+        if manager.numSurvivedDayBase == -1 then
+            manager.numSurvivedDayBase = player.components.age:GetAgeInDays()
+        else
+            manager.numSurvivedDay = player.components.age:GetAgeInDays() - manager.numSurvivedDayBase
+        end
         manager:DoAchieve({category=categoryName, name="twenty"}, {"numSurvivedDay"})
         manager:DoAchieve({category=categoryName, name="thirtyfive"}, {})
         manager:DoAchieve({category=categoryName, name="fiftyfive"}, {})
@@ -106,6 +111,15 @@ end
 
 -- RegisterTimeAchievementEntries(root)
 function RegisterTimeAchievementEntries(root)
+    local function SingleOrPlural(num, single, plural)
+        return num > 1 and plural or single
+    end
+
+    local function RecordLabel(var, lower, upper)
+        return var and var >= lower and (upper == nil or var < upper) and
+            SingleOrPlural(var, STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL, STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL) or ""
+    end
+
     local entries =
     {
         {
@@ -114,36 +128,42 @@ function RegisterTimeAchievementEntries(root)
             Check    = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
         },
         {
-            name     = "twenty",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+            name        = "twenty",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 0, 20) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {
-            name     = "thirtyfive",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 35 or false end,
+            name        = "thirtyfive",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 20, 35) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 35 or false end,
         },
         {
-            name     = "fiftyfive",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 55 or false end,
+            name        = "fiftyfive",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 35, 55) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= 55 or false end,
         },
         {
-            name     = "onehundred",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
+            name        = "onehundred",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 55, 500) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
         {
-            name     = "fivehundred",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDHUGE or false end,
-            isHidden = true,
+            name        = "fivehundred",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 500, 1000) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDHUGE or false end,
+            isHidden    = true,
         },
         {
-            name     = "onethousand",
-            Record   = function(data) return data.numSurvivedDay end,
-            Check    = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE or false end,
-            isHidden = true,
+            name        = "onethousand",
+            Record      = function(data) return data.numSurvivedDay end,
+            RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 1000) end,
+            Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE or false end,
+            isHidden    = true,
         },
         {
             name     = "powcake",

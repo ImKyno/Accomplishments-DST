@@ -261,8 +261,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         FIRSTNIGHT_TITLE = "The Beginning",
         FIRSTNIGHT_DESC = "Survive your first night.",
-        FIRSTNIGHT_LABEL = "Night",
-        FIRSTNIGHT_LABEL_PLURAL = "Nights",
 
         TWENTY_TITLE = "Not Dead Yet",
         TWENTY_DESC = "Survive 20 consecutive days.",

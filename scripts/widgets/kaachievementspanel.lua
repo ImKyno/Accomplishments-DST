@@ -453,7 +453,7 @@ local function BuildAchievementsExplorer(panel)
                 widget.desc:SetString(data.desc)
 
                 -- Counter
-                if data.recordLabel and not context.settings.hideCounter then
+                if data.recordLabel and data.recordLabel ~= "" and not context.settings.hideCounter then
                     widget.recordNum:SetString(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
                     widget.recordNum:Show()
@@ -511,6 +511,8 @@ local function BuildAchievementsExplorer(panel)
                     if data.isHidden == true then
                         widget.name:SetString(STRINGS.ACCOMPLISHMENTS.UI.TITLE_HIDDEN)
                         widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)
+                        widget.recordNum:Hide()
+                        widget.recordLabel:Hide()
                     end
 
                     widget.name:SetColour(UICOLOURS.GREY)

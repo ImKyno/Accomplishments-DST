@@ -54,9 +54,6 @@ function KaAchievementLoader:Load(userid)
     if TheWorld then
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
 
-        print("masterSessionId", masterSessionId)
-        print("mark_deleted", clientData[masterSessionId].mark_deleted)
-
         if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
             SendModRPCToServer(GetModRPC(modname, "ResetServerData"), userid)
         end
