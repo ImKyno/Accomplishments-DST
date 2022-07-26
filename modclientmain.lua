@@ -14,6 +14,9 @@ Assets =
 
     Asset("IMAGE", "images/achievementsimages/achievements_buttons.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_buttons.xml"),
+
+    Asset("IMAGE", "images/achievementsimages/achievements_bg_black.tex"),
+    Asset("ATLAS", "images/achievementsimages/achievements_bg_black.xml"),
 }
 
 -- AddClassPostConstruct("screens/redux/compendiumscreen", ...)
@@ -29,3 +32,7 @@ AddClassPostConstruct("screens/redux/compendiumscreen", function(self)
     -- Set as default selection.
     -- self.subscreener:OnMenuButtonSelected(screenname)
 end)
+
+_G.TheInput:AddKeyHandler(_G.KaAchievementKeyHandler)
+
+print(modname, "Loaded modclientmain.lua")

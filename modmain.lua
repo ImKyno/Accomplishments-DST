@@ -9,7 +9,6 @@ _G.TheKaAchievementLoader = require("kaachievementloader")()
 require("kaachievement_utils/utils")
 require("kaachievement_utils/rpc")
 
-local KaAchievementsPopup = require("screens/kaachievementspopup");
 local PlayerStatusScreen  = require("screens/playerstatusscreen")
 local ImageButton         = require("widgets/imagebutton")
 local Text                = require("widgets/text")
@@ -83,50 +82,10 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
--- @Todo: Rename to something special to avoid being accidentally accessed by other mods.
-_G.controls = nil  -- For debugging in-game pop-up screen
-
--- AddClassPostConstruct("widgets/controls", ...)
-AddClassPostConstruct("widgets/controls", function(inst)
-    local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-    inst.kaAchievementsNotifPopUp = inst.bottom_root:AddChild(KaAchievementsNotifPopUp(_G.ThePlayer))
-    _G.controls = inst
-end)
-
--- function PushAchievementScreen()
-local function PushAchievementScreen(userid)
-    local ThePlayer = _G.ThePlayer
-    local TheWorld = _G.TheWorld
-    local TheFrontEnd = _G.TheFrontEnd
-    if ThePlayer and TheWorld and TheFrontEnd then
-        if TheFrontEnd.achievementScreen then
-            TheFrontEnd:PopScreen(TheFrontEnd.achievementScreen)
-            TheFrontEnd.achievementScreen = nil
-        end
-
-        TheFrontEnd.achievementScreen = KaAchievementsPopup(TheWorld.net.components.shardstate:GetMasterSessionId(), userid or ThePlayer.userid);
-        TheFrontEnd:PushScreen(TheFrontEnd.achievementScreen);
-    end
-end
-
--- function KeyHandler(key, down)
 -- For debugging.
-function KeyHandler(key, down)
-    if down then
-        if _G.controls then
-            if key == _G.KEY_F1 then
-                _G.controls.kaAchievementsNotifPopUp:FadeIn()
-            elseif key == _G.KEY_F2 then
-                _G.controls.kaAchievementsNotifPopUp:FadeOut()
-            elseif key == _G.KEY_F4 then
-                PushAchievementScreen()
-            end
-        end
-    end
+if _G.TheNet:GetIsClient() then
+    _G.TheInput:AddKeyHandler(_G.KaAchievementKeyHandler)
 end
-
--- For debugging.
-_G.TheInput:AddKeyHandler(KeyHandler)
 
 -- Inject DoInit in PlayerStatusScreen.
 local old_DoInit = PlayerStatusScreen.DoInit

@@ -9,9 +9,10 @@ local pop_alpha = 1.0
 local fade_alpha = 0.0
 
 -- Class KaAchievementsNotifPopUp
-local KaAchievementsNotifPopUp = Class(Widget, function(self, player, data)
+local KaAchievementsNotifPopUp = Class(Widget, function(self, parent, player, data)
     Widget._ctor(self, "KaAchievementsNotifPopUp")
 
+    self.parent = parent
     self.player = player
 
     -- The root should scale with the UI proportionally
@@ -95,20 +96,20 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
 
     -- Critical section START (DST doesn't use real thread. Should not be an issue?) --
     -- Block current update until the previous is gone.
-    if self.player == nil then
+    if self.parent == nil then
         shoudUpdate = false
         self:Hide()
         self:StopUpdating()
     else
         if not param.isFadeOut then
-            if self.player.isShowingNotif ~= nil and self.player.isShowingNotif ~= self then
+            if self.parent.isShowingNotif ~= nil and self.parent.isShowingNotif ~= self then
                 shoudUpdate = false
             else
-                self.player.isShowingNotif = self
+                self.parent.isShowingNotif = self
             end
         else
-            if self.player.isShowingNotif == self then
-                self.player.isShowingNotif = nil
+            if self.parent.isShowingNotif == self then
+                self.parent.isShowingNotif = nil
             end
         end
     end

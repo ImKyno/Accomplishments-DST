@@ -118,7 +118,7 @@ AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
 
     -- Always create a new pop-up for each event.
     local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-    local popup = KaAchievementsNotifPopUp(ThePlayer)
+    local popup = KaAchievementsNotifPopUp(TheFrontEnd, ThePlayer)
     local shouldKill = true
     popup:FadeIn(data, TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY, shouldKill)
 end)
