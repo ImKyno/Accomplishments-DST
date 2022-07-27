@@ -224,9 +224,9 @@ function KaAchievementsPanel:BakeButtonBar()
                                        "button_carny_square_down.tex",      -- down
                                        "button_carny_square_down.tex")      -- selected
                 end
+            else
+                self:Bake()
             end
-
-            self:Bake()
         end)
 
         local w,h = button:GetSize()
