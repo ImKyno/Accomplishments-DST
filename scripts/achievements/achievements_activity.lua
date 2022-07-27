@@ -44,7 +44,6 @@ local bool_variables =
     hasOneHp                    = false,
     hasPickedUpRose             = false,
     hasWitnessedWere            = false,
-    hasDoneEmote                = false,
     hasPickedGlommerFlower      = false,
     hasHarvestedBeebox          = false,
     hasShavedBeefalo            = false,
@@ -93,8 +92,13 @@ for k,_ in pairs(weapons) do
 end
 
 local preparedFoods = require("preparedfoods")
+local preparedNonFoods = require("preparednonfoods")
 
 for k,_ in pairs(preparedFoods) do
+    bool_variables["hasCooked_" .. k] = false
+end
+
+for k,_ in pairs(preparedNonFoods) do
     bool_variables["hasCooked_" .. k] = false
 end
 
@@ -280,12 +284,16 @@ local function SetupPlayerFunctions(player)
         if data and data.cause == "hunger" then
             manager.numKilledByHunger = manager.numKilledByHunger + 1
             manager:DoAchieve({category=categoryName, name="starvation"}, {"numKilledByHunger"})
-        elseif data and data.cause == "freezing" then
-            manager.numKilledByFreeze = manager.numKilledByFreeze + 1
-            manager:DoAchieve({category=categoryName, name="summerfreeze"}, {"numKilledByFreeze"})
-        elseif data and data.cause == "overheating" then
-            manager.numKilledByHeat = manager.numKilledByHeat + 1
-            manager:DoAchieve({category=categoryName, name="winterheat"}, {"numKilledByHeat"})
+        elseif data and data.cause == "cold" then -- What the hell is up with these names?
+            if TheWorld.state.issummer then
+                manager.numKilledByFreeze = manager.numKilledByFreeze + 1
+                manager:DoAchieve({category=categoryName, name="summerfreeze"}, {"numKilledByFreeze"})
+            end
+        elseif data and data.cause == "hot" then -- This one too, Look :volxS:
+            if TheWorld.state.iswinter then
+                manager.numKilledByHeat = manager.numKilledByHeat + 1
+                manager:DoAchieve({category=categoryName, name="winterheat"}, {"numKilledByHeat"})
+            end
         end
     end)
 
@@ -425,23 +433,6 @@ local function SetupPlayerFunctions(player)
         end
 
         player:ListenForEvent("ka_WitnessWere", player.witnessWere_cb)
-    end
-
-    -- player:PushEvent("emote", emotedef.data)
-    if manager.hasDoneEmote == false then
-        player.emote_cb = function(inst, data)
-            local x,y,z = player.Transform:GetWorldPosition()
-            local players = FindPlayersInRange(x, y, z, TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_RANGE)
-            -- Adai: Show "everyone" means at least show to some other players
-            if #players >= TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_PLAYERS then
-                manager.hasDoneEmote = true
-                manager:DoAchieve({category=categoryName, name="doemote"}, {"hasDoneEmote"})
-                player:RemoveEventCallback("emote", player.emote_cb)
-                player.emote_cb = nil
-            end
-        end
-
-        player:ListenForEvent("emote", player.emote_cb)
     end
 
     player:ListenForEvent("ka_PickedTumbleweed", function(inst)
@@ -1090,6 +1081,13 @@ _G[registerEntriesFuncName] = function(root)
             maxNum = maxNum + 1
         end
 
+        for k,v in pairs(preparedNonFoods) do
+            if data["hasCooked_" .. k] then
+                numDone = numDone + 1
+            end
+            maxNum = maxNum + 1
+        end
+
         return numDone, maxNum
     end
 
@@ -1346,11 +1344,6 @@ _G[registerEntriesFuncName] = function(root)
             name        = "hutch",
             Record      = function(data) return data and data.hasWitnessedHutch end,
             Check       = function(data) return data and data.hasWitnessedHutch or false end,
-        },
-        {
-            name        = "doemote",
-            Record      = function(data) return data and data.hasDoneEmote end,
-            Check       = function(data) return data and data.hasDoneEmote or false end,
         },
         {
             name        = "slurper",

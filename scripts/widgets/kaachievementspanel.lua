@@ -468,7 +468,7 @@ local function BuildAchievementsExplorer(panel)
                 widget.icon:Show()
                 widget.frame:Show()
 
-                if data.when_irl ~= nil and (os.time() - data.when_irl) <= TUNING.TOTAL_DAY_TIME then
+                if data.when_irl ~= nil and (os.time() - data.when_irl) <= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE then -- TUNING.TOTAL_DAY_TIME
                     widget.ic_new:Show()
                 else
                     widget.ic_new:Hide()

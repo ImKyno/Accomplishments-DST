@@ -396,11 +396,14 @@ STRINGS.ACCOMPLISHMENTS =
         SLEEPPLAYER_TITLE = "Soniferous",
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
 
+        DOEMOTE_TITLE = "Express Yourself",
+        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+
         LITFLARE_TITLE = "Lights On The Sky",
         LITFLARE_DESC = "Show everyone your current location with a Flare.",
 
-        HOLDCOMPASS_TITLE = "Intrepid Explorer",
-        HOLDCOMPASS_DESC = "Share your location with someone with a Compass.",
+        HOLDCOMPASS_TITLE = "Intrepid Explorers",
+        HOLDCOMPASS_DESC = "Share your current location with someone using a Compass.",
     },
     CHARACTER =
     {
@@ -416,16 +419,16 @@ STRINGS.ACCOMPLISHMENTS =
         WILLOW2_DESC = "As Willow, get caught on fire for 1 minute.",
 
         WOLFGANG1_TITLE = "I am Mighty!",
-        WOLFGANG1_DESC = "Use the Mighty Gym for 2 minutes.",
+        WOLFGANG1_DESC = "As Wolfgang, reach maximum Mightness while in the Mighty Gym.",
         WOLFGANG2_TITLE = "Empty Stomach",
-        WOLFGANG2_DESC = "Defeat a total of 40 mobs while on Wimpy Form.",
+        WOLFGANG2_DESC = "As Wolfgang, defeat a total of 40 mobs while on Wimpy Form.",
         WOLFGANG2_LABEL = "Defeated",
 
         WENDY1_TITLE = "Casper Meets Wendy",
         WENDY1_DESC = "As Wendy, assist a total of 20 Pipspooks.",
         WENDY1_LABEL = "Assisted",
         WENDY2_TITLE = "Battle Sisters",
-        WENDY2_DESC = "Defeat a total of 40 mobs with Abigail's assistance.",
+        WENDY2_DESC = "As Wendy, defeat a total of 40 mobs with Abigail's assistance.",
         WENDY2_LABEL = "Defeated",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
@@ -504,7 +507,7 @@ STRINGS.ACCOMPLISHMENTS =
         WANDA1_TITLE = "Twisted Tempo",
         WANDA1_DESC = "As Wanda, avoid a fatal hit with the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
-        WANDA2_DESC = "Defeat a total of 40 mobs while elderly, with the Alarming Clock.",
+        WANDA2_DESC = "As Wanda, defeat a total of 40 mobs while elderly, with the Alarming Clock.",
 
         WONKEY1_TITLE = "Nanas! Nanas!",
         WONKEY1_DESC = "As Wonkey, eat a total of 40 Bananas.",
@@ -640,10 +643,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transform Hutch into a walking music box.",
-
-        -- @Todo: Move "doemote" to Social category.
-        DOEMOTE_TITLE = "Express Yourself",
-        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
 
         SLURPER_TITLE = "Living Hat",
         SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",

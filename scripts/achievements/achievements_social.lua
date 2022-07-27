@@ -19,6 +19,7 @@ local variables =
 
 local bool_variables =
 {
+    hasDoneEmote     = false,
     hasLitFlare      = false,
     hasPairedCompass = false,
 }
@@ -169,6 +170,23 @@ local function SetupPlayerFunctions(player)
         manager.numMadeAsleepPlayer = manager.numMadeAsleepPlayer + 1
         manager:DoAchieve({category=categoryName, name="sleepplayer"}, {"numMadeAsleepPlayer"})
     end)
+
+    -- player:PushEvent("emote", emotedef.data)
+    if manager.hasDoneEmote == false then
+        player.emote_cb = function(inst, data)
+            local x,y,z = player.Transform:GetWorldPosition()
+            local players = FindPlayersInRange(x, y, z, TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_RANGE)
+            -- Adai: Show "everyone" means at least show to some other players
+            if #players >= TUNING.KAACHIEVEMENT.ACTIVITY.DO_EMOTE_PLAYERS then
+                manager.hasDoneEmote = true
+                manager:DoAchieve({category=categoryName, name="doemote"}, {"hasDoneEmote"})
+                player:RemoveEventCallback("emote", player.emote_cb)
+                player.emote_cb = nil
+            end
+        end
+
+        player:ListenForEvent("emote", player.emote_cb)
+    end
 
     player:ListenForEvent("ka_LightFlare", function(player)
         manager.hasLitFlare = true
@@ -407,6 +425,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "sleepplayer",
             Record      = function(data) return data.numMadeAsleepPlayer end,
             Check       = function(data) return data.numMadeAsleepPlayer and data.numMadeAsleepPlayer > 0 or false end,
+        },
+        {
+            name        = "doemote",
+            Record      = function(data) return data and data.hasDoneEmote end,
+            Check       = function(data) return data and data.hasDoneEmote or false end,
         },
         {
             name        = "litflare",

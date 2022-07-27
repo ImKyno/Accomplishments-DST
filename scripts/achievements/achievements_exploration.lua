@@ -20,6 +20,8 @@ local bool_variables =
     hasBeenInHermitBiome        = false,
     hasBeenInOasisBiome         = false,
     hasBeenInMonkeyBiome        = false,
+    hasBeenInWaterlogBiome      = false,
+    hasBeenInAtriumBiome        = false,
 }
 
 local function IsNearPrefabs(inst, prefabList, radius)
@@ -58,7 +60,8 @@ local function SetupPlayerFunctions(player)
                                           "hermithouse_construction3"}) then
                     manager["hasBeenInHermitBiome"] = true
                     manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
-                elseif IsNearPrefabs(player, "monkeyqueen") then
+                elseif IsNearPrefabs(player, {"monkeyqueen",
+                                              "monkeyisland_portal"}) then
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
                 end
@@ -122,9 +125,19 @@ local function SetupPlayerFunctions(player)
                 manager["hasBeenInOasisBiome"] = true
                 manager:DoAchieve({category=categoryName, name="oasisbiome"}, {"hasBeenInOasisBiome"})
             elseif string.find(id, "MonkeyIsland") then -- monkey
-                if IsNearPrefabs(player, "monkeyqueen") then
+                if IsNearPrefabs(player, {"monkeyqueen", "monkeyisland_portal"}) then
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
+                end
+            elseif string.find(id, "Waterlogged") then -- waterlogged @Note: I couldn't find anything about Waterlogged...?
+                if IsNearPrefabs(player, {"oceanvine_cocoon", "oceanvine_deco", "watertree_pillar", "watertree_root"}) then
+                    manager["hasBeenInWaterlogBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
+                end
+            elseif string.find(id, "Atrium") then -- atrium
+                if IsNearPrefabs(player, {"atrium_light", "atrium_overgrowth", "atrium_rubble", "atrium_statue", "atrium_gate"}) then
+                    manager["hasBeenInAtriumBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="atriumbiome"}, {"hasBeenInAtriumBiome"})
                 end
             end
         end
@@ -232,6 +245,16 @@ _G[registerEntriesFuncName] = function(root)
             name        = "monkeybiome",
             Record      = function(data) return data and data.hasBeenInMonkeyBiome end,
             Check       = function(data) return data and data.hasBeenInMonkeyBiome end,
+        },
+        {
+            name        = "waterlogbiome",
+            Record      = function(data) return data and data.hasBeenInWaterlogBiome end,
+            Check       = function(data) return data and data.hasBeenInWaterlogBiome end,
+        },
+        {
+            name        = "atriumbiome",
+            Record      = function(data) return data and data.hasBeenInAtriumBiome end,
+            Check       = function(data) return data and data.hasBeenInAtriumBiome end,
         },
     }
 
