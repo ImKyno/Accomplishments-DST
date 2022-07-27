@@ -6,7 +6,7 @@ function GetCompletedVarName(category_name, achievement_name)
 end
 
 -- function PushAchievementScreen()
-local function PushAchievementScreen(userid)
+function PushAchievementScreen(userid)
     local userid = userid or (ThePlayer and ThePlayer.userid) or TheNet:GetUserID()
     local TheFrontEnd = TheFrontEnd
 
