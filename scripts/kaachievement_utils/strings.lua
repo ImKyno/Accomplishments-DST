@@ -396,9 +396,6 @@ STRINGS.ACCOMPLISHMENTS =
         SLEEPPLAYER_TITLE = "Soniferous",
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
 
-        DOEMOTE_TITLE = "Express Yourself",
-        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
-
         LITFLARE_TITLE = "Lights On The Sky",
         LITFLARE_DESC = "Show everyone your current location with a Flare.",
 
@@ -643,6 +640,10 @@ STRINGS.ACCOMPLISHMENTS =
 
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transform Hutch into a walking music box.",
+
+        -- @Todo: Move "doemote" to Social category.
+        DOEMOTE_TITLE = "Express Yourself",
+        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
 
         SLURPER_TITLE = "Living Hat",
         SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",
