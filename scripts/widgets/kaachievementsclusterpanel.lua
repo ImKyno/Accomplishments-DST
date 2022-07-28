@@ -59,6 +59,11 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
         else
             print('Failed to load persistent data', filename)
             self.data = {}
+
+            local emptyText = self:AddChild(Text(HEADERFONT, 32))
+            emptyText:SetColour(UICOLOURS.GOLD)
+            emptyText:SetString(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.EMPTY)
+            emptyText:SetHAlign(ANCHOR_MIDDLE)
         end
     end)
 end

@@ -42,6 +42,7 @@ STRINGS.ACCOMPLISHMENTS =
             DELETE = "Delete",
             DELETE_TITLE = "Delete?",
             DELETE_DESC = "Are you sure you want to delete this data?\n(This will also notify the server to reset your data\nwhen you next time join the server.)",
+            EMPTY = "You don't have any Accomplishments yet.",
         },
         SERVER_LIST =
         {
