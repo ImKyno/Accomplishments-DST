@@ -58,11 +58,6 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
         else
             print('Failed to load persistent data', filename)
             self.data = {}
-
-            local emptyText = self:AddChild(Text(HEADERFONT, 32))
-            emptyText:SetColour(UICOLOURS.GOLD)
-            emptyText:SetString(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.EMPTY)
-            emptyText:SetHAlign(ANCHOR_MIDDLE)
         end
     end)
 end
@@ -254,6 +249,19 @@ function KaAchievementsClusterPanel:DoInit()
             worldData.session_identifier = k
             table.insert(self.arrayData, worldData)
         end
+    end
+
+    if #self.arrayData == 0 then
+        if self.emptyText == nil then
+            local emptyText = self:AddChild(Text(HEADERFONT, 32))
+            emptyText:SetColour(UICOLOURS.GOLD)
+            emptyText:SetString(STRINGS.ACCOMPLISHMENTS.UI.CLUSTER_PANEL.EMPTY)
+            emptyText:SetHAlign(ANCHOR_MIDDLE)
+            self.emptyText = emptyText
+        end
+        self.emptyText:Show()
+    elseif self.emptyText ~= nil then
+        self.emptyText:Hide()
     end
 
     if self.trophy_scroll_list ~= nil then
