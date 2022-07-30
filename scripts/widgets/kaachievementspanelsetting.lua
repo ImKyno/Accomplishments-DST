@@ -7,7 +7,7 @@ local ImageButton = require("widgets/imagebutton")
 local Text        = require("widgets/text")
 
 local modname     = "KaAchievement"
-local screenname  = modname
+local filename    = "KaAchievementSettings"
 
 local text_width         = 120
 local height             = 36
@@ -128,6 +128,8 @@ end
 local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     Widget._ctor(self, "KaAchievementsPanelSetting")
 
+    self:InitSettings()
+
     self.root = self:AddChild(Widget("root"))
 
     local dialog_w = 110
@@ -152,13 +154,13 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_TIME,
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_TIME_HOVER,
             function() return self.cboxShowTimeStamp:OnClick() end,
-            not panel.settings.hideTime))  -- Default checked status
+            not self:ShouldHideTime()))  -- Default checked status
 
-    self.cboxShowTimeStamp.OnClick = function(self)
-        self.checked = not self.checked
-        panel.settings.hideTime = not self.checked
+    self.cboxShowTimeStamp.OnClick = function(cbox)
+        cbox.checked = not cbox.checked
+        self:SetHideTime(not cbox.checked) -- Check means to show
         panel.grid:RefreshView()
-        return self.checked
+        return cbox.checked
     end
 
     self.cboxShowTimeStamp:SetPosition(0, -0.5*height)
@@ -170,13 +172,13 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_COUNTER,
             STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.SHOW_COUNTER_HOVER,
             function() return self.cboxShowCounter:OnClick() end,
-            not panel.settings.hideCounter))  -- Default checked status
+            not self:ShouldHideCounter()))  -- Default checked status
 
-    self.cboxShowCounter.OnClick = function(self)
-        self.checked = not self.checked
-        panel.settings.hideCounter = not self.checked
+    self.cboxShowCounter.OnClick = function(cbox)
+        cbox.checked = not cbox.checked
+        self:SetHideCounter(not cbox.checked) -- Check means to show
         panel.grid:RefreshView()
-        return self.checked
+        return cbox.checked
     end
 
     self.cboxShowCounter:SetPosition(0, -1.5*height -row_spacing)
@@ -202,5 +204,66 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
 
     self.group:SetPosition(0, 0.5*group_h)
 end)
+
+function KaAchievementsPanelSetting:InitSettings()
+    TheSim:GetPersistentString(filename, function(load_success, data)
+        if load_success and data then
+            local status, data = pcall(function() return json.decode(data) end)
+
+            if data then self.settings = data end
+        else
+            print('Failed to load persistent data', filename)
+
+            self.settings =
+            {
+                hideTime    = true,
+                hideCounter = true,
+                filter      = false,
+                sort        = 0,
+            }
+        end
+    end)
+end
+
+function KaAchievementsPanelSetting:ShouldHideTime()
+    return self.settings.hideTime and true or false
+end
+
+function KaAchievementsPanelSetting:SetHideTime(hide)
+    self.settings.hideTime = hide and true or false
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:ShouldHideCounter()
+    return self.settings.hideCounter and true or false
+end
+
+function KaAchievementsPanelSetting:SetHideCounter(hide)
+    self.settings.hideCounter = hide and true or false
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:GetFilter()
+    return self.settings.filter or false
+end
+
+function KaAchievementsPanelSetting:SetFilter(filter)
+    self.settings.filter = filter or false
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:GetSort()
+    return self.settings.sort or 0
+end
+
+function KaAchievementsPanelSetting:SetSort(sort)
+    self.settings.sort = sort or 0
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:SaveSettings()
+    local compress = false
+    TheSim:SetPersistentString(filename, json.encode(self.settings), compress)
+end
 
 return KaAchievementsPanelSetting

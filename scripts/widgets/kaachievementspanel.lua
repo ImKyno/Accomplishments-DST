@@ -77,15 +77,17 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
         -- self.button_bar:MoveToFront()
     end
 
-    self.filter = TUNING.KAACHIEVEMENT.PANEL.FAILTER or false
-    self.sort   = TUNING.KAACHIEVEMENT.PANEL.SORT or 0
+    -- Needs to be created before the filter buttons
+    self.settingWidget = self:CreateSettingWidget()
+
+    self.filter = self.settingWidget:GetFilter()
+    self.sort   = self.settingWidget:GetSort()
 
     if self.button_bar then
         self.buttons = {}
         self:BakeButtonBar()
     end
 
-    self:CreateSettingWidget()
     self:LoadAndBakePage()
 end)
 
@@ -148,6 +150,8 @@ function KaAchievementsPanel:BakeButtonBar()
         local overlay_image_scale = 1.5
 
         if v.category then
+            button.filter = v.filter
+
             -- The category filter buttons.
             button.overlay_image = button:AddChild(
                 Image("images/achievementsimages/achievements_buttons.xml",
@@ -184,12 +188,12 @@ function KaAchievementsPanel:BakeButtonBar()
         button:SetOnClick(function()
             if v.filter ~= nil then
                 self.filter = v.filter
-                TUNING.KAACHIEVEMENT.PANEL.FAILTER = self.filter
+                self.settingWidget:SetFilter(self.filter)
             end
 
             if v.sort == true then
                 self.sort = math.mod(self.sort + 1, #KAACHIEVEMENT.SORT)
-                TUNING.KAACHIEVEMENT.PANEL.SORT = self.sort
+                self.settingWidget:SetSort(self.sort)
 
                 -- LUA uses 1-based array.
                 button:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.SORT[string.upper(KAACHIEVEMENT.SORT[self.sort + 1])], hoverParam)
@@ -232,7 +236,7 @@ function KaAchievementsPanel:BakeButtonBar()
         local w,h = button:GetSize()
         button:SetHoverText(v.text, hoverParam)
 
-        if v.default then
+        if v.filter == self.settingWidget:GetFilter() then
             self.select_button = button
             self.select_button:Select()
         end
@@ -305,8 +309,8 @@ end
 -- BuildAchievementsExplorer(...)
 local function BuildAchievementsExplorer(panel)
     local cliendData = panel.data
-    local filter     = panel.filter
-    local sort       = panel.sort
+    local filter     = panel.settingWidget:GetFilter()
+    local sort       = panel.settingWidget:GetSort()
 
     local function ScrollWidgetsCtor(context, index)
         local w = Widget("achievement-cell-".. index)
@@ -453,7 +457,7 @@ local function BuildAchievementsExplorer(panel)
                 widget.desc:SetString(data.desc)
 
                 -- Counter
-                if data.recordLabel and data.recordLabel ~= "" and not context.settings.hideCounter then
+                if data.recordLabel and data.recordLabel ~= "" and not context.settingWidget:ShouldHideCounter() then
                     widget.recordNum:SetString(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
                     widget.recordNum:Show()
@@ -487,7 +491,7 @@ local function BuildAchievementsExplorer(panel)
                     widget.desc:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
 
                     -- Time stamp
-                    if not data.hideTime and not context.settings.hideTime then
+                    if not data.hideTime and not context.settingWidget:ShouldHideTime() then
                         widget.when_cycle:Show()
                         widget.when_cycle:SetString(data.when_cycle or STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN)
 
@@ -619,7 +623,7 @@ local function BuildAchievementsExplorer(panel)
     local grid = TEMPLATES.ScrollingGrid(
         scrollitems,
         {
-            scroll_context          = {settings = panel.settings},
+            scroll_context          = {settingWidget = panel.settingWidget},
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,
             -- peek_height             = 0,
@@ -743,18 +747,12 @@ end
 
 -- KaAchievementsPanel:CreateSettingWidget()
 function KaAchievementsPanel:CreateSettingWidget()
-    self.settings =
-    {
-        hideTime = true,
-        hideCounter = true,
-    }
-
     local settingWidget = self.achievements_root:AddChild(KaAchievementsPanelSetting(self))
 
     settingWidget:SetPosition(520, 0)
     settingWidget:Hide()
 
-    self.settingWidget = settingWidget
+    return settingWidget
 end
 
 return KaAchievementsPanel
