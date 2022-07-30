@@ -899,7 +899,7 @@ local function SetupTeleStaffFunctions(inst)
         local old_spell = spellcaster.spell
         spellcaster.spell = function(inst, target, pos)
             local caster = inst.components.inventoryitem.owner or target
-            if caster == target then
+            if target == caster or target == nil then
                 caster:PushEvent("ka_TeleportedOneself")
             end
             old_spell(inst, target, pos)
