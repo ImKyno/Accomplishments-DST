@@ -38,7 +38,6 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     self.dialog:SetPosition(0, 0)
 
     self:DoInit()
-    self.trophy_scroll_list:SetPosition(-15, 0)
 
     self.focus_forward = self.trophy_scroll_list
 end)
@@ -184,7 +183,7 @@ local function trophy_widget_constructor(context, i)
 
                     TheFrontEnd:PopScreen()
 
-                    context.clusterPanel.trophy_scroll_list:RefreshView()
+                    context.clusterPanel:DoInit()
                 end
             },
             {
@@ -228,7 +227,7 @@ end
 local function trophy_widget_update(context, w, data, index)
     if w == nil then
         return
-    elseif data == nil or data.mark_deleted == true then
+    elseif data == nil then
         w.root:Hide()
         return
     else
@@ -250,9 +249,16 @@ end
 function KaAchievementsClusterPanel:DoInit()
     self.arrayData = {}
     for k,v in pairs(self.data) do
-        local worldData = deepcopy(v)
-        worldData.session_identifier = k
-        table.insert(self.arrayData, worldData)
+        if v.mark_deleted ~= true then
+            local worldData = deepcopy(v)
+            worldData.session_identifier = k
+            table.insert(self.arrayData, worldData)
+        end
+    end
+
+    if self.trophy_scroll_list ~= nil then
+        self.root:RemoveChild(self.trophy_scroll_list)
+        self.trophy_scroll_list:Kill()
     end
 
     self.trophy_scroll_list = self.root:AddChild(TEMPLATES.ScrollingGrid(
@@ -270,7 +276,6 @@ function KaAchievementsClusterPanel:DoInit()
                 scrollbar_offset = 20,
                 scrollbar_height_offset = -60
             }))
-
 end
 
 return KaAchievementsClusterPanel
