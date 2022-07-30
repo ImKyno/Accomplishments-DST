@@ -61,7 +61,6 @@ _G[registerEntriesFuncName] = function(root)
                     local numDone, maxNum = GetNumFinishedTrophies(data)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
-            hideTime = true,
         },
     }
 
@@ -80,7 +79,6 @@ _G[registerEntriesFuncName] = function(root)
                         local numDone, maxNum = GetNumEntriesInCategory(data, v)
                         return maxNum ~= 0 and numDone == maxNum
                     end,
-                hideTime = true,
             })
         end
     end
