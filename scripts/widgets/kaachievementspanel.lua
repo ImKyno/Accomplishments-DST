@@ -15,7 +15,7 @@ local row_w = 720;
 local row_h = 60;
 local scale = row_h / 60;  -- Every number was tested when row_h is 60, scale accordingly.
 local icon_size = row_h - 10;
-local reward_width = 90 * scale;
+local record_width = 100 * scale;
 local when_width = 120 * scale;
 local icon_spacing = 5 * scale;
 local row_spacing = 5 * scale;
@@ -333,19 +333,19 @@ local function BuildAchievementsExplorer(panel)
         w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2 + 5*scale)
 
-        local recordNum_x = row_w/2-reward_width/2-5
-        w.recordNum = w:AddChild(Text(HEADERFONT, 25*scale, ""))
+        local recordNum_x = row_w/2-record_width/2-5
+        w.recordNum = w:AddChild(Text(HEADERFONT, 22*scale, ""))
         w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.recordNum:SetRegionSize(reward_width, 25*scale)
+        w.recordNum:SetRegionSize(record_width, 22*scale)
         w.recordNum:SetPosition(recordNum_x, 8*scale)
         w.recordNum:SetString("")
         w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale, ""))
         w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.recordLabel:SetRegionSize(reward_width, 16*scale)
+        w.recordLabel:SetRegionSize(record_width, 16*scale)
         w.recordLabel:SetPosition(recordNum_x, -13*scale)
         w.recordLabel:SetString("")
 
-        local when_x = recordNum_x - reward_width/2 - when_width/2
+        local when_x = recordNum_x - record_width/2 - when_width/2
         w.when_cycle = w:AddChild(Text(HEADERFONT, 15*scale, ""))
         w.when_cycle:SetColour(UICOLOURS.GOLD_SELECTED)
         w.when_cycle:SetRegionSize(when_width, 15*scale)
@@ -362,7 +362,7 @@ local function BuildAchievementsExplorer(panel)
         w.icon:ScaleToSize(icon_size,icon_size)
         w.icon:SetPosition(icon_x,0)
 
-        local desc_width = (row_w - icon_size - reward_width - icon_padding - 2*icon_spacing)
+        local desc_width = (row_w - icon_size - record_width - icon_padding - 2*icon_spacing)
         local desc_x = -row_w/2 + desc_width/2 + (icon_size + icon_padding) + icon_spacing
         w.name = w:AddChild(Text(HEADERFONT, 18*scale, ""))
         w.name:SetColour(UICOLOURS.GOLD_SELECTED)
