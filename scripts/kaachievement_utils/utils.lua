@@ -1,6 +1,8 @@
 require("kaachievement_utils/strings")
 require("kaachievement_utils/constants")
 
+local KA_DEBUG_UTILS = false
+
 function GetCompletedVarName(category_name, achievement_name)
     return string.format("completed_%s_%s", category_name, achievement_name)
 end
@@ -33,11 +35,15 @@ function KaAchievementKeyHandler(key, down)
                 TheFrontEnd.kaAchievementsNotifPopUp = KaAchievementsNotifPopUp(ThePlayer)
             end
 
-            if key == KEY_F1 then
-                TheFrontEnd.kaAchievementsNotifPopUp:PushFake()
-            elseif key == KEY_F2 then
-                TheFrontEnd.kaAchievementsNotifPopUp:FadeOut()
-            elseif key == KEY_F4 then
+            if KA_DEBUG_UTILS then
+                if key == KEY_F1 then
+                    TheFrontEnd.kaAchievementsNotifPopUp:PushFake()
+                elseif key == KEY_F2 then
+                    TheFrontEnd.kaAchievementsNotifPopUp:FadeOut()
+                end
+            end
+
+            if key == KEY_F4 and (KA_DEBUG_UTILS or TheWorld ~= nil)then
                 PushAchievementScreen()
             end
         end
