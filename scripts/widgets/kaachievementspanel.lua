@@ -547,7 +547,9 @@ local function BuildAchievementsExplorer(panel)
                 -- table.insert(scrollitems, {
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
-                for category_name,category_entries in pairs(KaAchievementLoader.entries) do
+                for _,category_name in ipairs(KAACHIEVEMENT.CATEGORIES) do
+                    local category_entries = KaAchievementLoader.entries[category_name]
+
                     if filter == false or filter == category_name then
                         local count = 0
                         local count_completed = 0
