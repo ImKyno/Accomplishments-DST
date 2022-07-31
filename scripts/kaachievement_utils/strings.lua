@@ -439,10 +439,15 @@ STRINGS.ACCOMPLISHMENTS =
         WX782_DESC = "As WX-78, repair a Broken Clockwork.",
 
         WICKERBOTTOM1_TITLE = "Bookworm",
-        WICKERBOTTOM1_DESC = "As Wickerbottom, read books a total of 40 times.",
+        WICKERBOTTOM1_DESC = "As Wickerbottom, read Books a total of 40 times.",
         WICKERBOTTOM1_LABEL = "Read",
-        WICKERBOTTOM2_TITLE = "It's Bedtime",
-        WICKERBOTTOM2_DESC = "As Wickerbottom, fall asleep.",
+        WICKERBOTTOM2_TITLE = "Knowledge Is Power!",
+        WICKERBOTTOM2_DESC = "As Wickerbottom, learn every Book possible.",
+        WICKERBOTTOM2_LABEL = "Learned",
+
+        -- I'll miss this one so much...
+        -- WICKERBOTTOM2_TITLE = "It's Bedtime",
+        -- WICKERBOTTOM2_DESC = "As Wickerbottom, fall asleep.",
 
         WOODIE1_TITLE = "Tree Hugger",
         WOODIE1_DESC = "As Woodie, chop down a total of 500 trees with the Werebeaver.",
@@ -481,10 +486,10 @@ STRINGS.ACCOMPLISHMENTS =
         WORTOX1_TITLE = "Dodge This!",
         WORTOX1_DESC = "As Wortox, avoid getting hit using your teleportation skills.",
         WORTOX2_TITLE = "Medic!",
-        WORTOX2_DESC = "As Wortox, heal a total of 1000 health of a Player.",
+        WORTOX2_DESC = "As Wortox, heal a total of 1000 Health Points of a Player.",
 
         WORMWOOD1_TITLE = "Soothing Aura",
-        WORMWOOD1_DESC = "As Wormwood, tend a total of 100 crops while Blooming.",
+        WORMWOOD1_DESC = "As Wormwood, tend a total of 100 Crops while Blooming.",
         WORMWOOD2_TITLE = "Spring Is Now",
         WORMWOOD2_DESC = "As Wormwood, bloom out of Spring season.",
 
@@ -497,6 +502,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         WURT1_TITLE = "Once Upon a Time...",
         WURT1_DESC = "As Wurt, read every fairy story book possible.",
+        WURT1_LABEL = "Read",
         WURT2_TITLE = "King Mermthur?",
         WURT2_DESC = "As Wurt, witness a Merm's coronation to King of the Merms.",
 
@@ -682,7 +688,7 @@ STRINGS.ACCOMPLISHMENTS =
         KRAMPUSSACK_DESC = "Get a Krampus Sack. Lucky!",
 
         ALLRELIC_TITLE = "Relic Collector",
-        ALLRELIC_DESC = "Get all the blueprints for the Ruins Relics.",
+        ALLRELIC_DESC = "Get every blueprint possible for the Ruins Relics.",
         ALLRELIC_LABEL = "Learned",
 
         LIVINGLOG_TITLE = "Echoing Screams",

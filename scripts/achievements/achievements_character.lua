@@ -69,7 +69,7 @@ local bool_variables =
     hasRepairedChessJunk = false,
 
     -- Wickerbottom
-    hasSleptAsWicker = false,
+    -- hasSleptAsWicker = false,
 
     -- Wes
     hasDiedToBalloon = false,
@@ -119,9 +119,20 @@ local books =
     "book_birds",
     "book_brimstone",
     "book_sleep",
-    "book_gardening",
+    "book_horticulture",
     "book_silviculture",
-    -- "book_horticulture",  -- Was removed in game.
+    -- Need to uncomment these when wicker's rework hits main branch.
+    -- "book_horticulture_upgraded",
+    -- "book_fish",
+    -- "book_fire",
+    -- "book_web",
+    -- "book_temperature",
+    -- "book_light",
+    -- "book_light_upgraded",
+    -- "book_rain",
+    -- "book_moon",
+    -- "book_bees",
+    -- "book_research_station",
 }
 
 for i,v in ipairs(books) do
@@ -144,6 +155,32 @@ local module_defs = require("wx78_moduledefs").module_definitions
 
 for i,def in ipairs(module_defs) do
     bool_variables["hasLearned_wx78module_" .. def.name] = false
+end
+
+local craftable_books =
+{
+    "book_tentacles",
+    "book_birds",
+    "book_brimstone",
+    "book_sleep",
+    "book_horticulture",
+    "book_silviculture",
+    -- Need to uncomment these when wicker's rework hits main branch.
+    -- "book_horticulture_upgraded",
+    -- "book_fish",
+    -- "book_fire",
+    -- "book_web",
+    -- "book_temperature",
+    -- "book_light",
+    -- "book_light_upgraded",
+    -- "book_rain",
+    -- "book_moon",
+    -- "book_bees",
+    -- "book_research_station",
+}
+
+for i,v in ipairs(craftable_books) do
+    bool_variables["hasCraftedBook_" .. v] = false
 end
 
 -- Wilson
@@ -306,9 +343,22 @@ local function SetupWickerbottomFunctions(player)
         manager:DoAchieve({category=categoryName, name="wickerbottom1"}, {"numReadBook"})
     end)
 
+    --[[
     player:ListenForEvent("knockedout", function()
         manager.hasSleptAsWicker = true
         manager:DoAchieve({category=categoryName, name="wickerbottom2"}, {"hasSleptAsWicker"})
+    end)
+    ]]--
+
+    player:ListenForEvent("builditem", function(player, data)
+        if data and data.item then
+            local item = data.item
+            local varName = "hasCraftedBook_" .. item.prefab
+            if manager[varName] ~= nil then
+                manager[varName] = true
+                manager:DoAchieve({category=categoryName, name="wickerbottom2"}, {varName})
+            end
+        end
     end)
 end
 
@@ -1087,6 +1137,19 @@ _G[registerEntriesFuncName] = function(root)
         return numDone, maxNum
     end
 
+    local function GetNumCraftedBooks(data)
+        local numDone = 0
+        local maxNum = 0
+        for i,v in ipairs(craftable_books) do
+            maxNum = maxNum + 1
+            local varName = "hasCraftedBook_" .. v
+            if data[varName] == true then
+                numDone = numDone + 1
+            end
+        end
+        return numDone, maxNum
+    end
+
     local entries =
     {
         {
@@ -1152,10 +1215,25 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numReadBook end,
             Check       = function(data) return data and data.numReadBook and data.numReadBook >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
+        --[[
         {
             name        = "wickerbottom2",
             Record      = function(data) return data and data.hasSleptAsWicker end,
             Check       = function(data) return data and data.hasSleptAsWicker or false end,
+        },
+        ]]--
+        {
+            name        = "wickerbottom2",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumCraftedBooks(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumCraftedBooks(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
         },
         {
             name        = "woodie1",

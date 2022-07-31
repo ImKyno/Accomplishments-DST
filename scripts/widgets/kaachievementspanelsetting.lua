@@ -212,7 +212,7 @@ function KaAchievementsPanelSetting:InitSettings()
 
             if data then self.settings = data end
         else
-            print(modName, 'Failed to load persistent data', filename)
+            print(modname, 'Failed to load persistent data', filename)
 
             self.settings =
             {
