@@ -18,25 +18,25 @@ local variables =
 -- @Note: "wathgrithr1" trophy has dependency on these variables.
 local boss_data =
 {
-    { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
-    { prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
-    { prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
-    { prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
-    { prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
-    { prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
-    { prefab = "beequeen",             varName = "numKilledBeequeen",         trophyName = "beequeen" },
-    { prefab = "antlion",              varName = "numKilledAntlion",          trophyName = "antlion" },
-    { prefab = "toadstool",            varName = "numKilledToadstool",        trophyName = "toadstool" },
-    { prefab = "toadstool_dark",       varName = "numKilledToadstoolMisery",  trophyName = "mtoadstool" },
-    { prefab = "stalker",              varName = "numKilledStalker",          trophyName = "stalkercave" },
-    { prefab = "stalker_atrium",       varName = "numKilledStalkerAtrium",    trophyName = "stalkeratrium" },
-    { prefab = "crabking",             varName = "numKilledCrabking",         trophyName = "crabking" },
-    { prefab = "spiderqueen",          varName = "numKilledSpiderqueen",      trophyName = "spiderqueen" },
-    { prefab = "leif",                 varName = "numKilledLeif",             trophyName = "leif" },
-    { prefab = "leif_sparse",          varName = "numKilledLeif",             trophyName = "leif" },
-    { prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
-    { prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
-    { prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
+    { index=0,  prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
+    { index=2,  prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
+    { index=3,  prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
+    { index=5,  prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
+    { index=6,  prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
+    { index=7,  prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
+    { index=8,  prefab = "beequeen",             varName = "numKilledBeequeen",         trophyName = "beequeen" },
+    { index=9,  prefab = "antlion",              varName = "numKilledAntlion",          trophyName = "antlion" },
+    { index=10, prefab = "toadstool",            varName = "numKilledToadstool",        trophyName = "toadstool" },
+    { index=11, prefab = "toadstool_dark",       varName = "numKilledToadstoolMisery",  trophyName = "mtoadstool" },
+    { index=12, prefab = "stalker",              varName = "numKilledStalker",          trophyName = "stalkercave" },
+    { index=13, prefab = "stalker_atrium",       varName = "numKilledStalkerAtrium",    trophyName = "stalkeratrium" },
+    { index=14, prefab = "crabking",             varName = "numKilledCrabking",         trophyName = "crabking" },
+    { index=15, prefab = "spiderqueen",          varName = "numKilledSpiderqueen",      trophyName = "spiderqueen" },
+    { index=16, prefab = "leif",                 varName = "numKilledLeif",             trophyName = "leif" },
+    { index=17, prefab = "leif_sparse",          varName = "numKilledLeif",             trophyName = "leif" },
+    { index=18, prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
+    { index=19, prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
+    { index=20, prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
 }
 
 local boss_prefabs = {}
@@ -206,7 +206,49 @@ end
 
 -- RegisterBossAchievementEntries(root)
 function RegisterBossAchievementEntries(root)
-    local entries = {}
+    local entries =
+    {
+        {
+            index       = 1,
+            name        = "deerclopsyule",
+            Record      = function(data) return data and data.numKilledDeerclopsYule end,
+            Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
+            isHidden    = true,
+        },
+        {
+            index       = 4,
+            name        = "ragedragonfly",
+            Record      = function(data) return data and data.numKilledEnragedDragonfly end,
+            Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
+            isHidden    = true,
+        },
+        {
+            index       = 21,
+            name        = "shadowchess",
+            Record      = function(data) return data and data.numKilledShadowChess end,
+            Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
+        },
+        {
+            index       = 22,
+            name        = "klaus",
+            Record      = function(data) return data and data.numKilledKlaus end,
+            Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
+        },
+        {
+            index       = 23,
+            name        = "rageklaus",
+            Record      = function(data) return data and data.numKilledEnragedKlaus end,
+            Check       = function(data) return data and data.numKilledEnragedKlaus and data.numKilledEnragedKlaus > 0 or false end,
+            isHidden    = true,
+        },
+        {
+            index       = 24,
+            name        = "twinsofterror",
+            Record      = function(data) return data and data.numKilledTwinsOfTerror end,
+            Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
+        },
+    }
+
     local trophyNames = {}
 
     for _,v in pairs(boss_data) do
@@ -214,6 +256,7 @@ function RegisterBossAchievementEntries(root)
             trophyNames[v.trophyName] = true
             table.insert(entries,
                 {
+                    index       = v.index,
                     name        = v.trophyName,
                     Record      = function(data) return data and data[v.varName] end,
                     Check       = function(data) return data and data[v.varName] and data[v.varName] > 0 or false end,
@@ -221,49 +264,11 @@ function RegisterBossAchievementEntries(root)
         end
     end
 
-    table.insert(entries,
-        {
-            name        = "shadowchess",
-            Record      = function(data) return data and data.numKilledShadowChess end,
-            Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
-        })
-
-    table.insert(entries,
-        {
-            name        = "klaus",
-            Record      = function(data) return data and data.numKilledKlaus end,
-            Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
-        })
-
-    table.insert(entries,
-        {
-            name        = "twinsofterror",
-            Record      = function(data) return data and data.numKilledTwinsOfTerror end,
-            Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
-        })
-
-    table.insert(entries,
-        {
-            name        = "deerclopsyule",
-            Record      = function(data) return data and data.numKilledDeerclopsYule end,
-            Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
-        })
-
-    table.insert(entries,
-        {
-            name        = "rageklaus",
-            Record      = function(data) return data and data.numKilledEnragedKlaus end,
-            Check       = function(data) return data and data.numKilledEnragedKlaus and data.numKilledEnragedKlaus > 0 or false end,
-            isHidden    = true,
-        })
-
-    table.insert(entries,
-        {
-            name        = "ragedragonfly",
-            Record      = function(data) return data and data.numKilledEnragedDragonfly end,
-            Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
-            isHidden    = true,
-        })
+    table.sort(entries, function(a, b)
+        local x = a.index or 999
+        local y = b.index or 999
+        return x < y
+    end)
 
     -- GetNumCompletedTrophy(data)
     -- @return (numDoneBosses, maxNumBosses)
