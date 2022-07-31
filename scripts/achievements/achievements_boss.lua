@@ -11,6 +11,7 @@ local variables =
     numKilledTwinsOfTerror    = 0,
     numKilledShadowChess      = 0,
     numKilledKlaus            = 0,
+    numKilledEnragedKlaus     = 0,
     numKilledEnragedDragonfly = 0,
 }
 
@@ -148,6 +149,11 @@ local function OnPlayerKilledBoss(player)
                 manager.numKilledKlaus = manager.numKilledKlaus + 1
                 manager:DoAchieve({category=categoryName, name="klaus"}, {"numKilledKlaus"})
                 killedBoss = true
+
+                if victim.enraged then
+                    manager.numKilledEnragedKlaus = manager.numKilledEnragedKlaus + 1
+                    manager:DoAchieve({category=categoryName, name="rageklaus"}, {"numKilledEnragedKlaus"})
+                end
             else
                 if victim.prefab == "deerclops" and IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
                     manager.numKilledDeerclopsYule = manager.numKilledDeerclopsYule + 1
@@ -228,7 +234,6 @@ function RegisterBossAchievementEntries(root)
             Record      = function(data) return data and data.numKilledKlaus end,
             Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
         })
-    --@Todo: rageklaus
 
     table.insert(entries,
         {
@@ -242,6 +247,14 @@ function RegisterBossAchievementEntries(root)
             name        = "deerclopsyule",
             Record      = function(data) return data and data.numKilledDeerclopsYule end,
             Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
+        })
+
+    table.insert(entries,
+        {
+            name        = "rageklaus",
+            Record      = function(data) return data and data.numKilledEnragedKlaus end,
+            Check       = function(data) return data and data.numKilledEnragedKlaus and data.numKilledEnragedKlaus > 0 or false end,
+            isHidden    = true,
         })
 
     table.insert(entries,
