@@ -94,6 +94,20 @@ for k,_ in pairs(weapons) do
     bool_variables["equipped_" .. k] = false
 end
 
+local relics =
+{
+    ruinsrelic_table    = true,
+    ruinsrelic_chair    = true,
+    ruinsrelic_vase     = true,
+    ruinsrelic_plate    = true,
+    ruinsrelic_bowl     = true,
+    ruinsrelic_chipbowl = true,
+}
+
+for k,_ in pairs(relics) do
+    bool_variables["hasLearned_" .. k] = false
+end
+
 local preparedFoods = require("preparedfoods")
 local preparedNonFoods = require("preparednonfoods")
 
@@ -657,6 +671,14 @@ local function SetupPlayerFunctions(player)
         manager.hasHeardLivingLogScream = true
         manager:DoAchieve({category=categoryName, name="livinglog"}, {"hasHeardLivingLogScream"})
     end)
+
+    player:ListenForEvent("learnrecipe", function(inst, data)
+        if data.recipe and relics[data.recipe] == true then
+            local varName = "hasLearned_" .. data.recipe
+            manager[varName] = true
+            manager:DoAchieve({category=categoryName, name="allrelic"}, {varName})
+        end
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1159,6 +1181,20 @@ _G[registerEntriesFuncName] = function(root)
         return numDone, maxNum
     end
 
+    local function GetNumLearnedRelics(data)
+        local numDone = 0
+        local maxNum  = 0
+
+        for k,v in pairs(relics) do
+            if data["hasLearned_" .. k] then
+                numDone = numDone + 1
+            end
+            maxNum = maxNum + 1
+        end
+
+        return numDone, maxNum
+    end
+
     local entries =
     {
         {
@@ -1475,7 +1511,20 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasHeardLivingLogScream or false end,
             isHidden    = true,
         },
-        -- @Todo: allrelic
+        {
+            name        = "allrelic",
+            Record      =
+                function(data)
+                    local numDone, maxNum = GetNumLearnedRelics(data)
+                    return string.format("%d of %d", numDone, maxNum)
+                end,
+            Check       =
+                function(data)
+                    local numDone, maxNum = GetNumLearnedRelics(data)
+                    return maxNum ~= 0 and numDone == maxNum
+                end,
+            isHidden    = true,
+        },
     }
 
     local category = {}

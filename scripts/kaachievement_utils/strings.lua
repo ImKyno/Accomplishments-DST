@@ -683,6 +683,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         ALLRELIC_TITLE = "Relic Collector",
         ALLRELIC_DESC = "Get all the blueprints for the Ruins Relics.",
+        ALLRELIC_LABEL = "Learned",
 
         LIVINGLOG_TITLE = "Echoing Screams",
         LIVINGLOG_DESC = "Discover the secret behind the Living Log.",

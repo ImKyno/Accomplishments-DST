@@ -207,4 +207,14 @@ _G.ka_exploration = function(player, unlock)
     _G.ka_setvar(player, "hasBeenInMonkeyBiome", unlock)
 end
 
+_G.ka_giveallrelic = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_table_blueprint"))
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_chair_blueprint"))
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_vase_blueprint"))
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_plate_blueprint"))
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_bowl_blueprint"))
+    player.components.inventory:GiveItem(_G.DebugSpawn("ruinsrelic_chipbowl_blueprint"))
+end
+
 print(modname, "loaded moddebug.lua successfully.")
