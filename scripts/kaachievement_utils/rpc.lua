@@ -1,10 +1,10 @@
 require("kaachievement_utils/utils")
 
-local modname = "KaAchievement"
+local modName = "KaAchievement"
 local saving = false
 local KaAchievementLoader = _G.TheKaAchievementLoader
 
-_G.KA_DEBUG_RPC = true
+_G.KA_DEBUG_RPC = false
 
 local function DebugRpcPrint(...)
     if _G.KA_DEBUG_RPC then
@@ -12,19 +12,21 @@ local function DebugRpcPrint(...)
     end
 end
 
--- AddClientModRPCHandler(modname, "Say", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modname, "Say"), _player.userid, _player, _player.name)
-AddClientModRPCHandler(modname, "Say", function(player, name)
-    print('Say::', player, name)
-    if player and name then
-        player.components.talker:Say(name.." Saved!!")
+-- AddClientModRPCHandler(modName, "Say", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "Say"), _player.userid, _player, _player.name)
+AddClientModRPCHandler(modName, "Say", function(player, message)
+    if _G.KA_DEBUG_RPC then
+        print(modName, 'Say::', player, message)
+        -- if player and name then
+        --     player.components.talker:Say(name.." Saved!!")
+        -- end
     end
 end)
 
 -- KaSaveInClient()
 local function KaSaveInClient(save_now)
     if ThePlayer == nil then
-        print("KaSaveInClient()", "ThePlayer == nil. Skipped saving.")
+        print(modName, "KaSaveInClient()", "ThePlayer == nil. Skipped saving.")
         return
     end
 
@@ -41,10 +43,10 @@ local function KaSaveInClient(save_now)
         local clientData = KaAchievementLoader:LoadFromClient() or {}
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
         if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
-            SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
+            SendModRPCToServer(GetModRPC(modName, "ResetServerData"), ThePlayer.userid)
         end
 
-        SendModRPCToServer(GetModRPC(modname, "RequestServerData"), ThePlayer.userid)
+        SendModRPCToServer(GetModRPC(modName, "RequestServerData"), ThePlayer.userid)
 
         local data = {}
         local giveup_time  = 5
@@ -62,29 +64,29 @@ local function KaSaveInClient(save_now)
                 end
 
                 local compress = false
-                TheSim:SetPersistentString(modname, json.encode(dataFromClient), compress)
+                TheSim:SetPersistentString(modName, json.encode(dataFromClient), compress)
                 ThePlayer.ka_load_task:Cancel()
                 ThePlayer.ka_load_task = nil
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
                 -- assert(false and "Cannot save client data. Failed to request from server.")
-                print("[Error] KaAchievementLoader: Cannot save client data. Failed to request from server.")
+                print(modName, "[Error] KaAchievementLoader: Cannot save client data. Failed to request from server.")
             end
         end)
     end
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
     if save_now or delay == 0 then
-        print("KaSaveInClient()", "Save now.")
+        print(modName, "KaSaveInClient()", "Save now.")
         _KaSaveInClient()
     else
-        print("KaSaveInClient()", "Save in 3 seconds.")
+        print(modName, "KaSaveInClient()", "Save in 3 seconds.")
         ThePlayer:DoTaskInTime(delay, _KaSaveInClient)
     end
 end
 
--- AddClientModRPCHandler(modname, "SaveInClient", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), _player.userid, save_now)
-AddClientModRPCHandler(modname, "SaveInClient", function(save_now)
+-- AddClientModRPCHandler(modName, "SaveInClient", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "SaveInClient"), _player.userid, save_now)
+AddClientModRPCHandler(modName, "SaveInClient", function(save_now)
     KaSaveInClient(save_now)
 end)
 
@@ -100,16 +102,16 @@ function KaUnifiedClientSave(player, save_now)
     else
         for i, _player in ipairs(AllPlayers) do
             if player == nil or player.userid == _player.userid then
-                SendModRPCToClient(GetClientModRPC(modname, "Say"), _player.userid, _player, _player.name)
-                SendModRPCToClient(GetClientModRPC(modname, "SaveInClient"), _player.userid, save_now)
+                SendModRPCToClient(GetClientModRPC(modName, "Say"), _player.userid, _player, _player.name)
+                SendModRPCToClient(GetClientModRPC(modName, "SaveInClient"), _player.userid, save_now)
             end
         end
     end
 end
 
--- AddClientModRPCHandler(modname, "ClientPopUp", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modname, "ClientPopUp"), _player.userid, category, name)
-AddClientModRPCHandler(modname, "ClientPopUp", function(category, name)
+-- AddClientModRPCHandler(modName, "ClientPopUp", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), _player.userid, category, name)
+AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
     local data =
     {
         category = category,
@@ -169,9 +171,9 @@ local function GetDataToSend(player)
     return dataToSend
 end
 
--- AddModRPCHandler(modname, "ResetServerData", ...)
--- Client side call: SendModRPCToServer(GetModRPC(modname, "ResetServerData"), requested_id)
-AddModRPCHandler(modname, "ResetServerData", function(requester_player, requested_id)
+-- AddModRPCHandler(modName, "ResetServerData", ...)
+-- Client side call: SendModRPCToServer(GetModRPC(modName, "ResetServerData"), requested_id)
+AddModRPCHandler(modName, "ResetServerData", function(requester_player, requested_id)
     DebugRpcPrint("RPC: ResetServerData()", "requester_player", requester_player)
     DebugRpcPrint("RPC: ResetServerData()", "requested_id", requested_id)
 
@@ -181,9 +183,9 @@ AddModRPCHandler(modname, "ResetServerData", function(requester_player, requeste
     DebugRpcPrint("RPC: ResetServerData()", string.format("Player (%s) is reset.", tostring(requested_id)))
 end)
 
--- AddModRPCHandler(modname, "RequestServerData", ...)
--- Client side call: SendModRPCToServer(GetModRPC(modname, "RequestServerData"), requested_id)
-AddModRPCHandler(modname, "RequestServerData", function(requester_player, requested_id)
+-- AddModRPCHandler(modName, "RequestServerData", ...)
+-- Client side call: SendModRPCToServer(GetModRPC(modName, "RequestServerData"), requested_id)
+AddModRPCHandler(modName, "RequestServerData", function(requester_player, requested_id)
     DebugRpcPrint("RPC: RequestServerData()", "requester_player", requester_player)
     DebugRpcPrint("RPC: RequestServerData()", "requested_id", requested_id)
 
@@ -191,16 +193,16 @@ AddModRPCHandler(modname, "RequestServerData", function(requester_player, reques
     if player then
         DebugRpcPrint("RPC: RequestServerData()", string.format("Player (%s) is found. Return directly.", tostring(requested_id)))
         local dataToSend = GetDataToSend(player)
-        SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_player.userid, json.encode(dataToSend))
+        SendModRPCToClient(GetClientModRPC(modName, "RespondServerData"), requester_player.userid, json.encode(dataToSend))
     else
         DebugRpcPrint("RPC: RequestServerData()", string.format("Player (%s) is not found. Broadcast the request to all shards.", tostring(requested_id)))
-        SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), nil, requester_player.userid, requested_id)
+        SendModRPCToShard(GetShardModRPC(modName, "RequestServerDataBroadcast"), nil, requester_player.userid, requested_id)
     end
 end)
 
--- AddShardModRPCHandler(modname, "RequestServerDataBroadcast", ...)
--- Broadcast server call: SendModRPCToShard(GetShardModRPC(modname, "RequestServerDataBroadcast"), sender_list, requester_id, requested_id)
-AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, requester_id, requested_id)
+-- AddShardModRPCHandler(modName, "RequestServerDataBroadcast", ...)
+-- Broadcast server call: SendModRPCToShard(GetShardModRPC(modName, "RequestServerDataBroadcast"), sender_list, requester_id, requested_id)
+AddShardModRPCHandler(modName, "RequestServerDataBroadcast", function(sender, requester_id, requested_id)
     DebugRpcPrint("RPC: RequestServerDataBroadcast()", "sender", sender)
     DebugRpcPrint("RPC: RequestServerDataBroadcast()", "requester_id", requester_id)
     DebugRpcPrint("RPC: RequestServerDataBroadcast()", "requested_id", requested_id)
@@ -210,24 +212,24 @@ AddShardModRPCHandler(modname, "RequestServerDataBroadcast", function(sender, re
     if player then
         DebugRpcPrint("RPC: RequestServerDataBroadcast()", string.format("Player (%s) is found in shard (%s). Respond to the requester shard (%s).", tostring(requested_id), tostring(TheShard:GetShardId()), tostring(sender)))
         local dataToSend = GetDataToSend(player)
-        SendModRPCToShard(GetShardModRPC(modname, "RespondServerDataBroadcast"), sender, requester_id, json.encode(dataToSend))
+        SendModRPCToShard(GetShardModRPC(modName, "RespondServerDataBroadcast"), sender, requester_id, json.encode(dataToSend))
     else
         DebugRpcPrint("RPC: RequestServerDataBroadcast()", string.format("Player (%s) is not found in shard (%s). Drop in this shard.", tostring(requested_id), tostring(TheShard:GetShardId())))
     end
 end)
 
--- AddShardModRPCHandler(modname, "RespondServerDataBroadcast", ...)
--- Responder server call: SendModRPCToShard(GetShardModRPC(modname, "RespondServerDataBroadcast"), sender, requester_id, data_str)
+-- AddShardModRPCHandler(modName, "RespondServerDataBroadcast", ...)
+-- Responder server call: SendModRPCToShard(GetShardModRPC(modName, "RespondServerDataBroadcast"), sender, requester_id, data_str)
 -- @Note: Specifying "sender" because we only need to respond to the sender shard where the requester is in. There is no need to broadcast to all.
-AddShardModRPCHandler(modname, "RespondServerDataBroadcast", function(sender, requester_id, data_str)
+AddShardModRPCHandler(modName, "RespondServerDataBroadcast", function(sender, requester_id, data_str)
     DebugRpcPrint("RPC: RespondServerDataBroadcast()", "sender", sender)
     DebugRpcPrint("RPC: RespondServerDataBroadcast()", "requester_id", requester_id)
-    SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), requester_id, data_str)
+    SendModRPCToClient(GetClientModRPC(modName, "RespondServerData"), requester_id, data_str)
 end)
 
--- AddClientModRPCHandler(modname, "RespondServerData", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modname, "RespondServerData"), _player.userid, data_str)
-AddClientModRPCHandler(modname, "RespondServerData", function(data_str)
+-- AddClientModRPCHandler(modName, "RespondServerData", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "RespondServerData"), _player.userid, data_str)
+AddClientModRPCHandler(modName, "RespondServerData", function(data_str)
     DebugRpcPrint("RPC: RespondServerData()", "data_str")
     -- DebugRpcPrint("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
     KaAchievementLoader.data = json.decode(data_str)

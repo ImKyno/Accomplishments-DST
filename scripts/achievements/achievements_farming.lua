@@ -51,8 +51,6 @@ local function SetupPlayerFunctions(player)
     --[[
     -- Event "deployitem"
     local function ondeployitem(src, data)
-        print("ondeployitem src", src)
-        print("ondeployitem data", data)
         dumptable(data)
     end
 

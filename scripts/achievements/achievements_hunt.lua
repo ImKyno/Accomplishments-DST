@@ -38,7 +38,6 @@ local function SetupPlayerFunctions(player)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
-        print(modName, "ListenForEvent(): killed")
         local victim = data.victim
 
         -- Any victim is killed, increment numKilledBeast.
@@ -49,6 +48,8 @@ local function SetupPlayerFunctions(player)
                 manager.numKilledBeast = manager.numKilledBeast + stackCount
                 manager:DoAchieve({category=categoryName, name="generic"}, {"numKilledBeast"})
                 manager:DoAchieve({category=categoryName, name="greathunter"}, {})
+
+                print(modName, "ListenForEvent(): killed beast", player, victim)
             end
 
             if victim.prefab == "koalefant_summer" then

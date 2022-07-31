@@ -17,7 +17,7 @@ local row_height = 30 * units_per_row
 local row_width = dialog_width*0.9
 local dialog_size_y = row_height*(num_rows + 0.25)
 
-local modname = "KaAchievement"
+local modName = "KaAchievement"
 
 -- Class KaAchievementsClusterPanel
 local KaAchievementsClusterPanel = Class(Widget, function(self)
@@ -27,9 +27,9 @@ local KaAchievementsClusterPanel = Class(Widget, function(self)
     -- self.player_history = PlayerHistory:GetRows()
 
     -- Load user data
-    self:LoadUserData(modname)
+    self:LoadUserData(modName)
 
-    dumptable(self.data or {})
+    -- dumptable(self.data or {})
 
     self.root = self:AddChild(Widget("ROOT"))
     self.root:SetPosition(0,0)
@@ -56,7 +56,7 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
 
             self.data = data
         else
-            print('Failed to load persistent data', filename)
+            print(modName, 'Failed to load persistent data', filename)
             self.data = {}
         end
     end)
@@ -65,7 +65,7 @@ end
 -- KaAchievementsClusterPanel:SaveUserData(...)
 function KaAchievementsClusterPanel:SaveUserData(filename)
     local compress = false
-    TheSim:SetPersistentString(modname, json.encode(self.data), compress)
+    TheSim:SetPersistentString(modName, json.encode(self.data), compress)
 end
 
 -- get_character_icon(...)
@@ -174,7 +174,7 @@ local function trophy_widget_constructor(context, i)
                     local item = context.clusterPanel.trophy_scroll_list.items[i]
                     item.mark_deleted = true
                     context.clusterPanel.data[item.session_identifier].mark_deleted = true
-                    context.clusterPanel:SaveUserData(modname)
+                    context.clusterPanel:SaveUserData(modName)
 
                     TheFrontEnd:PopScreen()
 

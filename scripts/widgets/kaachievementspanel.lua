@@ -277,8 +277,8 @@ end
 local function InsertEntry(data, scrollitems, category_name, entry)
     assert(entry.name or (entry.title and entry.desc))
 
-    -- print(category_name, entry.name, GetTrophyTitle(category_name,entry.name))
-    -- print(category_name, entry.name, GetTrophyDesc(category_name,entry.name))
+    -- print(modName, category_name, entry.name, GetTrophyTitle(category_name,entry.name))
+    -- print(modName, category_name, entry.name, GetTrophyDesc(category_name,entry.name))
 
     local when = data[GetCompletedVarName(category_name, entry.name)]
     local when_irl = nil

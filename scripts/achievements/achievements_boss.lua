@@ -81,7 +81,6 @@ local function OnPlayerKilledBoss(player)
 
     -- Register event callback functions.
     player:ListenForEvent("killed", function(player, data)
-        print(modName, "ListenForEvent(): killed")
         local victim = data.victim
 
         if victim then
@@ -117,15 +116,16 @@ local function OnPlayerKilledBoss(player)
                         BroadcastEventForNearPlayers(victim, data)
                     end
                 else
-                    print("Error: twinmanager is not available.")
+                    print(modName, "Error: twinmanager is not available.")
                 end
             end
         end
     end)
 
     player:ListenForEvent("ka_KilledBoss", function(player, data)
-        print(modName, "ListenForEvent(): ka_KilledBoss")
         local victim = data.victim
+
+        print(modName, "ListenForEvent(): ka_KilledBoss", player, victim)
 
         -- @Todo: Make the achievement delayed after a few seconds for stalker_atrium and alterguardian_phase3
 

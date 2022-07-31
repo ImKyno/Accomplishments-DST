@@ -267,7 +267,6 @@ local function SetupMandrakeFunctions(inst)
     if cookable then
         local old_oncooked = cookable.oncooked
         cookable.oncooked = function(inst, cooker, chef)
-            print(inst, cooker, chef)
             old_oncooked(inst, cooker, chef)
             chef:DoTaskInTime(0.5, function()
                 doareasleep(chef, TUNING.MANDRAKE_SLEEP_RANGE, TUNING.MANDRAKE_SLEEP_TIME)

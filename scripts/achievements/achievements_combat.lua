@@ -22,8 +22,9 @@ local function OnKilledOther(player)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
-        print(modName, "ListenForEvent(): killed")
         local victim = data.victim
+
+        print(modName, "ListenForEvent(): killed", player, victim)
 
         if victim then
             local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1

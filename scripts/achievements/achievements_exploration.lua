@@ -74,7 +74,7 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("changearea", function(inst, data)
         local id = data and data.id
         if id then
-            print("changearea", id)
+            -- print(modName, "changearea", id)
             if string.find(id, "CaveExitRoom") then     -- caves
                 -- Delay some time to show the pop-up animation.
                 player:DoTaskInTime(10, function()
