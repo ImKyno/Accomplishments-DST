@@ -59,6 +59,7 @@ local bool_variables =
     hasWornSlurperOutOfCave     = false,
     hasPacifiedForest           = false,
     hasUsedHalloweenPotionMoon  = false,
+    hasDiedToNightmarePie       = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -274,7 +275,7 @@ local function SetupPlayerFunctions(player)
     -- self.inst:PushEvent("oneat", { food = food, feeder = feeder })
     player:ListenForEvent("oneat", function(inst, data)
         local health = player.components.health
-        if health and health:IsDead() and data.feeder and data.feeder == player then
+        if health and health:IsDead() and data.feeder == player then
             manager.numKilledByFood = manager.numKilledByFood + 1
             manager:DoAchieve({category=categoryName, name="foodkill"}, {"numKilledByFood"})
         end
@@ -295,6 +296,9 @@ local function SetupPlayerFunctions(player)
                 manager.numKilledByHeat = manager.numKilledByHeat + 1
                 manager:DoAchieve({category=categoryName, name="winterheat"}, {"numKilledByHeat"})
             end
+        elseif data and data.cause == "nightmarepie" then
+            manager.hasDiedToNightmarePie = true
+            manager:DoAchieve({category=categoryName, name="grimgalette"}, {"hasDiedToNightmarePie"})
         end
     end)
 
@@ -1232,7 +1236,12 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.numKilledByFood end,
             Check       = function(data) return data and data.numKilledByFood and data.numKilledByFood > 0 end,
         },
-        -- @Todo: grimgalette
+        {
+            name        = "grimgalette",
+            Record      = function(data) return data and data.hasDiedToNightmarePie end,
+            Check       = function(data) return data and data.hasDiedToNightmarePie or false end,
+            isHidden    = true,
+        },
         {
             name        = "starvation",
             Record      = function(data) return data and data.numKilledByHunger end,
