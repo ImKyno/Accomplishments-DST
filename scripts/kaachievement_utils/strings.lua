@@ -525,7 +525,7 @@ STRINGS.ACCOMPLISHMENTS =
         COOKBOOK_LABEL = "Cooked",
 
         FAILEDDISH_TITLE = "Bad Cooker Day",
-        FAILEDDISH_DESC = "Fail a total of 20 times when trying to cook something.",
+        FAILEDDISH_DESC = "Fail a total of 10 times when trying to cook something.",
 
         CATCHFISH_TITLE = "Masterfisher",
         CATCHFISH_DESC = "Catch every fish possible.",

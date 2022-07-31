@@ -21,6 +21,7 @@ local variables =
     numPickedTumbleweed         = 0,
     numStruckByLightning        = 0,
     timeFastFished              = 0,
+    numFailedDish               = 0,
 }
 
 local bool_variables =
@@ -641,6 +642,11 @@ local function SetupPlayerFunctions(player)
         manager.hasUsedHalloweenPotionMoon = true
         manager:DoAchieve({category=categoryName, name="lunarpotion"}, {"hasUsedHalloweenPotionMoon"})
     end)
+
+    player:ListenForEvent("ka_FailedCooking", function(inst)
+        manager.numFailedDish = manager.numFailedDish + 1
+        manager:DoAchieve({category=categoryName, name="faileddish"}, {"numFailedDish"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -984,6 +990,21 @@ local function SetupHalloweenPotionMoonFunctions(inst)
     end
 end
 
+local function SetupStewerFunctions(inst)
+    local stewer = inst.components.stewer
+
+    local _ondonecooking = stewer.ondonecooking
+    stewer.ondonecooking = function(inst)
+        if _ondonecooking ~= nil then _ondonecooking(inst) end
+        if stewer.chef_id ~= nil and stewer.product == "wetgoop" then
+            local player = UserToPlayer(stewer.chef_id)
+            if player then
+                player:PushEvent("ka_FailedCooking")
+            end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -1047,6 +1068,10 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupOceanFishingRodFunctions(inst)
         elseif inst.prefab == "halloweenpotion_moon" then
             SetupHalloweenPotionMoonFunctions(inst)
+        end
+
+        if inst.components.stewer ~= nil then
+            SetupStewerFunctions(inst)
         end
     end
 end
@@ -1125,7 +1150,12 @@ _G[registerEntriesFuncName] = function(root)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
         },
-        -- @Todo: faileddish
+        {
+            name        = "faileddish",
+            Record      = function(data) return data and data.numFailedDish end,
+            Check       = function(data) return data and data.numFailedDish and data.numFailedDish >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL end,
+            isHidden    = true,
+        },
         {
             name        = "catchfish",
             Record      =
