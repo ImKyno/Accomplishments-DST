@@ -221,6 +221,7 @@ function RegisterBossAchievementEntries(root)
             Record      = function(data) return data and data.numKilledEnragedDragonfly end,
             Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
             isHidden    = true,
+            allBossesExcluded = true,
         },
         {
             index       = 21,
@@ -240,6 +241,7 @@ function RegisterBossAchievementEntries(root)
             Record      = function(data) return data and data.numKilledEnragedKlaus end,
             Check       = function(data) return data and data.numKilledEnragedKlaus and data.numKilledEnragedKlaus > 0 or false end,
             isHidden    = true,
+            allBossesExcluded = true,
         },
         {
             index       = 24,
@@ -276,7 +278,7 @@ function RegisterBossAchievementEntries(root)
         local numDoneBosses = 0
         local maxNumBosses  = 0
         for _,entry in ipairs(entries) do
-            if entry.name ~= "allbosses" and entry.Check then
+            if entry.allBossesExcluded ~= true and entry.Check then
                 if entry.Check(data) then
                     numDoneBosses = numDoneBosses + 1
                 end
@@ -289,6 +291,7 @@ function RegisterBossAchievementEntries(root)
 
     table.insert(entries,
         {
+            allBossesExcluded = true,
             name        = "allbosses",
             Record      =
                 function(data)
