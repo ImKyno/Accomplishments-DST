@@ -1,5 +1,7 @@
 require("kaachievement_utils/utils")
 
+local spicedfoods = require("spicedfoods")
+
 local modName = "kaAchievement"
 local categoryName = "Character"
 
@@ -48,6 +50,9 @@ local variables =
 
     -- Wanda
     numKilledWithAlarm = 0,
+
+    -- Wonkey
+    numEatenBananaAsWonkey = 0,
 }
 
 local bool_variables =
@@ -85,6 +90,9 @@ local bool_variables =
 
     -- Wanda
     hasAvoidedFatalHit = false,
+
+    -- Wonkey
+    hasPassedWonkey2 = false,
 }
 
 local spiders =
@@ -671,6 +679,69 @@ local function SetupWandaFunctions(player)
     end)
 end
 
+-- Wonkey
+local function SetupWonkeyFunctions(player)
+    local manager = player.components.kaAchievementManager
+
+    -- self.inst:PushEvent("oneat", { food = food, feeder = feeder })
+    player:ListenForEvent("oneat", function(player, data)
+        if data.food and data.food:HasTag("banana") then
+            manager.numEatenBananaAsWonkey = manager.numEatenBananaAsWonkey + 1
+            manager:DoAchieve({category=categoryName, name="wonkey1"}, {"numEatenBananaAsWonkey"})
+        end
+    end)
+
+    local locomotor = player.components.locomotor
+    if locomotor then
+        local _RunForward = locomotor.RunForward
+        locomotor.RunForward = function(...)
+            if not manager.hasPassedWonkey2 then
+                local timeRunning = locomotor:GetTimeMoving() - TUNING.WONKEY_TIME_TO_RUN
+
+                local function CheckPirateOutfit(inventory)
+                    local pirate =
+                    {
+                        monkey_smallhat = false,
+                        cutless         = false,
+                    }
+
+                    if inventory and inventory.equipslots then
+                        for k,v in pairs(EQUIPSLOTS) do
+                            for kk,vv in pairs(pirate) do
+                                if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                    pirate[kk] = true
+                                end
+                            end
+                        end
+                    end
+
+                    local isPirate = true
+
+                    for kk,vv in pairs(pirate) do
+                        if not vv then
+                            isPirate = false
+                            break
+                        end
+                    end
+
+                    return isPirate
+                end
+
+                local inventory = player.components.inventory
+
+                -- Check if Wonkey has been running for 60 seconds, and is wearing the pirate outfit.
+                -- Adai: People might not wear the outfit from the very beginning of the running.
+                if timeRunning >= TUNING.KAACHIEVEMENT.VALUE.MINUTE_TINY and
+                   CheckPirateOutfit(inventory) then
+                    manager.hasPassedWonkey2 = true
+                    manager:DoAchieve({category=categoryName, name="wonkey2"}, {"hasPassedWonkey2"})
+                end
+            end
+            _RunForward(...)
+        end
+    end
+end
+
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
     local manager = player.components.kaAchievementManager
@@ -720,6 +791,8 @@ local function SetupPlayerFunctions(player)
         SetupWalterFunctions(player)
     elseif player.prefab == "wanda" then
         SetupWandaFunctions(player)
+    elseif player.prefab == "wonkey" then
+        SetupWonkeyFunctions(player)
     end
 end
 
@@ -892,6 +965,20 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         if not TheNet:GetIsClient() then
             SetupPlayerFunctions(inst)
         end
+    end
+
+    -- Both client and server should have the tag
+    local bananas =
+    {
+        cave_banana          = true,
+        cave_banana_cooked   = true,
+        bananapop            = true,
+        bananajuice          = true,
+        frozenbananadaiquiri = true,
+    }
+    if bananas[inst.prefab] == true or
+       (spicedfoods[inst.prefab] ~= nil and bananas[spicedfoods[inst.prefab].basename] == true) then
+        inst:AddTag("banana")
     end
 
     -- Server only.
@@ -1236,6 +1323,16 @@ _G[registerEntriesFuncName] = function(root)
             name        = "wanda2",
             Record      = function(data) return data and data.numKilledWithAlarm end,
             Check       = function(data) return data and data.numKilledWithAlarm and data.numKilledWithAlarm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
+        },
+        {
+            name        = "wonkey1",
+            Record      = function(data) return data and data.numEatenBananaAsWonkey end,
+            Check       = function(data) return data and data.numEatenBananaAsWonkey and data.numEatenBananaAsWonkey >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
+        },
+        {
+            name        = "wonkey2",
+            Record      = function(data) return data and data.hasPassedWonkey2 end,
+            Check       = function(data) return data and data.hasPassedWonkey2 and data.hasPassedWonkey2 or false end,
         },
     }
 
