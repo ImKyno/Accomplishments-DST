@@ -105,16 +105,35 @@ end
 -- RegisterXxxxAchievementEntries(root)
 local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
 _G[registerEntriesFuncName] = function(root)
+    local function SingleOrPlural(num, single, plural)
+        return num > 1 and plural or single
+    end
+
+    local function RecordLabel(var, lower, upper, singular, plural)
+        return var and var >= lower and (upper == nil or var < upper) and
+            SingleOrPlural(var, singular, plural) or ""
+    end
+
     local entries =
     {
         {
             name        = "generic",
             Record      = function(data) return data.numKilledBeast end,
+            RecordLabel = function(data) return RecordLabel(data.numKilledBeast,
+                                                            0,
+                                                            10,
+                                                            STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
+                                                            STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL) end,
             Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         {
             name        = "greathunter",
             Record      = function(data) return data.numKilledBeast end,
+            RecordLabel = function(data) return RecordLabel(data.numKilledBeast,
+                                                            10,
+                                                            nil,
+                                                            STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
+                                                            STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL) end,
             Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {

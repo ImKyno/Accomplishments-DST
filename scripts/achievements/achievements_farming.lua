@@ -258,6 +258,15 @@ _G[registerEntriesFuncName] = function(root)
         return count, maxCount
     end
 
+    local function SingleOrPlural(num, single, plural)
+        return num > 1 and plural or single
+    end
+
+    local function RecordLabel(var, lower, upper, singular, plural)
+        return var and var >= lower and (upper == nil or var < upper) and
+            SingleOrPlural(var, singular, plural) or ""
+    end
+
     local entries =
     {
         {
@@ -307,13 +316,21 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "tilling",
             Record      = function(data) return data and data.numTilled end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+            RecordLabel = function(data) return RecordLabel(data.numTilled,
+                                                            0,
+                                                            200,
+                                                            STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+                                                            STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL_PLURAL) end,
             Check       = function(data) return data and data.numTilled and data.numTilled >= 200 or false end,
         },
         {
             name        = "tilling2",
             Record      = function(data) return data and data.numTilled end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+            RecordLabel = function(data) return RecordLabel(data.numTilled,
+                                                            200,
+                                                            nil,
+                                                            STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL,
+                                                            STRINGS.ACCOMPLISHMENTS.FARMING.TILLING_LABEL_PLURAL) end,
             Check       = function(data) return data and data.numTilled and data.numTilled >= 400 or false end,
         },
         {
