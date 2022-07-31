@@ -129,11 +129,6 @@ local function SetupPlayerFunctions(player)
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
                 end
-            elseif string.find(id, "Waterlogged") then -- waterlogged @Note: I couldn't find anything about Waterlogged...?
-                if IsNearPrefabs(player, {"oceanvine_cocoon", "oceanvine_deco", "watertree_pillar", "watertree_root"}) then
-                    manager["hasBeenInWaterlogBiome"] = true
-                    manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
-                end
             elseif string.find(id, "Atrium") then -- atrium
                 if IsNearPrefabs(player, {"atrium_light", "atrium_overgrowth", "atrium_rubble", "atrium_statue", "atrium_gate"}) then
                     manager["hasBeenInAtriumBiome"] = true
@@ -142,6 +137,19 @@ local function SetupPlayerFunctions(player)
             end
         end
     end)
+
+    if manager.hasBeenInWaterlogBiome == false then
+        player.waterlogBiome_cb = function()
+            if IsNearPrefabs(player, {"watertree_pillar"}) then -- "watertree_root", "oceanvine_cocoon", "oceanvine_deco"
+                manager["hasBeenInWaterlogBiome"] = true
+                manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
+                player:RemoveEventCallback("onchangecanopyzone", player.waterlogBiome_cb)
+                player.waterlogBiome_cb = nil
+            end
+        end
+
+        player:ListenForEvent("onchangecanopyzone", player.waterlogBiome_cb)
+    end
 end
 
 -- RegisterXxxxAchievements(inst)
