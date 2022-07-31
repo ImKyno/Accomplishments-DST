@@ -360,7 +360,7 @@ STRINGS.ACCOMPLISHMENTS =
         TILLING2_DESC = "Till a total of 400 times.",
 
         ROTCROP_TITLE = "I Hate Plants",
-        ROTCROP_DESC = "Let 10 Giant Crops to rot.",
+        ROTCROP_DESC = "Hammer down 10 rotten Giant Crops.",
     },
     SOCIAL =
     {

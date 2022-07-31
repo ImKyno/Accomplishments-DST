@@ -7,7 +7,8 @@ local categoryName = "Farming"
 
 local variables =
 {
-    numTilled = 0,
+    numTilled             = 0,
+    numHammeredRottenCrop = 0,
 }
 
 local bool_variables =
@@ -118,6 +119,11 @@ local function SetupPlayerFunctions(player)
             manager:DoAchieve({category=categoryName, name="killweed"}, {"hasBeenSnared"})
         end
     end)
+
+    player:ListenForEvent("ka_HammerRottenCrop", function()
+        manager.numHammeredRottenCrop = manager.numHammeredRottenCrop + 1
+        manager:DoAchieve({category=categoryName, name="rotcrop"}, {"numHammeredRottenCrop"})
+    end)
 end
 
 -- SetupFarmPlantFunctions(inst)
@@ -167,6 +173,22 @@ local function SetupFertilizerFunctions(inst)
     end
 end
 
+-- SetupOversizedVeggieFunctions(inst)
+local function SetupOversizedVeggieFunctions(inst)
+    if inst.components.inspectable.nameoverride == "VEGGIE_OVERSIZED_ROTTEN" then
+        local workable = inst.components.workable
+        if workable then
+            local _onfinish = workable.onfinish
+            workable.onfinish = function(inst, doer)
+                if _onfinish ~= nil then _onfinish(inst, doer) end
+                if doer and doer:HasTag("player") then
+                    doer:PushEvent("ka_HammerRottenCrop")
+                end
+            end
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -196,6 +218,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if not TheNet:GetIsClient() then
         if IsFertilizer(inst) then
             SetupFertilizerFunctions(inst)
+        elseif inst:HasTag("oversized_veggie") then
+            SetupOversizedVeggieFunctions(inst)
         end
     end
 end
@@ -276,7 +300,12 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasGrownGiantCrop end,
             Check       = function(data) return data and data.hasGrownGiantCrop or false end,
         },
-        -- @Todo: rotcrop
+        {
+            name        = "rotcrop",
+            Record      = function(data) return data and data.numHammeredRottenCrop end,
+            Check       = function(data) return data and data.numHammeredRottenCrop and data.numHammeredRottenCrop >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
+            isHidden    = true,
+        },
         {
             name        = "tilling",
             Record      = function(data) return data and data.numTilled end,
