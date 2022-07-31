@@ -196,7 +196,7 @@ STRINGS.ACCOMPLISHMENTS =
         KLAUS_DESC = "Defeat a Klaus.",
 
         RAGEKLAUS_TITLE = "Gifted to Death",
-        RAGEKLAUS_DESC = "Defeat a Enraged Klaus.",
+        RAGEKLAUS_DESC = "Defeat an Enraged Klaus.",
 
         SHADOWCHESS_TITLE = "Checkmate!",
         SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
@@ -360,7 +360,7 @@ STRINGS.ACCOMPLISHMENTS =
         TILLING2_DESC = "Till a total of 400 times.",
 
         ROTCROP_TITLE = "I Hate Plants",
-        ROTCROP_DESC = "Hammer down 10 rotten Giant Crops.",
+        ROTCROP_DESC = "Smash down 10 Rotten Giant Crops.",
     },
     SOCIAL =
     {
@@ -370,8 +370,8 @@ STRINGS.ACCOMPLISHMENTS =
         TENDEATH_TITLE = "Again?!?!",
         TENDEATH_DESC = "Die for the 10th time.",
 
-        SIXPLAYERS_TITLE = "Overseer",
-        SIXPLAYERS_DESC = "Host a world for 6 Players.",
+        SIXPLAYERS_TITLE = "We Play Together, We Die Together!",
+        SIXPLAYERS_DESC = "Play in a world with 6 simultaneous Players.",
 
         SAMECHARACTER_TITLE = "Three's Company",
         SAMECHARACTER_DESC = "Have at least 3 of the same survivor in the world.",
@@ -589,7 +589,7 @@ STRINGS.ACCOMPLISHMENTS =
         PIGKING_DESC = "Strike a deal with Pig King.",
 
         PLANTFLOWER_TITLE = "What a Lovely Day",
-        PLANTFLOWER_DESC = "Grow a pretty flower. Aww.",
+        PLANTFLOWER_DESC = "Grow a pretty Flower. Aww.",
 
         PIGFOLLOWER_TITLE = "Pig Pen",
         PIGFOLLOWER_DESC = "Have 6 simultaneous Pig Man followers. What a party!",
@@ -664,7 +664,7 @@ STRINGS.ACCOMPLISHMENTS =
         PURPLESTAFF_DESC = "Teleport yourself with the Telelocator Staff.",
 
         ROSEFLOWER_TITLE = "It's Pricky",
-        ROSEFLOWER_DESC = "Thorn your finger picking up a flower.",
+        ROSEFLOWER_DESC = "Thorn your finger picking up a Flower.",
 
         WEREPIG_TITLE = "The Shapeshifter",
         WEREPIG_DESC = "Witness a Pig Man reveal his secret identity.",

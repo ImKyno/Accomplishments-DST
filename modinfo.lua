@@ -10,7 +10,7 @@ description                 = [[
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
 󰀌 Mod Version: 1.0-A
-󰀧 Update: None
+󰀧 Update: Release
 ]]
 
 author                      = "Kyno and Adai"
