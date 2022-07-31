@@ -60,6 +60,7 @@ local bool_variables =
     hasPacifiedForest           = false,
     hasUsedHalloweenPotionMoon  = false,
     hasDiedToNightmarePie       = false,
+    hasHeardLivingLogScream     = false,
 }
 
 -- We manually update this if klei adds new weapons?
@@ -651,6 +652,11 @@ local function SetupPlayerFunctions(player)
         manager.numFailedDish = manager.numFailedDish + 1
         manager:DoAchieve({category=categoryName, name="faileddish"}, {"numFailedDish"})
     end)
+
+    player:ListenForEvent("ka_HearLivinglogScream", function(inst)
+        manager.hasHeardLivingLogScream = true
+        manager:DoAchieve({category=categoryName, name="livinglog"}, {"hasHeardLivingLogScream"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -994,6 +1000,23 @@ local function SetupHalloweenPotionMoonFunctions(inst)
     end
 end
 
+local function SetupLivingLogFunctions(inst)
+    local function livinglogScream_cb(inst)
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.BROADCAST_RANGE_HALF, "ka_HearLivinglogScream")
+    end
+
+    inst:ListenForEvent("onignite", livinglogScream_cb)
+
+    local fuel = inst.components.fuel
+    if fuel then
+        local _ontaken = fuel.ontaken
+        fuel.ontaken = function(inst, taker)
+            if _ontaken ~= nil then _ontaken(inst, taker) end
+            livinglogScream_cb(taker)
+        end
+    end
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1072,6 +1095,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupOceanFishingRodFunctions(inst)
         elseif inst.prefab == "halloweenpotion_moon" then
             SetupHalloweenPotionMoonFunctions(inst)
+        elseif inst.prefab == "livinglog" then
+            SetupLivingLogFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1444,7 +1469,12 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWitnessedKrampusSack end,
             Check       = function(data) return data and data.hasWitnessedKrampusSack or false end,
         },
-        -- @Todo: livinglog
+        {
+            name        = "livinglog",
+            Record      = function(data) return data and data.hasHeardLivingLogScream end,
+            Check       = function(data) return data and data.hasHeardLivingLogScream or false end,
+            isHidden    = true,
+        },
         -- @Todo: allrelic
     }
 

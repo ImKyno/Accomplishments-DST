@@ -33,6 +33,7 @@ TUNING.KAACHIEVEMENT =
     },
     ACTIVITY =
     {
+        BROADCAST_RANGE_HALF       = broadcast_range / 2,
         BROADCAST_RANGE            = broadcast_range,
         PIGKING_MINIGAME_SCORE_MIN = 4, -- 1, 2, 3, 4
         NUM_PIG_FOLLOWERS          = 6,
