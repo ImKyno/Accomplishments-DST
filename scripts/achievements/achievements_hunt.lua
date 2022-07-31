@@ -109,43 +109,47 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "generic",
             Record      = function(data) return data.numKilledBeast end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
             Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
         {
             name        = "greathunter",
             Record      = function(data) return data.numKilledBeast end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.HUNT.GENERIC_LABEL,
             Check       = function(data) return data.numKilledBeast and data.numKilledBeast >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
         {
             name        = "koalefantsummer",
             Record      = function(data) return data.numKilledKoalaSummer end,
+            RecordLabel = "",
             Check       = function(data) return data.numKilledKoalaSummer and data.numKilledKoalaSummer > 0 or false end,
         },
         {
             name        = "koalefantwinter",
             Record      = function(data) return data.numKilledKoalaWinter end,
+            RecordLabel = "",
             Check       = function(data) return data.numKilledKoalaWinter and data.numKilledKoalaWinter > 0 or false end,
         },
         {
             name        = "warg",
             Record      = function(data) return data.numKilledWarg end,
+            RecordLabel = "",
             Check       = function(data) return data.numKilledWarg and data.numKilledWarg > 0 or false end,
         },
         {
             name        = "spat",
             Record      = function(data) return data.numKilledSpat end,
+            RecordLabel = "",
             Check       = function(data) return data.numKilledSpat and data.numKilledSpat > 0 or false end,
         },
         {
             name        = "lightninggoat",
             Record      = function(data) return data.numKilledGoat end,
+            RecordLabel = "",
             Check       = function(data) return data.numKilledGoat and data.numKilledGoat > 0 or false end,
         },
         {
             name        = "phlegm",
             Record      = function(data) return data.numEscapedPhlegm end,
+            RecordLabel = "",
             Check       = function(data) return data.numEscapedPhlegm and data.numEscapedPhlegm > 0 or false end,
         },
         {
