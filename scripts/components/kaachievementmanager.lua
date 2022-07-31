@@ -31,7 +31,7 @@ function KaAchievementManager:OnSave()
     print(modName, "OnSave()")
     local data = {}
     for i,v in ipairs(self.variables) do
-        print(i, v, self[v])
+        -- print(i, v, self[v])
         data[v] = self[v]
     end
     return data
@@ -41,7 +41,7 @@ end
 function KaAchievementManager:OnLoad(data)
     print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
-        print(i, v, data[v])
+        -- print(i, v, data[v])
         if data[v] then
             self[v] = data[v]
         end
