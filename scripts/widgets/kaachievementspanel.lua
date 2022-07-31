@@ -271,7 +271,7 @@ end
 
 local function GetTrophyLabel(category_name, trophy_name)
     return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"] or
-           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERAL_LABEL"]
+           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERIC_LABEL"]
 end
 
 local function InsertEntry(data, scrollitems, category_name, entry)

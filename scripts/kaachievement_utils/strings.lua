@@ -74,7 +74,7 @@ STRINGS.ACCOMPLISHMENTS =
     },
     MASTERY =
     {
-        GENERAL_LABEL = "Accomplished",
+        GENERIC_LABEL = "Accomplished",
 
         ALLTROPHY_TITLE = "Defier of Odds",
         ALLTROPHY_DESC = "Get all the Accomplishments. Congratulations!",

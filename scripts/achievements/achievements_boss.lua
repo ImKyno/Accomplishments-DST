@@ -6,11 +6,12 @@ local categoryName = "Boss"
 -- @Note: "wathgrithr1" trophy has dependency on these variables.
 local variables =
 {
-    numKilledBossAsWigfrid = 0,
-    numKilledDeerclopsYule = 0,
-    numKilledTwinsOfTerror = 0,
-    numKilledShadowChess   = 0,
-    numKilledKlaus         = 0,
+    numKilledBossAsWigfrid    = 0,
+    numKilledDeerclopsYule    = 0,
+    numKilledTwinsOfTerror    = 0,
+    numKilledShadowChess      = 0,
+    numKilledKlaus            = 0,
+    numKilledEnragedDragonfly = 0,
 }
 
 -- @Note: "wathgrithr1" trophy has dependency on these variables.
@@ -19,7 +20,6 @@ local boss_data =
     { prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
     { prefab = "moose",                varName = "numKilledMoose",            trophyName = "moose" },
     { prefab = "dragonfly",            varName = "numKilledDragonfly",        trophyName = "dragonfly" },
-    -- @Todo: ragedragonfly
     { prefab = "malbatross",           varName = "numKilledMalbatross",       trophyName = "malbatross" },
     { prefab = "minotaur",             varName = "numKilledMinotaur",         trophyName = "minotaur" },
     { prefab = "bearger",              varName = "numKilledBearger",          trophyName = "bearger" },
@@ -159,6 +159,11 @@ local function OnPlayerKilledBoss(player)
                         manager[v.varName] = manager[v.varName] + 1
                         manager:DoAchieve({category=categoryName, name=v.trophyName}, {v.varName})
                         killedBoss = true
+
+                        if victim.prefab == "dragonfly" and victim.enraged then
+                            manager.numKilledEnragedDragonfly = manager.numKilledEnragedDragonfly + 1
+                            manager:DoAchieve({category=categoryName, name="ragedragonfly"}, {"numKilledEnragedDragonfly"})
+                        end
                         break
                     end
                 end
@@ -205,7 +210,6 @@ function RegisterBossAchievementEntries(root)
                 {
                     name        = v.trophyName,
                     Record      = function(data) return data and data[v.varName] end,
-                    RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
                     Check       = function(data) return data and data[v.varName] and data[v.varName] > 0 or false end,
                 })
         end
@@ -215,7 +219,6 @@ function RegisterBossAchievementEntries(root)
         {
             name        = "shadowchess",
             Record      = function(data) return data and data.numKilledShadowChess end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
         })
 
@@ -223,7 +226,6 @@ function RegisterBossAchievementEntries(root)
         {
             name        = "klaus",
             Record      = function(data) return data and data.numKilledKlaus end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
         })
     --@Todo: rageklaus
@@ -232,7 +234,6 @@ function RegisterBossAchievementEntries(root)
         {
             name        = "twinsofterror",
             Record      = function(data) return data and data.numKilledTwinsOfTerror end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
         })
 
@@ -240,8 +241,15 @@ function RegisterBossAchievementEntries(root)
         {
             name        = "deerclopsyule",
             Record      = function(data) return data and data.numKilledDeerclopsYule end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
+        })
+
+    table.insert(entries,
+        {
+            name        = "ragedragonfly",
+            Record      = function(data) return data and data.numKilledEnragedDragonfly end,
+            Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
+            isHidden    = true,
         })
 
     -- GetNumCompletedTrophy(data)
@@ -269,7 +277,6 @@ function RegisterBossAchievementEntries(root)
                     local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
                     return string.format("%d of %d", numDoneBosses, maxNumBosses)
                 end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.BOSS.GENERIC_LABEL,
             Check       =
                 function(data)
                     local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
