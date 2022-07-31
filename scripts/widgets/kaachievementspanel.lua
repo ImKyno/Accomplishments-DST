@@ -513,7 +513,8 @@ local function BuildAchievementsExplorer(panel)
                                            "achievements_empty.tex")
                 else
                     if data.isHidden == true then
-                        widget.name:SetString(STRINGS.ACCOMPLISHMENTS.UI.TITLE_HIDDEN)
+                        -- Show the title of hidden trophies.
+                        -- widget.name:SetString(STRINGS.ACCOMPLISHMENTS.UI.TITLE_HIDDEN)
                         widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)
                         widget.recordNum:Hide()
                         widget.recordLabel:Hide()

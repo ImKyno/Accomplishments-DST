@@ -1414,6 +1414,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "potatocup",
             Record      = function(data) return data and data.hasObtainedPotatoCup end,
             Check       = function(data) return data and data.hasObtainedPotatoCup or false end,
+            isHidden    = true,
         },
         {
             name        = "eyeturret",
@@ -1424,6 +1425,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "onehp",
             Record      = function(data) return data and data.hasOneHp end,
             Check       = function(data) return data and data.hasOneHp or false end,
+            isHidden    = true,
         },
         {
             name        = "beebox",
@@ -1449,6 +1451,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "slurper",
             Record      = function(data) return data and data.hasWornSlurperOutOfCave end,
             Check       = function(data) return data and data.hasWornSlurperOutOfCave or false end,
+            isHidden    = true,
         },
         {
             name        = "sewitem",
@@ -1494,6 +1497,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "lightning",
             Record      = function(data) return data and data.numStruckByLightning end,
             Check       = function(data) return data and data.numStruckByLightning and data.numStruckByLightning > 0 end,
+            isHidden    = true,
         },
         {
             name        = "shavebeefalo",
