@@ -15,7 +15,6 @@ local variables =
 
     -- Wolfgang
     numKilledWhenWimpy = 0,
-    maxWorkoutTime = 0,
 
     -- Wendy
     numHelpedSmallGhost = 0,
@@ -62,6 +61,9 @@ local bool_variables =
 
     -- Willow
     hasPassedWillow2 = false,
+
+    -- Wolfgang
+    hasFullyWorkedOut = false,
 
     -- WX78
     hasRepairedChessJunk = false,
@@ -228,31 +230,15 @@ local function SetupWolfgangFunctions(player)
 
     local strongman = player.components.strongman
     if strongman then
-        -- Strongman:DoWorkout(gym)
-        local _DoWorkout = strongman.DoWorkout
-        strongman.DoWorkout = function(self, gym)
-            _DoWorkout(self, gym)
-            player.ka_startWorkoutTime = os.time()
-
-            -- @Todo Optimize this to avoid busy polling.
-            -- Adai: Do we want to record the real time? Or only to check if can get the trophy?
-            -- 3 seconds to avoid busy saving
-            player.ka_workoutTimeTask = player:DoPeriodicTask(3, function()
-                manager.maxWorkoutTime = math.max(manager.maxWorkoutTime, os.time() - player.ka_startWorkoutTime)
-                manager:DoAchieve({category=categoryName, name="wolfgang1"}, {"maxWorkoutTime"})
-            end)
-        end
-
-        -- Strongman:StopWorkout()
         local _StopWorkout = strongman.StopWorkout
         strongman.StopWorkout = function(self, gym)
-            _StopWorkout(self, gym)
-
-            if player.ka_workoutTimeTask ~= nil then
-                player.ka_workoutTimeTask:Cancel()
-                player.ka_workoutTimeTask = nil
-                player.ka_startWorkoutTime = nil
+            local mightiness = player.components.mightiness
+            if mightiness and mightiness.current == mightiness.max then
+                manager.hasFullyWorkedOut = true
+                manager:DoAchieve({category=categoryName, name="wolfgang1"}, {"hasFullyWorkedOut"})
             end
+
+            _StopWorkout(self, gym)
         end
     end
 
@@ -1125,8 +1111,8 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "wolfgang1",
-            Record      = function(data) return data and data.maxWorkoutTime end,
-            Check       = function(data) return data and data.maxWorkoutTime and data.maxWorkoutTime >= TUNING.KAACHIEVEMENT.VALUE.MINUTE_TINY end,
+            Record      = function(data) return data and data.hasFullyWorkedOut end,
+            Check       = function(data) return data and data.hasFullyWorkedOut or false end,
         },
         {
             name        = "wolfgang2",
