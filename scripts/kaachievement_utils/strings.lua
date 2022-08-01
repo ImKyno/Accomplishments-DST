@@ -161,7 +161,7 @@ STRINGS.ACCOMPLISHMENTS =
         WARG_DESC = "Hunt down a Varg.",
 
         SPAT_TITLE = "Tempering Steel",
-        SPAT_DESC = "Hunt down a Ewecus.",
+        SPAT_DESC = "Hunt down an Ewecus.",
 
         LIGHTNINGGOAT_TITLE = "Lightning Bluff",
         LIGHTNINGGOAT_DESC = "Hunt down a Volt Goat.",
@@ -390,7 +390,7 @@ STRINGS.ACCOMPLISHMENTS =
         REVIVEPLAYER_DESC = "Brought a Player back from the dead.",
 
         EQUIPALL_TITLE = "Matching Attire",
-        EQUIPALL_DESC = "Equip a Armor, a Hat and a Hand item, at the same time.",
+        EQUIPALL_DESC = "Equip an Armor, a Hat and a Hand item, at the same time.",
 
         KILLPLAYER_TITLE = "You're So Mean!",
         KILLPLAYER_DESC = "Defeat another Player.",
@@ -538,7 +538,7 @@ STRINGS.ACCOMPLISHMENTS =
         CATCHFISH_DESC = "Catch every fish possible.",
 
         FASTFISH_TITLE = "Fast and Fishious",
-        FASTFISH_DESC = "Catch a ocean fish under 30 seconds.",
+        FASTFISH_DESC = "Catch an ocean fish under 30 seconds.",
 
         ALLWEAPON_TITLE = "Warmaster",
         ALLWEAPON_DESC = "Equip every weapon possible.",

@@ -142,11 +142,15 @@ local function SetupPlayerFunctions(player)
 
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
     player:ListenForEvent("equip", function(player, data)
-        local inventory = player.components.inventory
-        if manager.hasEquippedAll ~= 1 and CheckEquippedAll(inventory) then
-            manager.hasEquippedAll = 1
-            manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
-        end
+        -- Adai: Delay 1 frame to wait for the achievement data be loaded correctly.
+        --       Without this the manager would not be ready, and it would think the trophy is just new unlocked.
+        player:DoTaskInTime(0, function()
+            local inventory = player.components.inventory
+            if manager.hasEquippedAll ~= 1 and CheckEquippedAll(inventory) then
+                manager.hasEquippedAll = 1
+                manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
+            end
+        end)
     end)
 
     player:ListenForEvent("killed", function(player, data)
