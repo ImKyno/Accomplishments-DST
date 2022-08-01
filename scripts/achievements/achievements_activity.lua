@@ -530,6 +530,18 @@ local function SetupPlayerFunctions(player)
             if data.item.prefab == "hermit_cracked_pearl" or data.item.prefab == "hermit_pearl" then
                 manager["hasHeldPearl"] = true
                 manager:DoAchieve({category=categoryName, name="hermitquest"}, {"hasHeldPearl"})
+            elseif data.item.recipetouse ~= nil then    -- blueprints
+                for k,_ in pairs(relics) do
+                    local varName = "hasLearned_" .. k
+                    if not manager[varName] then
+                        local bp = player.components.inventory:FindItem(function(v) return v.recipetouse == k end)
+                        if bp ~= nil then
+                            if player.components.builder:KnowsRecipe(k) then
+                                player:PushEvent("ka_LearnRelic", {recipe=k})
+                            end
+                        end
+                    end
+                end
             end
         end
     end)
@@ -597,6 +609,10 @@ local function SetupPlayerFunctions(player)
     end)
 
     player:ListenForEvent("learnrecipe", function(inst, data)
+        player:PushEvent("ka_LearnRelic", data)
+    end)
+
+    player:ListenForEvent("ka_LearnRelic", function(inst, data)
         if data.recipe and relics[data.recipe] == true then
             local varName = "hasLearned_" .. data.recipe
             manager[varName] = true
