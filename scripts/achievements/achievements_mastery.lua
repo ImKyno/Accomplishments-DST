@@ -15,7 +15,7 @@ _G[registerEntriesFuncName] = function(root)
         local numDone = 0
         local maxNum  = 0
 
-        for _categoryName,vv in pairs(TheKaAchievementLoader.entries) do
+        for _categoryName,vv in pairs(GetKaAchievementLoader().entries) do
             if _categoryName ~= categoryName then
                 for i,v in pairs(vv) do
                     local varName = GetCompletedVarName(_categoryName, v.name)
@@ -34,7 +34,7 @@ _G[registerEntriesFuncName] = function(root)
         local numDone = 0
         local maxNum  = 0
 
-        for i,v in pairs(TheKaAchievementLoader and TheKaAchievementLoader.entries[_categoryName] or {}) do
+        for i,v in pairs(GetKaAchievementLoader().entries[_categoryName] or {}) do
             if v.name ~= "alltrophy" then
                 local varName = GetCompletedVarName(_categoryName, v.name)
                 maxNum = maxNum + 1

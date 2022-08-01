@@ -2,7 +2,6 @@ require("kaachievement_utils/utils")
 
 local modName = "KaAchievement"
 local saving = false
-local KaAchievementLoader = _G.TheKaAchievementLoader
 
 _G.KA_DEBUG_RPC = false
 
@@ -40,7 +39,7 @@ local function KaSaveInClient(save_now)
         saving = false
 
         -- Before we save in client. We need to load
-        local clientData = KaAchievementLoader:LoadFromClient() or {}
+        local clientData = GetKaAchievementLoader():LoadFromClient() or {}
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
         if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
             SendModRPCToServer(GetModRPC(modName, "ResetServerData"), ThePlayer.userid)
@@ -52,10 +51,10 @@ local function KaSaveInClient(save_now)
         local giveup_time  = 5
         local retry_period = 0.1
         ThePlayer.ka_load_task = ThePlayer:DoPeriodicTask(retry_period, function()
-            -- Poll KaAchievementLoader.data
+            -- Poll data from loader
             ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
-            if KaAchievementLoader.data ~= nil then
-                local dataFromServer = KaAchievementLoader.data
+            if GetKaAchievementLoader().data ~= nil then
+                local dataFromServer = GetKaAchievementLoader().data
                 local dataFromClient = clientData
 
                 -- Merge with the old client save before we store them back
@@ -69,7 +68,7 @@ local function KaSaveInClient(save_now)
                 ThePlayer.ka_load_task = nil
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
                 -- assert(false and "Cannot save client data. Failed to request from server.")
-                print(modName, "[Error] KaAchievementLoader: Cannot save client data. Failed to request from server.")
+                print(modName, "[Error] Cannot save client data. Failed to request from server.")
             end
         end)
     end
@@ -232,8 +231,8 @@ end)
 AddClientModRPCHandler(modName, "RespondServerData", function(data_str)
     DebugRpcPrint("RPC: RespondServerData()", "data_str")
     -- DebugRpcPrint("RPC: RespondServerData()", "data_str", string.sub(data_str, 0, 100))
-    KaAchievementLoader.data = json.decode(data_str)
-    -- dumptable(KaAchievementLoader.data, 1, 1)
+    GetKaAchievementLoader().data = json.decode(data_str)
+    -- dumptable(GetKaAchievementLoader().data, 1, 1)
 end)
 
 

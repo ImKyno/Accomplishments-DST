@@ -1,6 +1,5 @@
 local modname = "KaAchievement"
 local _G = GLOBAL
-local KaAchievementLoader = _G.TheKaAchievementLoader
 
 -- function ka_resettrophy(player, category, name)
 -- Reset trophies for the player
@@ -13,7 +12,7 @@ _G.ka_resettrophy = function(player, category, name)
     local manager = player.components.kaAchievementManager
     if manager then
         if name == nil then
-            for category_name,category_entries in pairs(KaAchievementLoader.entries) do
+            for category_name,category_entries in pairs(_G.GetKaAchievementLoader().entries) do
                 if category == nil or category == category_name then
                     for _,v in ipairs(category_entries) do
                         if v.name then

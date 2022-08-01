@@ -9,13 +9,19 @@ KaAchievementLoader = Class(function(self)
 
     -- Register all entries into loader
     for i,categoryName in ipairs(KAACHIEVEMENT.CATEGORIES) do
+        print(modname, string.format("Trying to load category \"%s\"", categoryName))
+
         -- require("achievements/achievements_xxxx")
         require("achievements/achievements_" .. string.lower(categoryName))
 
-        -- _G.RegisterFoodAchievementEntries(self.entries)
-        _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](self.entries)
+        self:ImportEntries(categoryName)
     end
 end)
+
+function KaAchievementLoader:ImportEntries(categoryName)
+    -- _G.RegisterFoodAchievementEntries(self.entries)
+    _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](self.entries)
+end
 
 function KaAchievementLoader:LoadFromClient()
     print("KaAchievementLoader:LoadFromClient()")

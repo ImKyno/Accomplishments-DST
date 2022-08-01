@@ -50,3 +50,10 @@ function KaAchievementKeyHandler(key, down)
     end
 end
 
+function GetKaAchievementLoader()
+    if _G.TheKaAchievementLoader == nil then
+        local KaAchievementLoader = require("kaachievementloader")
+        _G.TheKaAchievementLoader = KaAchievementLoader()
+    end
+    return _G.TheKaAchievementLoader
+end

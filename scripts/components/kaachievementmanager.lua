@@ -1,7 +1,6 @@
 require("kaachievement_utils/rpc")
 
 local modName = "KaAchievement"
-local KaAchievementLoader = TheKaAchievementLoader
 
 -- Class KaAchievementManager
 local KaAchievementManager = Class(
@@ -12,7 +11,7 @@ local KaAchievementManager = Class(
         self.initVals  = {}
         self.isDirty   = false
 
-        for category_name,category_entries in pairs(KaAchievementLoader.entries) do
+        for category_name,category_entries in pairs(GetKaAchievementLoader().entries) do
             for _,v in ipairs(category_entries) do
                 if v.name then
                     local completedVarName = GetCompletedVarName(category_name, v.name)
@@ -85,7 +84,7 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
     trophyData = trophyData or {}
     print(modName, "DoAchieve()", trophyData.category, trophyData.name)
 
-    for kk,vv in pairs(KaAchievementLoader.entries) do
+    for kk,vv in pairs(GetKaAchievementLoader().entries) do
         if trophyData.category == nil or trophyData.category == kk or kk == "Mastery" then
             for _,v in ipairs(vv) do
                 if trophyData.name == nil or v.name == trophyData.name or kk == "Mastery" then

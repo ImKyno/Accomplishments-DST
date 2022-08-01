@@ -1,10 +1,10 @@
-require("kaachievement_utils/utils")
-
 local _G                   = GLOBAL
 local modname              = "KaAchievement"
 local screenname           = modname
 
-_G.TheKaAchievementLoader = require("kaachievementloader")()
+_G.TheKaAchievementLoader = nil
+require("kaachievement_utils/utils")
+_G.TheKaAchievementLoader = _G.GetKaAchievementLoader()
 
 -- Mod Assets.
 Assets =

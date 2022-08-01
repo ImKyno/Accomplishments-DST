@@ -29,8 +29,6 @@ local dialog_border_h = 8
 local dialog_w = row_w
 local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
 
-local KaAchievementLoader = TheKaAchievementLoader
-
 -- Class KaAchievementsPanel.
 local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)
     Widget._ctor(self, "KaAchievementsPanel")
@@ -548,9 +546,13 @@ local function BuildAchievementsExplorer(panel)
                 --     category=true, title=worldData.servername, count=subfmt(STRINGS.UI.XPUTILS.XPPROGRESS, {num=completed, max=count})
                 -- })
                 for _,category_name in ipairs(KAACHIEVEMENT.CATEGORIES) do
-                    local category_entries = KaAchievementLoader.entries[category_name]
+                    local category_entries = GetKaAchievementLoader().entries[category_name]
 
-                    if filter == false or filter == category_name then
+                    if category_entries == nil then
+                        print(modname, string.format("[Warning] Category \"%s\" is nil", category_name))
+                    end
+
+                    if category_entries ~= nil and (filter == false or filter == category_name) then
                         local count = 0
                         local count_completed = 0
                         for _,entry in pairs(category_entries) do
@@ -716,7 +718,7 @@ end
 -- KaAchievementsPanel:LoadAndBakePage()
 function KaAchievementsPanel:LoadAndBakePage()
     local loadedFromServer = false
-    self.data, loadedFromServer = KaAchievementLoader:GetData(self.session_identifier, self.userid)
+    self.data, loadedFromServer = GetKaAchievementLoader():GetData(self.session_identifier, self.userid)
 
     -- If data is loaded from server via RPC, we need to poll until we got response from server.
     if loadedFromServer then
@@ -728,10 +730,10 @@ function KaAchievementsPanel:LoadAndBakePage()
 
         local giveup_time, retry_period = 3, 0.1
         self.load_task = self.inst:DoPeriodicTask(0.1, function()
-            -- Poll KaAchievementLoader.data
+            -- Poll data from loader
             self.load_task_counter = (self.load_task_counter or 0) + 1
-            if KaAchievementLoader.data ~= nil or self.load_task_counter > (giveup_time / retry_period) then
-                self.data = KaAchievementLoader.data or {}
+            if GetKaAchievementLoader().data ~= nil or self.load_task_counter > (giveup_time / retry_period) then
+                self.data = GetKaAchievementLoader().data or {}
                 self:DrawPlayerHead()
                 self:Bake()
                 self.load_task:Cancel()
