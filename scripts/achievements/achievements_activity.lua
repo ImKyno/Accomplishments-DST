@@ -416,113 +416,62 @@ local function SetupPlayerFunctions(player)
     -- self.inst:PushEvent("attacked", { attacker = attacker, damage = damage, damageresolved = damageresolved,
     --                                   original_damage = original_damage, weapon = weapon, stimuli = stimuli,
     --                                   redirected = damageredirecttarget, noimpactsound = self.noimpactsound })
-    if manager.hasOneHp == false then
-        player.attacked_cb = function(inst, data)
-            local health = player.components.health
-            if health and not health:IsDead() and math.floor(health.currenthealth + 0.5) == 1.0 then
-                manager.hasOneHp = true
-                manager:DoAchieve({category=categoryName, name="onehp"}, {"hasOneHp"})
-                player:RemoveEventCallback("attacked", player.attacked_cb)
-                player.attacked_cb = nil
-            end
+    player:ListenForEvent("attacked", function(inst, data)
+        local health = player.components.health
+        if health and not health:IsDead() and math.floor(health.currenthealth + 0.5) == 1.0 then
+            manager.hasOneHp = true
+            manager:DoAchieve({category=categoryName, name="onehp"}, {"hasOneHp"})
         end
+    end)
 
-        player:ListenForEvent("attacked", player.attacked_cb)
-    end
 
     -- picker:PushEvent("picksomething", { object = self.inst, loot = loot })
-    if manager.hasPickedUpRose == false then
-        player.picksomething_cb = function(inst, data)
-            if data.object and data.object.animname == "rose" then
-                manager.hasPickedUpRose = true
-                manager:DoAchieve({category=categoryName, name="roseflower"}, {"hasPickedUpRose"})
-                player:RemoveEventCallback("picksomething", player.picksomething_cb)
-                player.picksomething_cb = nil
-            end
+    player:ListenForEvent("picksomething", function(inst, data)
+        if data.object and data.object.animname == "rose" then
+            manager.hasPickedUpRose = true
+            manager:DoAchieve({category=categoryName, name="roseflower"}, {"hasPickedUpRose"})
         end
+    end)
 
-        player:ListenForEvent("picksomething", player.picksomething_cb)
-    end
-
-    if manager.hasWitnessedWere == false then
-        player.witnessWere_cb = function(inst, data)
-            manager.hasWitnessedWere = true
-            manager:DoAchieve({category=categoryName, name="werepig"}, {"hasWitnessedWere"})
-            player:RemoveEventCallback("ka_WitnessWere", player.witnessWere_cb)
-            player.witnessWere_cb = nil
-        end
-
-        player:ListenForEvent("ka_WitnessWere", player.witnessWere_cb)
-    end
+    player:ListenForEvent("ka_WitnessWere", function(inst, data)
+        manager.hasWitnessedWere = true
+        manager:DoAchieve({category=categoryName, name="werepig"}, {"hasWitnessedWere"})
+    end)
 
     player:ListenForEvent("ka_PickedTumbleweed", function(inst)
         manager.numPickedTumbleweed = manager.numPickedTumbleweed + 1
         manager:DoAchieve({category=categoryName, name="tumbleweed"}, {"numPickedTumbleweed"})
     end)
 
-    if manager.hasPickedGlommerFlower == false then
-        player.pickGlommerFlower_cb = function(inst)
-            manager.hasPickedGlommerFlower = true
-            manager:DoAchieve({category=categoryName, name="glommer"}, {"hasPickedGlommerFlower"})
-            player:RemoveEventCallback("ka_PickedStatueGlommer", player.pickGlommerFlower_cb)
-            player.pickGlommerFlower_cb = nil
-        end
+    player:ListenForEvent("ka_PickedStatueGlommer", function(inst)
+        manager.hasPickedGlommerFlower = true
+        manager:DoAchieve({category=categoryName, name="glommer"}, {"hasPickedGlommerFlower"})
+    end)
 
-        player:ListenForEvent("ka_PickedStatueGlommer", player.pickGlommerFlower_cb)
-    end
+    player:ListenForEvent("ka_HarvestedBeebox", function(inst)
+        manager.hasHarvestedBeebox = true
+        manager:DoAchieve({category=categoryName, name="beebox"}, {"hasHarvestedBeebox"})
+    end)
 
-    if manager.hasHarvestedBeebox == false then
-        player.harvestBeebox_cb = function(inst)
-            manager.hasHarvestedBeebox = true
-            manager:DoAchieve({category=categoryName, name="beebox"}, {"hasHarvestedBeebox"})
-            player:RemoveEventCallback("ka_HarvestedBeebox", player.harvestBeebox_cb)
-            player.harvestBeebox_cb = nil
-        end
+    player:ListenForEvent("ka_ShavedBeefalo", function(inst)
+        manager.hasShavedBeefalo = true
+        manager:DoAchieve({category=categoryName, name="shavebeefalo"}, {"hasShavedBeefalo"})
+    end)
 
-        player:ListenForEvent("ka_HarvestedBeebox", player.harvestBeebox_cb)
-    end
+    player:ListenForEvent("ka_WitnessedKrampusSack", function(inst)
+        manager.hasWitnessedKrampusSack = true
+        manager:DoAchieve({category=categoryName, name="krampussack"}, {"hasWitnessedKrampusSack"})
+    end)
 
-    if manager.hasShavedBeefalo == false then
-        player.shavedBeefalo_cb = function(inst)
-            manager.hasShavedBeefalo = true
-            manager:DoAchieve({category=categoryName, name="shavebeefalo"}, {"hasShavedBeefalo"})
-            player:RemoveEventCallback("ka_ShavedBeefalo", player.shavedBeefalo_cb)
-            player.shavedBeefalo_cb = nil
-        end
+    player:ListenForEvent("ka_OpenedPandorasChest", function(inst)
+        manager.hasOpenedPandorasChest = true
+        manager:DoAchieve({category=categoryName, name="pandoraschest"}, {"hasOpenedPandorasChest"})
+    end)
 
-        player:ListenForEvent("ka_ShavedBeefalo", player.shavedBeefalo_cb)
-    end
-
-    if manager.hasWitnessedKrampusSack == false then
-        player.witnessKrampusSack_cb = function(inst)
-            manager.hasWitnessedKrampusSack = true
-            manager:DoAchieve({category=categoryName, name="krampussack"}, {"hasWitnessedKrampusSack"})
-            player:RemoveEventCallback("ka_WitnessedKrampusSack", player.witnessKrampusSack_cb)
-            player.witnessKrampusSack_cb = nil
-        end
-
-        player:ListenForEvent("ka_WitnessedKrampusSack", player.witnessKrampusSack_cb)
-    end
-
-    if manager.hasOpenedPandorasChest == false then
-        player.openedPandorasChest_cb = function(inst)
-            manager.hasOpenedPandorasChest = true
-            manager:DoAchieve({category=categoryName, name="pandoraschest"}, {"hasOpenedPandorasChest"})
-        end
-
-        player:ListenForEvent("ka_OpenedPandorasChest", player.openedPandorasChest_cb)
-    end
-
-    if manager.hasSpawnedKrampus == false then
-        player.spawnedKrampus_cb = function(inst)
-            manager.hasSpawnedKrampus = true
-            manager:DoAchieve({category=categoryName, name="krampus"}, {"hasSpawnedKrampus"})
-            player:RemoveEventCallback("ka_SpawnedKrampus", player.spawnedKrampus_cb)
-            player.spawnedKrampus_cb = nil
-        end
-
-        player:ListenForEvent("ka_SpawnedKrampus", player.spawnedKrampus_cb)
-    end
+    player:ListenForEvent("ka_SpawnedKrampus", function(inst)
+        manager.hasSpawnedKrampus = true
+        manager:DoAchieve({category=categoryName, name="krampus"}, {"hasSpawnedKrampus"})
+    end)
 
     local playerlightningtarget = player.components.playerlightningtarget
     if playerlightningtarget then
@@ -538,55 +487,30 @@ local function SetupPlayerFunctions(player)
         end
     end
 
-    if manager.hasTeleportedOneself == false then
-        player.teleportOneself_cb = function(inst)
-            manager.hasTeleportedOneself = true
-            manager:DoAchieve({category=categoryName, name="purplestaff"}, {"hasTeleportedOneself"})
-            player:RemoveEventCallback("ka_TeleportedOneself", player.teleportOneself_cb)
-            player.teleportOneself_cb = nil
+    player:ListenForEvent("ka_TeleportedOneself", function(inst)
+        manager.hasTeleportedOneself = true
+        manager:DoAchieve({category=categoryName, name="purplestaff"}, {"hasTeleportedOneself"})
+    end)
+
+    player:ListenForEvent("ka_WitnessedOpalStaff", function(inst)
+        manager.hasWitnessedOpalStaff = true
+        manager:DoAchieve({category=categoryName, name="opalstaff"}, {"hasWitnessedOpalStaff"})
+    end)
+
+    player:ListenForEvent("ka_WitnessedHutchChester", function(inst, which)
+        if which == "hutch" then
+            manager.hasWitnessedHutch = true
+            manager:DoAchieve({category=categoryName, name="hutch"}, {"hasWitnessedHutch"})
+        elseif which == "chester" then
+            manager.hasWitnessedChester = true
+            manager:DoAchieve({category=categoryName, name="chester"}, {"hasWitnessedChester"})
         end
+    end)
 
-        player:ListenForEvent("ka_TeleportedOneself", player.teleportOneself_cb)
-    end
-
-    if manager.hasWitnessedOpalStaff == false then
-        player.witnessOpalStaff_cb = function(inst)
-            manager.hasWitnessedOpalStaff = true
-            manager:DoAchieve({category=categoryName, name="opalstaff"}, {"hasWitnessedOpalStaff"})
-            player:RemoveEventCallback("ka_WitnessedOpalStaff", player.witnessOpalStaff_cb)
-            player.witnessOpalStaff_cb = nil
-        end
-
-        player:ListenForEvent("ka_WitnessedOpalStaff", player.witnessOpalStaff_cb)
-    end
-
-    if manager.hasWitnessedChester == false or manager.hasWitnessedHutch == false then
-        player.witnessHutchChester_cb = function(inst, which)
-            if which == "hutch" then
-                manager.hasWitnessedHutch = true
-                manager:DoAchieve({category=categoryName, name="hutch"}, {"hasWitnessedHutch"})
-            elseif which == "chester" then
-                manager.hasWitnessedChester = true
-                manager:DoAchieve({category=categoryName, name="chester"}, {"hasWitnessedChester"})
-            end
-
-            if manager.hasWitnessedHutch == true and manager.hasWitnessedChester == true then
-                player:RemoveEventCallback("ka_WitnessedHutchChester", player.witnessHutchChester_cb)
-                player.witnessHutchChester_cb = nil
-            end
-        end
-
-        player:ListenForEvent("ka_WitnessedHutchChester", player.witnessHutchChester_cb)
-    end
-
-    if manager.hasSewnItem == false then
-        player.sewItem_cb = function(inst, which)
-            manager.hasSewnItem = true
-            manager:DoAchieve({category=categoryName, name="sewitem"}, {"hasSewnItem"})
-            player:RemoveEventCallback("repair", player.sewItem_cb)
-        end
-        player:ListenForEvent("repair", player.sewItem_cb)
-    end
+    player:ListenForEvent("repair", function(inst, which)
+        manager.hasSewnItem = true
+        manager:DoAchieve({category=categoryName, name="sewitem"}, {"hasSewnItem"})
+    end)
 
     -- harvester:PushEvent("learncookbookrecipe",
     --    {product = self.product, ingredients = self.ingredient_prefabs})

@@ -138,18 +138,12 @@ local function SetupPlayerFunctions(player)
         end
     end)
 
-    if manager.hasBeenInWaterlogBiome == false then
-        player.waterlogBiome_cb = function()
-            if IsNearPrefabs(player, {"watertree_pillar"}) then -- "watertree_root", "oceanvine_cocoon", "oceanvine_deco"
-                manager["hasBeenInWaterlogBiome"] = true
-                manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
-                player:RemoveEventCallback("onchangecanopyzone", player.waterlogBiome_cb)
-                player.waterlogBiome_cb = nil
-            end
+    player:ListenForEvent("onchangecanopyzone", function()
+        if IsNearPrefabs(player, {"watertree_pillar"}) then -- "watertree_root", "oceanvine_cocoon", "oceanvine_deco"
+            manager["hasBeenInWaterlogBiome"] = true
+            manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
         end
-
-        player:ListenForEvent("onchangecanopyzone", player.waterlogBiome_cb)
-    end
+    end)
 end
 
 -- RegisterXxxxAchievements(inst)

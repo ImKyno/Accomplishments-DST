@@ -224,41 +224,35 @@ local function SetupWillowFunctions(player)
         manager:DoAchieve({category=categoryName, name="willow1"}, {"numCookedWithLighter"})
     end)
 
-    if not manager.hasPassedWillow2 then
-        player.ka_startBurningTime = nil
-        player.ka_burningCounterTask = nil
+    player.ka_startBurningTime = nil
+    player.ka_burningCounterTask = nil
 
-        -- self.inst:PushEvent("onignite", {doer = doer})
-        player.onignite_cb = function(inst, data)
-            if player.ka_startBurningTime == nil then
-                player.ka_startBurningTime = os.time()
-            end
+    -- self.inst:PushEvent("onignite", {doer = doer})
+    player:ListenForEvent("onignite", function(inst, data)
+        if player.ka_startBurningTime == nil then
+            player.ka_startBurningTime = os.time()
+        end
 
-            if player.ka_burningCounterTask ~= nil then
-                player.ka_burningCounterTask:Cancel()
-                player.ka_burningCounterTask = nil
+        if player.ka_burningCounterTask ~= nil then
+            player.ka_burningCounterTask:Cancel()
+            player.ka_burningCounterTask = nil
+        end
+    end)
+
+    -- inst:PushEvent("onburnt")
+    player:ListenForEvent("onburnt", function(inst)
+        if player.ka_startBurningTime ~= nil then
+            if os.time() - player.ka_startBurningTime >= TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_TIME then
+                manager.hasPassedWillow2 = true
+                manager:DoAchieve({category=categoryName, name="willow2"}, {"hasPassedWillow2"})
             end
         end
-        player:ListenForEvent("onignite", player.onignite_cb)
 
-        -- inst:PushEvent("onburnt")
-        player.onburnt_cb = function(inst)
-            if player.ka_startBurningTime ~= nil then
-                if os.time() - player.ka_startBurningTime >= TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_TIME then
-                    manager.hasPassedWillow2 = true
-                    manager:DoAchieve({category=categoryName, name="willow2"}, {"hasPassedWillow2"})
-                    player:RemoveEventCallback("onignite", player.onignite_cb)
-                    player:RemoveEventCallback("onburnt", player.onburnt_cb)
-                end
-            end
-
-            player.ka_burningCounterTask = player:DoTaskInTime(TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_RESET_DELAY, function()
-                player.ka_startBurningTime = nil
-                player.ka_burningCounterTask = nil
-            end)
-        end
-        player:ListenForEvent("onburnt", player.onburnt_cb)
-    end
+        player.ka_burningCounterTask = player:DoTaskInTime(TUNING.KAACHIEVEMENT.CHARACTER.WILLOW_BURN_RESET_DELAY, function()
+            player.ka_startBurningTime = nil
+            player.ka_burningCounterTask = nil
+        end)
+    end)
 end
 
 -- Wolfgang
