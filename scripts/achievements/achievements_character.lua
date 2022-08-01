@@ -659,7 +659,7 @@ local function SetupWalterFunctions(player)
         end
 
         local weapon = data.weapon
-        if IsSlingShotAmmo(weapon.prefab) then
+        if weapon and IsSlingShotAmmo(weapon.prefab) then
             manager.numKilledWithSlingShot = manager.numKilledWithSlingShot + 1
             manager:DoAchieve({category=categoryName, name="walter1"}, {"numKilledWithSlingShot"})
         end
