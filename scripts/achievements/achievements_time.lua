@@ -123,9 +123,10 @@ function RegisterTimeAchievementEntries(root)
     local entries =
     {
         {
-            name     = "firstnight",
-            Record   = function(data) return data.numSurvivedNight end,
-            Check    = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
+            name        = "firstnight",
+            Record      = function(data) return data.numSurvivedNight end,
+            RecordLabel = "",
+            Check       = function(data) return data.numSurvivedNight and data.numSurvivedNight > 0 or false end,
         },
         {
             name        = "twenty",
@@ -166,9 +167,10 @@ function RegisterTimeAchievementEntries(root)
             isHidden    = true,
         },
         {
-            name     = "powcake",
-            Record   = function(data) return data.numSpoiledPowcake end,
-            Check    = function(data) return data.numSpoiledPowcake and data.numSpoiledPowcake > 0 or false end,
+            name        = "powcake",
+            Record      = function(data) return data.numSpoiledPowcake end,
+            RecordLabel = "",
+            Check       = function(data) return data.numSpoiledPowcake and data.numSpoiledPowcake > 0 or false end,
         },
     }
 
