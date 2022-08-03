@@ -678,7 +678,11 @@ local function SetupWalterFunctions(player)
     end)
 
     player:ListenForEvent("equip", function(player, data)
-        player:ka_CheckIsHeavyLiftingWithWoby()
+        -- Adai: Delay 1 frame to wait for the achievement data be loaded correctly.
+        --       Without this the manager would not be ready, and it would think the trophy is just new unlocked.
+        player:DoTaskInTime(0, function()
+            player:ka_CheckIsHeavyLiftingWithWoby()
+        end)
     end)
 end
 

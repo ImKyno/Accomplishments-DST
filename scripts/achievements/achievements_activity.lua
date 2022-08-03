@@ -150,96 +150,104 @@ local function SetupPlayerFunctions(player)
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
     player:ListenForEvent("equip", function(player, data)
         local item = data.item
-        if item then
-            if weapons[item.prefab] and data.eslot == EQUIPSLOTS.HANDS then
-                local varName = "equipped_" .. item.prefab
-                manager[varName] = true
-                manager:DoAchieve({category=categoryName, name="allweapon"}, {varName})
-            end
 
-            if item.prefab == "skeletonhat" then
-                manager["hasWornSkeletonHat"] = true
-                manager:DoAchieve({category=categoryName, name="bonehelm"}, {"hasWornSkeletonHat"})
-            elseif item.prefab == "eyebrellahat" then
-                manager["hasWornEyebrellaHat"] = true
-                manager:DoAchieve({category=categoryName, name="eyebrella"}, {"hasWornEyebrellaHat"})
-            elseif item.prefab == "slurper" then
-                if TheWorld and TheWorld ~= "cave" then
-                    manager["hasWornSlurperOutOfCave"] = true
-                    manager:DoAchieve({category=categoryName, name="slurper"}, {"hasWornSlurperOutOfCave"})
+        -- Adai: Delay 1 frame to wait for the achievement data be loaded correctly.
+        --       Without this the manager would not be ready, and it would think the trophy is just new unlocked.
+        player:DoTaskInTime(0, function()
+            if item then
+                if weapons[item.prefab] and data.eslot == EQUIPSLOTS.HANDS then
+                    local varName = "equipped_" .. item.prefab
+                    manager[varName] = true
+                    manager:DoAchieve({category=categoryName, name="allweapon"}, {varName})
                 end
-            end
 
-            local function CheckTurtle(inventory)
-                local turtle =
-                {
-                    slurtlehat        = false,
-                    armorsnurtleshell = false,
-                }
+                if item.prefab == "skeletonhat" then
+                    manager["hasWornSkeletonHat"] = true
+                    manager:DoAchieve({category=categoryName, name="bonehelm"}, {"hasWornSkeletonHat"})
+                elseif item.prefab == "eyebrellahat" then
+                    manager["hasWornEyebrellaHat"] = true
+                    manager:DoAchieve({category=categoryName, name="eyebrella"}, {"hasWornEyebrellaHat"})
+                elseif item.prefab == "slurper" then
+                    if TheWorld and not TheWorld:HasTag("cave") then
+                        -- @Note: The player needs to bring it up to the surface world. Delay 5 seconds for HUD to be fully ready.
+                        player:DoTaskInTime(5, function()
+                            manager["hasWornSlurperOutOfCave"] = true
+                            manager:DoAchieve({category=categoryName, name="slurper"}, {"hasWornSlurperOutOfCave"})
+                        end)
+                    end
+                end
 
-                if inventory and inventory.equipslots then
-                    for k,v in pairs(EQUIPSLOTS) do
-                        for kk,vv in pairs(turtle) do
-                            if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
-                                turtle[kk] = true
+                local function CheckTurtle(inventory)
+                    local turtle =
+                    {
+                        slurtlehat        = false,
+                        armorsnurtleshell = false,
+                    }
+
+                    if inventory and inventory.equipslots then
+                        for k,v in pairs(EQUIPSLOTS) do
+                            for kk,vv in pairs(turtle) do
+                                if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                    turtle[kk] = true
+                                end
                             end
                         end
                     end
-                end
 
-                local isTurtle = true
+                    local isTurtle = true
 
-                for kk,vv in pairs(turtle) do
-                    if not vv then
-                        isTurtle = false
+                    for kk,vv in pairs(turtle) do
+                        if not vv then
+                            isTurtle = false
+                        end
                     end
+
+                    return isTurtle
                 end
 
-                return isTurtle
-            end
+                -- "hasWornLikeTurtle"
+                local inventory = player.components.inventory
+                if not manager.hasWornLikeTurtle and CheckTurtle(inventory) then
+                    manager.hasWornLikeTurtle = true
+                    manager:DoAchieve({category=categoryName, name="turtle"}, {"hasWornLikeTurtle"})
+                end
 
-            -- "hasWornLikeTurtle"
-            local inventory = player.components.inventory
-            if not manager.hasWornLikeTurtle and CheckTurtle(inventory) then
-                manager.hasWornLikeTurtle = true
-                manager:DoAchieve({category=categoryName, name="turtle"}, {"hasWornLikeTurtle"})
-            end
+                local function CheckRoyalty(inventory)
+                    local royalty =
+                    {
+                        ruinshat        = false,
+                        armorruins      = false,
+                    }
 
-            local function CheckRoyalty(inventory)
-                local royalty =
-                {
-                    ruinshat        = false,
-                    armorruins      = false,
-                }
-
-                if inventory and inventory.equipslots then
-                    for k,v in pairs(EQUIPSLOTS) do
-                        for kk,vv in pairs(royalty) do
-                            if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
-                                royalty[kk] = true
+                    if inventory and inventory.equipslots then
+                        for k,v in pairs(EQUIPSLOTS) do
+                            for kk,vv in pairs(royalty) do
+                                if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                    royalty[kk] = true
+                                end
                             end
                         end
                     end
-                end
 
-                local isRoyalty = true
+                    local isRoyalty = true
 
-                for kk,vv in pairs(royalty) do
-                    if not vv then
-                        isRoyalty = false
+                    for kk,vv in pairs(royalty) do
+                        if not vv then
+                            isRoyalty = false
+                        end
                     end
+
+                    return isRoyalty
                 end
 
-                return isRoyalty
+                -- "hasWornRuinsHat"
+                local inventory = player.components.inventory
+                if not manager.hasWornRuinsHat and CheckRoyalty(inventory) then
+                    manager.hasWornRuinsHat = true
+                    manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
+                end
             end
-
-            -- "hasWornRuinsHat"
-            local inventory = player.components.inventory
-            if not manager.hasWornRuinsHat and CheckRoyalty(inventory) then
-                manager.hasWornRuinsHat = true
-                manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
-            end
-        end
+        end)
     end)
 
     -- -- self.inst:PushEvent("builditem", { item = prod, recipe = recipe, skin = skin, prototyper = self.current_prototyper })
