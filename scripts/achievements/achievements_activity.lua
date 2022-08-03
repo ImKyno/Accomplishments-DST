@@ -396,11 +396,11 @@ local function SetupPlayerFunctions(player)
 
     -- obj:PushEvent("ka_DoneTeleporting", {hole=inst})
     player:ListenForEvent("ka_DoneTeleporting", function(inst, data)
-        if data then
-            if data.hole == "tentacle_pillar_hole" then
+        if data and data.hole then
+            if data.hole.prefab == "tentacle_pillar_hole" then
                 manager.numTeleportedBigTentacle = manager.numTeleportedBigTentacle + 1
                 manager:DoAchieve({category=categoryName, name="bigtentacle"}, {"numTeleportedBigTentacle"})
-            elseif data.hole == "wormhole" then
+            elseif data.hole.prefab == "wormhole" then
                 manager.numTeleportedWormhole = manager.numTeleportedWormhole + 1
                 manager:DoAchieve({category=categoryName, name="wormhole"}, {"numTeleportedWormhole"})
             end
