@@ -112,7 +112,7 @@ local function SetupPlayerFunctions(player)
 
     -- target:PushEvent("snared", { attacker = inst, announce = "ANNOUNCE_SNARED_IVY" })
     player:ListenForEvent("snared", function(inst, data)
-        if not manager.hasBeenSnared then
+        if not manager.hasBeenSnared and data.attacker and data.attacker.prefab == "weed_ivy" then
             manager.hasBeenSnared = true
             manager:DoAchieve({category=categoryName, name="killweed"}, {"hasBeenSnared"})
         end
