@@ -1042,7 +1042,7 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
         if inst.components.combat ~= nil and inst.components.health ~= nil then
             inst:ListenForEvent("attacked", function(inst, data)
-                if inst.components.health:IsDead() and data.attacker then
+                if inst.components.health:IsDead() and data and data.attacker and data.attacker:HasTag("player") then
                     data.victim = inst
                     data.attacker:PushEvent("ka_KilledOtherWithWeapon", data)
                 end
