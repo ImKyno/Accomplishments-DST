@@ -447,7 +447,7 @@ local function SetupWesFunctions(player)
     -- self.inst:PushEvent("death", { cause = cause, afflicter = afflicter })
     player:ListenForEvent("death", function(inst, data)
         if data then
-            if data.cause == "balloon" then
+            if data.afflicter and data.afflicter:HasTag("balloon") then
                 manager.hasDiedToBalloon = true
                 manager:DoAchieve({category=categoryName, name="wes1"}, {"hasDiedToBalloon"})
             elseif IsQuakerDebris(data.cause) then
