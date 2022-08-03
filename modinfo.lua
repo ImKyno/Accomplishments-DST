@@ -1,5 +1,5 @@
 name                        = "󰀭 Accomplishments"
-version                     = "1.2-A"
+version                     = "1.3-A"
 description                 = [[
 󰀭 This mod adds an entire Achievements system to the game!
 
@@ -9,7 +9,7 @@ description                 = [[
 
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
-󰀌 Mod Version: 1.2-A
+󰀌 Mod Version: 1.3-A
 󰀧 Update: Release
 ]]
 
