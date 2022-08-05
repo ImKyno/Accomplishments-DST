@@ -74,6 +74,7 @@ end)
 
 -- function KaAchievementsNotifPopUp:SetData(data)
 function KaAchievementsNotifPopUp:SetData(data)
+    self.lastData = data
     self.icon:SetTexture("images/achievementsimages/achievements_images.xml",
                          string.format("achievements_%s_%s.tex", data.category, data.name),
                          "achievements_empty.tex")
@@ -144,7 +145,7 @@ function KaAchievementsNotifPopUp:PushFake()
         self:FadeOut()
     end
 
-    local fake_data = {category="activity", name="bunnyfollower"}
+    local fake_data = self.lastData or {category="activity", name="bunnyfollower"}
     self.fake_stay = true
     self:PushBack(fake_data)
 end
