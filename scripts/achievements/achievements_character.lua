@@ -119,6 +119,7 @@ local books =
     "book_birds",
     "book_brimstone",
     "book_sleep",
+    -- "book_gardening",
     "book_horticulture",
     "book_silviculture",
     "book_horticulture_upgraded",
@@ -136,6 +137,7 @@ local books =
 
 for i,v in ipairs(books) do
     bool_variables["hasPerused_" .. v] = false
+    bool_variables["hasCraftedBook_" .. v] = false
 end
 
 local preparedfoods = require("preparedfoods")
@@ -154,31 +156,6 @@ local module_defs = require("wx78_moduledefs").module_definitions
 
 for i,def in ipairs(module_defs) do
     bool_variables["hasLearned_wx78module_" .. def.name] = false
-end
-
-local craftable_books =
-{
-    "book_tentacles",
-    "book_birds",
-    "book_brimstone",
-    "book_sleep",
-    "book_horticulture",
-    "book_silviculture",
-    "book_horticulture_upgraded",
-    "book_fish",
-    "book_fire",
-    "book_web",
-    "book_temperature",
-    "book_light",
-    "book_light_upgraded",
-    "book_rain",
-    "book_moon",
-    "book_bees",
-    "book_research_station",
-}
-
-for i,v in ipairs(craftable_books) do
-    bool_variables["hasCraftedBook_" .. v] = false
 end
 
 -- Wilson
@@ -1136,7 +1113,7 @@ _G[registerEntriesFuncName] = function(root)
     local function GetNumCraftedBooks(data)
         local numDone = 0
         local maxNum = 0
-        for i,v in ipairs(craftable_books) do
+        for i,v in ipairs(books) do
             maxNum = maxNum + 1
             local varName = "hasCraftedBook_" .. v
             if data[varName] == true then
