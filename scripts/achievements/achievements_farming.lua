@@ -228,34 +228,34 @@ _G[registerEntriesFuncName] = function(root)
 
     -- GetNumTypeOfSeedsPlanted(data)
     local function GetNumTypeOfSeedsPlanted(data)
-        local maxCount = 0
-        local count = 0
+        local maxNum = 0
+        local numDone = 0
 
         for k,v in pairs(PLANT_DEFS) do
-            maxCount = maxCount + 1
+            maxNum = maxNum + 1
             local varName = GetSeedVarName(k == "randomseed" and "random" or k)
             if data[varName] and data[varName] > 0 then
-                count = count + 1
+                numDone = numDone + 1
             end
         end
 
-        return count, maxCount
+        return numDone, maxNum
     end
 
     -- GetNumTypeOfFertsUsed(data)
     local function GetNumTypeOfFertsUsed(data)
-        local maxCount = 0
-        local count = 0
+        local maxNum = 0
+        local numDone = 0
 
         for i,v in ipairs(SORTED_FERTILIZERS) do
-            maxCount = maxCount + 1
+            maxNum = maxNum + 1
             local varName = GetFertVarName(v)
             if data[varName] == true then
-                count = count + 1
+                numDone = numDone + 1
             end
         end
 
-        return count, maxCount
+        return numDone, maxNum
     end
 
     local function SingleOrPlural(num, single, plural)
@@ -273,28 +273,28 @@ _G[registerEntriesFuncName] = function(root)
             name        = "sowall",
             Record      =
                 function(data)
-                    local count, maxCount = GetNumTypeOfSeedsPlanted(data)
-                    return string.format("%d of %d", count, maxCount)
+                    local numDone, maxNum = GetNumTypeOfSeedsPlanted(data)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_LABEL,
             Check       =
                 function(data)
-                    local count, maxCount = GetNumTypeOfSeedsPlanted(data)
-                    return count == maxCount
+                    local numDone, maxNum = GetNumTypeOfSeedsPlanted(data)
+                    return numDone == maxNum
                 end,
         },
         {
             name        = "fertilizerall",
             Record      =
                 function(data)
-                    local count, maxCount = GetNumTypeOfFertsUsed(data)
-                    return string.format("%d of %d", count, maxCount)
+                    local numDone, maxNum = GetNumTypeOfFertsUsed(data)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.FERTILIZERALL_LABEL,
             Check       =
                 function(data)
-                    local count, maxCount = GetNumTypeOfFertsUsed(data)
-                    return count == maxCount
+                    local numDone, maxNum = GetNumTypeOfFertsUsed(data)
+                    return numDone == maxNum
                 end,
         },
         {

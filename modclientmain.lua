@@ -1,6 +1,11 @@
 local _G                   = GLOBAL
-local modname              = "KaAchievement"
-local screenname           = modname
+local modName              = "KaAchievement"
+local screenname           = modName
+
+require("kaachievement_utils/strings")
+if GetModConfigData("lang") ~= "en" then
+    _G.STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_" .. GetModConfigData("lang")).ACCOMPLISHMENTS
+end
 
 _G.TheKaAchievementLoader = nil
 require("kaachievement_utils/utils")
@@ -61,8 +66,4 @@ if langCode ~= nil and supportedLangs[langCode] then
     LinearizeTable("STRINGS", require("kaachievement_utils/strings_" .. langCode), _G.LanguageTranslator.languages[langCode])
 end
 
-if GetModConfigData("lang") ~= "en" then
-    _G.STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_" .. GetModConfigData("lang")).ACCOMPLISHMENTS
-end
-
-print(modname, "Loaded modclientmain.lua")
+print(modName, "Loaded modclientmain.lua")

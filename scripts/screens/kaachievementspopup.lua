@@ -39,7 +39,7 @@ function KaAchievementsPopup:DoInit(userid)
 
     -- Flags and placeholder header
     --[[
-    self.level_text = self.root:AddChild(Text(HEADERFONT, 28, STRINGS.ACCOMPLISHMENTS.UI.HEADER, UICOLOURS.HIGHLIGHT_GOLD))
+    self.level_text = self.root:AddChild(Text(HEADERFONT, 28, STRINGS.ACCOMPLISHMENTS.UI.TITLE, UICOLOURS.HIGHLIGHT_GOLD))
     self.level_text:SetPosition(0, 270)
     local w,h  = self.level_text:GetRegionSize()
 

@@ -12,7 +12,6 @@ ACCOMPLISHMENTS =
         DESC_MISSING = "설명 없음",
         TITLE_HIDDEN = "숨겨진 도전과제",
         DESC_HIDDEN = "아직 밝혀지지 않은 도전과제입니다.",
-        HEADER = "String Here",
         FINISHED_TIME = "%s일",
         FINISHED_TIME_UNKNOWN = "일자 불명",
         FINISHED_IRL_TIME_FMT = "%X %x",  -- https://www.lua.org/pil/22.1.html
@@ -20,6 +19,7 @@ ACCOMPLISHMENTS =
         ACHIEVEMENT_BUTTON = "도전과제 보기",
         FILTER_BUTTON_ALL = "전부 표시",
         SETTINGS_BUTTON = "설정",
+        PROGRESS_FMT = "{num} of {max}",
         PANEL =
         {
             DELETE = "진행 상황 삭제",
@@ -59,7 +59,6 @@ ACCOMPLISHMENTS =
             EXPLORATION = "탐험",
             FARMING = "농사",
             SOCIAL = "사교",
-            -- HIDDEN = "Concealed", Deprecated.
             CHARACTER = "생존자",
             ACTIVITY = "활동",
             MOD = "기타",
@@ -99,10 +98,6 @@ ACCOMPLISHMENTS =
 
         ALLSOCIAL_TITLE = "유명인사",
         ALLSOCIAL_DESC = "사교 카테고리의 모든 도전과제 달성",
-
-        -- Deprecated.
-        -- ALLHIDDEN_TITLE = "It's a Secret After All",
-        -- ALLHIDDEN_DESC = "Get all the Accomplishments from Concealed Category.",
 
         ALLCHARACTER_TITLE = "다재다능",
         ALLCHARACTER_DESC = "생존자 카테고리의 모든 도전과제 달성",
@@ -233,7 +228,7 @@ ACCOMPLISHMENTS =
 
         SPIDERQUEEN_TITLE = "왕도 살충제 한 방이면",
         SPIDERQUEEN_DESC = "여왕거미 처치",
-        -- I don't think these 2 should be considered bosses, but mini-bosses?
+
         LEIF_TITLE = "살아있는 숲",
         LEIF_DESC = "트리가드 처치",
 
@@ -539,6 +534,8 @@ ACCOMPLISHMENTS =
 
         FASTFISH_TITLE = "분노의 낚시",
         FASTFISH_DESC = "찌 던지고 30초 안에 물고기 낚음",
+        FASTFISH_LABEL = "Second",
+        FASTFISH_LABEL_PLURAL = "Seconds",
 
         ALLWEAPON_TITLE = "전쟁광",
         ALLWEAPON_DESC = "모든 종류의 무기 장착",
