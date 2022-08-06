@@ -54,7 +54,7 @@ _G[registerEntriesFuncName] = function(root)
             Record =
                 function(data)
                     local numDone, maxNum = GetNumFinishedTrophies(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check  =
                 function(data)
@@ -72,7 +72,7 @@ _G[registerEntriesFuncName] = function(root)
                 Record =
                     function(data)
                         local numDone, maxNum = GetNumEntriesInCategory(data, v)
-                        return string.format("%d of %d", numDone, maxNum)
+                        return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                     end,
                 Check  =
                     function(data)

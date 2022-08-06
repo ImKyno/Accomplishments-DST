@@ -273,20 +273,20 @@ function RegisterBossAchievementEntries(root)
     end)
 
     -- GetNumCompletedTrophy(data)
-    -- @return (numDoneBosses, maxNumBosses)
+    -- @return (numDone, maxNum)
     local function GetNumCompletedTrophy(entries, data)
-        local numDoneBosses = 0
-        local maxNumBosses  = 0
+        local numDone = 0
+        local maxNum  = 0
         for _,entry in ipairs(entries) do
             if entry.allBossesExcluded ~= true and entry.Check then
                 if entry.Check(data) then
-                    numDoneBosses = numDoneBosses + 1
+                    numDone = numDone + 1
                 end
-                maxNumBosses = maxNumBosses + 1
+                maxNum = maxNum + 1
             end
         end
 
-        return numDoneBosses, maxNumBosses
+        return numDone, maxNum
     end
 
     table.insert(entries,
@@ -295,13 +295,13 @@ function RegisterBossAchievementEntries(root)
             name        = "allbosses",
             Record      =
                 function(data)
-                    local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
-                    return string.format("%d of %d", numDoneBosses, maxNumBosses)
+                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
-                    local numDoneBosses, maxNumBosses = GetNumCompletedTrophy(entries, data)
-                    return numDoneBosses == maxNumBosses
+                    local numDone, maxNum = GetNumCompletedTrophy(entries, data)
+                    return numDone == maxNum
                 end,
         })
 

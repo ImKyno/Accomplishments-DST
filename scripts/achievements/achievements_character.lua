@@ -1170,7 +1170,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedWX78Modules(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1200,7 +1200,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCraftedBooks(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1259,7 +1259,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumBefriendedSpiders(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1302,7 +1302,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumEatenPreparedFoods(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1315,7 +1315,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCookedWarlyPreparedFoods(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1328,7 +1328,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumPerusedBooks(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)

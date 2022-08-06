@@ -222,7 +222,7 @@ _G[registerEntriesFuncName] = function(root)
                         count = count + (data.hasBeenInGreenMushroomBiome and 1 or 0)
                         count = count + (data.hasBeenInBlueMushroomBiome  and 1 or 0)
                     end
-                    return string.format("%d of 3", count)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=count, max=3})
                 end,
             Check       = function(data) return data and data.hasBeenInRedMushroomBiome   and
                                                          data.hasBeenInGreenMushroomBiome and

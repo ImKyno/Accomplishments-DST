@@ -1,4 +1,3 @@
-require("kaachievement_utils/strings")
 require("kaachievement_utils/constants")
 
 local KA_DEBUG_UTILS = false

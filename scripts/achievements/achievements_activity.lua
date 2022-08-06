@@ -1155,7 +1155,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCookedPreparedFoods(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1174,7 +1174,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCaughtOceanFish(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
@@ -1201,7 +1201,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumEquippedWeapons(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             RecordLabel = STRINGS.ACCOMPLISHMENTS.ACTIVITY.ALLWEAPON_LABEL,
             Check       =
@@ -1468,7 +1468,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedRelics(data)
-                    return string.format("%d of %d", numDone, maxNum)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)

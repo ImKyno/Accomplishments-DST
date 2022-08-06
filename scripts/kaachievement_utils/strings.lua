@@ -12,7 +12,6 @@ STRINGS.ACCOMPLISHMENTS =
         DESC_MISSING = "Missing Description.",
         TITLE_HIDDEN = "Concealed Accomplishment",
         DESC_HIDDEN = "This accomplishment is yet to be discovered.",
-        HEADER = "String Here",
         FINISHED_TIME = "Day %s",
         FINISHED_TIME_UNKNOWN = "Day Unknown",
         FINISHED_IRL_TIME_FMT = "%X %x",  -- https://www.lua.org/pil/22.1.html
@@ -20,6 +19,7 @@ STRINGS.ACCOMPLISHMENTS =
         ACHIEVEMENT_BUTTON = "View Accomplishments",
         FILTER_BUTTON_ALL = "Show All",
         SETTINGS_BUTTON = "Settings",
+        PROGRESS_FMT = "{num} of {max}",
         PANEL =
         {
             DELETE = "Delete your progress",
@@ -59,7 +59,6 @@ STRINGS.ACCOMPLISHMENTS =
             EXPLORATION = "Exploration",
             FARMING = "Farming",
             SOCIAL = "Social",
-            -- HIDDEN = "Concealed", Deprecated.
             CHARACTER = "Survivor",
             ACTIVITY = "Activity",
             MOD = "Others",
@@ -99,10 +98,6 @@ STRINGS.ACCOMPLISHMENTS =
 
         ALLSOCIAL_TITLE = "Social Celebrity",
         ALLSOCIAL_DESC = "Get all the Accomplishments from Social Category.",
-
-        -- Deprecated.
-        -- ALLHIDDEN_TITLE = "It's a Secret After All",
-        -- ALLHIDDEN_DESC = "Get all the Accomplishments from Concealed Category.",
 
         ALLCHARACTER_TITLE = "Jack of All Trades",
         ALLCHARACTER_DESC = "Get all the Accomplishments from Survivor Category.",
@@ -233,7 +228,7 @@ STRINGS.ACCOMPLISHMENTS =
 
         SPIDERQUEEN_TITLE = "Insecticide Regicide",
         SPIDERQUEEN_DESC = "Defeat a Spider Queen.",
-        -- I don't think these 2 should be considered bosses, but mini-bosses?
+
         LEIF_TITLE = "Alive Forest",
         LEIF_DESC = "Defeat a Treeguard.",
 
@@ -539,6 +534,8 @@ STRINGS.ACCOMPLISHMENTS =
 
         FASTFISH_TITLE = "Fast and Fishious",
         FASTFISH_DESC = "Catch an ocean fish under 30 seconds.",
+        FASTFISH_LABEL = "Second",
+        FASTFISH_LABEL_PLURAL = "Seconds",
 
         ALLWEAPON_TITLE = "Warmaster",
         ALLWEAPON_DESC = "Equip every weapon possible.",

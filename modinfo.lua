@@ -25,3 +25,32 @@ server_filter_tags          = {"Accomplishments", "Achievements", "Trophies", "A
 
 icon                        = "ModiconACM.tex"
 icon_atlas                  = "ModiconACM.xml"
+
+configuration_options =
+{
+    {
+        name = "lang",
+        label = "Language",
+        hover = ChooseTranslationTable({
+            "Choose the translation for the mod if needed",
+            ["zht"] = "選擇翻譯語言",
+        }),
+        options =
+        {
+            {
+                description = "English (Default)",
+                -- hover = "",
+                data = "en"
+            },
+            {
+                description = "Korean",
+                data = "kr"
+            },
+            {
+                description = "Traditional Chinese",
+                data = "zht"
+            },
+        },
+        default = "en",
+    },
+}

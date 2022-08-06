@@ -176,11 +176,12 @@ _G[registerEntriesFuncName] = function(root)
             name        = "allhunt",
             Record      =
                 function(data)
-                    return string.format("%d of 5", (data.numKilledKoalaSummer > 0 and 1 or 0) +
-                                                    (data.numKilledKoalaWinter > 0 and 1 or 0) +
-                                                    (data.numKilledWarg > 0 and 1 or 0) +
-                                                    (data.numKilledSpat > 0 and 1 or 0) +
-                                                    (data.numKilledGoat > 0 and 1 or 0))
+                    local numDone = (data.numKilledKoalaSummer > 0 and 1 or 0) +
+                                    (data.numKilledKoalaWinter > 0 and 1 or 0) +
+                                    (data.numKilledWarg > 0 and 1 or 0) +
+                                    (data.numKilledSpat > 0 and 1 or 0) +
+                                    (data.numKilledGoat > 0 and 1 or 0)
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=5})
                 end,
             Check       =
                 function(data)

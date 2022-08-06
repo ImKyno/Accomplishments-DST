@@ -1,6 +1,11 @@
 local _G                   = GLOBAL
-local modname              = "KaAchievement"
-local screenname           = modname
+local modName              = "KaAchievement"
+local screenname           = modName
+
+require("kaachievement_utils/strings")
+if GetModConfigData("lang") ~= "en" then
+    _G.STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_" .. GetModConfigData("lang")).ACCOMPLISHMENTS
+end
 
 _G.TheKaAchievementLoader = nil
 require("kaachievement_utils/utils")
@@ -35,4 +40,30 @@ end)
 
 _G.TheInput:AddKeyHandler(_G.KaAchievementKeyHandler)
 
-print(modname, "Loaded modclientmain.lua")
+local supportedLangs =
+{
+    zht = true,
+    kr = true,
+}
+
+local langCode = _G.LanguageTranslator.defaultlang
+
+if langCode ~= nil and supportedLangs[langCode] then
+    -- Recursive function to process table structure
+    local function LinearizeTable(base, src, dst)
+        _G.assert(dst ~= src)
+        for k,v in pairs(src) do
+            local path = base.."."..k
+            if type(v) == "table" then
+                LinearizeTable(path, v, dst)
+            else
+                dst[path] = v
+            end
+        end
+    end
+
+    _G.LanguageTranslator.languages[langCode] = {}
+    LinearizeTable("STRINGS", require("kaachievement_utils/strings_" .. langCode), _G.LanguageTranslator.languages[langCode])
+end
+
+print(modName, "Loaded modclientmain.lua")
