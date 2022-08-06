@@ -1,4 +1,4 @@
-return {
+return { -- Translation Credit: 抹茶拿鐵
 ACCOMPLISHMENTS =
 {
     UI =

@@ -1,4 +1,4 @@
-return {
+return { -- Translation Credit: AFS Co. Ltd.
 ACCOMPLISHMENTS =
 {
     UI =
