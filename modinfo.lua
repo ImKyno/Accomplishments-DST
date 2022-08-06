@@ -1,4 +1,4 @@
-name                        = "󰀭 Accomplishments"
+name                        = "󰀭 Accomplishments-dev"
 version                     = "1.4-A"
 description                 =
 ChooseTranslationTable({
@@ -54,36 +54,3 @@ server_filter_tags          = {"Accomplishments", "Achievements", "Trophies", "A
 
 icon                        = "ModiconACM.tex"
 icon_atlas                  = "ModiconACM.xml"
-
-configuration_options =
-{
-    {
-        name = "lang",
-        label = "Language",
-        hover = "Choose the translation for the mod if needed",
-        options =
-        {
-            {
-                description = "English (en)",
-                -- hover = "",
-                data = "en"
-            },
-            {
-                description = "한국어 (kr)",
-                hover = "Credit: AFS Co. Ltd.",
-                data = "kr"
-            },
-            {
-                description = "简体中文 (zh)",
-                hover = "Credit: 去码头整点薯条",
-                data = "zh"
-            },
-            {
-                description = "正體中文 (zht)",
-                hover = "Credit: 抹茶拿鐵",
-                data = "zht"
-            },
-        },
-        default = "en",
-    },
-}

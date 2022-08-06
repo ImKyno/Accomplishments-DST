@@ -29,7 +29,7 @@ ACCOMPLISHMENTS =
             SHOW_TIME = "顯示時間戳記",
             SHOW_TIME_HOVER = "顯示成就完成的時間",
 
-            SHOW_COUNTER = "顯示進度",
+            SHOW_COUNTER = "顯示成就進度",
             SHOW_COUNTER_HOVER = "顯示成就目前的進度",
 
             DELETE = "重置進度",
@@ -47,7 +47,7 @@ ACCOMPLISHMENTS =
         SERVER_LIST =
         {
             SERVERNAME_MISSING = "未知的伺服器",
-            DESC_FMT = "最後更新日期：{date}",
+            DESC_FMT = "最後更新日期：%X %x",  -- https://www.lua.org/pil/22.1.html
         },
         CATEGORY =
         {
@@ -107,7 +107,7 @@ ACCOMPLISHMENTS =
     },
     COMBAT =
     {
-        GENERIC_LABEL = "已殺死",
+        GENERIC_LABEL = "已擊殺",
 
         HOUND_TITLE = "獵犬專家",
         HOUND_DESC = "總共擊殺 100 隻獵犬。",

@@ -1,6 +1,39 @@
-require("kaachievement_utils/constants")
+local KA_DEBUG_UTILS = true
 
-local KA_DEBUG_UTILS = false
+STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_en").ACCOMPLISHMENTS
+
+function ApplyLocalization()
+    local supportedLangs =
+    {
+        kr = true,
+        zh = true,
+        zht = true,
+    }
+
+    -- Recursive function to process table structure
+    local function LinearizeTable(base, src, dst)
+        _G.assert(dst ~= src)
+        for k,v in pairs(src) do
+            local path = base.."."..k
+            if type(v) == "table" then
+                LinearizeTable(path, v, dst)
+            else
+                dst[path] = v
+            end
+        end
+    end
+
+    for langCode,_ in pairs(supportedLangs) do
+        if _G.LanguageTranslator.languages[langCode] == nil then
+            _G.LanguageTranslator.languages[langCode] = {}
+        end
+        LinearizeTable("STRINGS", require("kaachievement_utils/strings_" .. langCode), _G.LanguageTranslator.languages[langCode])
+    end
+end
+
+ApplyLocalization()
+
+require("kaachievement_utils/constants")
 
 function GetCompletedVarName(category_name, achievement_name)
     return string.format("completed_%s_%s", category_name, achievement_name)

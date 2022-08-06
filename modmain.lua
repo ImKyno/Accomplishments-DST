@@ -4,11 +4,6 @@ local require   = _G.require
 local dumptable = _G.dumptable
 local modName   = "KaAchievement"
 
-require("kaachievement_utils/strings")
-if GetModConfigData("lang") ~= "en" then
-    _G.STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_" .. GetModConfigData("lang")).ACCOMPLISHMENTS
-end
-
 _G.TheKaAchievementLoader = nil
 require("kaachievement_utils/utils")
 _G.TheKaAchievementLoader = _G.GetKaAchievementLoader()
@@ -165,30 +160,4 @@ end
 -- Register functions for debug.
 modimport("scripts/kaachievement_utils/moddebug")
 
-local supportedLangs =
-{
-    zht = true,
-    kr = true,
-}
-
-local langCode = _G.LanguageTranslator.defaultlang
-
-if langCode ~= nil and supportedLangs[langCode] then
-    -- Recursive function to process table structure
-    local function LinearizeTable(base, src, dst)
-        _G.assert(dst ~= src)
-        for k,v in pairs(src) do
-            local path = base.."."..k
-            if type(v) == "table" then
-                LinearizeTable(path, v, dst)
-            else
-                dst[path] = v
-            end
-        end
-    end
-
-    _G.LanguageTranslator.languages[langCode] = {}
-    LinearizeTable("STRINGS", require("kaachievement_utils/strings_" .. langCode), _G.LanguageTranslator.languages[langCode])
-end
-
-print(modName, "Loaded modclientmain.lua")
+print(modName, "Loaded modmain.lua")

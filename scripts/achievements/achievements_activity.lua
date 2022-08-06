@@ -1188,7 +1188,9 @@ _G[registerEntriesFuncName] = function(root)
             RecordLabel =
                 function(data)
                     return data and data.timeFastFished ~= 0 and
-                        data.timeFastFished > 1 and "Seconds" or "Second"
+                        data.timeFastFished > 1 and
+                        STRINGS.ACCOMPLISHMENTS.ACTIVITY.FASTFISH_LABEL_PLURAL or
+                        STRINGS.ACCOMPLISHMENTS.ACTIVITY.FASTFISH_LABEL
                 end,
             Check       =
                 function(data)
@@ -1203,7 +1205,6 @@ _G[registerEntriesFuncName] = function(root)
                     local numDone, maxNum = GetNumEquippedWeapons(data)
                     return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.ACTIVITY.ALLWEAPON_LABEL,
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumEquippedWeapons(data)

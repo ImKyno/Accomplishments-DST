@@ -1,5 +1,5 @@
--- Mod Strings.
-STRINGS.ACCOMPLISHMENTS =
+return {
+ACCOMPLISHMENTS =
 {
     UI =
     {
@@ -19,7 +19,7 @@ STRINGS.ACCOMPLISHMENTS =
         ACHIEVEMENT_BUTTON = "View Accomplishments",
         FILTER_BUTTON_ALL = "Show All",
         SETTINGS_BUTTON = "Settings",
-        PROGRESS_FMT = "{num} of {max}",
+        PROGRESS_FMT = "{num}/{max}",
         PANEL =
         {
             DELETE = "Delete your progress",
@@ -47,7 +47,7 @@ STRINGS.ACCOMPLISHMENTS =
         SERVER_LIST =
         {
             SERVERNAME_MISSING = "Unknown Server",
-            DESC_FMT = "Last updated: {date}",
+            DESC_FMT = "Last updated: %X %x",  -- https://www.lua.org/pil/22.1.html
         },
         CATEGORY =
         {
@@ -692,4 +692,5 @@ STRINGS.ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "Echoing Screams",
         LIVINGLOG_DESC = "Discover the secret behind the Living Log.",
     },
+}
 }

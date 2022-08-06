@@ -276,7 +276,6 @@ _G[registerEntriesFuncName] = function(root)
                     local numDone, maxNum = GetNumTypeOfSeedsPlanted(data)
                     return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.SOWALL_LABEL,
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumTypeOfSeedsPlanted(data)
@@ -290,7 +289,6 @@ _G[registerEntriesFuncName] = function(root)
                     local numDone, maxNum = GetNumTypeOfFertsUsed(data)
                     return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
-            RecordLabel = STRINGS.ACCOMPLISHMENTS.FARMING.FERTILIZERALL_LABEL,
             Check       =
                 function(data)
                     local numDone, maxNum = GetNumTypeOfFertsUsed(data)

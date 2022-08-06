@@ -4,8 +4,8 @@ ACCOMPLISHMENTS =
     UI =
     {
         TITLE = "도전과제",
-        PLAYER_VIEW_TITLE = "{name}의 도전과제",
-        ACHIEVEMENT_VIEW_TITLE = "{name}의 도전과제 보기",
+        PLAYER_VIEW_TITLE = "{name} 의 도전과제",
+        ACHIEVEMENT_VIEW_TITLE = "{name} 의 도전과제 보기",
         DESC = "달성한 도전과제를 돌아봅니다",
         UNLOCKED = "도젼과제 달성!",
         TITLE_MISSING = "제목 없음",
@@ -19,7 +19,7 @@ ACCOMPLISHMENTS =
         ACHIEVEMENT_BUTTON = "도전과제 보기",
         FILTER_BUTTON_ALL = "전부 표시",
         SETTINGS_BUTTON = "설정",
-        PROGRESS_FMT = "{num} of {max}",
+        PROGRESS_FMT = "{num}/{max}",
         PANEL =
         {
             DELETE = "진행 상황 삭제",
@@ -47,7 +47,7 @@ ACCOMPLISHMENTS =
         SERVER_LIST =
         {
             SERVERNAME_MISSING = "알 수 없는 서버",
-            DESC_FMT = "최근 업데이트: {date}",
+            DESC_FMT = "최근 업데이트: %X %x",  -- https://www.lua.org/pil/22.1.html
         },
         CATEGORY =
         {

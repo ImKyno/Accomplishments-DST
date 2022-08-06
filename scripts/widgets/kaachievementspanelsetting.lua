@@ -9,6 +9,8 @@ local Text        = require("widgets/text")
 local modname     = "KaAchievement"
 local filename    = "KaAchievementSettings"
 
+local dialog_w           = 110
+local dialog_h           = 0
 local text_width         = 120
 local height             = 36
 local row_spacing        = 10
@@ -23,6 +25,12 @@ local total_width        = text_width + real_checkbox_size + 3*padding_x
 local total_offset       = -total_width/2
 local bg_w               = total_width
 local bg_h               = height + padding_y
+
+local function CreateTextSpinner(spinnerdata, selectedIndex)
+    local w = TEMPLATES.StandardSpinner(spinnerdata, total_width, height*0.8, CHATFONT, font_size, nil, UICOLOURS.GOLD_UNIMPORTANT)
+    w:SetSelectedIndex(selectedIndex)
+    return w
+end
 
 local function CreateCheckBox(labeltext, hovertext, onclicked, checked)
     local wdg = Widget("labelbutton")
@@ -130,14 +138,9 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
 
     self:InitSettings()
 
+    self:SetLang(self:GetLang())
     self.root = self:AddChild(Widget("root"))
-
-    local dialog_w = 110
-    local dialog_h = 160
-
-    if not TheWorld then
-        dialog_h = 100
-    end
+    self.panel = panel
 
     self.dialog = self.root:AddChild(TEMPLATES.RectangleWindow(dialog_w, dialog_h))
     local r,g,b,a = unpack(UICOLOURS.BROWN_DARK)
@@ -146,7 +149,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     -- self.dialog.top:Hide() -- top crown
 
     self.group = self.root:AddChild(Widget("group"))
-    local group_h = 0
+    local offset_h = 0
 
     -- Checkbox for timestamp
     self.cboxShowTimeStamp = self.group:AddChild(
@@ -159,12 +162,12 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.cboxShowTimeStamp.OnClick = function(cbox)
         cbox.checked = not cbox.checked
         self:SetHideTime(not cbox.checked) -- Check means to show
-        panel.grid:RefreshView()
+        self.panel.grid:RefreshView()
         return cbox.checked
     end
 
-    self.cboxShowTimeStamp:SetPosition(0, -0.5*height)
-    group_h = group_h + height
+    self.cboxShowTimeStamp:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
 
     -- Checkbox for counter
     self.cboxShowCounter = self.group:AddChild(
@@ -177,32 +180,66 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.cboxShowCounter.OnClick = function(cbox)
         cbox.checked = not cbox.checked
         self:SetHideCounter(not cbox.checked) -- Check means to show
-        panel.grid:RefreshView()
+        self.panel.grid:RefreshView()
         return cbox.checked
     end
 
-    self.cboxShowCounter:SetPosition(0, -1.5*height -row_spacing)
-    group_h = group_h + row_spacing + height
+    self.cboxShowCounter:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
+
+    -- Select spinner
+    local langOptions =
+    {
+        { text = "English (en)", data = "en" },
+        { text = "한국어 (kr)", data = "kr" },
+        { text = "简体中文 (zh)", data = "zh" },
+        { text = "正體中文 (zht)", data = "zht" },
+    }
+
+    local selectedIndex = 1
+    for i,v in ipairs(langOptions) do
+        if self:GetLang() == v.data then
+            selectedIndex = i
+            break
+        end
+    end
+    self.spinnerLang = self.group:AddChild(CreateTextSpinner(langOptions, selectedIndex))
+
+    self.spinnerLang:SetOnChangedFn(function(lang)
+        if lang and lang ~= "" then
+            self:SetLang(lang)
+        end
+        -- self.panel.grid:RefreshView()
+        self.panel:Bake()
+    end)
+
+    self.spinnerLang:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
 
     if TheWorld then
         -- Divider
         self.divider = self.group:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
         self.divider:ScaleToSize(dialog_w * 1.5, divider_h)
-        self.divider:SetPosition(0, -2*height -0.5*divider_h -2*row_spacing)
-        group_h = group_h + row_spacing + divider_h
+        self.divider:SetPosition(0, offset_h - 0.5*divider_h)
+        offset_h = offset_h - divider_h - row_spacing
 
         -- Button for delete
         self.deleteButton = self.group:AddChild(
             CreateDeleteWidget(
                 STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE,
                 STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.DELETE_HOVER,
-                panel))
+                self.panel))
 
-        self.deleteButton:SetPosition(0, -2.5*height -0.5*divider_h -3*row_spacing)
-        group_h = group_h + row_spacing + height
+        self.deleteButton:SetPosition(0, offset_h - 0.5*height)
+        offset_h = offset_h - height - row_spacing
     end
 
+    local group_h = -offset_h - row_spacing -- Remove one row_spacing
     self.group:SetPosition(0, 0.5*group_h)
+
+    -- Finalize dialog size
+    dialog_h = group_h + 2*row_spacing
+    self.dialog:SetSize(dialog_w, dialog_h)
 end)
 
 function KaAchievementsPanelSetting:InitSettings()
@@ -220,6 +257,7 @@ function KaAchievementsPanelSetting:InitSettings()
                 hideCounter = true,
                 filter      = false,
                 sort        = 0,
+                lang        = "en",
             }
         end
     end)
@@ -258,6 +296,22 @@ end
 
 function KaAchievementsPanelSetting:SetSort(sort)
     self.settings.sort = sort or 0
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:GetLang()
+    return self.settings.lang or "en"
+end
+
+function KaAchievementsPanelSetting:SetLang(lang)
+    self.settings.lang = lang or "en"
+    if lang == nil or lang == "en" then
+        LanguageTranslator.defaultlang = nil
+        STRINGS.ACCOMPLISHMENTS = loadfile("kaachievement_utils/strings_en")().ACCOMPLISHMENTS
+    else
+        LanguageTranslator.defaultlang = lang
+        TranslateStringTable(STRINGS)
+    end
     self:SaveSettings()
 end
 

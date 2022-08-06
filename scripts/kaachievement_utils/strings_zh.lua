@@ -4,8 +4,8 @@ ACCOMPLISHMENTS =
     UI =
     {
         TITLE = "成就大全",
-        PLAYER_VIEW_TITLE = "{name}的成就",
-        ACHIEVEMENT_VIEW_TITLE = "查看 {name}的成就",
+        PLAYER_VIEW_TITLE = "{name} 的成就",
+        ACHIEVEMENT_VIEW_TITLE = "查看 {name} 的成就",
         DESC = "回顾你的成就",
         UNLOCKED = "成就解锁！",
         TITLE_MISSING = "缺少标题",
@@ -26,11 +26,11 @@ ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
-            SHOW_TIME = "显示时间戳",
-            SHOW_TIME_HOVER = "显示完成时间",
+            SHOW_TIME = "显示时间戳记",
+            SHOW_TIME_HOVER = "显示成就完成的时间",
 
-            SHOW_COUNTER = "显示进度",
-            SHOW_COUNTER_HOVER = "显示成就进度",
+            SHOW_COUNTER = "显示成就进度",
+            SHOW_COUNTER_HOVER = "显示成就目前的进度",
 
             DELETE = "重置进度",
             DELETE_HOVER = "重置成就进度",
@@ -47,7 +47,7 @@ ACCOMPLISHMENTS =
         SERVER_LIST =
         {
             SERVERNAME_MISSING = "未知服务器",
-            DESC_FMT = "最后更新：{日期}",
+            DESC_FMT = "最后更新：%X %x",  -- https://www.lua.org/pil/22.1.html
         },
         CATEGORY =
         {
@@ -73,41 +73,41 @@ ACCOMPLISHMENTS =
     },
     MASTERY =
     {
-        GENERIC_LABEL = "Accomplished",
+        GENERIC_LABEL = "已完成",
 
         ALLTROPHY_TITLE = "几率挑战者",
         ALLTROPHY_DESC = "获得所有成就。恭喜！",
 
         ALLCOMBAT_TITLE = "不败的战士",
-        ALLCOMBAT_DESC = "获取战斗类别的所有成就。",
+        ALLCOMBAT_DESC = "获得【战斗】类别的所有成就。",
 
         ALLHUNT_TITLE = "职业猎人",
-        ALLHUNT_DESC = "获取狩猎类别的所有成就。",
+        ALLHUNT_DESC = "获得【狩猎】类别的所有成就。",
 
         ALLBOSS_TITLE = "巨兽杀手",
-        ALLBOSS_DESC = "获得巨兽类别的所有成就。",
+        ALLBOSS_DESC = "获得【巨兽】类别的所有成就。",
 
         ALLTIME_TITLE = "时间就是监狱",
-        ALLTIME_DESC = "获取时间类别的所有成就。",
+        ALLTIME_DESC = "获得【时间】类别的所有成就。",
 
         ALLEXPLORATION_TITLE = "真正的探险家",
-        ALLEXPLORATION_DESC = "获得探索类别的所有成就。",
+        ALLEXPLORATION_DESC = "获得【探索】类别的所有成就。",
 
         ALLFARMING_TITLE = "坐下来放松",
-        ALLFARMING_DESC = "获取农业类别的所有成就。",
+        ALLFARMING_DESC = "获得【农业】类别的所有成就。",
 
         ALLSOCIAL_TITLE = "社会名人",
-        ALLSOCIAL_DESC = "获取社交类别的所有成就。",
+        ALLSOCIAL_DESC = "获得【社交】类别的所有成就。",
 
         ALLCHARACTER_TITLE = "万事通",
-        ALLCHARACTER_DESC = "获取幸存者类别的所有成就。",
+        ALLCHARACTER_DESC = "获得【幸存者】类别的所有成就。",
 
         ALLACTIVITY_TITLE = "活动大师",
-        ALLACTIVITY_DESC = "获取活动类别的所有成就。",
+        ALLACTIVITY_DESC = "获得【活动】类别的所有成就。",
     },
     COMBAT =
     {
-        GENERIC_LABEL = "Defeated",
+        GENERIC_LABEL = "已击败",
 
         HOUND_TITLE = "驯犬师",
         HOUND_DESC = "总共击败 100 只猎犬。",
@@ -138,7 +138,7 @@ ACCOMPLISHMENTS =
     },
     HUNT =
     {
-        GENERIC_LABEL = "Hunted",
+        GENERIC_LABEL = "已猎杀",
 
         GENERIC_TITLE = "猎人",
         GENERIC_DESC = "总共猎杀 10 只野兽。",
@@ -166,11 +166,11 @@ ACCOMPLISHMENTS =
 
         ALLHUNT_TITLE = "狩猎开始！",
         ALLHUNT_DESC = "猎杀所有野兽。",
-        ALLHUNT_LABEL = "Hunted",
+        ALLHUNT_LABEL = "已猎杀",
     },
     BOSS =
     {
-        GENERIC_LABEL = "Defeated",
+        GENERIC_LABEL = "已击败",
 
         DEERCLOPS_TITLE = "死亡感知",
         DEERCLOPS_DESC = "击败鹿角羚。",
@@ -252,8 +252,8 @@ ACCOMPLISHMENTS =
     },
     TIME =
     {
-        GENERIC_LABEL = "Day",
-        GENERIC_LABEL_PLURAL = "Days",
+        GENERIC_LABEL = "天",
+        GENERIC_LABEL_PLURAL = "天",
 
         FIRSTNIGHT_TITLE = "开始",
         FIRSTNIGHT_DESC = "度过你的第一个夜晚。",
@@ -278,7 +278,7 @@ ACCOMPLISHMENTS =
 
         POWCAKE_TITLE = "*电音*",
         POWCAKE_DESC = "在有或没有帮助的情况下破坏粉状蛋糕。",
-        POWCAKE_LABEL = "Spoiled",
+        POWCAKE_LABEL = "已腐坏",
     },
     EXPLORATION =
     {
@@ -308,7 +308,7 @@ ACCOMPLISHMENTS =
 
         ALLMUSHBIOME_TITLE = "糊状探险家",
         ALLMUSHBIOME_DESC = "发现三个蘑菇森林。",
-        ALLMUSHBIOME_LABEL = "Discovered",
+        ALLMUSHBIOME_LABEL = "已探索",
 
         LUNARBIOME_TITLE = "带我飞向月球",
         LUNARBIOME_DESC = "第一次发现月岛。",
@@ -349,8 +349,8 @@ ACCOMPLISHMENTS =
 
         TILLING_TITLE = "虽然不多，但是...",
         TILLING_DESC = "总共 200 次。",
-        TILLING_LABEL = "Time",
-        TILLING_LABEL_PLURAL = "Times",
+        TILLING_LABEL = "次",
+        TILLING_LABEL_PLURAL = "次",
 
         TILLING2_TITLE = "这是诚实的工作",
         TILLING2_DESC = "总共 400 次。",
@@ -411,35 +411,35 @@ ACCOMPLISHMENTS =
 
         WILLOW1_TITLE = "易燃",
         WILLOW1_DESC = "作为薇洛，打火机烹饪总共 40 件物品。",
-        WILLOW1_LABEL = "Cooked",
+        WILLOW1_LABEL = "已烹饪",
         WILLOW2_TITLE = "这很好",
-        WILLOW2_DESC = "作为 薇洛，着火 1 分钟。",
+        WILLOW2_DESC = "作为薇洛，着火 1 分钟。",
 
         WOLFGANG1_TITLE = "我很强大！",
         WOLFGANG1_DESC = "作为沃尔夫冈，在强大的道馆中达到最大力量。",
         WOLFGANG2_TITLE = "空腹",
         WOLFGANG2_DESC = "作为沃尔夫冈，在懦弱形态下总共击败 40 个怪物。",
-        WOLFGANG2_LABEL = "Defeated",
+        WOLFGANG2_LABEL = "已击败",
 
         WENDY1_TITLE = "卡斯帕遇见温蒂",
         WENDY1_DESC = "作为温蒂，总共协助 20 个小精灵。",
-        WENDY1_LABEL = "Assisted",
+        WENDY1_LABEL = "已协助",
         WENDY2_TITLE = "战斗姐妹",
         WENDY2_DESC = "作为温蒂，在阿比盖尔的协助下总共击败 40 只怪物。",
-        WENDY2_LABEL = "Defeated",
+        WENDY2_LABEL = "已击败",
 
         WX781_TITLE = "启动并准备服务",
         WX781_DESC = "作为 WX-78，使用生物扫描仪扫描所有可能的生物。",
-        WX781_LABEL = "Scanned",
+        WX781_LABEL = "已扫描",
         WX782_TITLE = "它还活着！！！",
         WX782_DESC = "作为 WX-78，修理损坏的发条。",
 
         WICKERBOTTOM1_TITLE = "书虫",
-        WICKERBOTTOM1_DESC = "作为 老奶奶，总共阅读书籍 40 次。",
-        WICKERBOTTOM1_LABEL = "Read",
+        WICKERBOTTOM1_DESC = "作为老奶奶，总共阅读书籍 40 次。",
+        WICKERBOTTOM1_LABEL = "已阅读",
         WICKERBOTTOM2_TITLE = "知识就是力量！",
-        WICKERBOTTOM2_DESC = "作为 老奶奶尽可能学习每一本书。",
-        WICKERBOTTOM2_LABEL = "Learned",
+        WICKERBOTTOM2_DESC = "作为老奶奶尽可能学习每一本书。",
+        WICKERBOTTOM2_LABEL = "已学习",
 
         -- I'll miss this one so much...
         -- WICKERBOTTOM2_TITLE = "It's Bedtime",
@@ -447,14 +447,14 @@ ACCOMPLISHMENTS =
 
         WOODIE1_TITLE = "树拥抱者",
         WOODIE1_DESC = "作为伍迪，用海狸砍伐总共 500 棵树。",
-        WOODIE1_LABEL = "Chopped",
+        WOODIE1_LABEL = "已砍伐",
         WOODIE2_TITLE = "第一轮，战斗！",
         WOODIE2_DESC = "作为伍迪，使用 鹿像 击败总共 40 只怪物。",
-        WOODIE2_LABEL = "Defeated",
+        WOODIE2_LABEL = "已击败",
 
         WAXWELL1_TITLE = "木偶大师",
         WAXWELL1_DESC = "作为麦克斯韦，使用暗影决斗者总共击败 40 个怪物。",
-        WAXWELL1_LABEL = "Defeated",
+        WAXWELL1_LABEL = "已击败",
         WAXWELL2_TITLE = "全面暗影混乱",
         WAXWELL2_DESC = "作为麦克斯韦，保持疯狂 3 分钟。",
 
@@ -464,10 +464,10 @@ ACCOMPLISHMENTS =
         WES2_DESC = "作为韦斯，在地震中死去。",
 
         WATHGRITHR1_TITLE = "英灵殿斗士",
-        WATHGRITHR1_DESC = "作为 女武神，总共击败 20 个 Boss。",
-        WATHGRITHR1_LABEL = "Defeated",
+        WATHGRITHR1_DESC = "作为女武神，总共击败 20 个 Boss。",
+        WATHGRITHR1_LABEL = "已击败",
         WATHGRITHR2_TITLE = "布伦希尔德的战吼",
-        WATHGRITHR2_DESC = "作为 女武神，在战斗中使用至少 3 首不同的歌曲。",
+        WATHGRITHR2_DESC = "作为女武神，在战斗中使用至少 3 首不同的歌曲。",
 
         WEBBER1_TITLE = "致命的家庭",
         WEBBER1_DESC = "作为韦伯，用蜘蛛击败蜘蛛女王。",
@@ -480,9 +480,9 @@ ACCOMPLISHMENTS =
         WINONA2_DESC = "作为薇诺娜，躲避查理的 5 次攻击。",
 
         WORTOX1_TITLE = "躲开这个！",
-        WORTOX1_DESC = "作为 小恶魔，使用你的传送技能避免被击中。",
+        WORTOX1_DESC = "作为小恶魔，使用你的传送技能避免被击中。",
         WORTOX2_TITLE = "医生！",
-        WORTOX2_DESC = "作为 小恶魔，为一名玩家治疗总计 1000 点生命值。",
+        WORTOX2_DESC = "作为小恶魔，为一名玩家治疗总计 1000 点生命值。",
 
         WORMWOOD1_TITLE = "舒缓光环",
         WORMWOOD1_DESC = "作为艾草，在开花期间总共照料 100 种作物。",
@@ -491,14 +491,14 @@ ACCOMPLISHMENTS =
 
         WARLY1_TITLE = "令人愉快的味道",
         WARLY1_DESC = "作为沃利，吃掉菜单上的每一道菜。",
-        WARLY1_LABEL = "Eaten",
+        WARLY1_LABEL = "已吃过",
         WARLY2_TITLE = "厨师时间",
         WARLY2_DESC = "作为沃利，烹饪每一道独家菜肴。",
-        WARLY2_LABEL = "Cooked",
+        WARLY2_LABEL = "已烹饪",
 
-        WURT1_TITLE = "从前...",
+        WURT1_TITLE = "从前从前...",
         WURT1_DESC = "作为沃特，阅读所有可能的童话书。",
-        WURT1_LABEL = "Read",
+        WURT1_LABEL = "已阅读",
         WURT2_TITLE = "梅姆图尔国王？",
         WURT2_DESC = "作为沃特，见证人鱼向鱼人之王加冕。",
 
@@ -524,7 +524,7 @@ ACCOMPLISHMENTS =
 
         COOKBOOK_TITLE = "地狱厨房",
         COOKBOOK_DESC = "尽可能烹制每一道菜。",
-        COOKBOOK_LABEL = "Cooked",
+        COOKBOOK_LABEL = "已烹饪",
 
         FAILEDDISH_TITLE = "糟糕的炊具日",
         FAILEDDISH_DESC = "尝试烹饪时总共失败了 10 次。",
@@ -539,7 +539,7 @@ ACCOMPLISHMENTS =
 
         ALLWEAPON_TITLE = "战帅",
         ALLWEAPON_DESC = "装备所有可能的武器。",
-        ALLWEAPON_LABEL = "Equipped",
+        ALLWEAPON_LABEL = "已装备",
 
         PIGKINGMG_TITLE = "解猪挑战者",
         PIGKINGMG_DESC = "赢得猪王的小游戏。",
@@ -574,7 +574,7 @@ ACCOMPLISHMENTS =
         GRIMGALETTE_TITLE = "承办者",
         GRIMGALETTE_DESC = "死于吃冷面饼。",
 
-        ORANGESTAFF_TITLE = "还有……噗！",
+        ORANGESTAFF_TITLE = "还有...噗！",
         ORANGESTAFF_DESC = "用懒惰的探险家传送自己。",
 
         GREENAMULET_TITLE = "50% 折扣！",
@@ -584,7 +584,7 @@ ACCOMPLISHMENTS =
         ALCHEMY_DESC = "构建炼金引擎。",
 
         PRESTIHATI_TITLE = "帽子戏法",
-        PRESTIHATI_DESC = "建立一个 灵子分解器",
+        PRESTIHATI_DESC = "建立一个灵子分解器",
 
         SMANIPULATOR_TITLE = "阴影大师",
         SMANIPULATOR_DESC = "建造一个影子操纵器。",
@@ -632,7 +632,7 @@ ACCOMPLISHMENTS =
         POTATOCUP_DESC = "获得传说中的土豆杯。",
 
         EYETURRET_TITLE = "进攻就是最好的防御",
-        EYETURRET_DESC = "建造一个 眼睛炮塔。",
+        EYETURRET_DESC = "建造一个眼睛炮塔。",
 
         ONEHP_TITLE = "还没接近，宝贝！",
         ONEHP_DESC = "在一次攻击中仅剩 1 生命值。",
@@ -647,7 +647,7 @@ ACCOMPLISHMENTS =
         CHESTER_DESC = "在满月之夜变身切斯特。",
 
         HUTCH_TITLE = "点唱机",
-        HUTCH_DESC = "将 哈奇 变成一个行走的音乐盒。",
+        HUTCH_DESC = "将哈奇变成一个行走的音乐盒。",
 
         SLURPER_TITLE = "活帽",
         SLURPER_DESC = "把一个吸食者从洞穴带到地表。",
@@ -683,11 +683,11 @@ ACCOMPLISHMENTS =
         SHAVEBEEFALO_DESC = "向可怜的动物展示你强大的剃须技巧。",
 
         KRAMPUSSACK_TITLE = "妈妈的幸运日！",
-        KRAMPUSSACK_DESC = "得到一个 坎普斯的背包。幸运！",
+        KRAMPUSSACK_DESC = "得到一个坎普斯的背包。幸运！",
 
         ALLRELIC_TITLE = "遗物收藏家",
         ALLRELIC_DESC = "获取废墟遗迹的所有蓝图。",
-        ALLRELIC_LABEL = "Learned",
+        ALLRELIC_LABEL = "已获取",
 
         LIVINGLOG_TITLE = "回声尖叫",
         LIVINGLOG_DESC = "发现生活日志背后的秘密。",
