@@ -247,10 +247,14 @@ function KaAchievementsPanelSetting:InitSettings()
         if load_success and data then
             local status, data = pcall(function() return json.decode(data) end)
 
-            if data then self.settings = data end
+            if status then
+                self.settings = data
+            end
         else
             print(modname, 'Failed to load persistent data', filename)
+        end
 
+        if self.settings == nil then
             self.settings =
             {
                 hideTime    = true,
@@ -258,6 +262,7 @@ function KaAchievementsPanelSetting:InitSettings()
                 filter      = false,
                 sort        = 0,
                 lang        = "en",
+                showSetting = false,
             }
         end
     end)
@@ -278,6 +283,15 @@ end
 
 function KaAchievementsPanelSetting:SetHideCounter(hide)
     self.settings.hideCounter = hide and true or false
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:ShouldShowSetting()
+    return self.settings.showSetting and true or false
+end
+
+function KaAchievementsPanelSetting:SetShowSetting(show)
+    self.settings.showSetting = show and true or false
     self:SaveSettings()
 end
 
@@ -318,6 +332,14 @@ end
 function KaAchievementsPanelSetting:SaveSettings()
     local compress = false
     TheSim:SetPersistentString(filename, json.encode(self.settings), compress)
+end
+
+function KaAchievementsPanelSetting:OnShow(was_hidden)
+    self:SetShowSetting(true)
+end
+
+function KaAchievementsPanelSetting:OnHide(was_visible)
+    self:SetShowSetting(false)
 end
 
 return KaAchievementsPanelSetting

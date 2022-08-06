@@ -89,6 +89,24 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
     self:LoadAndBakePage()
 end)
 
+function KaAchievementsPanel:OnSettingButtonShow(button, visible)
+    if visible then
+        button:SetTextures("images/global_redux.xml",           -- atlas
+                           "button_carny_square_down.tex",      -- normal
+                           "button_carny_square_hover.tex",     -- focus
+                           "button_carny_square_disabled.tex",  -- disabled
+                           "button_carny_square_down.tex",      -- down
+                           "button_carny_square_down.tex")      -- selected
+    else
+        button:SetTextures("images/global_redux.xml",           -- atlas
+                           "button_carny_square_normal.tex",    -- normal
+                           "button_carny_square_hover.tex",     -- focus
+                           "button_carny_square_disabled.tex",  -- disabled
+                           "button_carny_square_down.tex",      -- down
+                           "button_carny_square_down.tex")      -- selected
+    end
+end
+
 function KaAchievementsPanel:BakeButtonBar()
     local button_list = {}
 
@@ -211,21 +229,11 @@ function KaAchievementsPanel:BakeButtonBar()
             if v.settings ~= nil then
                 if self.settingWidget:IsVisible() then
                     self.settingWidget:Hide()
-                    button:SetTextures("images/global_redux.xml",           -- atlas
-                                       "button_carny_square_normal.tex",    -- normal
-                                       "button_carny_square_hover.tex",     -- focus
-                                       "button_carny_square_disabled.tex",  -- disabled
-                                       "button_carny_square_down.tex",      -- down
-                                       "button_carny_square_down.tex")      -- selected
                 else
                     self.settingWidget:Show()
-                    button:SetTextures("images/global_redux.xml",           -- atlas
-                                       "button_carny_square_down.tex",      -- normal
-                                       "button_carny_square_hover.tex",     -- focus
-                                       "button_carny_square_disabled.tex",  -- disabled
-                                       "button_carny_square_down.tex",      -- down
-                                       "button_carny_square_down.tex")      -- selected
                 end
+
+                self:OnSettingButtonShow(button, self.settingWidget:IsVisible())
             else
                 self:Bake()
             end
@@ -237,6 +245,10 @@ function KaAchievementsPanel:BakeButtonBar()
         if v.filter == self.settingWidget:GetFilter() then
             self.select_button = button
             self.select_button:Select()
+        end
+
+        if v.settings ~= nil then
+            self:OnSettingButtonShow(button, self.settingWidget:IsVisible())
         end
 
         table.insert(self.buttons, button)
@@ -753,7 +765,10 @@ function KaAchievementsPanel:CreateSettingWidget()
     local settingWidget = self.achievements_root:AddChild(KaAchievementsPanelSetting(self))
 
     settingWidget:SetPosition(520, 0)
-    settingWidget:Hide()
+
+    if not settingWidget:ShouldShowSetting() then
+        settingWidget:Hide()
+    end
 
     return settingWidget
 end
