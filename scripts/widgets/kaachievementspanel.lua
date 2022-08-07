@@ -8,8 +8,8 @@ local Text        = require("widgets/text")
 local TEMPLATES   = require("widgets/redux/templates")
 local ImageButton = require("widgets/imagebutton")
 
-local modname     = "KaAchievement"
-local screenname  = modname
+local modName     = "KaAchievement"
+local screenname  = modName
 
 local row_w = 720;
 local row_h = 60;
@@ -559,7 +559,7 @@ local function BuildAchievementsExplorer(panel)
                     local category_entries = GetKaAchievementLoader().entries[category_name]
 
                     if category_entries == nil then
-                        print(modname, string.format("[Warning] Category \"%s\" is nil", category_name))
+                        print(modName, string.format("[Warning] Category \"%s\" is nil", category_name))
                     end
 
                     if category_entries ~= nil and (filter == false or filter == category_name) then

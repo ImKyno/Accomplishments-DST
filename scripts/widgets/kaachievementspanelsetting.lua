@@ -138,7 +138,6 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
 
     self:InitSettings()
 
-    self:SetLang(self:GetLang())
     self.root = self:AddChild(Widget("root"))
     self.panel = panel
 
@@ -324,7 +323,7 @@ function KaAchievementsPanelSetting:SetLang(lang)
         STRINGS.ACCOMPLISHMENTS = loadfile("kaachievement_utils/strings_en")().ACCOMPLISHMENTS
     else
         LanguageTranslator.defaultlang = lang
-        TranslateStringTable(STRINGS)
+        KaTranslateStringTable(STRINGS)
     end
     self:SaveSettings()
 end

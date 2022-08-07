@@ -1,6 +1,34 @@
 local KA_DEBUG_UTILS = false
+local modName = "KaAchievement"
 
 STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_en").ACCOMPLISHMENTS
+
+-- Copied from Klei
+local function DoTranslateStringTable(base, tbl)
+    for k,v in pairs(tbl) do
+        local path = base.."."..k
+        if type(v) == "table" then
+            DoTranslateStringTable(path, v)
+        else
+            local str
+            if LanguageTranslator.use_longest_locs then
+                str = LanguageTranslator:GetLongestTranslatedString(path)
+            else
+                str = LanguageTranslator:GetTranslatedString(path)
+            end
+
+            if str and str ~= "" then
+                tbl[k] = str
+            end
+        end
+    end
+end
+
+-- Copied from Klei
+function KaTranslateStringTable(tbl)
+    local root = "STRINGS"
+    DoTranslateStringTable(root, tbl)
+end
 
 function ApplyLocalization()
     local supportedLangs =
@@ -29,6 +57,20 @@ function ApplyLocalization()
         end
         LinearizeTable("STRINGS", require("kaachievement_utils/strings_" .. langCode), _G.LanguageTranslator.languages[langCode])
     end
+
+    TheSim:GetPersistentString("KaAchievementSettings", function(load_success, data)
+        if load_success and data then
+            local status, data = pcall(function() return json.decode(data) end)
+
+            if status and data and data.lang and data.lang ~= nil then
+                LanguageTranslator.defaultlang = data.lang
+                print(modName, 'Setting language to', data.lang)
+                KaTranslateStringTable(STRINGS)
+            end
+        else
+            print(modName, 'Failed to load persistent data', "KaAchievementSettings")
+        end
+    end)
 end
 
 ApplyLocalization()
