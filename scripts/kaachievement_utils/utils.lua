@@ -1,4 +1,4 @@
-local KA_DEBUG_UTILS = true
+local KA_DEBUG_UTILS = false
 
 STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_en").ACCOMPLISHMENTS
 
