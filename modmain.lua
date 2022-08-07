@@ -115,7 +115,7 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
                 end)
 
                 local player = _G.UserToPlayer(playerListing.userid)
-                local playerName = player and player.name or playerListing.userid
+                local playerName = tostring(player and player.name or playerListing.userid)
                 button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON .. ": " .. playerName, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
                 button:SetPosition(377,5)
                 button:Hide()
