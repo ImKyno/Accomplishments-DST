@@ -1,4 +1,4 @@
-name                        = "󰀭 Accomplishments-dev"
+name                        = "󰀭 Accomplishments"
 version                     = "1.4-A"
 description                 =
 ChooseTranslationTable({
