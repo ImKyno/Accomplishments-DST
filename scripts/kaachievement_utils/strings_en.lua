@@ -134,7 +134,7 @@ ACCOMPLISHMENTS =
         SHARK_DESC = "Defeat a Rockjaw in the middle of the ocean.",
 
         WALRUSDART_TITLE = "Back To You, Friend",
-        WALRUSDART_DESC = "Defeat a Mac Tusk using a Blow Dart.",
+        WALRUSDART_DESC = "Defeat a Mac Tusk with a Blow Dart.",
     },
     HUNT =
     {
@@ -218,7 +218,7 @@ ACCOMPLISHMENTS =
         -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
         STALKERCAVE_TITLE = "It's Not A Fossil!",
-        STALKERCAVE_DESC = "Defeat a Reanimated Skeleton",
+        STALKERCAVE_DESC = "Defeat a Reanimated Skeleton.",
 
         STALKERATRIUM_TITLE = "Shadow Redeemer",
         STALKERATRIUM_DESC = "Defeat the Ancient Fuelweaver.",
@@ -382,7 +382,7 @@ ACCOMPLISHMENTS =
         BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
 
         REVIVEPLAYER_TITLE = "A Giving Heart",
-        REVIVEPLAYER_DESC = "Brought a Player back from the dead.",
+        REVIVEPLAYER_DESC = "Bring a Player back from the dead.",
 
         EQUIPALL_TITLE = "Matching Attire",
         EQUIPALL_DESC = "Equip an Armor, a Hat and a Hand item, at the same time.",
@@ -464,7 +464,7 @@ ACCOMPLISHMENTS =
         WES2_DESC = "As Wes, die during an Earthquake.",
 
         WATHGRITHR1_TITLE = "Valhalla Combatant",
-        WATHGRITHR1_DESC = "As Wigfrid, defeat a total of 20 Bosses.",
+        WATHGRITHR1_DESC = "As Wigfrid, defeat a total of 20 Giants.",
         WATHGRITHR1_LABEL = "Defeated",
         WATHGRITHR2_TITLE = "Brunhild's Battlecry",
         WATHGRITHR2_DESC = "As Wigfrid, use at least 3 different songs during a battle.",

@@ -36,6 +36,7 @@ function ApplyLocalization()
         kr = true,
         zh = true,
         zht = true,
+        br = true,
     }
 
     -- Recursive function to process table structure

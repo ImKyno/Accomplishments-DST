@@ -189,10 +189,11 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     -- Select spinner
     local langOptions =
     {
-        { text = "English (en)", data = "en" },
-        { text = "한국어 (kr)", data = "kr" },
-        { text = "简体中文 (zh)", data = "zh" },
-        { text = "正體中文 (zht)", data = "zht" },
+        { text = "English (EN)", data = "en" },
+        { text = "한국어 (KR)", data = "kr" },
+        { text = "简体中文 (ZH)", data = "zh" },
+        { text = "正體中文 (ZHT)", data = "zht" },
+        { text = "Português (BR)", data = "br" },
     }
 
     local selectedIndex = 1
