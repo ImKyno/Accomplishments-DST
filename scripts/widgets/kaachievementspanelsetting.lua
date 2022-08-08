@@ -186,24 +186,14 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.cboxShowCounter:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
-    -- Select spinner
-    local langOptions =
-    {
-        { text = "English (EN)", data = "en" },
-        { text = "한국어 (KR)", data = "kr" },
-        { text = "简体中文 (ZH)", data = "zh" },
-        { text = "正體中文 (ZHT)", data = "zht" },
-        { text = "Português (BR)", data = "br" },
-    }
-
     local selectedIndex = 1
-    for i,v in ipairs(langOptions) do
+    for i,v in ipairs(KAACHIEVEMENT.LANGS) do
         if self:GetLang() == v.data then
             selectedIndex = i
             break
         end
     end
-    self.spinnerLang = self.group:AddChild(CreateTextSpinner(langOptions, selectedIndex))
+    self.spinnerLang = self.group:AddChild(CreateTextSpinner(KAACHIEVEMENT.LANGS, selectedIndex))
 
     self.spinnerLang:SetOnChangedFn(function(lang)
         if lang and lang ~= "" then

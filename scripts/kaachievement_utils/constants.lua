@@ -95,5 +95,14 @@ KAACHIEVEMENT =
         "Alphabetically",
         "Unlocked_Locked",
         "Locked_Unlocked",
+    },
+    LANGS =
+    {
+        -- Make sure the translation file exists: scripts/kaachievement_utils/strings_<lang>.lua
+        { text = "Português (BR)", data = "br" },
+        { text = "English (EN)", data = "en" },
+        { text = "한국어 (KR)", data = "kr" },
+        { text = "简体中文 (ZH)", data = "zh" },
+        { text = "正體中文 (ZHT)", data = "zht" },
     }
 }
