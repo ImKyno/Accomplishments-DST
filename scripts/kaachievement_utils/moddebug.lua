@@ -204,6 +204,8 @@ _G.ka_exploration = function(player, unlock)
     _G.ka_setvar(player, "hasBeenInHermitBiome", unlock)
     _G.ka_setvar(player, "hasBeenInOasisBiome", unlock)
     _G.ka_setvar(player, "hasBeenInMonkeyBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInWaterlogBiome", unlock)
+    _G.ka_setvar(player, "hasBeenInAtriumBiome", unlock)
 end
 
 _G.ka_giveallrelic = function(player)
