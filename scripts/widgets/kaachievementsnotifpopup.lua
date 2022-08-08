@@ -1,7 +1,8 @@
-local Widget = require "widgets/widget"
-local Image = require "widgets/image"
-local Text = require "widgets/text"
-local easing = require "easing"
+local Widget = require("widgets/widget")
+local Image = require("widgets/image")
+local Text = require("widgets/text")
+local easing = require("easing")
+local TEMPLATES = require("widgets/redux/templates")
 
 local scale = 1
 local fade_pos = Vector3(0, 0)
@@ -18,18 +19,17 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player)
     self.queue = {}
 
     -- The root should scale with the UI proportionally
-    self.root = self:AddChild(Widget("ROOT"))
+    self.root = self:AddChild(Widget("KaAchievementsNotifPopUp_ROOT"))
     self.root:SetVAnchor(ANCHOR_BOTTOM)
     self.root:SetHAnchor(ANCHOR_MIDDLE)
     self.root:SetScaleMode(SCALEMODE_PROPORTIONAL)
 
     -- The group is the entire group of images/buttons/rectangles, moving up and down.
-    self.group = self.root:AddChild(Widget("GROUP"))
+    self.group = self.root:AddChild(Widget("KaAchievementsNotifPopUp_GROUP"))
 
     self.alpha = pop_alpha
 
     -- Adai: ImageButton will have a stupid clicking sound and the button-down animation.
-    --       Instead use Image and maybe TheInput:IsMouseDown(MOUSEBUTTON_LEFT) to detect mouse event.
     self.rect = self.group:AddChild(Image("images/achievementsimages/achievements_bg_black.xml", "achievements_bg_black.tex"))
     self.rect:ScaleToSize(rect_w, rect_h)
     self.rect:SetTint(0,0,0,0.8)
@@ -111,6 +111,24 @@ function KaAchievementsNotifPopUp:SetData(data)
                          "achievements_empty.tex")
 
     self:KaUpdateString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
+end
+
+-- function KaAchievementsNotifPopUp:OnMouseButton(button, down, x, y)
+function KaAchievementsNotifPopUp:OnMouseButton(button, down, x, y)
+    -- Unused
+end
+
+-- function KaAchievementsNotifPopUp:OnControl(control, down)
+function KaAchievementsNotifPopUp:OnControl(control, down)
+    if down and control == CONTROL_ACCEPT then
+        local param = self.update_param
+        if param then
+            -- Only fade out when the box is fully animated and it's idling.
+            if param.time >= param.fade_time and not param.isFadeOut then
+                self:FadeOut()
+            end
+        end
+    end
 end
 
 -- function KaAchievementsNotifPopUp:OnUpdate(dt)
@@ -196,6 +214,7 @@ function KaAchievementsNotifPopUp:PopAndNext()
         self:StopUpdating()
         self.fake_stay = false
         self:Hide()
+        self.rect:ClearFocus()
     else
         self:FadeIn(TUNING.KAACHIEVEMENT.RPC.POPUP_FADE_DELAY)
     end
@@ -206,6 +225,7 @@ function KaAchievementsNotifPopUp:FadeIn(fadeOutDelay)
     if #self.queue == 0 then
         self:StopUpdating()
         self:Hide()
+        self.rect:ClearFocus()
         return
     end
 
@@ -227,6 +247,7 @@ function KaAchievementsNotifPopUp:FadeIn(fadeOutDelay)
     }
 
     self:Show()
+    self.rect:SetFocus()
     self:StartUpdating()
 end
 

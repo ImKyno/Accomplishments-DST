@@ -117,7 +117,7 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
         name     = name,
     }
 
-    local popupWidget = GetKaAchievementPopupWidget()
+    local popupWidget = GetKaAchievementPopupWidget(TheFrontEnd and TheFrontEnd:GetActiveScreen())
     if popupWidget then
         popupWidget:PushBack(data)
     else
