@@ -99,22 +99,33 @@ function PushAchievementScreen(userid)
     TheFrontEnd:PushScreen(TheFrontEnd.achievementScreen);
 end
 
+function GetKaAchievementPopupWidget()
+    if TheFrontEnd then
+        if TheFrontEnd.kaAchievementsNotifPopUp == nil then
+            local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
+            TheFrontEnd.kaAchievementsNotifPopUp = KaAchievementsNotifPopUp(ThePlayer)
+        end
+        assert(TheFrontEnd.kaAchievementsNotifPopUp ~= nil)
+    end
+    return TheFrontEnd and TheFrontEnd.kaAchievementsNotifPopUp
+end
+
 -- function KeyHandler(key, down)
 -- For debugging.
 function KaAchievementKeyHandler(key, down)
     if down then
-        local TheFrontEnd = TheFrontEnd
         if TheFrontEnd then
-            if TheFrontEnd.kaAchievementsNotifPopUp == nil then
-                local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-                TheFrontEnd.kaAchievementsNotifPopUp = KaAchievementsNotifPopUp(ThePlayer)
-            end
-
             if KA_DEBUG_UTILS then
-                if key == KEY_F1 then
-                    TheFrontEnd.kaAchievementsNotifPopUp:PushFake()
-                elseif key == KEY_F2 then
-                    TheFrontEnd.kaAchievementsNotifPopUp:FadeOut()
+                local popupWidget = GetKaAchievementPopupWidget()
+                if popupWidget ~= nil then
+                    if key == KEY_F1 then
+                        GetKaAchievementPopupWidget():PushFake()
+                    elseif key == KEY_F2 then
+                        GetKaAchievementPopupWidget():FadeOut()
+                    end
+                else
+                    print(modName, "KaAchievementKeyHandler: popupWidget is nil")
+                    print(debugstack())
                 end
             end
 

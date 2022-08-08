@@ -117,13 +117,13 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
         name     = name,
     }
 
-    if TheFrontEnd.kaAchievementsNotifPopUp == nil then
-        local KaAchievementsNotifPopUp = require("widgets/kaachievementsnotifpopup")
-        local popup = KaAchievementsNotifPopUp(ThePlayer)
-        TheFrontEnd.kaAchievementsNotifPopUp = popup
+    local popupWidget = GetKaAchievementPopupWidget()
+    if popupWidget then
+        popupWidget:PushBack(data)
+    else
+        print(modName, "ClientPopUp: popupWidget is nil")
+        print(debugstack())
     end
-
-    TheFrontEnd.kaAchievementsNotifPopUp:PushBack(data)
 end)
 
 local function GetDataToSend(player)
