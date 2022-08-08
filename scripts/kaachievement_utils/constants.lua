@@ -70,7 +70,7 @@ TUNING.KAACHIEVEMENT =
         MINUTE_HUGE                = 420,
         MINUTE_SUPERHUGE           = 500,
     },
-    ALWAYS_RELOAD_DATA = true,
+    DOUBLE_CLICK_TIME = 0.5,
 }
 
 KAACHIEVEMENT =

@@ -126,7 +126,7 @@ function KaAchievementKeyHandler(key, down)
                 if popupWidget ~= nil then
                     if key == KEY_F1 then
                         popupWidget:PushFake()
-                    elseif key == KEY_F2 then
+                    elseif key == KEY_F2 and popupWidget:IsVisible() then
                         popupWidget:FadeOut()
                     end
                 else

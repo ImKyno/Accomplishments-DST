@@ -121,12 +121,18 @@ end
 -- function KaAchievementsNotifPopUp:OnControl(control, down)
 function KaAchievementsNotifPopUp:OnControl(control, down)
     if down and control == CONTROL_ACCEPT then
-        local param = self.update_param
-        if param then
-            -- Only fade out when the box is fully animated and it's idling.
-            if param.time >= param.fade_time and not param.isFadeOut then
-                self:FadeOut()
-            end
+        -- Single click to pin the notif box.
+        self.stay = true
+
+        -- Double click check. If double-clicked, FadeOut().
+        local t1 = self.lastClickedTime
+        local t2 = os.clock()
+
+        self.lastClickedTime = t2
+
+        if t1 ~= nil and t2 - t1 <= TUNING.KAACHIEVEMENT.DOUBLE_CLICK_TIME then
+            self.lastClickedTime = nil
+            self:FadeOut()
         end
     end
 end
@@ -164,7 +170,7 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
     if erode_amount == 1 or self.alpha <= 0.1 then
         if param.isFadeOut then
             self:PopAndNext()
-        elseif param.time >= param.fadeOutDelay and self.fake_stay ~= true then
+        elseif param.time >= param.fadeOutDelay and self.stay ~= true then
             param.fadeOutDelay = nil
             self:FadeOut()
         end
@@ -188,12 +194,7 @@ end
 
 -- function KaAchievementsNotifPopUp:PushFake()
 function KaAchievementsNotifPopUp:PushFake()
-    if self.fake_stay == true then
-        self:FadeOut()
-    end
-
     local fake_data = self.lastData or {category="social", name="sixplayers"}
-    self.fake_stay = true
     self:PushBack(fake_data)
 end
 
@@ -212,7 +213,7 @@ function KaAchievementsNotifPopUp:PopAndNext()
 
     if #self.queue == 0 then
         self:StopUpdating()
-        self.fake_stay = false
+        self.stay = false
         self:Hide()
         self.rect:ClearFocus()
     else
@@ -265,6 +266,7 @@ function KaAchievementsNotifPopUp:FadeOut()
         isFadeOut  = true,
     }
 
+    self.stay = false
     self:Show()
     self:StartUpdating()
 end
