@@ -107,8 +107,8 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
                     button = playerListing:AddChild(ImageButton("images/achievementsimages/achievements_buttons.xml", "achievements_buttons_trophy1.tex"))
                 end
 
-                button:SetNormalScale(.7,.7)
-                button:SetFocusScale(.8,.8)
+                button:SetNormalScale(.5,.5)
+                button:SetFocusScale(.6,.6)
                 button:SetOnClick(function()
                     self:Close()
                     _G.PushAchievementScreen(playerListing.userid)
@@ -116,8 +116,9 @@ function PlayerStatusScreen:DoInit(ClientObjs, ...)
 
                 local player = _G.UserToPlayer(playerListing.userid)
                 local playerName = tostring(player and player.name or playerListing.userid)
-                button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON .. ": " .. playerName, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
-                button:SetPosition(377,5)
+                -- button:SetHoverText(_G.STRINGS.ACCOMPLISHMENTS.UI.ACHIEVEMENT_BUTTON .. ": " .. playerName, {font = NEWFONT_OUTLINE, size = 24, offset_x = 0, offset_y = 30, colour = WHITE})
+                button:SetPosition(-306,-13) -- Put it at the bottom right of the player badge.
+                -- button:SetPosition(377,5) -- Don't use this. It's on the right which covers the scroll bar.
                 button:Hide()
 
                 self.kaachievement_buttons[playerListing.userid] = button
