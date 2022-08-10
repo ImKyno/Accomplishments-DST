@@ -185,3 +185,29 @@ function GetKaAchievementSettingsHotkey()
     end
     return hotkey
 end
+
+function GetTrophyTitle(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_TITLE"]
+end
+
+function GetTrophyDesc(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_DESC"]
+end
+
+function GetTrophyLabel(category_name, trophy_name)
+    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"] or
+           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERIC_LABEL"]
+end
+
+function KaBroadcastAnnounceTrophy(player, category_name, trophy_name)
+    if player then
+        for i,v in ipairs(AllPlayers) do
+            SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
+                v.userid,
+                player.name,
+                json.encode(player.playercolour),
+                category_name,
+                trophy_name)
+        end
+    end
+end

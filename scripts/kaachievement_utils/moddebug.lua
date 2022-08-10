@@ -188,6 +188,7 @@ _G.ka_catchfish = function(player, unlock)
     end
 end
 
+-- ka_setvar(ThePlayer, "hasBeenInAtriumBiome", false) ka_setvar(ThePlayer, "hasBeenInAtriumBiome", true)
 _G.ka_exploration = function(player, unlock)
     _G.ka_setvar(player, "hasBeenInCavesBiome", unlock)
     _G.ka_setvar(player, "hasBeenInRuinsBiome", unlock)

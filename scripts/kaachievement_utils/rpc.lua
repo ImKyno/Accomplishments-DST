@@ -126,6 +126,22 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
     end
 end)
 
+-- AddClientModRPCHandler(modName, "ClientAnnounceTrophy", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, player_name, colour, category_name, trophy_name)
+AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(player_name, colour, category_name, trophy_name)
+    local message = subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT,
+        {
+            who  = player_name,
+            what = GetTrophyTitle(category_name, trophy_name)
+        })
+    local announce_type = "default"
+
+    Networking_Announcement(
+        message,
+        json.decode(colour),
+        announce_type)
+end)
+
 local function GetDataToSend(player)
     assert(player ~= nil)
 

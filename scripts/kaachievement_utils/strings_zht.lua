@@ -20,6 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "顯示全部",
         SETTINGS_BUTTON = "設定",
         PROGRESS_FMT = "{num}/{max}",
+        ANNOUNCE_TROPHY_FMT = "{who} 達成了成就「{what}」，讚啦！",
         PANEL =
         {
             DELETE = "刪除你目前的進度",

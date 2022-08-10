@@ -271,19 +271,6 @@ function KaAchievementsPanel:BakeButtonBar()
     end
 end
 
-local function GetTrophyTitle(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_TITLE"]
-end
-
-local function GetTrophyDesc(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_DESC"]
-end
-
-local function GetTrophyLabel(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"] or
-           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERIC_LABEL"]
-end
-
 local function InsertEntry(data, scrollitems, category_name, entry)
     assert(entry.name or (entry.title and entry.desc))
 
