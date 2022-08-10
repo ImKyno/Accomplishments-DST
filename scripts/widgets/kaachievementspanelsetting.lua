@@ -26,10 +26,40 @@ local total_offset       = -total_width/2
 local bg_w               = total_width
 local bg_h               = height + padding_y
 
-local function CreateTextSpinner(spinnerdata, selectedIndex)
-    local w = TEMPLATES.StandardSpinner(spinnerdata, total_width, height*0.8, CHATFONT, font_size, nil, UICOLOURS.GOLD_UNIMPORTANT)
-    w:SetSelectedIndex(selectedIndex)
-    return w
+local function AddBackground(wdg)
+    wdg.bg = wdg:AddChild(TEMPLATES.ListItemBackground(bg_w, bg_h))
+    wdg.bg:SetPosition(bg_w/2+total_offset, 0)
+    wdg.bg:MoveToBack()
+end
+
+local function CreateTextSpinner(spinnerdata, selectedIndex, hovertext)
+    local wdg = TEMPLATES.StandardSpinner(spinnerdata, total_width, height*0.8, CHATFONT, font_size, nil, UICOLOURS.GOLD_UNIMPORTANT)
+
+    wdg:SetSelectedIndex(selectedIndex)
+
+    AddBackground(wdg)
+
+    wdg:SetHoverText(hovertext,
+        {
+            font = NEWFONT_OUTLINE,
+            offset_y = 60,
+        })
+
+    wdg.OnControl = function(self, control, down)
+        if self._base.OnControl(self, control, down) then return true end
+
+        if down then
+            if control == self.control_prev or control == CONTROL_SCROLLBACK then
+                self:Prev()
+                return true
+            elseif control == self.control_next or control == CONTROL_SCROLLFWD  then
+                self:Next()
+                return true
+            end
+        end
+    end
+
+    return wdg
 end
 
 local function CreateCheckBox(labeltext, hovertext, onclicked, checked)
@@ -44,9 +74,7 @@ local function CreateCheckBox(labeltext, hovertext, onclicked, checked)
     wdg.button = wdg:AddChild(TEMPLATES.StandardCheckbox(onclicked, checkbox_size, checked))
     wdg.button:SetPosition(padding_x+real_checkbox_size/2+total_offset, 0)
 
-    wdg.bg = wdg:AddChild(TEMPLATES.ListItemBackground(bg_w, bg_h))
-    wdg.bg:SetPosition(bg_w/2+total_offset, 0)
-    wdg.bg:MoveToBack()
+    AddBackground(wdg)
 
     wdg.focus_forward = wdg.button
     wdg.checked = checked
@@ -186,6 +214,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.cboxShowCounter:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
+    -- Spinner for language
     local selectedIndex = 1
     for i,v in ipairs(KAACHIEVEMENT.LANGS) do
         if self:GetLang() == v.data then
@@ -193,7 +222,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
             break
         end
     end
-    self.spinnerLang = self.group:AddChild(CreateTextSpinner(KAACHIEVEMENT.LANGS, selectedIndex))
+    self.spinnerLang = self.group:AddChild(CreateTextSpinner(KAACHIEVEMENT.LANGS, selectedIndex, STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.LANG))
 
     self.spinnerLang:SetOnChangedFn(function(lang)
         if lang and lang ~= "" then
@@ -204,6 +233,44 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     end)
 
     self.spinnerLang:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
+
+    -- Spinner for Hotkey
+    local keys = {}
+    local selectedIndex = 1
+    for i,v in ipairs(KAACHIEVEMENT.KEYS) do
+        table.insert(keys, {text=(v==0 and STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.HOTKEY_NONE or STRINGS.UI.CONTROLSSCREEN.INPUTS[1][v]), data=v})
+        -- STRINGS.UI.CONTROLSSCREEN.INPUTS[1]
+        if v == self:GetHotkey() then
+            selectedIndex = i
+        end
+    end
+    self.spinnerHotkey = self.group:AddChild(CreateTextSpinner(keys, selectedIndex, STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.HOTKEY))
+    -- self.spinnerHotkey.text:SetHorizontalSqueeze(0.8)
+    self.spinnerHotkey.auto_shrink_text = true
+    self.spinnerHotkey:SetHoverText(STRINGS.ACCOMPLISHMENTS.UI.HOTKEY, {offset_y=36})
+
+    self.spinnerHotkey:SetOnChangedFn(function(hotkey)
+        if self.spinnerHotkey.savetask then
+            self.spinnerHotkey.savetask:Cancel()
+            self.spinnerHotkey.savetask = nil
+        end
+
+        self.spinnerHotkey.savetask = self.spinnerHotkey.inst:DoTaskInTime(1, function()
+            self:SetHotkey(self.spinnerHotkey:GetSelected().data)
+            self.spinnerHotkey.savetask = nil
+        end)
+    end)
+
+    self.spinnerHotkey.inst:ListenForEvent("onremove", function()
+        if self.spinnerHotkey.savetask then
+            self.spinnerHotkey.savetask:Cancel()
+            self.spinnerHotkey.savetask = nil
+            self:SetHotkey(self.spinnerHotkey:GetSelected().data)
+        end
+    end)
+
+    self.spinnerHotkey:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
     if TheWorld then
@@ -253,6 +320,7 @@ function KaAchievementsPanelSetting:InitSettings()
                 sort        = 0,
                 lang        = "en",
                 showSetting = false,
+                hotkey      = KEY_F4,
             }
         end
     end)
@@ -316,6 +384,16 @@ function KaAchievementsPanelSetting:SetLang(lang)
         LanguageTranslator.defaultlang = lang
         KaTranslateStringTable(STRINGS)
     end
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:GetHotkey()
+    return self.settings.hotkey or KEY_F4
+end
+
+function KaAchievementsPanelSetting:SetHotkey(hotkey)
+    self.settings.hotkey = hotkey or KEY_F4
+    if TheFrontEnd then TheFrontEnd.KaAchievementSettingsHotkey = self.settings.hotkey end
     self:SaveSettings()
 end
 

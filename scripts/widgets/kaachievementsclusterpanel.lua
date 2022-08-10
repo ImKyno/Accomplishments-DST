@@ -6,7 +6,6 @@ local Image = require "widgets/image"
 
 local TEMPLATES = require "widgets/redux/templates"
 local PopupDialogScreen = require "screens/redux/popupdialog"
-local KaAchievementsPopup = require "screens/kaachievementspopup"
 
 local units_per_row = 2
 local num_rows = math.ceil(19 / units_per_row)
@@ -113,7 +112,7 @@ local function trophy_widget_constructor(context, i)
 
     local onclickdown = function() end
     local onclickup   = function()
-        TheFrontEnd:PushScreen(KaAchievementsPopup(context.clusterPanel.trophy_scroll_list.items[i].session_identifier))
+        PushAchievementScreen(context.clusterPanel.trophy_scroll_list.items[i].session_identifier)
     end
 
     w.bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))

@@ -81,7 +81,9 @@ end
 
 -- KaAchievementsPopup:_Close()
 function KaAchievementsPopup:_Close()
-    TheFrontEnd:PopScreen()
+    TheFrontEnd:PopScreen(self)
+    TheFrontEnd.screenroot.achievementScreen = nil
+    TheFrontEnd.screenroot:RemoveChild(self)
 end
 
 return KaAchievementsPopup

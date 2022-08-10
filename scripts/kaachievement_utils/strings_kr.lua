@@ -36,6 +36,10 @@ ACCOMPLISHMENTS =
             DELETE_HOVER = "도전과제 진행 상황 초기화",
             DELETE_TITLE = "초기화하시겠습니까?",
             DELETE_DESC = "정말로 도전과제 데이터를 초기화하시겠습니까?\n(이 작업은 되돌릴 수 없습니다.)",
+
+            LANG = "Choose Language",
+            HOTKEY = "Bind Hotkey",
+            HOTKEY_NONE = "Unbind",
         },
         CLUSTER_PANEL =
         {

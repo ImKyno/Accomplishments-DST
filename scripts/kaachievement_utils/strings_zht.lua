@@ -36,6 +36,10 @@ ACCOMPLISHMENTS =
             DELETE_HOVER = "重置你的成就進度",
             DELETE_TITLE = "是否重置？",
             DELETE_DESC = "你確定要刪除你的成就資料嗎?\n（一旦重置便無法復原）。",
+
+            LANG = "選擇語言",
+            HOTKEY = "設定快捷鍵",
+            HOTKEY_NONE = "未設定快捷鍵",
         },
         CLUSTER_PANEL =
         {

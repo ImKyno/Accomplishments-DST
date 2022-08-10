@@ -1,5 +1,6 @@
-local KA_DEBUG_UTILS = false
+local KA_DEBUG_UTILS = true
 local modName = "KaAchievement"
+local PlayerHud = require("screens/playerhud")
 
 STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_en").ACCOMPLISHMENTS
 
@@ -83,20 +84,25 @@ function GetCompletedVarName(category_name, achievement_name)
 end
 
 -- function PushAchievementScreen()
-function PushAchievementScreen(userid)
-    local userid = userid or (ThePlayer and ThePlayer.userid) or TheNet:GetUserID()
-    local TheFrontEnd = TheFrontEnd
-
+function PushAchievementScreen(userid, sessionId)
     assert(TheFrontEnd ~= nil)
 
-    if TheFrontEnd.achievementScreen then
-        TheFrontEnd:PopScreen(TheFrontEnd.achievementScreen)
-        TheFrontEnd.achievementScreen = nil
+    if TheFrontEnd.screenroot.achievementScreen == nil then
+        local KaAchievementsPopup = require("screens/kaachievementspopup");
+        local userid = userid or (ThePlayer and ThePlayer.userid) or TheNet:GetUserID() or nil
+        local sessionId = sessionId or (TheWorld and TheWorld.net.components.shardstate:GetMasterSessionId()) or nil
+        TheFrontEnd.screenroot.achievementScreen = TheFrontEnd.screenroot:AddChild(KaAchievementsPopup(sessionId, userid));
+        TheFrontEnd:PushScreen(TheFrontEnd.screenroot.achievementScreen);
     end
+end
 
-    local KaAchievementsPopup = require("screens/kaachievementspopup");
-    TheFrontEnd.achievementScreen = KaAchievementsPopup(TheWorld and TheWorld.net.components.shardstate:GetMasterSessionId() or nil, userid);
-    TheFrontEnd:PushScreen(TheFrontEnd.achievementScreen);
+-- function PopAchievementScreen()
+function PopAchievementScreen()
+    assert(TheFrontEnd ~= nil)
+
+    if TheFrontEnd.screenroot.achievementScreen then
+        TheFrontEnd.screenroot.achievementScreen:_Close()
+    end
 end
 
 function GetKaAchievementPopupWidget(screen)
@@ -135,8 +141,18 @@ function KaAchievementKeyHandler(key, down)
                 end
             end
 
-            if key == KEY_F4 and (KA_DEBUG_UTILS or TheWorld ~= nil)then
-                PushAchievementScreen()
+            if key == GetKaAchievementSettingsHotkey() and (KA_DEBUG_UTILS or TheWorld ~= nil) then
+                local saveToPushScreen = not PlayerHud.IsConsoleScreenOpen() and
+                                         not PlayerHud.IsChatInputScreenOpen() and
+                                         not (ThePlayer and ThePlayer.HUD and ThePlayer.HUD:IsCraftingOpen())
+
+                if saveToPushScreen then
+                    if TheFrontEnd.screenroot.achievementScreen then
+                        PopAchievementScreen()
+                    else
+                        PushAchievementScreen()
+                    end
+                end
             end
         end
     end
@@ -148,4 +164,24 @@ function GetKaAchievementLoader()
         _G.TheKaAchievementLoader = KaAchievementLoader()
     end
     return _G.TheKaAchievementLoader
+end
+
+function GetKaAchievementSettingsHotkey()
+    local hotkey = TheFrontEnd and TheFrontEnd.KaAchievementSettingsHotkey
+
+    if hotkey == nil then
+        TheSim:GetPersistentString("KaAchievementSettings", function(load_success, data)
+            if load_success and data then
+                local status, data = pcall(function() return json.decode(data) end)
+
+                if status then
+                    hotkey = data.hotkey
+                    TheFrontEnd.KaAchievementSettingsHotkey = hotkey
+                end
+            else
+                print(modName, 'Failed to load persistent data', "KaAchievementSettings")
+            end
+        end)
+    end
+    return hotkey
 end

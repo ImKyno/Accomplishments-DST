@@ -36,6 +36,10 @@ ACCOMPLISHMENTS =
             DELETE_HOVER = "Resetar progresso das conquistas",
             DELETE_TITLE = "Resetar?",
             DELETE_DESC = "Você tem certeza que quer resetar suas conquistas?\n(Essa ação não pode ser desfeita.)",
+
+            LANG = "Selecionar Linguagem",
+            HOTKEY = "Vincular Atalho",
+            HOTKEY_NONE = "Desvincular",
         },
         CLUSTER_PANEL =
         {

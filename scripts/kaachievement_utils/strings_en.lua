@@ -36,6 +36,10 @@ ACCOMPLISHMENTS =
             DELETE_HOVER = "Reset accomplishment progress",
             DELETE_TITLE = "Reset?",
             DELETE_DESC = "Are you sure you want to reset your accomplishments data?\n(This action cannot be undone.)",
+
+            LANG = "Choose Language",
+            HOTKEY = "Bind Hotkey",
+            HOTKEY_NONE = "Unbind",
         },
         CLUSTER_PANEL =
         {
