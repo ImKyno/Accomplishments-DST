@@ -1,4 +1,4 @@
-local KA_DEBUG_UTILS = true
+local KA_DEBUG_UTILS = false
 local modName = "KaAchievement"
 local PlayerHud = require("screens/playerhud")
 
