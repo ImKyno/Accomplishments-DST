@@ -7,7 +7,6 @@ local ImageButton = require("widgets/imagebutton")
 local Text        = require("widgets/text")
 
 local modname     = "KaAchievement"
-local filename    = "KaAchievementSettings"
 
 local dialog_w           = 110
 local dialog_h           = 0
@@ -300,30 +299,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
 end)
 
 function KaAchievementsPanelSetting:InitSettings()
-    TheSim:GetPersistentString(filename, function(load_success, data)
-        if load_success and data then
-            local status, data = pcall(function() return json.decode(data) end)
-
-            if status then
-                self.settings = data
-            end
-        else
-            print(modname, 'Failed to load persistent data', filename)
-        end
-
-        if self.settings == nil then
-            self.settings =
-            {
-                hideTime    = true,
-                hideCounter = true,
-                filter      = false,
-                sort        = 0,
-                lang        = "en",
-                showSetting = false,
-                hotkey      = KEY_F4,
-            }
-        end
-    end)
+    self.settings = GetKaAchievementSettings()
 end
 
 function KaAchievementsPanelSetting:ShouldHideTime()
@@ -393,13 +369,21 @@ end
 
 function KaAchievementsPanelSetting:SetHotkey(hotkey)
     self.settings.hotkey = hotkey or KEY_F4
-    if TheFrontEnd then TheFrontEnd.KaAchievementSettingsHotkey = self.settings.hotkey end
+    self:SaveSettings()
+end
+
+function KaAchievementsPanelSetting:ShouldAnnounceTrophy()
+    return self.settings.announceTrophy and true or false
+end
+
+function KaAchievementsPanelSetting:SetAnnounceTrophy(shouldAnnounce)
+    self.settings.announceTrophy = shouldAnnounce and true or false
     self:SaveSettings()
 end
 
 function KaAchievementsPanelSetting:SaveSettings()
-    local compress = false
-    TheSim:SetPersistentString(filename, json.encode(self.settings), compress)
+    if TheFrontEnd then TheFrontEnd.KaAchievementSettings = self.settings end
+    SaveKaAchievementSettings(self.settings)
 end
 
 function KaAchievementsPanelSetting:OnShow(was_hidden)

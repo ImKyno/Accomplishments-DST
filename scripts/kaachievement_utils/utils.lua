@@ -1,5 +1,6 @@
 local KA_DEBUG_UTILS = false
 local modName = "KaAchievement"
+local settingsFileName = "KaAchievementSettings"
 local PlayerHud = require("screens/playerhud")
 
 STRINGS.ACCOMPLISHMENTS = require("kaachievement_utils/strings_en").ACCOMPLISHMENTS
@@ -141,7 +142,7 @@ function KaAchievementKeyHandler(key, down)
                 end
             end
 
-            if key == GetKaAchievementSettingsHotkey() and (KA_DEBUG_UTILS or (TheWorld ~= nil and MOD_RPC[modName] ~= nil)) then
+            if key == GetKaAchievementSettings().hotkey and (KA_DEBUG_UTILS or (TheWorld ~= nil and MOD_RPC[modName] ~= nil)) then
                 local saveToPushScreen = not PlayerHud.IsConsoleScreenOpen() and
                                          not PlayerHud.IsChatInputScreenOpen() and
                                          not (ThePlayer and ThePlayer.HUD and ThePlayer.HUD:IsCraftingOpen())
@@ -166,24 +167,42 @@ function GetKaAchievementLoader()
     return _G.TheKaAchievementLoader
 end
 
-function GetKaAchievementSettingsHotkey()
-    local hotkey = TheFrontEnd and TheFrontEnd.KaAchievementSettingsHotkey
+function GetKaAchievementSettings()
+    local settings = TheFrontEnd and TheFrontEnd.KaAchievementSettings
 
-    if hotkey == nil then
-        TheSim:GetPersistentString("KaAchievementSettings", function(load_success, data)
+    if settings == nil then
+        TheSim:GetPersistentString(settingsFileName, function(load_success, data)
             if load_success and data then
                 local status, data = pcall(function() return json.decode(data) end)
 
                 if status then
-                    hotkey = data.hotkey
-                    TheFrontEnd.KaAchievementSettingsHotkey = hotkey
+                    settings = data
                 end
             else
-                print(modName, 'Failed to load persistent data', "KaAchievementSettings")
+                print(modname, 'Failed to load persistent data', settingsFileName)
+            end
+
+            if settings == nil then
+                settings =
+                {
+                    hideTime    = true,
+                    hideCounter = true,
+                    filter      = false,
+                    sort        = 0,
+                    lang        = "en",
+                    showSetting = false,
+                    hotkey      = KEY_F4,
+                }
             end
         end)
     end
-    return hotkey
+
+    return settings
+end
+
+function SaveKaAchievementSettings(settings)
+    local compress = false
+    TheSim:SetPersistentString(settingsFileName, json.encode(settings), compress)
 end
 
 function GetTrophyTitle(category_name, trophy_name)
