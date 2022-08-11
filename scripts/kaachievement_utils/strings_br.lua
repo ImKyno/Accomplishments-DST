@@ -21,6 +21,10 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "Configurações",
         PROGRESS_FMT = "{num} de {max}",
         ANNOUNCE_TROPHY_FMT = "{who} acaba de conquistar \"{what}\".",
+        CHATLINE =
+        {
+            ANNOUNCE_TROPHY_FMT = "{who} has accomplished:"
+        },
         PANEL =
         {
             DELETE = "Deletar seu Progresso",

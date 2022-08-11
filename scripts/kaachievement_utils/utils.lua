@@ -230,3 +230,9 @@ function KaBroadcastAnnounceTrophy(player, category_name, trophy_name)
         end
     end
 end
+
+function KaTrophyAnnounce(user_name, user_colour, trophy_title)
+    if user_name and user_colour and trophy_title then
+        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title)
+    end
+end

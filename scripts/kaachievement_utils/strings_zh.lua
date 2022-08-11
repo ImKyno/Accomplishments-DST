@@ -21,6 +21,10 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "设置",
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} 达成了成就「{what}」",
+        CHATLINE =
+        {
+            ANNOUNCE_TROPHY_FMT = "{who} 达成了成就："
+        },
         PANEL =
         {
             DELETE = "删除您的进度",

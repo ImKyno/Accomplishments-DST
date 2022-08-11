@@ -158,6 +158,28 @@ _G.AwardPlayerAchievement = function(name, player)
     old_AwardPlayerAchievement(name, player)
 end
 
+
+-- chatline.lua, chathistory.lua
+local maxChatTypes = 0
+local ChatTypes = _G.ChatTypes
+local ChatHistory = _G.ChatHistory
+for k,v in pairs(ChatTypes) do
+    if v > maxChatTypes then maxChatTypes = v end
+end
+ChatTypes.TrophyAnnouncement = maxChatTypes + 1
+
+_G.NoWordFilterForChatType[ChatTypes.TrophyAnnouncement] = false
+
+AddClassPostConstruct("widgets/redux/chatline", require("kaachievement_utils/chatline_classpostconstruct"))
+
+ChatHistory.OnTrophyAnnouncement = function(self, user_name, user_colour, trophy_name)
+    if self.join_server then return end
+    self:AddToHistory(ChatTypes.TrophyAnnouncement, nil, nil, user_name, trophy_name, user_colour)
+end
+
+_G.ANNOUNCEMENT_ICONS["trophy"] = { atlas = "images/achievementsimages/achievements_buttons.xml", texture = "achievements_buttons_showall.tex" }
+
+
 -- Register functions for debug.
 modimport("scripts/kaachievement_utils/moddebug")
 

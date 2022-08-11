@@ -137,10 +137,11 @@ AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(player_name, co
     local announce_type = "default"
 
     if GetKaAchievementSettings().announceTrophy then
-        Networking_Announcement(
-            message,
-            json.decode(colour),
-            announce_type)
+        KaTrophyAnnounce(player_name, json.decode(colour), GetTrophyTitle(category_name, trophy_name))
+        -- Networking_Announcement(
+        --     message,
+        --     json.decode(colour),
+        --     announce_type)
     end
 
     print(modName, "ClientAnnounceTrophy:", message)
