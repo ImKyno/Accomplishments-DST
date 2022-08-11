@@ -1,6 +1,6 @@
 require("kaachievement_utils/utils")
 
-local modname = "KaAchievement"
+local modName = "KaAchievement"
 
 -- Class KaAchievementLoader
 KaAchievementLoader = Class(function(self)
@@ -9,7 +9,7 @@ KaAchievementLoader = Class(function(self)
 
     -- Register all entries into loader
     for i,categoryName in ipairs(KAACHIEVEMENT.CATEGORIES) do
-        print(modname, string.format("Trying to load category \"%s\"", categoryName))
+        print(modName, string.format("Trying to load category \"%s\"", categoryName))
 
         -- require("achievements/achievements_xxxx")
         require("achievements/achievements_" .. string.lower(categoryName))
@@ -26,7 +26,7 @@ end
 function KaAchievementLoader:LoadFromClient()
     print("KaAchievementLoader:LoadFromClient()")
 
-    local filename = modname
+    local filename = modName
     local dataToReturn = nil
 
     -- Read client persistent data and store in the class.
@@ -41,7 +41,7 @@ function KaAchievementLoader:LoadFromClient()
 
             dataToReturn = data
 
-            -- print(modname, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
+            -- print(modName, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
         else
             print('Failed to load persistent data', filename)
         end
@@ -57,15 +57,15 @@ function KaAchievementLoader:Load(userid)
 
     local clientData = self:LoadFromClient() or {}
 
-    if TheWorld then
+    if TheWorld and MOD_RPC[modName] then
         local masterSessionId = TheWorld.net.components.shardstate:GetMasterSessionId()
 
         if clientData[masterSessionId] and clientData[masterSessionId].mark_deleted == true then
-            SendModRPCToServer(GetModRPC(modname, "ResetServerData"), userid)
+            SendModRPCToServer(GetModRPC(modName, "ResetServerData"), userid)
         end
 
         print("KaAchievementLoader:Load() from server")
-        SendModRPCToServer(GetModRPC(modname, "RequestServerData"), userid)
+        SendModRPCToServer(GetModRPC(modName, "RequestServerData"), userid)
         return true
     else
         self.data = clientData

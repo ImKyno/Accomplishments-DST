@@ -141,7 +141,7 @@ function KaAchievementKeyHandler(key, down)
                 end
             end
 
-            if key == GetKaAchievementSettingsHotkey() and (KA_DEBUG_UTILS or TheWorld ~= nil) then
+            if key == GetKaAchievementSettingsHotkey() and (KA_DEBUG_UTILS or (TheWorld ~= nil and MOD_RPC[modName] ~= nil)) then
                 local saveToPushScreen = not PlayerHud.IsConsoleScreenOpen() and
                                          not PlayerHud.IsChatInputScreenOpen() and
                                          not (ThePlayer and ThePlayer.HUD and ThePlayer.HUD:IsCraftingOpen())
