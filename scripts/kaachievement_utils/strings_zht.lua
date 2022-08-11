@@ -20,7 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "顯示全部",
         SETTINGS_BUTTON = "設定",
         PROGRESS_FMT = "{num}/{max}",
-        ANNOUNCE_TROPHY_FMT = "{who} 達成了成就「{what}」，讚啦！",
+        ANNOUNCE_TROPHY_FMT = "{who} 達成了成就「{what}」",
         PANEL =
         {
             DELETE = "刪除你目前的進度",
@@ -32,6 +32,9 @@ ACCOMPLISHMENTS =
 
             SHOW_COUNTER = "顯示成就進度",
             SHOW_COUNTER_HOVER = "顯示成就目前的進度",
+
+            ANNOUNEC_TROPHY = "顯示成就公告",
+            ANNOUNEC_TROPHY_HOVER = "顯示玩家成就達成公告",
 
             DELETE = "重置進度",
             DELETE_HOVER = "重置你的成就進度",

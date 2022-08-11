@@ -20,6 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "Mostrar Tudo",
         SETTINGS_BUTTON = "Configurações",
         PROGRESS_FMT = "{num} de {max}",
+        ANNOUNCE_TROPHY_FMT = "{who} acaba de conquistar \"{what}\".",
         PANEL =
         {
             DELETE = "Deletar seu Progresso",

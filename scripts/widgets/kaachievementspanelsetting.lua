@@ -8,9 +8,9 @@ local Text        = require("widgets/text")
 
 local modname     = "KaAchievement"
 
-local dialog_w           = 110
+local dialog_w           = 130
 local dialog_h           = 0
-local text_width         = 120
+local text_width         = 130
 local height             = 36
 local row_spacing        = 10
 local divider_h          = 5
@@ -211,6 +211,24 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     end
 
     self.cboxShowCounter:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
+
+    -- Checkbox for announce trophy
+    self.cboxAnnounceTrophy = self.group:AddChild(
+        CreateCheckBox(
+            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ANNOUNEC_TROPHY,
+            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ANNOUNEC_TROPHY_HOVER,
+            function() return self.cboxAnnounceTrophy:OnClick() end,
+            self:ShouldAnnounceTrophy()))  -- Default checked status
+
+    self.cboxAnnounceTrophy.OnClick = function(cbox)
+        cbox.checked = not cbox.checked
+        self:SetAnnounceTrophy(cbox.checked) -- Check means to show
+        self.panel.grid:RefreshView()
+        return cbox.checked
+    end
+
+    self.cboxAnnounceTrophy:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
     -- Spinner for language

@@ -20,7 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "Show All",
         SETTINGS_BUTTON = "Settings",
         PROGRESS_FMT = "{num}/{max}",
-        ANNOUNCE_TROPHY_FMT = "{who} has accomplished \"{what}\"!",
+        ANNOUNCE_TROPHY_FMT = "{who} has accomplished \"{what}\".",
         PANEL =
         {
             DELETE = "Delete your progress",
@@ -32,6 +32,9 @@ ACCOMPLISHMENTS =
 
             SHOW_COUNTER = "Show Progress",
             SHOW_COUNTER_HOVER = "Show accomplishment progress",
+
+            ANNOUNEC_TROPHY = "Announce Trophy",
+            ANNOUNEC_TROPHY_HOVER = "Receive accomplishment announcement",
 
             DELETE = "Reset Progress",
             DELETE_HOVER = "Reset accomplishment progress",

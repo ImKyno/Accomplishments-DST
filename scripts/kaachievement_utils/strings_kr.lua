@@ -20,6 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "전부 표시",
         SETTINGS_BUTTON = "설정",
         PROGRESS_FMT = "{num}/{max}",
+        ANNOUNCE_TROPHY_FMT = "{who} has accomplished \"{what}\".",
         PANEL =
         {
             DELETE = "진행 상황 삭제",
@@ -31,6 +32,9 @@ ACCOMPLISHMENTS =
 
             SHOW_COUNTER = "진행 상황 표시",
             SHOW_COUNTER_HOVER = "도전과제 진행 상황 표시",
+
+            ANNOUNEC_TROPHY = "Announce Trophy",
+            ANNOUNEC_TROPHY_HOVER = "Receive accomplishment announcement",
 
             DELETE = "진행 상황 초기화",
             DELETE_HOVER = "도전과제 진행 상황 초기화",
