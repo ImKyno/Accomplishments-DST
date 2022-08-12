@@ -86,4 +86,9 @@ function KaAchievementsPopup:_Close()
     TheFrontEnd.screenroot:RemoveChild(self)
 end
 
+-- KaAchievementsPopup:ScrollTo(category, trophy)
+function KaAchievementsPopup:ScrollToTrophy(category, trophy)
+    self.achievements:ScrollToTrophy(category, trophy)
+end
+
 return KaAchievementsPopup

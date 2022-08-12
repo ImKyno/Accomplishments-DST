@@ -167,6 +167,7 @@ function KaAchievementsPanel:BakeButtonBar()
 
         if v.category then
             button.filter = v.filter
+            button.category = v.category
 
             -- The category filter buttons.
             button.overlay_image = button:AddChild(
@@ -689,8 +690,7 @@ end
 function KaAchievementsPanel:Bake()
     -- Recycle the previous grid if any.
     if self.grid then
-        self.dialog:RemoveChild(self.grid)
-        self.grid:Hide()
+        self.grid:Kill()
         self.grid = nil
     end
 
@@ -758,6 +758,40 @@ function KaAchievementsPanel:CreateSettingWidget()
     end
 
     return settingWidget
+end
+
+function KaAchievementsPanel:FindEntryIndex(category, trophy)
+    local index = 1
+    local grid = self.grid
+    if grid then
+        for i = 1, #grid.items do
+            if grid.items[i].category == category and grid.items[i].name == trophy then
+                index = i
+                break
+            end
+        end
+    end
+    return index
+end
+
+function KaAchievementsPanel:ScrollToTrophy(category, trophy)
+    for i,v in ipairs(self.buttons) do
+        if v.category == category then
+            v.onclick()
+            break
+        end
+    end
+
+    self.inst:DoTaskInTime(0, function()
+        if self.grid then
+            local index = self:FindEntryIndex(category, trophy)
+            print(modName, "KaAchievementsPanel", "ScrollToTrophy()", category, trophy, index)
+            self.grid:ScrollToScrollPos(index)
+        else
+            print(modName, "KaAchievementsPanel", "ScrollToTrophy()", "self.grid == nil")
+            print(debugstack())
+        end
+    end)
 end
 
 return KaAchievementsPanel
