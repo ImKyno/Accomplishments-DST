@@ -103,7 +103,7 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
                             print(modName, string.format("Passed. Set %s to true", completedVarName))
                             SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
                             self[completedVarName] = GetAchievedTime()
-                            KaBroadcastAnnounceTrophy(self.player, kk, v.name)
+                            KaBroadcastAnnounceTrophy(self.player.userid, kk, v.name)
                             self.isDirty = true
                         end
                     else

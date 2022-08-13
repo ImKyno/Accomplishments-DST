@@ -20,11 +20,7 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "전부 표시",
         SETTINGS_BUTTON = "설정",
         PROGRESS_FMT = "{num}/{max}",
-        ANNOUNCE_TROPHY_FMT = "{who} has accomplished \"{what}\".",
-        CHATLINE =
-        {
-            ANNOUNCE_TROPHY_FMT = "{who} has accomplished:"
-        },
+        ANNOUNCE_TROPHY_FMT = "{who} has accomplished: ",
         PANEL =
         {
             DELETE = "진행 상황 삭제",

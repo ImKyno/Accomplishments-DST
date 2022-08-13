@@ -171,10 +171,11 @@ ChatTypes.TrophyAnnouncement = maxChatTypes + 1
 _G.NoWordFilterForChatType[ChatTypes.TrophyAnnouncement] = false
 
 AddClassPostConstruct("widgets/redux/chatline", require("kaachievement_utils/chatline_classpostconstruct"))
+AddClassPostConstruct("widgets/redux/lobbychatline", require("kaachievement_utils/lobbychatline_classpostconstruct"))
 
-ChatHistory.OnTrophyAnnouncement = function(self, user_name, user_colour, trophy_name)
+ChatHistory.OnTrophyAnnouncement = function(self, user_name, user_colour, trophy_name, sender_userid, sender_netid)
     if self.join_server then return end
-    self:AddToHistory(ChatTypes.TrophyAnnouncement, nil, nil, user_name, trophy_name, user_colour)
+    self:AddToHistory(ChatTypes.TrophyAnnouncement, sender_userid, sender_netid, user_name, trophy_name, user_colour)
 end
 
 _G.ANNOUNCEMENT_ICONS["trophy"] = { atlas = "images/achievementsimages/achievements_buttons.xml", texture = "achievements_buttons_showall.tex" }

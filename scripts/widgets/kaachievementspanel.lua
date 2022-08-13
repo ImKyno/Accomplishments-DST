@@ -710,6 +710,15 @@ function KaAchievementsPanel:Bake()
             self.title:SetString(v.servername)
         end
     end
+
+    if self.scrollToData then
+        local category = self.scrollToData.category
+        local trophy = self.scrollToData.trophy
+        local index = self:FindEntryIndex(category, trophy)
+        print(modName, "KaAchievementsPanel", "scrollToData", category, trophy, index)
+        self.grid:ScrollToScrollPos(index)
+        self.scrollToData = nil
+    end
 end
 
 -- KaAchievementsPanel:LoadAndBakePage()
@@ -761,7 +770,7 @@ function KaAchievementsPanel:CreateSettingWidget()
 end
 
 function KaAchievementsPanel:FindEntryIndex(category, trophy)
-    local index = 1
+    local index = 0
     local grid = self.grid
     if grid then
         for i = 1, #grid.items do
@@ -782,16 +791,7 @@ function KaAchievementsPanel:ScrollToTrophy(category, trophy)
         end
     end
 
-    self.inst:DoTaskInTime(0, function()
-        if self.grid then
-            local index = self:FindEntryIndex(category, trophy)
-            print(modName, "KaAchievementsPanel", "ScrollToTrophy()", category, trophy, index)
-            self.grid:ScrollToScrollPos(index)
-        else
-            print(modName, "KaAchievementsPanel", "ScrollToTrophy()", "self.grid == nil")
-            print(debugstack())
-        end
-    end)
+    self.scrollToData = {category=category, trophy=trophy}
 end
 
 return KaAchievementsPanel

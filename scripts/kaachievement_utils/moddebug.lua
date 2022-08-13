@@ -1,5 +1,8 @@
 local modname = "KaAchievement"
 local _G = GLOBAL
+local TheNet = _G.TheNet
+
+require("kaachievement_utils/utils")
 
 -- function ka_resettrophy(player, category, name)
 -- Reset trophies for the player
@@ -239,6 +242,37 @@ _G.ka_giveallbooks = function(player)
     player.components.inventory:GiveItem(_G.DebugSpawn("book_moon"))
     player.components.inventory:GiveItem(_G.DebugSpawn("book_bees"))
     player.components.inventory:GiveItem(_G.DebugSpawn("book_research_station"))
+end
+
+_G.ka_debugservertrophyannounce = function(player, category_name, trophy_name)
+    local userid = TheNet:GetUserID()
+    player = player or _G.ConsoleCommandPlayer()
+    if player and player.userid then
+        userid = player.userid
+    end
+
+    if userid then
+        _G.KaBroadcastAnnounceTrophy(userid, category_name or "Boss", trophy_name or "dragonfly")
+    end
+end
+
+_G.ka_debugclienttrophyannounce = function(player, category_name, trophy_name)
+    local userid = TheNet:GetUserID()
+    player = player or _G.ConsoleCommandPlayer()
+    if player and player.userid then
+        userid = player.userid
+    end
+
+    if userid then
+        local clientTable = TheNet:GetClientTableForUser(userid)
+        local trophy_packet = {userid=userid, category_name=category_name or "Boss", trophy_name=trophy_name or "dragonfly"}
+        _G.KaTrophyAnnounce(clientTable.name, clientTable.colour, _G.json.encode(trophy_packet), userid)
+    else
+        print("ka_debugclienttrophyannounce", "userid == nil")
+        print(debugstack())
+    end
+
+    -- Networking_SkinAnnouncement(ThePlayer.name, ThePlayer.playercolour, "wilson_formal")
 end
 
 print(modname, "loaded moddebug.lua successfully.")

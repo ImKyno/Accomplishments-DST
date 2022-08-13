@@ -55,6 +55,8 @@ end
 function KaAchievementLoader:Load(userid)
     self.data = nil
 
+    print("KaAchievementLoader:Load()", "userid", userid)
+
     local clientData = self:LoadFromClient() or {}
 
     if TheWorld and MOD_RPC[modName] then

@@ -7,7 +7,7 @@ _G.KA_DEBUG_RPC = false
 
 local function DebugRpcPrint(...)
     if _G.KA_DEBUG_RPC then
-        print(...)
+        print(unpack({...}))
     end
 end
 
@@ -62,7 +62,7 @@ local function KaSaveInClient(save_now)
                     dataFromClient[k] = v
                 end
 
-                local compress = false
+                local compress = true
                 TheSim:SetPersistentString(modName, json.encode(dataFromClient), compress)
                 ThePlayer.ka_load_task:Cancel()
                 ThePlayer.ka_load_task = nil
@@ -127,24 +127,25 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
 end)
 
 -- AddClientModRPCHandler(modName, "ClientAnnounceTrophy", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, player_name, colour, category_name, trophy_name)
-AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(player_name, colour, category_name, trophy_name)
-    local message = subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT,
-        {
-            who  = player_name,
-            what = GetTrophyTitle(category_name, trophy_name)
-        })
-    local announce_type = "default"
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, userid, category_name, trophy_name)
+AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, category_name, trophy_name)
+    local player = UserToPlayer(userid)
+    local player_name = player and player.name or ""
+    local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
+    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, userid, trophy_packet_json)
 
-    if GetKaAchievementSettings().announceTrophy then
-        KaTrophyAnnounce(player_name, json.decode(colour), GetTrophyTitle(category_name, trophy_name))
-        -- Networking_Announcement(
-        --     message,
-        --     json.decode(colour),
-        --     announce_type)
+    if player then
+        if GetKaAchievementSettings().announceTrophy then
+            local player_colour = player and player.playercolour or GOLD
+            local sender_userid = userid
+            local sender_netid = TheNet:GetNetIdForUser(userid)
+            KaTrophyAnnounce(player_name, player_colour, trophy_packet_json, sender_userid, sender_netid)
+        else
+            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.")
+        end
+    else
+        print("RPC: ClientAnnounceTrophy:", "player == nil")
     end
-
-    print(modName, "ClientAnnounceTrophy:", message)
 end)
 
 local function GetDataToSend(player)

@@ -185,13 +185,14 @@ function GetKaAchievementSettings()
             if settings == nil then
                 settings =
                 {
-                    hideTime    = true,
-                    hideCounter = true,
-                    filter      = false,
-                    sort        = 0,
-                    lang        = "en",
-                    showSetting = false,
-                    hotkey      = KEY_F4,
+                    hideTime       = true,
+                    hideCounter    = true,
+                    announceTrophy = true,
+                    filter         = false,
+                    sort           = 0,
+                    lang           = "en",
+                    showSetting    = false,
+                    hotkey         = KEY_F4,
                 }
             end
         end)
@@ -218,21 +219,26 @@ function GetTrophyLabel(category_name, trophy_name)
            STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERIC_LABEL"]
 end
 
-function KaBroadcastAnnounceTrophy(player, category_name, trophy_name)
-    if player then
+function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
+    if userid then
+        -- @Todo: Change to use TheNet:GetClientTable() instead. Make sure to exclude [Host].
+        -- @Todo: To support cross-server announcement.
         for i,v in ipairs(AllPlayers) do
+            print("SendModRPCToClient", "ClientAnnounceTrophy", i, v)
             SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
                 v.userid,
-                player.name,
-                json.encode(player.playercolour),
+                userid,
                 category_name,
                 trophy_name)
         end
+    else
+        print("KaBroadcastAnnounceTrophy", "userid == nil")
     end
 end
 
-function KaTrophyAnnounce(user_name, user_colour, trophy_title)
+function KaTrophyAnnounce(user_name, user_colour, trophy_title, sender_userid, sender_netid)
+    print("KaTrophyAnnounce", user_name, user_colour, trophy_title, sender_userid, sender_netid)
     if user_name and user_colour and trophy_title then
-        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title)
+        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title, sender_userid, sender_netid)
     end
 end

@@ -63,7 +63,7 @@ end
 
 -- KaAchievementsClusterPanel:SaveUserData(...)
 function KaAchievementsClusterPanel:SaveUserData(filename)
-    local compress = false
+    local compress = true
     TheSim:SetPersistentString(modName, json.encode(self.data), compress)
 end
 

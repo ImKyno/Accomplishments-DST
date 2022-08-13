@@ -1,10 +1,12 @@
 local Widget = require "widgets/widget"
 local Text = require "widgets/text"
 local ImageButton = require "widgets/imagebutton"
--- local SkinsItemPopUp = require "screens/skinsitempopup"
+
+require("kaachievement_utils/utils")
 
 local function TrophyMessageBadge()
-    local trophymessage = Widget("chat trophy message badge")
+    local Widget = require "widgets/widget"
+    local trophymessage = Widget("chat_trophy_message_badge")
 
     trophymessage.bg = trophymessage:AddChild(Image("images/servericons.xml", "bg_brown.tex"))
     trophymessage.bg:SetScale(0.22)
@@ -72,7 +74,15 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             print("### NO trophy data received")
             return
         end
-        -- TheFrontEnd:PushScreen(SkinsItemPopUp(unpack(self.skin_data)))
+
+        print("PushAchievementScreen()", "self.trophy_data")
+        dumptable(self.trophy_data)
+
+        PushAchievementScreen(self.trophy_data.userid)
+
+        if TheFrontEnd.screenroot.achievementScreen ~= nil then
+            TheFrontEnd.screenroot.achievementScreen:ScrollToTrophy(self.trophy_data.category_name, self.trophy_data.trophy_name)
+        end
     end)
     self.trophy_btn:SetControl(CONTROL_PRIMARY) --mouse left click only!
 
@@ -107,6 +117,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             if self.type == ChatTypes.TrophyAnnouncement then
                 self.message:UpdateAlpha(0)
                 self.user:UpdateAlpha(0)
+                self.user:UpdateAlpha(alpha)
 
                 self.skin_btn.text:UpdateAlpha(0)
                 self.skin_txt:UpdateAlpha(0)
@@ -127,18 +138,37 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
 
         if self.type == ChatTypes.TrophyAnnouncement then
             self.message:Hide()
-            self.user:Hide()
+
+            -- Use the way how skin announcement works.
+            local SHOW_USER_NAME_ON_LEFT = false
+            if not SHOW_USER_NAME_ON_LEFT then
+                self.user:Hide()
+            else
+                if sender then
+                    self.user:Show()
+                    self.user:SetTruncatedString(sender, self.user_width, self.user_max_chars, true)
+                    self.user:SetPosition(self.user:GetRegionSize() * -0.5 - 330, 0)
+
+                    local r,g,b = unpack(s_colour)
+                    self.user:SetColour(r, g, b, alpha)
+                else
+                    self.user:Hide()
+                end
+            end
 
             self.trophy_btn:Show()
             self.trophy_txt:Show()
 
-            local trophy_title = message
+            self.trophy_data = json.decode(message)
+
+            local trophy_title = self.trophy_data.category_name and
+                                 self.trophy_data.trophy_name and
+                                 GetTrophyTitle(self.trophy_data.category_name, self.trophy_data.trophy_name) or
+                                 ""
             local user_colour = s_colour
             local user_name = sender
 
-            self.trophy_data = {trophy_title, user_name, user_colour}
-
-            self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.CHATLINE.ANNOUNCE_TROPHY_FMT, {who=user_name}))
+            self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
             self.trophy_btn.text:UpdateAlpha(alpha)
 
             local r, g, b = unpack(UICOLOURS.GOLD_FOCUS)

@@ -290,7 +290,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.spinnerHotkey:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
-    if TheWorld then
+    if TheWorld and ThePlayer and ThePlayer.userid == self.panel.userid then
         -- Divider
         self.divider = self.group:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
         self.divider:ScaleToSize(dialog_w * 1.5, divider_h)
