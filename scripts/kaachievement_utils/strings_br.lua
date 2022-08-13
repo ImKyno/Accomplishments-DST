@@ -33,6 +33,9 @@ ACCOMPLISHMENTS =
             SHOW_COUNTER = "Ver Progresso",
             SHOW_COUNTER_HOVER = "Mostrar progresso de conquista",
 
+            ANNOUNEC_TROPHY = "Anunciar Conquista",
+            ANNOUNEC_TROPHY_HOVER = "Anunciar conquista no bate-papo",
+
             DELETE = "Resetar Progresso",
             DELETE_HOVER = "Resetar progresso das conquistas",
             DELETE_TITLE = "Resetar?",
