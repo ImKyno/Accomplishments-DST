@@ -179,7 +179,7 @@ function GetKaAchievementSettings()
                     settings = data
                 end
             else
-                print(modname, 'Failed to load persistent data', settingsFileName)
+                print(modName, 'Failed to load persistent data', settingsFileName)
             end
 
             if settings == nil then

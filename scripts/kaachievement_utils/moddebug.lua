@@ -1,4 +1,4 @@
-local modname = "KaAchievement"
+local modName = "KaAchievement"
 local _G = GLOBAL
 local TheNet = _G.TheNet
 
@@ -68,7 +68,7 @@ end
 -- Example 1: ka_pushnotif(ThePlayer, "Food", "generic")
 _G.ka_pushnotif = function(player, category, name)
     player = player or _G.ConsoleCommandPlayer()
-    SendModRPCToClient(GetClientModRPC(modname, "ClientPopUp"), player and player.userid or _G.ThePlayer.userid, category, name)
+    SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), player and player.userid or _G.ThePlayer.userid, category, name)
 end
 
 -- Unlock all boss trophy
@@ -275,4 +275,4 @@ _G.ka_debugclienttrophyannounce = function(player, category_name, trophy_name)
     -- Networking_SkinAnnouncement(ThePlayer.name, ThePlayer.playercolour, "wilson_formal")
 end
 
-print(modname, "loaded moddebug.lua successfully.")
+print(modName, "loaded moddebug.lua successfully.")

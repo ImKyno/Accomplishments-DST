@@ -6,7 +6,7 @@ local Image       = require("widgets/image")
 local ImageButton = require("widgets/imagebutton")
 local Text        = require("widgets/text")
 
-local modname     = "KaAchievement"
+local modName     = "KaAchievement"
 
 local dialog_w           = 130
 local dialog_h           = 0
@@ -112,7 +112,7 @@ local function CreateDeleteButton(panel)
             {
                 text = STRINGS.UI.CONTROLSSCREEN.YES,
                 cb = function()
-                    SendModRPCToServer(GetModRPC(modname, "ResetServerData"), ThePlayer.userid)
+                    SendModRPCToServer(GetModRPC(modName, "ResetServerData"), ThePlayer.userid)
                     TheFrontEnd:PopScreen()
                     panel:LoadAndBakePage()
                 end
