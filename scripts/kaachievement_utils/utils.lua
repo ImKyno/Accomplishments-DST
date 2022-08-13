@@ -187,7 +187,7 @@ function GetKaAchievementSettings()
                 {
                     hideTime       = true,
                     hideCounter    = true,
-                    announceTrophy = true,
+                    announceTrophy = false,
                     filter         = false,
                     sort           = 0,
                     lang           = "en",
