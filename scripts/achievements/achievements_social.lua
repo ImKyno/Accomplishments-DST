@@ -92,7 +92,7 @@ local function SetupPlayerFunctions(player)
     if trader then
         local old_onaccept = trader.onaccept
         trader.onaccept = function(inst, giver, item)
-            if item ~= nil then
+            if item ~= nil and giver and giver:HasTag("player") then
                 if item.prefab == "reviver" and inst:HasTag("playerghost") then
                     giver:PushEvent("ka_ReveivePlayer", inst)
                 else
