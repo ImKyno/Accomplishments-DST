@@ -242,3 +242,21 @@ function KaTrophyAnnounce(user_name, user_colour, trophy_title, sender_userid, s
         ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title, sender_userid, sender_netid)
     end
 end
+
+function KaGetNumDone(dict, fn)
+    local maxNum = 0
+    local numDone = 0
+    local candidates = {}
+
+    for k,v in pairs(dict) do
+        maxNum = maxNum + 1
+        if fn(k,v) then
+            numDone = numDone + 1
+            candidates[k] = true
+        else
+            candidates[k] = false
+        end
+    end
+
+    return numDone, maxNum, candidates
+end

@@ -228,34 +228,17 @@ _G[registerEntriesFuncName] = function(root)
 
     -- GetNumTypeOfSeedsPlanted(data)
     local function GetNumTypeOfSeedsPlanted(data)
-        local maxNum = 0
-        local numDone = 0
-
-        for k,v in pairs(PLANT_DEFS) do
-            maxNum = maxNum + 1
+        return KaGetNumDone(PLANT_DEFS, function(k, v)
             local varName = GetSeedVarName(k == "randomseed" and "random" or k)
-            if data[varName] and data[varName] > 0 then
-                numDone = numDone + 1
-            end
-        end
-
-        return numDone, maxNum
+            return data[varName] and data[varName] > 0
+        end)
     end
 
     -- GetNumTypeOfFertsUsed(data)
     local function GetNumTypeOfFertsUsed(data)
-        local maxNum = 0
-        local numDone = 0
-
-        for i,v in ipairs(SORTED_FERTILIZERS) do
-            maxNum = maxNum + 1
-            local varName = GetFertVarName(v)
-            if data[varName] == true then
-                numDone = numDone + 1
-            end
-        end
-
-        return numDone, maxNum
+        return KaGetNumDone(SORTED_FERTILIZERS, function(k, v)
+            return data[GetFertVarName(v)] == true
+        end)
     end
 
     local function SingleOrPlural(num, single, plural)

@@ -1031,96 +1031,28 @@ end
 -- RegisterXxxxAchievementEntries(root)
 local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
 _G[registerEntriesFuncName] = function(root)
-    -- GetNumEquippedWeapons(data)
-    -- @return (numDone, maxNum)
-    local function GetNumEquippedWeapons(data)
-        local numDone = 0
-        local maxNum  = 0
-
-        for k,v in pairs(weapons) do
-            if data["equipped_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        return numDone, maxNum
-    end
-
     local function GetNumBefriendedSpiders(data)
-        local numDone = 0
-        local maxNum = 0
-        for i,v in ipairs(spiders) do
-            maxNum = maxNum + 1
-            if data["hasBefriended_" .. v] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(spiders, function(k, v) return data["hasBefriended_" .. v] == true end)
     end
 
     local function GetNumPerusedBooks(data)
-        local numDone = 0
-        local maxNum = 0
-        for i,v in ipairs(books) do
-            maxNum = maxNum + 1
-            local varName = "hasPerused_" .. v
-            if data[varName] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(books, function(k, v) return data["hasPerused_" .. v] == true end)
     end
 
     local function GetNumEatenPreparedFoods(data)
-        local numDone = 0
-        local maxNum = 0
-        for k,v in pairs(preparedfoods) do
-            maxNum = maxNum + 1
-            local varName = "hasEaten_" .. k
-            if data[varName] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(preparedfoods, function(k, v) return data["hasEaten_" .. k] == true end)
     end
 
     local function GetNumCookedWarlyPreparedFoods(data)
-        local numDone = 0
-        local maxNum = 0
-        for k,v in pairs(preparedfoods_warly) do
-            maxNum = maxNum + 1
-            local varName = "hasCookedWarly_" .. k
-            if data[varName] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(preparedfoods_warly, function(k, v) return data["hasCookedWarly_" .. k] == true end)
     end
 
     local function GetNumLearnedWX78Modules(data)
-        local numDone = 0
-        local maxNum = 0
-        for i,def in ipairs(module_defs) do
-            maxNum = maxNum + 1
-            if data["hasLearned_wx78module_" .. def.name] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(preparedfoods_warly, function(k, v) return data["hasCookedWarly_" .. v.name] == true end)
     end
 
     local function GetNumCraftedBooks(data)
-        local numDone = 0
-        local maxNum = 0
-        for i,v in ipairs(books) do
-            maxNum = maxNum + 1
-            local varName = "hasCraftedBook_" .. v
-            if data[varName] == true then
-                numDone = numDone + 1
-            end
-        end
-        return numDone, maxNum
+        return KaGetNumDone(books, function(k, v) return data["hasCraftedBook_" .. v] == true end)
     end
 
     local entries =

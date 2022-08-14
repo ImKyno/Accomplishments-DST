@@ -111,11 +111,11 @@ end
 local preparedFoods = require("preparedfoods")
 local preparedNonFoods = require("preparednonfoods")
 
-for k,_ in pairs(preparedFoods) do
-    bool_variables["hasCooked_" .. k] = false
-end
+local allFoods = {}
+for k,_ in pairs(preparedFoods) do allFoods[k] = true end
+for k,_ in pairs(preparedNonFoods) do allFoods[k] = true end
 
-for k,_ in pairs(preparedNonFoods) do
+for k,_ in pairs(allFoods) do
     bool_variables["hasCooked_" .. k] = false
 end
 
@@ -1078,69 +1078,20 @@ end
 -- RegisterXxxxAchievementEntries(root)
 local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
 _G[registerEntriesFuncName] = function(root)
-    -- GetNumEquippedWeapons(data)
-    -- @return (numDone, maxNum)
     local function GetNumEquippedWeapons(data)
-        local numDone = 0
-        local maxNum  = 0
-
-        for k,v in pairs(weapons) do
-            if data["equipped_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        return numDone, maxNum
+        return KaGetNumDone(weapons, function(k,v) return data["equipped_" .. k] end)
     end
 
-    local function GetNumCookedPreparedFoods(data)
-        local numDone = 0
-        local maxNum  = 0
-
-        for k,v in pairs(preparedFoods) do
-            if data["hasCooked_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        for k,v in pairs(preparedNonFoods) do
-            if data["hasCooked_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        return numDone, maxNum
+    local function GetNumCookedFoods(data)
+        return KaGetNumDone(allFoods, function(k,v) return data["hasCooked_" .. k] end)
     end
 
     local function GetNumCaughtOceanFish(data)
-        local numDone = 0
-        local maxNum  = 0
-
-        for k,v in pairs(fish_defs) do
-            if data["hasCaught_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        return numDone, maxNum
+        return KaGetNumDone(fish_defs, function(k,v) return data["hasCaught_" .. k] end)
     end
 
     local function GetNumLearnedRelics(data)
-        local numDone = 0
-        local maxNum  = 0
-
-        for k,v in pairs(relics) do
-            if data["hasLearned_" .. k] then
-                numDone = numDone + 1
-            end
-            maxNum = maxNum + 1
-        end
-
-        return numDone, maxNum
+        return KaGetNumDone(relics, function(k,v) return data["hasLearned_" .. k] end)
     end
 
     local entries =
@@ -1154,12 +1105,12 @@ _G[registerEntriesFuncName] = function(root)
             name        = "cookbook",
             Record      =
                 function(data)
-                    local numDone, maxNum = GetNumCookedPreparedFoods(data)
+                    local numDone, maxNum = GetNumCookedFoods(data)
                     return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
-                    local numDone, maxNum = GetNumCookedPreparedFoods(data)
+                    local numDone, maxNum = GetNumCookedFoods(data)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
         },
