@@ -224,7 +224,7 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
         -- @Todo: Change to use TheNet:GetClientTable() instead. Make sure to exclude [Host].
         -- @Todo: To support cross-server announcement.
         for i,v in ipairs(AllPlayers) do
-            print("SendModRPCToClient", "ClientAnnounceTrophy", i, v)
+            print("SendModRPCToClient", "ClientAnnounceTrophy", i, v, v.userid)
             SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
                 v.userid,
                 userid,

@@ -132,7 +132,7 @@ AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, categor
     local player = UserToPlayer(userid)
     local player_name = player and player.name or ""
     local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
-    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, userid, trophy_packet_json)
+    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, trophy_packet_json)
 
     if player then
         if GetKaAchievementSettings().announceTrophy then
@@ -141,10 +141,10 @@ AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, categor
             local sender_netid = TheNet:GetNetIdForUser(userid)
             KaTrophyAnnounce(player_name, player_colour, trophy_packet_json, sender_userid, sender_netid)
         else
-            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.")
+            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.", trophy_packet_json)
         end
     else
-        print("RPC: ClientAnnounceTrophy:", "player == nil")
+        print("RPC: ClientAnnounceTrophy:", "player == nil", trophy_packet_json)
     end
 end)
 
