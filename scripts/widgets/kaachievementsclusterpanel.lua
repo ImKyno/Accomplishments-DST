@@ -112,7 +112,7 @@ local function trophy_widget_constructor(context, i)
 
     local onclickdown = function() end
     local onclickup   = function()
-        PushAchievementScreen(context.clusterPanel.trophy_scroll_list.items[i].session_identifier)
+        PushAchievementScreen(TheNet:GetUserID(), context.clusterPanel.trophy_scroll_list.items[i].session_identifier)
     end
 
     w.bg = w.root:AddChild(TEMPLATES.ListItemBackground(row_width, row_height, onclickup))
