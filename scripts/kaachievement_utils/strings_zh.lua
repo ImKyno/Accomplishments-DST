@@ -539,6 +539,7 @@ ACCOMPLISHMENTS =
 
         CATCHFISH_TITLE = "钓鱼大师",
         CATCHFISH_DESC = "抓住所有可能的鱼。",
+        CATCHFISH_LABEL = "已钓过",
 
         FASTFISH_TITLE = "又快又好鱼",
         FASTFISH_DESC = "在 30 秒内钓到一条海鱼。",

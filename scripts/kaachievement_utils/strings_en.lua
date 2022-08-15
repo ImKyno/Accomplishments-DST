@@ -539,6 +539,7 @@ ACCOMPLISHMENTS =
 
         CATCHFISH_TITLE = "Masterfisher",
         CATCHFISH_DESC = "Catch every fish possible.",
+        CATCHFISH_LABEL = "Caught",
 
         FASTFISH_TITLE = "Fast and Fishious",
         FASTFISH_DESC = "Catch an ocean fish under 30 seconds.",

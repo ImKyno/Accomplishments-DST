@@ -539,6 +539,7 @@ ACCOMPLISHMENTS =
 
         CATCHFISH_TITLE = "강태공",
         CATCHFISH_DESC = "모든 종류의 물고기 낚음",
+        CATCHFISH_LABEL = "Caught",
 
         FASTFISH_TITLE = "분노의 낚시",
         FASTFISH_DESC = "찌 던지고 30초 안에 물고기 낚음",
