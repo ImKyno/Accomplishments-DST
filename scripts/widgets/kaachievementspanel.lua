@@ -1,6 +1,7 @@
 require("kaachievement_utils/utils")
 
 local KaAchievementsPanelSetting = require("widgets/KaAchievementsPanelSetting")
+local KaAchievementsCandidatesWidget = require("widgets/KaAchievementsCandidatesWidget")
 
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
@@ -77,6 +78,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
 
     -- Needs to be created before the filter buttons
     self.settingWidget = self:CreateSettingWidget()
+    self.candidateWidget = self:CreateCandidateWidget()
 
     self.filter = self.settingWidget:GetFilter()
     self.sort   = self.settingWidget:GetSort()
@@ -767,6 +769,16 @@ function KaAchievementsPanel:CreateSettingWidget()
     end
 
     return settingWidget
+end
+
+-- KaAchievementsPanel:CreateCandidateWidget()
+function KaAchievementsPanel:CreateCandidateWidget()
+    local candidateWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
+
+    candidateWidget:SetPosition(-520, 0)
+    candidateWidget:Hide()
+
+    return candidateWidget
 end
 
 function KaAchievementsPanel:FindEntryIndex(category, trophy)
