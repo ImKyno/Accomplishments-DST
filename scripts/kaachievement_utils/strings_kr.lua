@@ -481,6 +481,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "웨버로 거미를 이용해 여왕거미 처치",
         WEBBER2_TITLE = "털북숭이 친구들",
         WEBBER2_DESC = "웨버로 모든 거미들과 친구 되기",
+        WEBBER2_LABEL = "Befriended",
 
         WINONA1_TITLE = "만능 테이프!",
         WINONA1_DESC = "위노나로 테이프를 사용해 40회 수리",

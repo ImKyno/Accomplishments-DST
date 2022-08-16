@@ -481,6 +481,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "作为韦伯，用蜘蛛击败蜘蛛女王。",
         WEBBER2_TITLE = "模糊朋友",
         WEBBER2_DESC = "作为韦伯，与各种蜘蛛交朋友。",
+        WEBBER2_LABEL = "已交友",
 
         WINONA1_TITLE = "柔性胶带！",
         WINONA1_DESC = "作为薇诺娜，使用信任胶带修补总共 40 件物品。",

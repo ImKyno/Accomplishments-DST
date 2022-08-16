@@ -481,6 +481,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "使用韋伯時，用蜘蛛殺死一隻蜘蛛女王。",
         WEBBER2_TITLE = "毛茸茸的快樂夥伴",
         WEBBER2_DESC = "使用韋伯時，和每一種蜘蛛做過朋友。",
+        WEBBER2_LABEL = "已交友",
 
         WINONA1_TITLE = "名牌膠帶！",
         WINONA1_DESC = "使用薇諾娜時，用可靠的膠帶修理 40 個物品。",

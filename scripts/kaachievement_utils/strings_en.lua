@@ -481,6 +481,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "As Webber, defeat a Spider Queen with Spiders.",
         WEBBER2_TITLE = "Fuzzy Friends",
         WEBBER2_DESC = "As Webber, befriend every type of Spider.",
+        WEBBER2_LABEL = "Befriended",
 
         WINONA1_TITLE = "FLEX TAPE!",
         WINONA1_DESC = "As Winona, use the Trusty Tape to patch up a total of 40 items.",

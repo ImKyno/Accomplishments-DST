@@ -481,6 +481,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "Como Webber, derrote uma Spider Queen com Spiders.",
         WEBBER2_TITLE = "Amigos Felpudos",
         WEBBER2_DESC = "Como Webber, faça amizade com todos os tipos de Spiders.",
+        WEBBER2_LABEL = "Amigável",
 
         WINONA1_TITLE = "FLEX TAPE!",
         WINONA1_DESC = "Como Winona, utilize a Trusty Tape para reparar um total de 40 itens.",
