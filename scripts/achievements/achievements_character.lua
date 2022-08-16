@@ -113,31 +113,11 @@ for i,v in ipairs(spiders) do
     bool_variables["hasBefriended_" .. v] = false
 end
 
-local books =
-{
-    "book_tentacles",
-    "book_birds",
-    "book_brimstone",
-    "book_sleep",
-    -- "book_gardening",
-    "book_horticulture",
-    "book_silviculture",
-    "book_horticulture_upgraded",
-    "book_fish",
-    "book_fire",
-    "book_web",
-    "book_temperature",
-    "book_light",
-    "book_light_upgraded",
-    "book_rain",
-    "book_moon",
-    "book_bees",
-    "book_research_station",
-}
+local books = KaAllBooks
 
-for i,v in ipairs(books) do
-    bool_variables["hasPerused_" .. v] = false
-    bool_variables["hasCraftedBook_" .. v] = false
+for k,v in ipairs(books) do
+    bool_variables["hasPerused_" .. k] = false
+    bool_variables["hasCraftedBook_" .. k] = false
 end
 
 local preparedfoods = require("preparedfoods")
@@ -1036,7 +1016,7 @@ _G[registerEntriesFuncName] = function(root)
     end
 
     local function GetNumPerusedBooks(data)
-        return KaGetNumDone(books, function(k, v) return data["hasPerused_" .. v] == true end)
+        return KaGetNumDone(books, function(k, v) return data["hasPerused_" .. k] == true end)
     end
 
     local function GetNumEatenPreparedFoods(data)
@@ -1052,7 +1032,7 @@ _G[registerEntriesFuncName] = function(root)
     end
 
     local function GetNumCraftedBooks(data)
-        return KaGetNumDone(books, function(k, v) return data["hasCraftedBook_" .. v] == true end)
+        return KaGetNumDone(books, function(k, v) return data["hasCraftedBook_" .. k] == true end)
     end
 
     local entries =
@@ -1099,11 +1079,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "wx781",
-            Candidates  =
-                function(data)
-                    local numDone, maxNum, candidates = GetNumLearnedWX78Modules(data)
-                    return candidates
-                end,
+            -- Candidates  =
+            --     function(data)
+            --         local numDone, maxNum, candidates = GetNumLearnedWX78Modules(data)
+            --         return candidates
+            --     end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedWX78Modules(data)

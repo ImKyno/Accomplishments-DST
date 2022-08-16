@@ -207,6 +207,9 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         cbox.checked = not cbox.checked
         self:SetHideCounter(not cbox.checked) -- Check means to show
         self.panel.grid:RefreshView()
+        if self.panel.candidatesWidget and not cbox.checked then
+            self.panel.candidatesWidget:Hide()
+        end
         return cbox.checked
     end
 

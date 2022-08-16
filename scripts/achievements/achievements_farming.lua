@@ -2,7 +2,7 @@ require("kaachievement_utils/utils")
 
 local modName = "kaAchievement"
 local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
-local SORTED_FERTILIZERS = require("prefabs/fertilizer_nutrient_defs").SORTED_FERTILIZERS
+local FERTILIZER_DEFS = require("prefabs/fertilizer_nutrient_defs").FERTILIZER_DEFS
 local categoryName = "Farming"
 
 local variables =
@@ -30,8 +30,8 @@ for k,v in pairs(PLANT_DEFS) do
     variables[GetSeedVarName(k == "randomseed" and "random" or k)] = 0
 end
 
-for i,v in ipairs(SORTED_FERTILIZERS) do
-    bool_variables[GetFertVarName(v)] = false
+for k,v in pairs(FERTILIZER_DEFS) do
+    bool_variables[GetFertVarName(k)] = false
 end
 
 -- SetupPlayerFunctions(player)
@@ -236,8 +236,8 @@ _G[registerEntriesFuncName] = function(root)
 
     -- GetNumTypeOfFertsUsed(data)
     local function GetNumTypeOfFertsUsed(data)
-        return KaGetNumDone(SORTED_FERTILIZERS, function(k, v)
-            return data[GetFertVarName(v)] == true
+        return KaGetNumDone(FERTILIZER_DEFS, function(k, v)
+            return data[GetFertVarName(k)] == true
         end)
     end
 

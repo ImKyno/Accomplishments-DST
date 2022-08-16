@@ -208,6 +208,7 @@ function KaAchievementsPanel:BakeButtonBar()
             if v.filter ~= nil then
                 self.filter = v.filter
                 self.settingWidget:SetFilter(self.filter)
+                self.candidatesWidget:Hide()
             end
 
             if v.sort == true then
@@ -334,20 +335,6 @@ local function BuildAchievementsExplorer(panel)
         w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2 + 5*scale)
 
-        w.candidateBtn = w:AddChild(TEMPLATES.StandardButton(
-            function()
-                local candidates = panel.grid.items[index].candidates
-                if candidates then
-                    context.candidatesWidget:Bake(candidates)
-                end
-                -- print("candidates")
-                -- dumptable(candidates)
-            end,
-            "?",
-            {icon_size, icon_size}
-        ))
-        w.candidateBtn:SetScale(0.5, 0.5)
-
         local recordNum_x = row_w/2-record_width/2-5
         w.recordNum = w:AddChild(Text(HEADERFONT, 22*scale))
         w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
@@ -358,7 +345,7 @@ local function BuildAchievementsExplorer(panel)
         w.recordLabel:SetRegionSize(record_width, 16*scale)
         w.recordLabel:SetPosition(recordNum_x, -13*scale)
 
-        local when_x = recordNum_x - record_width/2 - when_width/2
+        local when_x = recordNum_x - record_width/2 - when_width/2 - 10
         w.when_cycle = w:AddChild(Text(HEADERFONT, 15*scale))
         w.when_cycle:SetColour(UICOLOURS.GOLD_SELECTED)
         w.when_cycle:SetRegionSize(when_width, 15*scale)
@@ -414,6 +401,18 @@ local function BuildAchievementsExplorer(panel)
         w.ic_hidden:ScaleToSize(ic_hidden_size,ic_hidden_size)
         w.ic_hidden:SetPosition(icon_x +ic_hidden_offset[1], ic_hidden_offset[2])
 
+        local candidateBtn_offset = {-icon_size*0.43, -icon_size*0.43}
+        local candidateBtn_size   = icon_size*0.6
+        local candidateBtnClickFn = function() if w.data then context.candidatesWidget:Bake(w.data.candidates) end end
+
+        w.candidateBtn = w:AddChild(TEMPLATES.StandardButton(candidateBtnClickFn, nil, {icon_size*0.4, icon_size*0.4}))
+        w.candidateBtn:SetPosition(icon_x +candidateBtn_offset[1], candidateBtn_offset[2])
+        w.candidateBtn.clickoffset = Vector3(0, -2, 0)
+        w.candidateBtn:SetPosition(row_w / 2 - record_width, 0)
+
+        w.candidateBtn.overlayImg = w.candidateBtn:AddChild(Image("images/button_icons.xml", "info.tex"))
+        w.candidateBtn.overlayImg:ScaleToSize(candidateBtn_size * 0.4,candidateBtn_size * 0.4)
+
         local ic_new_offset = {icon_size*0.43, icon_size*0.43}
         local ic_new_size   = icon_size*0.45
         w.ic_new = w:AddChild(Image("images/quagmire_recipebook.xml", "cookbook_new.tex"))
@@ -437,6 +436,7 @@ local function BuildAchievementsExplorer(panel)
     local function ScrollWidgetApply(context, widget, data, index)
         if data then
             widget.candidateBtn:Hide()
+            widget.data = data
 
             if data.is_category == true then
                 widget.title:SetString(data.title)
@@ -487,10 +487,6 @@ local function BuildAchievementsExplorer(panel)
                 widget.icon:Show()
                 widget.frame:Show()
 
-                if data.candidates then
-                    widget.candidateBtn:Show()
-                end
-
                 if data.when_irl ~= nil and (os.time() - data.when_irl) <= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE then -- TUNING.TOTAL_DAY_TIME
                     widget.ic_new:Show()
                 else
@@ -501,6 +497,12 @@ local function BuildAchievementsExplorer(panel)
                     widget.ic_hidden:Show()
                 else
                     widget.ic_hidden:Hide()
+                end
+
+                if data.candidates and not context.settingWidget:ShouldHideCounter() then
+                    if data.completed or data.isHidden ~= true then
+                        widget.candidateBtn:Show()
+                    end
                 end
 
                 if data.completed then
@@ -537,6 +539,7 @@ local function BuildAchievementsExplorer(panel)
                         widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)
                         widget.recordNum:Hide()
                         widget.recordLabel:Hide()
+                        widget.candidateBtn:Hide()
                     end
 
                     widget.name:SetColour(UICOLOURS.GREY)

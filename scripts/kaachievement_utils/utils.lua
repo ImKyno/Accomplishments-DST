@@ -297,3 +297,25 @@ KaAllRelics =
     ruinsrelic_bowl     = true,
     ruinsrelic_chipbowl = true,
 }
+
+KaAllBooks =
+{
+    book_tentacles             = true,
+    book_birds                 = true,
+    book_brimstone             = true,
+    book_sleep                 = true,
+    -- book_gardening             = true,
+    book_horticulture          = true,
+    book_silviculture          = true,
+    book_horticulture_upgraded = true,
+    book_fish                  = true,
+    book_fire                  = true,
+    book_web                   = true,
+    book_temperature           = true,
+    book_light                 = true,
+    book_light_upgraded        = true,
+    book_rain                  = true,
+    book_moon                  = true,
+    book_bees                  = true,
+    book_research_station      = true,
+}

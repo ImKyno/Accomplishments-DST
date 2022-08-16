@@ -11,9 +11,10 @@ local modName     = "KaAchievement"
 local dialog_w    = 130
 local dialog_h    = 200
 local icon_size   = 40
-local icons_per_row = 4
+local icons_per_row = 5
 local total_width = dialog_w / 0.7
 local spacing     = (total_width - icons_per_row * icon_size) / (icons_per_row + 1)
+local v_spacing   = math.max(spacing, 3)
 
 -- Class KaAchievementsCandidatesWidget
 local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList)
@@ -35,13 +36,16 @@ local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList
     --     oceanfish_small_5 = true,
     -- }
 
+    self.counter = 0
     self:Bake(unlockedList or {})
 end)
 
 function KaAchievementsCandidatesWidget:Bake(unlockedList)
+    unlockedList = unlockedList or {}
+
     if self.unlockedList then
         if self.unlockedList == unlockedList and unlockedList ~= {} then
-            if self:IsVisible() then
+            if self:IsVisible() or self.counter == 0 then
                 self:Hide()
             else
                 self:Show()
@@ -109,6 +113,97 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
         end
     end
 
+    if true then
+        local fertDefs = require("prefabs/fertilizer_nutrient_defs")
+
+        for i,v in ipairs(fertDefs.SORTED_FERTILIZERS) do
+            local prefab = v
+            local fertDef = fertDefs.FERTILIZER_DEFS[prefab]
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[fertDef.name] .. "\n" .. prefab,
+                tex      = fertDef.inventoryimage,
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
+    if true then
+        local allFoods = {}
+        local preparedFoods = require("preparedfoods")
+        local preparedNonFoods = require("preparednonfoods")
+
+        for k,_ in pairs(preparedFoods) do allFoods[k] = true end
+        for k,_ in pairs(preparedNonFoods) do allFoods[k] = true end
+
+        for k,v in pairs(allFoods) do
+            local prefab = k
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                tex      = prefab .. ".tex",
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
+    if true then
+        for k,v in pairs(KaAllRelics) do
+            local prefab = k
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                tex      = prefab .. ".tex",
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
+    if true then
+        for k,v in pairs(KaAllBooks) do
+            local prefab = k
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                tex      = prefab .. ".tex",
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
+    if true then
+        local preparedfoods_warly = require("preparedfoods_warly")
+        for k,v in pairs(preparedfoods_warly) do
+            local prefab = k
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                tex      = prefab .. ".tex",
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
     local max_rows = 0
     local counter = 0
 
@@ -121,7 +216,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             max_rows = math.max(max_rows, row + 1)
 
             img:ScaleToSize(icon_size * 0.9, icon_size * 0.9)
-            img:SetPosition(icon_size/2 + spacing + col * (icon_size + spacing), - icon_size/2 - spacing - row * (icon_size + spacing))
+            img:SetPosition(icon_size/2 + spacing + col * (icon_size + spacing), - icon_size/2 - v_spacing - row * (icon_size + v_spacing))
             img:SetHoverText(candidate.hover)
 
             if not candidate.unlocked then
@@ -137,7 +232,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
         end
     end
 
-    local total_height = max_rows * icon_size + (max_rows + 1) * spacing
+    local total_height = max_rows * icon_size + (max_rows + 1) * v_spacing
     self.group:SetPosition(-total_width/2, total_height/2)
 
     -- local bg = self.root:AddChild(Image("images/global.xml", "square.tex"))
@@ -148,6 +243,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
     self.dialog:SetSize(dialog_w, total_height)
 
     self.unlockedList = unlockedList
+    self.counter = counter
 
     if counter == 0 then
         print(modName, "KaAchievementsCandidatesWidget", "counter == 0, hide the widget.")
