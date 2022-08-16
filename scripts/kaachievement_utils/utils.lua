@@ -287,3 +287,13 @@ KaAllWeapons =
     waterplant_bomb = true,
     cutless         = true,
 }
+
+KaAllRelics =
+{
+    ruinsrelic_table    = true,
+    ruinsrelic_chair    = true,
+    ruinsrelic_vase     = true,
+    ruinsrelic_plate    = true,
+    ruinsrelic_bowl     = true,
+    ruinsrelic_chipbowl = true,
+}

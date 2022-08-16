@@ -78,7 +78,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
 
     -- Needs to be created before the filter buttons
     self.settingWidget = self:CreateSettingWidget()
-    self.candidateWidget = self:CreateCandidateWidget()
+    self.candidatesWidget = self:CreateCandidatesWidget()
 
     self.filter = self.settingWidget:GetFilter()
     self.sort   = self.settingWidget:GetSort()
@@ -299,6 +299,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
         record      = entry.Record and entry.Record(data) or 0,
         recordLabel = entry.RecordLabel and (type(entry.RecordLabel) == "function" and entry.RecordLabel(data) or entry.RecordLabel) or GetTrophyLabel(category_name, entry.name),
         completed   = entry.Check and entry.Check(data) or false,
+        candidates  = entry.Candidates and entry.Candidates(data) or nil,
         when_cycle  = when_cycle,
         when_irl    = when_irl,
         hideTime    = entry.hideTime,
@@ -332,6 +333,20 @@ local function BuildAchievementsExplorer(panel)
         w.divider = w:AddChild(Image("images/global_redux.xml", "item_divider.tex"))
         w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2 + 5*scale)
+
+        w.candidateBtn = w:AddChild(TEMPLATES.StandardButton(
+            function()
+                local candidates = panel.grid.items[index].candidates
+                if candidates then
+                    context.candidatesWidget:Bake(candidates)
+                end
+                -- print("candidates")
+                -- dumptable(candidates)
+            end,
+            "?",
+            {icon_size, icon_size}
+        ))
+        w.candidateBtn:SetScale(0.5, 0.5)
 
         local recordNum_x = row_w/2-record_width/2-5
         w.recordNum = w:AddChild(Text(HEADERFONT, 22*scale))
@@ -421,6 +436,8 @@ local function BuildAchievementsExplorer(panel)
 
     local function ScrollWidgetApply(context, widget, data, index)
         if data then
+            widget.candidateBtn:Hide()
+
             if data.is_category == true then
                 widget.title:SetString(data.title)
                 widget.count:SetString(data.count)
@@ -469,6 +486,10 @@ local function BuildAchievementsExplorer(panel)
                 widget.desc:Show()
                 widget.icon:Show()
                 widget.frame:Show()
+
+                if data.candidates then
+                    widget.candidateBtn:Show()
+                end
 
                 if data.when_irl ~= nil and (os.time() - data.when_irl) <= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE then -- TUNING.TOTAL_DAY_TIME
                     widget.ic_new:Show()
@@ -628,7 +649,11 @@ local function BuildAchievementsExplorer(panel)
     local grid = TEMPLATES.ScrollingGrid(
         scrollitems,
         {
-            scroll_context          = {settingWidget = panel.settingWidget},
+            scroll_context          =
+            {
+                settingWidget    = panel.settingWidget,
+                candidatesWidget = panel.candidatesWidget,
+            },
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,
             -- peek_height             = 0,
@@ -771,14 +796,14 @@ function KaAchievementsPanel:CreateSettingWidget()
     return settingWidget
 end
 
--- KaAchievementsPanel:CreateCandidateWidget()
-function KaAchievementsPanel:CreateCandidateWidget()
-    local candidateWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
+-- KaAchievementsPanel:CreateCandidatesWidget()
+function KaAchievementsPanel:CreateCandidatesWidget()
+    local candidatesWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
 
-    candidateWidget:SetPosition(-520, 0)
-    -- candidateWidget:Hide()
+    candidatesWidget:SetPosition(-520, 0)
+    -- candidatesWidget:Hide()
 
-    return candidateWidget
+    return candidatesWidget
 end
 
 function KaAchievementsPanel:FindEntryIndex(category, trophy)

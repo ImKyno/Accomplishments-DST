@@ -254,6 +254,11 @@ _G[registerEntriesFuncName] = function(root)
     {
         {
             name        = "sowall",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumTypeOfSeedsPlanted(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumTypeOfSeedsPlanted(data)
@@ -267,6 +272,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "fertilizerall",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumTypeOfFertsUsed(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumTypeOfFertsUsed(data)

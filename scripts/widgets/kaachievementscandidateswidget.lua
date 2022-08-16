@@ -27,20 +27,29 @@ local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList
     self.dialog:SetPosition(0,0)
     -- self.dialog.top:Hide() -- top crown
 
-    self.unlockedList = unlockedList or {}
-
     -- Example of the unlockedList:
-    -- self.unlockedList =
+    -- unlockedList =
     -- {
     --     seeds = true,
     --     spear = false,
     --     oceanfish_small_5 = true,
     -- }
 
-    self:Bake()
+    self:Bake(unlockedList or {})
 end)
 
-function KaAchievementsCandidatesWidget:Bake()
+function KaAchievementsCandidatesWidget:Bake(unlockedList)
+    if self.unlockedList then
+        if self.unlockedList == unlockedList and unlockedList ~= {} then
+            if self:IsVisible() then
+                self:Hide()
+            else
+                self:Show()
+            end
+            return
+        end
+    end
+
     if self.group then
         self.group:Kill()
     end
@@ -52,7 +61,7 @@ function KaAchievementsCandidatesWidget:Bake()
         for j,size in ipairs({"small", "medium"}) do
             for i = 1, 9 do
                 local prefab = string.format("oceanfish_%s_%d", size, i)
-                local unlocked = self.unlockedList[prefab] and true or nil
+                local unlocked = unlockedList[prefab] and true or nil
                 local candidate =
                 {
                     prefab   = prefab,
@@ -68,7 +77,7 @@ function KaAchievementsCandidatesWidget:Bake()
 
     if true then
         for prefab,bool in pairs(KaAllWeapons) do
-            local unlocked = self.unlockedList[prefab] and true or nil
+            local unlocked = unlockedList[prefab] and true or nil
             local candidate =
             {
                 prefab   = prefab,
@@ -85,13 +94,14 @@ function KaAchievementsCandidatesWidget:Bake()
         local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
 
         for k,v in pairs(PLANT_DEFS) do
-            local prefab = (k == "randomseed" and "seeds" or (k.."_seeds"))
-            local unlocked = self.unlockedList[prefab] and true or nil
+            local prefab = k
+            local texName = (k == "randomseed" and "seeds" or (k.."_seeds"))
+            local unlocked = unlockedList[prefab] and true or nil
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
-                tex      = prefab .. ".tex",
+                hover    = STRINGS.NAMES[string.upper(texName)] .. "\n" .. texName,
+                tex      = texName .. ".tex",
                 unlocked = unlocked,
             }
 
@@ -103,7 +113,7 @@ function KaAchievementsCandidatesWidget:Bake()
     local counter = 0
 
     for i,candidate in ipairs(self.candidates) do
-        if self.unlockedList[candidate.prefab] ~= nil or candidate.unlocked then
+        if unlockedList[candidate.prefab] ~= nil or candidate.unlocked then
             local img = self.group:AddChild(Image(GetInventoryItemAtlas(candidate.tex), candidate.tex))
             local col = counter % icons_per_row             -- 0-based
             local row = math.floor(counter / icons_per_row) -- 0-based
@@ -137,9 +147,13 @@ function KaAchievementsCandidatesWidget:Bake()
 
     self.dialog:SetSize(dialog_w, total_height)
 
+    self.unlockedList = unlockedList
+
     if counter == 0 then
         print(modName, "KaAchievementsCandidatesWidget", "counter == 0, hide the widget.")
         self:Hide()
+    else
+        self:Show()
     end
 end
 

@@ -69,15 +69,7 @@ for k,_ in pairs(weapons) do
     bool_variables["equipped_" .. k] = false
 end
 
-local relics =
-{
-    ruinsrelic_table    = true,
-    ruinsrelic_chair    = true,
-    ruinsrelic_vase     = true,
-    ruinsrelic_plate    = true,
-    ruinsrelic_bowl     = true,
-    ruinsrelic_chipbowl = true,
-}
+local relics = KaAllRelics
 
 for k,_ in pairs(relics) do
     bool_variables["hasLearned_" .. k] = false
@@ -1078,6 +1070,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "cookbook",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumCookedFoods(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCookedFoods(data)
@@ -1097,6 +1094,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "catchfish",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumCaughtOceanFish(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCaughtOceanFish(data)
@@ -1126,6 +1128,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "allweapon",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumEquippedWeapons(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumEquippedWeapons(data)
@@ -1392,6 +1399,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "allrelic",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumLearnedRelics(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedRelics(data)

@@ -1099,6 +1099,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "wx781",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumLearnedWX78Modules(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedWX78Modules(data)
@@ -1129,6 +1134,11 @@ _G[registerEntriesFuncName] = function(root)
         ]]--
         {
             name        = "wickerbottom2",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumCraftedBooks(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCraftedBooks(data)
@@ -1188,6 +1198,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "webber2",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumBefriendedSpiders(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumBefriendedSpiders(data)
@@ -1231,6 +1246,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "warly1",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumEatenPreparedFoods(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumEatenPreparedFoods(data)
@@ -1244,6 +1264,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "warly2",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumCookedWarlyPreparedFoods(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumCookedWarlyPreparedFoods(data)
@@ -1257,6 +1282,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "wurt1",
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumPerusedBooks(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumPerusedBooks(data)
