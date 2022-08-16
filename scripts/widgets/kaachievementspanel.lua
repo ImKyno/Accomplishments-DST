@@ -776,7 +776,7 @@ function KaAchievementsPanel:CreateCandidateWidget()
     local candidateWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
 
     candidateWidget:SetPosition(-520, 0)
-    candidateWidget:Hide()
+    -- candidateWidget:Hide()
 
     return candidateWidget
 end

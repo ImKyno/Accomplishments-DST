@@ -260,3 +260,30 @@ function KaGetNumDone(dict, fn)
 
     return numDone, maxNum, candidates
 end
+
+-- We manually update this if klei adds new weapons?
+-- Exclude exclusive weapons. i.e: Wigfrid's Battle Spear
+KaAllWeapons =
+{
+    batbat          = true,
+    blowdart_fire   = true,
+    blowdart_pipe   = true,
+    blowdart_sleep  = true,
+    blowdart_yellow = true,
+    boomerang       = true,
+    firestaff       = true,
+    glasscutter     = true,
+    hambat          = true,
+    icestaff        = true,
+    nightstick      = true,
+    nightsword      = true,
+    ruins_bat       = true,
+    spear           = true,
+    staff_tornado   = true,
+    trident         = true,
+    whip            = true,
+    bullkelp_root   = true,
+    tentaclespike   = true,
+    waterplant_bomb = true,
+    cutless         = true,
+}
