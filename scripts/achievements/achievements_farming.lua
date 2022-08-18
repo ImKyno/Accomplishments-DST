@@ -36,7 +36,7 @@ end
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(variables) do
@@ -134,7 +134,7 @@ local function SetupFarmPlantFunctions(inst)
 
             -- Any seed is planted, increment numPlantedXxxxSeeds.
             if player and player:HasTag("player") then
-                local manager = player.components.kaAchievementManager
+                local manager = player.components.kaachievementmanager
                 if manager then
                     local product = seed.plant_def and seed.plant_def.product or "random"
                     local varName = GetSeedVarName(product)

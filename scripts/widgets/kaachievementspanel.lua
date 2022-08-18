@@ -1,7 +1,7 @@
 require("kaachievement_utils/utils")
 
-local KaAchievementsPanelSetting = require("widgets/KaAchievementsPanelSetting")
-local KaAchievementsCandidatesWidget = require("widgets/KaAchievementsCandidatesWidget")
+local KaAchievementsPanelSetting = require("widgets/kaachievementspanelsetting")
+local KaAchievementsCandidatesWidget = require("widgets/kaachievementscandidateswidget")
 
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")

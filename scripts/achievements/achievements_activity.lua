@@ -102,7 +102,7 @@ end
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(variables) do

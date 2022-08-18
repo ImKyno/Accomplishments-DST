@@ -140,7 +140,7 @@ end
 
 -- Wilson
 local function SetupWilsonFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     local beard = player.components.beard
     if beard then
@@ -171,7 +171,7 @@ end
 
 -- Willow
 local function SetupWillowFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- chef:PushEvent("ka_CookedWithLighter", {product=product, chef=chef})
     player:ListenForEvent("ka_CookedWithLighter", function(inst, data)
@@ -212,7 +212,7 @@ end
 
 -- Wolfgang
 local function SetupWolfgangFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     local strongman = player.components.strongman
     if strongman then
@@ -245,7 +245,7 @@ end
 
 -- Wendy
 local function SetupWendyFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("ka_HelpSmallGhost", function()
         manager.numHelpedSmallGhost = manager.numHelpedSmallGhost + 1
@@ -260,7 +260,7 @@ end
 
 -- WX78
 local function SetupWX78Functions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- learner:PushEvent("learnrecipe", { teacher = inst, recipe = inst.components.teacher.recipe })
     player:ListenForEvent("learnrecipe", function(inst, data)
@@ -284,7 +284,7 @@ end
 
 -- Wickerbottom
 local function SetupWickerbottomFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- reader:PushEvent("ka_ReadBook", {book=inst})
     player:ListenForEvent("ka_ReadBook", function(player, data)
@@ -313,7 +313,7 @@ end
 
 -- Woodie
 local function SetupWoodieFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- worker:PushEvent("finishedwork", { target = self.inst, action = self.action })
     player:ListenForEvent("finishedwork", function(inst, data)
@@ -337,7 +337,7 @@ end
 
 -- Waxwell
 local function SetupWaxwellFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("ka_ShadowDuelistKilled", function()
         manager.numShadowDuelistKilled = manager.numShadowDuelistKilled + 1
@@ -369,7 +369,7 @@ end
 
 -- Wes
 local function SetupWesFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     local function IsQuakerDebris(prefab)
         local quakerDebrisTable =
@@ -415,7 +415,7 @@ end
 
 -- Wathgrithr
 local function SetupWathgrithrFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- self.inst:PushEvent("inspirationsongchanged", {songdata = songdata, slotnum = slot})
     player:ListenForEvent("inspirationsongchanged", function(player, data)
@@ -429,7 +429,7 @@ end
 
 -- Webber
 local function SetupWebberFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     local leader = player.components.leader
     if leader then
@@ -462,7 +462,7 @@ end
 
 -- Winona
 local function SetupWinonaFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("ka_UsedSewingTape", function()
         manager.numUsedSewingTape = manager.numUsedSewingTape + 1
@@ -478,7 +478,7 @@ end
 
 -- Wortox
 local function SetupWortoxFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("dropitem", function(inst, data)
         if data.item ~= nil and data.item.prefab == "wortox_soul" then
@@ -529,7 +529,7 @@ end
 
 -- Wormwood
 local function SetupWormwoodFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("ka_TendToCropWithBloom", function()
         manager.numTendedToCropWithBloom = manager.numTendedToCropWithBloom + 1
@@ -557,7 +557,7 @@ end
 
 -- Warly
 local function SetupWarlyFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     player:ListenForEvent("oneat", function(inst, data)
         local product = (data ~= nil and data.food ~= nil and data.food:HasTag("preparedfood")) and data.food.prefab or nil
@@ -582,7 +582,7 @@ end
 
 -- Wurt
 local function SetupWurtFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- reader:PushEvent("ka_PeruseBook", {book=inst})
     player:ListenForEvent("ka_PeruseBook", function(player, data)
@@ -604,7 +604,7 @@ end
 
 -- Walter
 local function SetupWalterFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
     player:ListenForEvent("ka_KilledOtherWithWeapon", function(player, data)
@@ -643,7 +643,7 @@ end
 
 -- Wanda
 local function SetupWandaFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     local oldager = player.components.oldager
     local health = player.components.health
@@ -670,7 +670,7 @@ end
 
 -- Wonkey
 local function SetupWonkeyFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- self.inst:PushEvent("oneat", { food = food, feeder = feeder })
     player:ListenForEvent("oneat", function(player, data)
@@ -733,7 +733,7 @@ end
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(variables) do
