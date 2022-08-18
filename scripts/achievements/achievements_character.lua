@@ -122,10 +122,8 @@ for k,v in pairs(preparedfoods_warly) do
     bool_variables["hasCookedWarly_" .. k] = false
 end
 
-local module_defs = require("wx78_moduledefs").module_definitions
-
-for i,def in ipairs(module_defs) do
-    bool_variables["hasLearned_wx78module_" .. def.name] = false
+for k,v in ipairs(KaWx78Modules) do
+    bool_variables["hasLearned_" .. k] = false
 end
 
 -- Wilson
@@ -1018,7 +1016,7 @@ _G[registerEntriesFuncName] = function(root)
     end
 
     local function GetNumLearnedWX78Modules(data)
-        return KaGetNumDone(preparedfoods_warly, function(k, v) return data["hasCookedWarly_" .. v.name] == true end)
+        return KaGetNumDone(KaWx78Modules, function(k, v) return data["hasLearned_" .. k] == true end)
     end
 
     local function GetNumCraftedBooks(data)
@@ -1069,11 +1067,11 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "wx781",
-            -- Candidates  =
-            --     function(data)
-            --         local numDone, maxNum, candidates = GetNumLearnedWX78Modules(data)
-            --         return candidates
-            --     end,
+            Candidates  =
+                function(data)
+                    local numDone, maxNum, candidates = GetNumLearnedWX78Modules(data)
+                    return candidates
+                end,
             Record      =
                 function(data)
                     local numDone, maxNum = GetNumLearnedWX78Modules(data)

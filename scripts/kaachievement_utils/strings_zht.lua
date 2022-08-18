@@ -269,13 +269,13 @@ ACCOMPLISHMENTS =
         TWENTY_TITLE = "還沒死",
         TWENTY_DESC = "生存 20 天。",
 
-        THIRTYFIVE_TITLE = "還活著",
+        THIRTYFIVE_TITLE = "依然活著",
         THIRTYFIVE_DESC = "生存 35 天。",
 
         FIFTYFIVE_TITLE = "我會活下去",
         FIFTYFIVE_DESC = "生存 55 天。",
 
-        ONEHUNDRED_TITLE = "我還活著呢！",
+        ONEHUNDRED_TITLE = "我是倖存者！",
         ONEHUNDRED_DESC = "生存 100 天。",
 
         FIVEHUNDRED_TITLE = "熱忱的活著",
@@ -437,7 +437,7 @@ ACCOMPLISHMENTS =
         WENDY2_LABEL = "已殺死",
 
         WX781_TITLE = "不好意思掃一下實名制哦！",
-        WX781_DESC = "使用 WX-78 時，掃描過每一種能夠掃描的生物。",
+        WX781_DESC = "使用 WX-78 時，習得每一種能夠掃描的生物模組。",
         WX781_LABEL = "已掃描",
         WX782_TITLE = "站起來了！",
         WX782_DESC = "使用 WX-78 時，修復一個破損的齒輪機器。",

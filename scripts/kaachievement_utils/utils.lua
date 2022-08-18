@@ -331,3 +331,10 @@ KaAllSpiders =
     spider_healer  = true,
     spider_water   = true,
 }
+
+local module_defs = require("wx78_moduledefs").module_definitions
+
+KaWx78Modules = {}
+for i,def in ipairs(module_defs) do
+    KaWx78Modules["wx78module_" .. def.name] = true
+end
