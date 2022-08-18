@@ -319,3 +319,15 @@ KaAllBooks =
     book_bees                  = true,
     book_research_station      = true,
 }
+
+KaAllSpiders =
+{
+    spider         = true,
+    spider_warrior = true,
+    spider_hider   = true,
+    spider_spitter = true,
+    spider_dropper = true,
+    spider_moon    = true,
+    spider_healer  = true,
+    spider_water   = true,
+}

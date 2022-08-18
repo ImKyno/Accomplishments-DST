@@ -204,6 +204,22 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
         end
     end
 
+    if true then
+        for k,v in pairs(KaAllSpiders) do
+            local prefab = k
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                tex      = prefab .. ".tex",
+                unlocked = unlocked,
+            }
+
+            table.insert(self.candidates, candidate)
+        end
+    end
+
     local max_rows = 0
     local counter = 0
 

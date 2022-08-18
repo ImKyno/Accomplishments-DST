@@ -97,20 +97,10 @@ local bool_variables =
     hasPassedWonkey2 = false,
 }
 
-local spiders =
-{
-    "spider",
-    "spider_warrior",
-    "spider_hider",
-    "spider_spitter",
-    "spider_dropper",
-    "spider_moon",
-    "spider_healer",
-    "spider_water",
-}
+local spiders = KaAllSpiders
 
-for i,v in ipairs(spiders) do
-    bool_variables["hasBefriended_" .. v] = false
+for k,v in pairs(spiders) do
+    bool_variables["hasBefriended_" .. k] = false
 end
 
 local books = KaAllBooks
@@ -1012,7 +1002,7 @@ end
 local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
 _G[registerEntriesFuncName] = function(root)
     local function GetNumBefriendedSpiders(data)
-        return KaGetNumDone(spiders, function(k, v) return data["hasBefriended_" .. v] == true end)
+        return KaGetNumDone(spiders, function(k, v) return data["hasBefriended_" .. k] == true end)
     end
 
     local function GetNumPerusedBooks(data)
