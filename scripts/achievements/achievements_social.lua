@@ -45,39 +45,44 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="tendeath"}, {})
     end)
 
-    local function OnPlayerJoined(src, player)
-        local numPlayers        = 0
-        local maxSameCharacters = 0
-        local characters        = {}
-        local DEBUG             = false
+    local function OnPlayerJoined(src, newPlayer)
+        player:DoTaskInTime(1, function()
+            local numPlayers        = 0
+            local maxSameCharacters = 0
+            local characters        = {}
+            local DEBUG             = false
 
-        if DEBUG then
-            for k,v in pairs(Ents) do
-                -- @Note: Fake players (e.g. c_spawn("wes")) will have empty string userid.
-                -- @Note: Ents only check entities in the same shard.
-                -- if v:HasTag("player") and (v.userid ~= "" and v.userid ~= nil) then
-                if v:HasTag("player") then
-                    numPlayers = numPlayers + 1
-                    characters[v.prefab] = (characters[v.prefab] or 0) + 1
-                    maxSameCharacters = math.max(maxSameCharacters, characters[v.prefab])
+            if DEBUG then
+                for k,v in pairs(Ents) do
+                    -- @Note: Fake players (e.g. c_spawn("wes")) will have empty string userid.
+                    -- @Note: Ents only check entities in the same shard.
+                    -- if v:HasTag("player") and (v.userid ~= "" and v.userid ~= nil) then
+                    if v:HasTag("player") then
+                        numPlayers = numPlayers + 1
+                        characters[v.prefab] = (characters[v.prefab] or 0) + 1
+                        maxSameCharacters = math.max(maxSameCharacters, characters[v.prefab])
+                    end
+                end
+            else
+                local clientTable = TheNet:GetClientTable() or {}
+                for _,client in ipairs(clientTable) do
+                    if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
+                        numPlayers = numPlayers + 1
+                        print("OnPlayerJoined():", player.name, player.prefab, client.name, client.prefab)
+                        if client.prefab ~= "" then
+                            characters[client.prefab] = (characters[client.prefab] or 0) + 1
+                            maxSameCharacters = math.max(maxSameCharacters, characters[client.prefab])
+                        end
+                    end
                 end
             end
-        else
-            local clientTable = TheNet:GetClientTable() or {}
-            for _,client in ipairs(clientTable) do
-                if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
-                    numPlayers = numPlayers + 1
-                    characters[client.prefab] = (characters[client.prefab] or 0) + 1
-                    maxSameCharacters = math.max(maxSameCharacters, characters[client.prefab])
-                end
-            end
-        end
 
-        manager.numMaxOnlinePlayers = math.max(manager.numMaxOnlinePlayers, numPlayers)
-        manager:DoAchieve({category=categoryName, name="sixplayers"}, {"numMaxOnlinePlayers"})
+            manager.numMaxOnlinePlayers = math.max(manager.numMaxOnlinePlayers, numPlayers)
+            manager:DoAchieve({category=categoryName, name="sixplayers"}, {"numMaxOnlinePlayers"})
 
-        manager.numMaxSameCharacters = math.max(manager.numMaxSameCharacters, maxSameCharacters)
-        manager:DoAchieve({category=categoryName, name="samecharacter"}, {"numMaxSameCharacters"})
+            manager.numMaxSameCharacters = math.max(manager.numMaxSameCharacters, maxSameCharacters)
+            manager:DoAchieve({category=categoryName, name="samecharacter"}, {"numMaxSameCharacters"})
+        end)
     end
 
     -- @Todo: Check if reroll or despawn will call this event.
