@@ -496,7 +496,7 @@ ACCOMPLISHMENTS =
         WORMWOOD1_TITLE = "舒缓光环",
         WORMWOOD1_DESC = "作为艾草，在开花期间总共照料 100 种作物。",
         WORMWOOD2_TITLE = "春天来了",
-        WORMWOOD2_DESC = "作为艾草，在春季开花。",
+        WORMWOOD2_DESC = "作为艾草，开花度过春季。",
 
         WARLY1_TITLE = "令人愉快的味道",
         WARLY1_DESC = "作为沃利，吃掉菜单上的每一道菜。",

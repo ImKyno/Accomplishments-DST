@@ -496,7 +496,7 @@ ACCOMPLISHMENTS =
         WORMWOOD1_TITLE = "舒心花香",
         WORMWOOD1_DESC = "使用沃姆伍德時，在開花期間關心 100 個作物。",
         WORMWOOD2_TITLE = "四季如春",
-        WORMWOOD2_DESC = "使用沃姆伍德時，在春天以外的季節開花。",
+        WORMWOOD2_DESC = "使用沃姆伍德時，開花直到春天過後。",
 
         WARLY1_TITLE = "美食饗宴",
         WARLY1_DESC = "使用沃利時，吃過所有在他菜單上的料理。",
