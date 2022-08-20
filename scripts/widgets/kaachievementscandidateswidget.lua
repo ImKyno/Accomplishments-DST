@@ -11,9 +11,10 @@ local modName     = "KaAchievement"
 local dialog_w    = 130
 local dialog_h    = 200
 local icon_size   = 40
-local icons_per_row = 5
+local ICONS_PER_ROW = 5
+local NUM_ITEMS_PER_PAGE = ICONS_PER_ROW * 8
 local total_width = dialog_w / 0.7
-local spacing     = (total_width - icons_per_row * icon_size) / (icons_per_row + 1)
+local spacing     = (total_width - ICONS_PER_ROW * icon_size) / (ICONS_PER_ROW + 1)
 local v_spacing   = math.max(spacing, 3)
 
 -- Class KaAchievementsCandidatesWidget
@@ -35,30 +36,47 @@ local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList
     --     spear = false,
     --     oceanfish_small_5 = true,
     -- }
+    local _OnControl = self.dialog.OnControl
+    self.dialog.OnControl = function(_self, control, down)
+        if down then
+            if control == CONTROL_SCROLLBACK then
+                self:PageUp()
+            elseif control == CONTROL_SCROLLFWD  then
+                self:PageDown()
+            end
+        end
+
+        if _OnControl then _OnControl(_self, control, down) end
+    end
+
+    self.group = self.dialog:AddChild(Widget("group"))
+
+    self.pageUpBtn = self.group:AddChild(ImageButton("images/global_redux.xml",
+                                                     "arrow2_left.tex",
+                                                     "arrow2_left_over.tex",
+                                                     "arrow_left_disabled.tex",
+                                                     "arrow2_left_down.tex"))
+    self.pageUpBtn:SetOnClick(function() self:PageUp() end)
+    self.pageUpBtn:SetScale(0.3, 0.3)
+
+    self.pageDownBtn = self.group:AddChild(ImageButton("images/global_redux.xml",
+                                                       "arrow2_right.tex",
+                                                       "arrow2_right_over.tex",
+                                                       "arrow_right_disabled.tex",
+                                                       "arrow2_right_down.tex"))
+    self.pageDownBtn:SetOnClick(function() self:PageDown() end)
+    self.pageDownBtn:SetScale(0.3, 0.3)
 
     self.counter = 0
-    self:Bake(unlockedList or {})
+
+    self:Hide()
 end)
 
-function KaAchievementsCandidatesWidget:Bake(unlockedList)
-    unlockedList = unlockedList or {}
+local function MakeHoverText(prettyName, prefabCode)
+    return string.format("%s\n(%s)", tostring(prettyName), tostring(prefabCode))
+end
 
-    if self.unlockedList then
-        if self.unlockedList == unlockedList and unlockedList ~= {} then
-            if self:IsVisible() or self.counter == 0 then
-                self:Hide()
-            else
-                self:Show()
-            end
-            return
-        end
-    end
-
-    if self.group then
-        self.group:Kill()
-    end
-
-    self.group = self.root:AddChild(Widget("group"))
+function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     self.candidates = {}
 
     if true then
@@ -69,7 +87,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
                 local candidate =
                 {
                     prefab   = prefab,
-                    hover    = STRINGS.NAMES[string.format("OCEANFISH_%s_%d", string.upper(size), i)] .. "\n" .. prefab,
+                    hover    = MakeHoverText(STRINGS.NAMES[string.format("OCEANFISH_%s_%d", string.upper(size), i)], prefab),
                     tex      = string.format("oceanfish_%s_%d_inv.tex", size, i),
                     unlocked = unlocked,
                 }
@@ -85,7 +103,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -104,7 +122,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(texName)] .. "\n" .. texName,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(texName)], texName),
                 tex      = texName .. ".tex",
                 unlocked = unlocked,
             }
@@ -123,7 +141,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[fertDef.name] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[fertDef.name], prefab),
                 tex      = fertDef.inventoryimage,
                 unlocked = unlocked,
             }
@@ -146,7 +164,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -162,7 +180,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -178,7 +196,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -195,7 +213,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -211,7 +229,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = prefab,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -227,7 +245,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             local candidate =
             {
                 prefab   = k,
-                hover    = STRINGS.NAMES[string.upper(prefab)] .. "\n" .. prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
                 tex      = prefab .. ".tex",
                 unlocked = unlocked,
             }
@@ -235,15 +253,52 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             table.insert(self.candidates, candidate)
         end
     end
+end
+
+function KaAchievementsCandidatesWidget:Bake(unlockedList)
+    unlockedList = unlockedList or {}
+
+    self:Prepare(unlockedList)
+
+    if self.unlockedList then
+        if self.unlockedList == unlockedList and unlockedList ~= {} then
+            if self:IsVisible() or self.counter == 0 then
+                self:Hide()
+            else
+                self:Show()
+            end
+            return
+        end
+    end
 
     local max_rows = 0
     local counter = 0
+    local index_in_page = 0
+
+    if self.pages then
+        for i,v in ipairs(self.pages) do
+            v:Kill()
+        end
+        self.pages = nil
+    end
+
+    self.pages = {}
+    self.currentPage = 1
+
+    local page = nil
 
     for i,candidate in ipairs(self.candidates) do
         if unlockedList[candidate.prefab] ~= nil or candidate.unlocked then
-            local img = self.group:AddChild(Image(GetInventoryItemAtlas(candidate.tex), candidate.tex))
-            local col = counter % icons_per_row             -- 0-based
-            local row = math.floor(counter / icons_per_row) -- 0-based
+            index_in_page = counter % NUM_ITEMS_PER_PAGE
+
+            if page == nil or index_in_page == 0 then
+                page = self.group:AddChild(Widget("page"))
+                table.insert(self.pages, page)
+            end
+
+            local img = page:AddChild(Image(GetInventoryItemAtlas(candidate.tex), candidate.tex))
+            local col = index_in_page % ICONS_PER_ROW             -- 0-based
+            local row = math.floor(index_in_page / ICONS_PER_ROW) -- 0-based
 
             max_rows = math.max(max_rows, row + 1)
 
@@ -259,13 +314,17 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
                 img.check_icon:SetPosition(icon_size*0.45, -icon_size*0.45)
             end
 
-            self.group:AddChild(img)
+            page:AddChild(img)
             counter = counter + 1
         end
     end
 
+    self:RefreshPage()
+
     local total_height = max_rows * icon_size + (max_rows + 1) * v_spacing
     self.group:SetPosition(-total_width/2, total_height/2)
+    self.pageUpBtn:SetPosition(-20, -total_height/2)
+    self.pageDownBtn:SetPosition(20+total_width, -total_height/2)
 
     -- local bg = self.root:AddChild(Image("images/global.xml", "square.tex"))
     -- bg:SetPosition(0, 0)
@@ -283,6 +342,44 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
     else
         self:Show()
     end
+end
+
+function KaAchievementsCandidatesWidget:RefreshPage()
+    for i,v in ipairs(self.pages) do
+        if i == self.currentPage then
+            v:Show()
+        else
+            v:Hide()
+        end
+    end
+
+    if #self.pages <= 1 then
+        self.pageUpBtn:Hide()
+        self.pageDownBtn:Hide()
+    else
+        self.pageUpBtn:Show()
+        self.pageDownBtn:Show()
+        self.pageUpBtn:Disable()
+        self.pageDownBtn:Disable()
+
+        if self.currentPage ~= 1 then
+            self.pageUpBtn:Enable()
+        end
+
+        if self.currentPage ~= #self.pages then
+            self.pageDownBtn:Enable()
+        end
+    end
+end
+
+function KaAchievementsCandidatesWidget:PageUp()
+    self.currentPage = math.max(1, self.currentPage - 1)
+    self:RefreshPage()
+end
+
+function KaAchievementsCandidatesWidget:PageDown()
+    self.currentPage = math.min(#self.pages, self.currentPage + 1)
+    self:RefreshPage()
 end
 
 return KaAchievementsCandidatesWidget
