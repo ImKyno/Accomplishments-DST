@@ -478,7 +478,7 @@ ACCOMPLISHMENTS =
         WATHGRITHR2_DESC = "作为女武神，在战斗中使用至少 3 首不同的歌曲。",
 
         WEBBER1_TITLE = "致命的家庭",
-        WEBBER1_DESC = "作为韦伯，用蜘蛛击败蜘蛛女王。",
+        WEBBER1_DESC = "作为韦伯，和蜘蛛朋友一同击败蜘蛛女王。",
         WEBBER2_TITLE = "模糊朋友",
         WEBBER2_DESC = "作为韦伯，与各种蜘蛛交朋友。",
         WEBBER2_LABEL = "已交友",

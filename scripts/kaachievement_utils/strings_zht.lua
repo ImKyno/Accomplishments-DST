@@ -478,7 +478,7 @@ ACCOMPLISHMENTS =
         WATHGRITHR2_DESC = "使用薇格弗德時，在戰鬥中使用 3 種不同的戰歌。",
 
         WEBBER1_TITLE = "大義滅親",
-        WEBBER1_DESC = "使用韋伯時，用蜘蛛殺死一隻蜘蛛女王。",
+        WEBBER1_DESC = "使用韋伯時，和你的蜘蛛朋友一起殺死一隻蜘蛛女王。",
         WEBBER2_TITLE = "毛茸茸的快樂夥伴",
         WEBBER2_DESC = "使用韋伯時，和每一種蜘蛛做過朋友。",
         WEBBER2_LABEL = "已交友",
