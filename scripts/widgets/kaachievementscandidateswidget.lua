@@ -73,7 +73,9 @@ local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList
 end)
 
 local function MakeHoverText(prettyName, prefabCode)
-    return string.format("%s\n(%s)", tostring(prettyName), tostring(prefabCode))
+    -- Kyno doesn't like prefab name be shown.
+    -- return string.format("%s\n(%s)", tostring(prettyName), tostring(prefabCode))
+    return tostring(prettyName)
 end
 
 function KaAchievementsCandidatesWidget:Prepare(unlockedList)
