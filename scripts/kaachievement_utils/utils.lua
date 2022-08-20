@@ -286,6 +286,7 @@ KaAllWeapons =
     tentaclespike   = true,
     waterplant_bomb = true,
     cutless         = true,
+    fence_rotator   = true,
 }
 
 KaAllRelics =
