@@ -134,19 +134,19 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
 end
 
 -- KaAchievementManager:GetInitVal(...)
--- ThePlayer.components.kaachievementmanager:GetInitVal("numKilledPig")
+-- ThePlayer.components.kaAchievementManager:GetInitVal("numKilledPig")
 function KaAchievementManager:GetInitVal(name)
     return self.initVals[name]
 end
 
 -- KaAchievementManager:DebugReset(...)
--- ThePlayer.components.kaachievementmanager:DebugReset("numKilledPig")
+-- ThePlayer.components.kaAchievementManager:DebugReset("numKilledPig")
 function KaAchievementManager:DebugReset(name)
     self:DebugSet(name, self:GetInitVal(name))
 end
 
 -- KaAchievementManager:DebugSet(...)
--- ThePlayer.components.kaachievementmanager:DebugSet("numKilledPig", 99)
+-- ThePlayer.components.kaAchievementManager:DebugSet("numKilledPig", 99)
 function KaAchievementManager:DebugSet(name, value)
     if self[name] ~= nil then
         self[name] = value

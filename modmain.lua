@@ -42,7 +42,7 @@ local function PatchRerollFunctions(player)
     local old_SaveForReroll = player.SaveForReroll
     player.SaveForReroll = function(inst)
         local data = old_SaveForReroll(inst) or {}
-        data.kaAchievementManager = inst.components.kaachievementmanager ~= nil and inst.components.kaachievementmanager:OnSave() or nil
+        data.kaAchievementManager = inst.components.kaAchievementManager ~= nil and inst.components.kaAchievementManager:OnSave() or nil
         return _G.next(data) ~= nil and data or nil
     end
 
@@ -50,8 +50,8 @@ local function PatchRerollFunctions(player)
     local old_LoadForReroll = player.LoadForReroll
     player.LoadForReroll = function(inst, data)
         old_LoadForReroll(inst, data)
-        if data.kaAchievementManager ~= nil and inst.components.kaachievementmanager ~= nil then
-            inst.components.kaachievementmanager:OnLoad(data.kaAchievementManager)
+        if data.kaAchievementManager ~= nil and inst.components.kaAchievementManager ~= nil then
+            inst.components.kaAchievementManager:OnLoad(data.kaAchievementManager)
         end
     end
 end
@@ -71,7 +71,7 @@ AddPrefabPostInitAny(function(inst)
             end
         else
             -- Server only.
-            player:AddComponent("kaachievementmanager")
+            player:AddComponent("kaAchievementManager")
         end
 
         PatchRerollFunctions(player)

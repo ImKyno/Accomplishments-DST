@@ -26,7 +26,7 @@ local bool_variables =
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
 
     -- Register the variables.
     for k,v in pairs(variables) do

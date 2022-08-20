@@ -7,7 +7,7 @@ local categoryName = "Combat"
 local function OnKilledOther(player)
     print(modName, "OnKilledOther()")
 
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
 
     -- Register a variable.
     manager:RegisterVariable("numKilledHound", 0)

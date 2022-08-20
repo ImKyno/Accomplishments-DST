@@ -12,7 +12,7 @@ require("kaachievement_utils/utils")
 -- Example 4: ka_resettrophy(ThePlayer, "Combat", "bunnyman")
 _G.ka_resettrophy = function(player, category, name)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         if name == nil then
             for category_name,category_entries in pairs(_G.GetKaAchievementLoader().entries) do
@@ -35,7 +35,7 @@ end
 -- Example 2: ka_resetvar(ThePlayer, "numEatenFood")
 _G.ka_resetvar = function(player, varName)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         if varName == nil then
             for k,v in pairs(manager.initVals) do
@@ -55,7 +55,7 @@ end
 -- Example 2: ka_setvar(ThePlayer, "completed_Food_generic", nil)
 _G.ka_setvar = function(player, varName, value)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         manager:DebugSet(varName, value)
 
@@ -74,7 +74,7 @@ end
 -- Unlock all boss trophy
 _G.ka_unlockallbosstrophy = function(player)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         local variables =
         {
@@ -121,7 +121,7 @@ end
 -- Unlock all combat trophy
 _G.ka_unlockallcombattrophy = function(player)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         manager:DebugSet("numKilledHound", math.max(manager["numKilledHound"], 100))
         manager:DebugSet("numKilledWorm", math.max(manager["numKilledWorm"], 100))
@@ -151,7 +151,7 @@ end
 
 _G.ka_warly1 = function(player, unlock)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         local preparedfoods = require("preparedfoods")
         for k,v in pairs(preparedfoods) do
@@ -166,7 +166,7 @@ end
 
 _G.ka_warly2 = function(player, unlock)
     player = player or _G.ConsoleCommandPlayer()
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
     if manager then
         local preparedfoods_warly = require("preparedfoods_warly")
         for k,v in pairs(preparedfoods_warly) do

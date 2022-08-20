@@ -151,7 +151,7 @@ end)
 local function GetDataToSend(player)
     assert(player ~= nil)
 
-    local manager = player.components.kaachievementmanager
+    local manager = player.components.kaAchievementManager
 
     local dataToSend =
     {
@@ -200,7 +200,7 @@ AddModRPCHandler(modName, "ResetServerData", function(requester_player, requeste
 
     assert(requester_player.userid == requested_id)
 
-    requester_player.components.kaachievementmanager:Reset()
+    requester_player.components.kaAchievementManager:Reset()
     DebugRpcPrint("RPC: ResetServerData()", string.format("Player (%s) is reset.", tostring(requested_id)))
 end)
 
