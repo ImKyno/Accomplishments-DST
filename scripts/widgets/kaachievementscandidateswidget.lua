@@ -80,25 +80,22 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     self.candidates = {}
 
     if true then
-        for j,size in ipairs({"small", "medium"}) do
-            for i = 1, 9 do
-                local prefab = string.format("oceanfish_%s_%d", size, i)
-                local unlocked = unlockedList[prefab] and true or nil
-                local candidate =
-                {
-                    prefab   = prefab,
-                    hover    = MakeHoverText(STRINGS.NAMES[string.format("OCEANFISH_%s_%d", string.upper(size), i)], prefab),
-                    tex      = string.format("oceanfish_%s_%d_inv.tex", size, i),
-                    unlocked = unlocked,
-                }
+        for prefab,bool in KaPairsByKeys(KaAllFish) do
+            local unlocked = unlockedList[prefab] and true or nil
+            local candidate =
+            {
+                prefab   = prefab,
+                hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
+                tex      = prefab:sub(1,#"wobster") == "wobster" and (prefab .. "_land.tex") or (prefab .. "_inv.tex"),
+                unlocked = unlocked,
+            }
 
-                table.insert(self.candidates, candidate)
-            end
+            table.insert(self.candidates, candidate)
         end
     end
 
     if true then
-        for prefab,bool in pairs(KaAllWeapons) do
+        for prefab,bool in KaPairsByKeys(KaAllWeapons) do
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
             {
@@ -115,7 +112,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     if true then
         local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
 
-        for k,v in pairs(PLANT_DEFS) do
+        for k,v in KaPairsByKeys(PLANT_DEFS) do
             local prefab = k
             local texName = (k == "randomseed" and "seeds" or (k.."_seeds"))
             local unlocked = unlockedList[prefab] and true or nil
@@ -158,7 +155,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
         for k,_ in pairs(preparedFoods) do allFoods[k] = true end
         for k,_ in pairs(preparedNonFoods) do allFoods[k] = true end
 
-        for k,v in pairs(allFoods) do
+        for k,v in KaPairsByKeys(allFoods) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
@@ -174,7 +171,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     end
 
     if true then
-        for k,v in pairs(KaAllRelics) do
+        for k,v in KaPairsByKeys(KaAllRelics) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
@@ -190,7 +187,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     end
 
     if true then
-        for k,v in pairs(KaAllBooks) do
+        for k,v in KaPairsByKeys(KaAllBooks) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
@@ -207,7 +204,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
 
     if true then
         local preparedfoods_warly = require("preparedfoods_warly")
-        for k,v in pairs(preparedfoods_warly) do
+        for k,v in KaPairsByKeys(preparedfoods_warly) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
@@ -223,7 +220,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     end
 
     if true then
-        for k,v in pairs(KaAllSpiders) do
+        for k,v in KaPairsByKeys(KaAllSpiders) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
@@ -239,7 +236,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     end
 
     if true then
-        for k,v in pairs(KaWx78Modules) do
+        for k,v in KaPairsByKeys(KaWx78Modules) do
             local prefab = k
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =

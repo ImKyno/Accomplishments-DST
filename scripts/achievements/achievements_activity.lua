@@ -86,9 +86,7 @@ for k,_ in pairs(allFoods) do
     bool_variables["hasCooked_" .. k] = false
 end
 
-local fish_defs = require("prefabs/oceanfishdef").fish
-
-for k,_ in pairs(fish_defs) do
+for k,_ in pairs(KaAllFish) do
     bool_variables["hasCaught_" .. k] = false
 end
 
@@ -524,6 +522,8 @@ local function SetupPlayerFunctions(player)
     -- player:PushEvent("ka_DoneFishing", {target=target,reason=reason})
     player:ListenForEvent("ka_DoneFishing", function(inst, data)
         if data.reason == "success" and data.target then
+            -- wobster_sheller_land
+            print("ka_DoneFishing", data.target.prefab)
             local varName = "hasCaught_" .. data.target.prefab
             if manager[varName] ~= nil then
                 manager[varName] = true
@@ -1054,7 +1054,7 @@ _G[registerEntriesFuncName] = function(root)
     end
 
     local function GetNumCaughtOceanFish(data)
-        return KaGetNumDone(fish_defs, function(k,v) return data["hasCaught_" .. k] end)
+        return KaGetNumDone(KaAllFish, function(k,v) return data["hasCaught_" .. k] end)
     end
 
     local function GetNumLearnedRelics(data)

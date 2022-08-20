@@ -338,3 +338,30 @@ KaWx78Modules = {}
 for i,def in ipairs(module_defs) do
     KaWx78Modules["wx78module_" .. def.name] = true
 end
+
+KaAllFish =
+{
+    wobster_sheller   = true,
+    wobster_moonglass = true,
+}
+
+local fish_defs = require("prefabs/oceanfishdef").fish
+
+for k,_ in pairs(fish_defs) do
+    KaAllFish[k] = true
+end
+
+-- https://www.lua.org/pil/19.3.html
+function KaPairsByKeys(t, f)
+    local a = {}
+    for n in pairs(t) do table.insert(a, n) end
+        table.sort(a, f)
+        local i = 0      -- iterator variable
+        local iter = function ()   -- iterator function
+            i = i + 1
+            if a[i] == nil then return nil
+            else return a[i], t[a[i]]
+        end
+    end
+    return iter
+end
