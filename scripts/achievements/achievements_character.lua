@@ -105,7 +105,7 @@ end
 
 local books = KaAllBooks
 
-for k,v in ipairs(books) do
+for k,v in pairs(books) do
     bool_variables["hasPerused_" .. k] = false
     bool_variables["hasCraftedBook_" .. k] = false
 end
@@ -122,7 +122,7 @@ for k,v in pairs(preparedfoods_warly) do
     bool_variables["hasCookedWarly_" .. k] = false
 end
 
-for k,v in ipairs(KaWx78Modules) do
+for k,v in pairs(KaWx78Modules) do
     bool_variables["hasLearned_" .. k] = false
 end
 
