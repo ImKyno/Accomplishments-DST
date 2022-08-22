@@ -251,17 +251,23 @@ local function SetupWX78Functions(player)
     local manager = player.components.kaAchievementManager
 
     -- learner:PushEvent("learnrecipe", { teacher = inst, recipe = inst.components.teacher.recipe })
-    player:ListenForEvent("learnrecipe", function(inst, data)
-        local function IsWX78ModuleRecipe(t)
-            local s = "wx78module_"
-            return tostring(t):sub(1,#s) == s
-        end
+    -- player:ListenForEvent("learnrecipe", function(inst, data)
+    --     local function IsWX78ModuleRecipe(t)
+    --         local s = "wx78module_"
+    --         return tostring(t):sub(1,#s) == s
+    --     end
 
-        if IsWX78ModuleRecipe(data.recipe or "") then
-            local varName = "hasLearned_" .. data.recipe
-            manager[varName] = true
-            manager:DoAchieve({category=categoryName, name="wx781"}, {varName})
-        end
+    --     if IsWX78ModuleRecipe(data.recipe or "") then
+    --         local varName = "hasLearned_" .. data.recipe
+    --         manager[varName] = true
+    --         manager:DoAchieve({category=categoryName, name="wx781"}, {varName})
+    --     end
+    -- end)
+
+    player:ListenForEvent("ka_LearnWx78Module", function(player, data)
+        local varName = "hasLearned_" .. data
+        manager[varName] = true
+        manager:DoAchieve({category=categoryName, name="wx781"}, {varName})
     end)
 
     player:ListenForEvent("ka_RepairChessJunk", function()
@@ -924,6 +930,22 @@ local function SetupChessJunkFunctions(inst)
     end
 end
 
+-- function SetupWx78ScannerFunctions(inst)
+local function SetupWx78ScannerFunctions(inst)
+    local _OnSuccessfulScan = inst.OnSuccessfulScan
+    inst.OnSuccessfulScan = function(self)
+        _OnSuccessfulScan(self)
+
+        local owner = inst:OwnerFn()
+        print(owner, "_module_recipe_to_teach", self._module_recipe_to_teach)
+        print(owner, "_scanned_prefab", self._scanned_prefab)
+
+        if owner and self._module_recipe_to_teach then
+            owner:PushEvent("ka_LearnWx78Module", self._module_recipe_to_teach)
+        end
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -980,6 +1002,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
                inst.prefab == "chessjunk2" or
                inst.prefab == "chessjunk3" then
             SetupChessJunkFunctions(inst)
+        elseif inst.prefab == "wx78_scanner" then
+            SetupWx78ScannerFunctions(inst)
         end
 
         -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.

@@ -275,4 +275,27 @@ _G.ka_debugclienttrophyannounce = function(player, category_name, trophy_name)
     -- Networking_SkinAnnouncement(ThePlayer.name, ThePlayer.playercolour, "wilson_formal")
 end
 
+_G.ka_testwx781 = function(player, unlock)
+    local userid = TheNet:GetUserID()
+    player = player or _G.ConsoleCommandPlayer()
+    _G.ka_setvar(player, "hasLearned_wx78module_bee", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_cold", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_heat", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_light", false)             -- lightflier
+    _G.ka_setvar(player, "hasLearned_wx78module_maxhealth", unlock)        -- spider
+    _G.ka_setvar(player, "hasLearned_wx78module_maxhealth2", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_maxhunger", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_maxhunger1", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_maxsanity", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_maxsanity1", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_movespeed", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_movespeed2", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_music", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_nightvision", unlock)
+    _G.ka_setvar(player, "hasLearned_wx78module_taser", unlock)
+
+    player.components.inventory:GiveItem(_G.SpawnPrefab("lightflier"))
+    player.components.inventory:GiveItem(_G.SpawnPrefab("lightflier"))
+end
+
 print(modName, "loaded moddebug.lua successfully.")
