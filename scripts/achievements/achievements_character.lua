@@ -145,10 +145,11 @@ local function SetupWilsonFunctions(player)
                 player.ka_isWinter = true
             else
                 -- Was winter and now it's not.
-                if player.ka_isWinter == true and beard.daysgrowth == 0 and not IsEntityDeadOrGhost(player) then
+                local skin, length = beard:GetBeardSkinAndLength()
+                if player.ka_isWinter == true and length == nil and not IsEntityDeadOrGhost(player) then
                     manager.beardlessWinter = true
                     manager:DoAchieve({category=categoryName, name="wilson2"}, {"beardlessWinter"})
-                    player:StopWatchingWorldState("iswinter", player.WatcherIsWinter)
+                    -- player:StopWatchingWorldState("iswinter", player.WatcherIsWinter)    -- Comment this to support trophy reset
                 end
                 player.ka_isWinter = false
             end
