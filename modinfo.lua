@@ -1,5 +1,5 @@
 name                        = "Accomplishments"
-version                     = "2.1-A"
+version                     = "2.2-A"
 description                 =
 ChooseTranslationTable({
 [[
@@ -11,7 +11,7 @@ ChooseTranslationTable({
 
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
-󰀌 Mod Version: 2.1-A
+󰀌 Mod Version: 2.2-A
 󰀧 Update: Release
 ]],
 ["zht"] =
