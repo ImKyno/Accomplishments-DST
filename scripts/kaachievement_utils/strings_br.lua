@@ -11,7 +11,7 @@ ACCOMPLISHMENTS =
         TITLE_MISSING = "Título Não Encontrado",
         DESC_MISSING = "Descrição não encontrada.",
         TITLE_HIDDEN = "Conquista Oculta",
-        DESC_HIDDEN = "Esta conquista anda está para ser revelada.",
+        DESC_HIDDEN = "Esta conquista ainda está para ser revelada.",
         FINISHED_TIME = "Dia %s",
         FINISHED_TIME_UNKNOWN = "Dia Desconhecido",
         FINISHED_IRL_TIME_FMT = "%X %x",  -- https://www.lua.org/pil/22.1.html
@@ -170,7 +170,7 @@ ACCOMPLISHMENTS =
         LIGHTNINGGOAT_DESC = "Cace uma Volt Goat.",
 
         PHLEGM_TITLE = "Situação Pegajosa",
-        PHLEGM_DESC = "Livre-se do muco da Ewecus com a assistência de algúem.",
+        PHLEGM_DESC = "Livre-se do muco da Ewecus com a assistência de alguém.",
 
         ALLHUNT_TITLE = "A Caçada Começou!",
         ALLHUNT_DESC = "Cace todas as Bestas possíveis.",
@@ -190,7 +190,7 @@ ACCOMPLISHMENTS =
         DRAGONFLY_DESC = "Derrote um Dragonfly",
 
         RAGEDRAGONFLY_TITLE = "Bombeiro",
-        RAGEDRAGONFLY_DESC = "Derrote um Dragonfly enquanto estiver enfurecido.",
+        RAGEDRAGONFLY_DESC = "Derrote um Dragonfly enquanto enfurecido.",
 
         MALBATROSS_TITLE = "Caça Aquática",
         MALBATROSS_DESC = "Derrote um Malbatross.",
@@ -253,7 +253,7 @@ ACCOMPLISHMENTS =
         LORDFRUITFLY_DESC = "Derrote o Lord of the Fruit Flies.",
 
         DEERCLOPSYULE_TITLE = "Eu Vejo Em Vermelho",
-        DEERCLOPSYULE_DESC = "Derrote um Deerclops durante o evento Winter's Feast.",
+        DEERCLOPSYULE_DESC = "Derrote um Deerclops durante o evento de Winter's Feast.",
 
         ALLBOSSES_TITLE = "Conquistador do The Constant",
         ALLBOSSES_DESC = "Derrote todos os Gigantes.",
@@ -291,7 +291,7 @@ ACCOMPLISHMENTS =
     EXPLORATION =
     {
         CAVESBIOME_TITLE = "Para As Minas!",
-        CAVESBIOME_DESC = "Vá para as Cavernas pela primeira vez.",
+        CAVESBIOME_DESC = "Vá para as Caves pela primeira vez.",
 
         RUINSBIOME_TITLE = "Corsário de Ruínas",
         RUINSBIOME_DESC = "Invada as Ruins pela primeira vez.",
@@ -305,13 +305,13 @@ ACCOMPLISHMENTS =
         MOSAICBIOME_TITLE = "Rocks n' Rolls",
         MOSAICBIOME_DESC = "Descubra o Mosaic pela primeira vez.",
 
-        SWAMPBIOME_TITLE = "Tentáculos and Mosquitos!",
+        SWAMPBIOME_TITLE = "Tentáculos e Mosquitos!",
         SWAMPBIOME_DESC = "Descubra o Swamp pela primeira vez.",
 
-        MUSHROOMBIOME_TITLE = "Reino Cogumelo",
+        MUSHROOMBIOME_TITLE = "Reino dos Cogumelo",
         MUSHROOMBIOME_DESC = "Descubra uma Mushroom Forest pela primeira vez.",
 
-        MOONMUSHBIOME_TITLE = "Cogumelos Moonshine",
+        MOONMUSHBIOME_TITLE = "Cogumelos Enluarados",
         MOONMUSHBIOME_DESC = "Descubra o Lunar Grotto pela primeira vez.",
 
         ALLMUSHBIOME_TITLE = "Explorador Cogumelístico",
@@ -339,11 +339,11 @@ ACCOMPLISHMENTS =
     FARMING =
     {
         SOWALL_TITLE = "Máquina Semeadora",
-        SOWALL_DESC = "Semeia todos os tipos de Sementes.",
+        SOWALL_DESC = "Semeie todos os tipos de Sementes.",
         SOWALL_LABEL = "Plantado",
 
         FERTILIZERALL_TITLE = "Isso Fede!",
-        FERTILIZERALL_DESC = "Utilize todos os tipos de Fertilizante.",
+        FERTILIZERALL_DESC = "Utilize todos os tipos de Fertilizantes.",
         FERTILIZERALL_LABEL = "Utilizado",
 
         GROWCROP_TITLE = "Zelador de Plantas",
@@ -364,7 +364,7 @@ ACCOMPLISHMENTS =
         TILLING2_DESC = "Are um total de 400 vezes.",
 
         ROTCROP_TITLE = "Eu Odeio Plantas",
-        ROTCROP_DESC = "Esmague 10 Safras Gigantes estragadas.",
+        ROTCROP_DESC = "Esmague 10 Safras Gigantes apodrecidas.",
     },
     SOCIAL =
     {
@@ -381,7 +381,7 @@ ACCOMPLISHMENTS =
         SAMECHARACTER_DESC = "Tenha pelo menos 3 do mesmo sobrevivente no mundo.",
 
         SOAKPLAYER_TITLE = "Férias de Verão",
-        SOAKPLAYER_DESC = "Molhe um Jogador um total de 10 vezes com Water Balloon.",
+        SOAKPLAYER_DESC = "Molhe um Jogador um total de 10 vezes com um Water Balloon.",
 
         GIVEPLAYER_TITLE = "É Perigoso Ir Sozinho!",
         GIVEPLAYER_DESC = "Dê recursos à outro Jogador depois de ter se estabelecido.",
@@ -413,7 +413,7 @@ ACCOMPLISHMENTS =
     CHARACTER =
     {
         WILSON1_TITLE = "O Monstro da Barba",
-        WILSON1_DESC = "Como Wilson, Não se barbeia por 20 dias consecutivos.",
+        WILSON1_DESC = "Como Wilson, Não se barbeie por 20 dias consecutivos.",
         WILSON2_TITLE = "Sem Barba",
         WILSON2_DESC = "Como Wilson, sobreviva ao Inverno sem sua barba.",
 
@@ -437,7 +437,7 @@ ACCOMPLISHMENTS =
         WENDY2_LABEL = "Derrotado",
 
         WX781_TITLE = "ENERGIZADO E PRONTO PARA SERVIR",
-        WX781_DESC = "Como WX-78, escaneia toda criatura possível com o Bio Scanalyzer.",
+        WX781_DESC = "Como WX-78, escaneie toda criatura possível com o Bio Scanalyzer.",
         WX781_LABEL = "Escaneado",
         WX782_TITLE = "ESTÁ VIVO!!!",
         WX782_DESC = "Como WX-78, repare um Broken Clockwork.",
@@ -456,7 +456,7 @@ ACCOMPLISHMENTS =
         WOODIE1_TITLE = "Abraçador de Árvores",
         WOODIE1_DESC = "Como Woodie, corte um total de 500 árvores com o Werebeaver.",
         WOODIE1_LABEL = "Cortado",
-        WOODIE2_TITLE = "Rodada 1, Lute!",
+        WOODIE2_TITLE = "Rodada 1, Lutem!",
         WOODIE2_DESC = "Como Woodie, derrote um total de 40 criaturas com o Weremoose.",
         WOODIE2_LABEL = "Derrotado",
 
@@ -478,7 +478,7 @@ ACCOMPLISHMENTS =
         WATHGRITHR2_DESC = "Como Wigfrid, utilize pelo menos 3 músicas diferentes durante uma batalha.",
 
         WEBBER1_TITLE = "Família Mortal",
-        WEBBER1_DESC = "Como Webber, derrote uma Spider Queen com Spiders.",
+        WEBBER1_DESC = "Como Webber, derrote uma Spider Queen com Spiders aliadas.",
         WEBBER2_TITLE = "Amigos Felpudos",
         WEBBER2_DESC = "Como Webber, faça amizade com todos os tipos de Spiders.",
         WEBBER2_LABEL = "Amigável",
@@ -490,19 +490,19 @@ ACCOMPLISHMENTS =
 
         WORTOX1_TITLE = "Desvia Dessa!",
         WORTOX1_DESC = "Como Wortox, desvie de um ataque utilizando suas habilidades de teleporte.",
-        WORTOX2_TITLE = "Medico!",
+        WORTOX2_TITLE = "Médico!",
         WORTOX2_DESC = "Como Wortox, cure um total de 1000 Pontos de Vida de um Jogador.",
 
         WORMWOOD1_TITLE = "Aura Suavizante",
-        WORMWOOD1_DESC = "Como Wormwood, cuide de um total de 100 Safras enquanto estiver Florescido.",
+        WORMWOOD1_DESC = "Como Wormwood, cuide um total de 100 Safras enquanto Florescido.",
         WORMWOOD2_TITLE = "A Primavera É Agora",
         WORMWOOD2_DESC = "Como Wormwood, Floresça fora da Primavera.",
 
-        WARLY1_TITLE = "Sabores Deliciosso",
-        WARLY1_DESC = "Como Warly, deguste todos os pratos disponíveis do menu.",
+        WARLY1_TITLE = "Sabores Deliciosos",
+        WARLY1_DESC = "Como Warly, deguste todos os pratos disponíveis no menu.",
         WARLY1_LABEL = "Degustado",
         WARLY2_TITLE = "Hora do Chef",
-        WARLY2_DESC = "Como Warly, cozinhe todos os pratos exclusivos.",
+        WARLY2_DESC = "Como Warly, cozinhe todos seus pratos exclusivos.",
         WARLY2_LABEL = "Cozinhado",
 
         WURT1_TITLE = "Era Uma Vez...",
@@ -543,16 +543,16 @@ ACCOMPLISHMENTS =
         CATCHFISH_LABEL = "Capturado",
 
         FASTFISH_TITLE = "Velozes e Peixeosos",
-        FASTFISH_DESC = "Capture um peixe do oceano com menos de 30 segundos.",
+        FASTFISH_DESC = "Capture um peixe do oceano em menos de 30 segundos.",
         FASTFISH_LABEL = "Segundo",
         FASTFISH_LABEL_PLURAL = "Segundos",
 
-        ALLWEAPON_TITLE = "Mestre da Guerra",
+        ALLWEAPON_TITLE = "Deus da Guerra",
         ALLWEAPON_DESC = "Equipe todas as armas possíveis.",
         ALLWEAPON_LABEL = "Equipado",
 
         PIGKINGMG_TITLE = "Desafiante",
-        PIGKINGMG_DESC = "Venca o mini-game do Pig King.",
+        PIGKINGMG_DESC = "Vença o mini-game do Pig King.",
 
         CRITTER_TITLE = "Companheiro Leal",
         CRITTER_DESC = "Adote para si um pet felpudo e fofo.",
@@ -636,7 +636,7 @@ ACCOMPLISHMENTS =
         DBEEFALO_DESC = "Domestique um Beefalo selvagem.",
 
         PANDORASCHEST_TITLE = "Grande Recompensa!",
-        PANDORASCHEST_DESC = "Abra um dos baús encontrados nos labirintos.",
+        PANDORASCHEST_DESC = "Abra um dos baús encontrados nos Labirintos.",
 
         POTATOCUP_TITLE = "Alguns o Chamam de..",
         POTATOCUP_DESC = "Obtenha o lendário Potato Cup.",
@@ -681,12 +681,12 @@ ACCOMPLISHMENTS =
         ROSEFLOWER_DESC = "Espete seu dedo ao pegar uma Flor.",
 
         WEREPIG_TITLE = "O Metamorfo",
-        WEREPIG_DESC = "Testemunhe um Pig Man revela sua identidade secreta.",
+        WEREPIG_DESC = "Testemunhe um Pig Man revelar sua identidade secreta.",
 
         TUMBLEWEED_TITLE = "Velho Oeste",
         TUMBLEWEED_DESC = "Pegue um total de 20 Tumbleweeds.",
 
-        LIGHTNING_TITLE = "Ira de Tor",
+        LIGHTNING_TITLE = "Ira de Thor",
         LIGHTNING_DESC = "Seja atingido por um Raio.",
 
         SHAVEBEEFALO_TITLE = "Cabeleleiro? Cabelereiro.",
@@ -696,7 +696,7 @@ ACCOMPLISHMENTS =
         KRAMPUSSACK_DESC = "Consiga uma Krampus Sack. Sortudo!",
 
         ALLRELIC_TITLE = "Colecionador de Relíquias",
-        ALLRELIC_DESC = "Consiga todas as blueprint possíveis para as Ruins Relics.",
+        ALLRELIC_DESC = "Consiga todas as Blueprints possíveis para as Ruins Relics.",
         ALLRELIC_LABEL = "Aprendida",
 
         LIVINGLOG_TITLE = "Gritos Ecoantes",
