@@ -5,13 +5,14 @@ local categoryName = "Hunt"
 
 local variables =
 {
-    numKilledBeast       = 0,
-    numKilledKoalaSummer = 0,
-    numKilledKoalaWinter = 0,
-    numKilledWarg        = 0,
-    numKilledSpat        = 0,
-    numKilledGoat        = 0,
-    numEscapedPhlegm     = 0,
+    numKilledBeast           = 0,
+    numKilledKoalaSummer     = 0,
+    numKilledKoalaWinter     = 0,
+    numKilledWarg            = 0,
+    numKilledGingerbreadwarg = 0,
+    numKilledSpat            = 0,
+    numKilledGoat            = 0,
+    numEscapedPhlegm         = 0,
 }
 
 -- function IsBeast(inst)
@@ -61,6 +62,9 @@ local function SetupPlayerFunctions(player)
             elseif victim.prefab == "warg" then
                 manager.numKilledWarg = manager.numKilledWarg + stackCount
                 manager:DoAchieve({category=categoryName, name="warg"}, {"numKilledWarg"})
+            elseif victim.prefab == "gingerbreadwarg" then
+                manager.numKilledGingerbreadwarg = manager.numKilledGingerbreadwarg + stackCount
+                manager:DoAchieve({category=categoryName, name="gingerbreadwarg"}, {"numKilledGingerbreadwarg"})
             elseif victim.prefab == "spat" then
                 manager.numKilledSpat = manager.numKilledSpat + stackCount
                 manager:DoAchieve({category=categoryName, name="spat"}, {"numKilledSpat"})
@@ -153,6 +157,12 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data.numKilledWarg end,
             RecordLabel = "",
             Check       = function(data) return data.numKilledWarg and data.numKilledWarg > 0 or false end,
+        },
+        {
+            name        = "gingerbreadwarg",
+            Record      = function(data) return data.numKilledGingerbreadwarg end,
+            RecordLabel = "",
+            Check       = function(data) return data.numKilledGingerbreadwarg and data.numKilledGingerbreadwarg > 0 or false end,
         },
         {
             name        = "spat",

@@ -166,6 +166,9 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "前面有一隻超可愛的狗勾！",
         WARG_DESC = "獵殺 1 隻座狼。",
 
+        GINGERBREADWARG_TITLE = "苦中帶甜",
+        GINGERBREADWARG_DESC = "獵殺 1 隻薑餅座狼。",
+
         SPAT_TITLE = "打鐵 Night",
         SPAT_DESC = "獵殺 1 隻鋼鐵羊。",
 

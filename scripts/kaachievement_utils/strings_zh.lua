@@ -166,6 +166,9 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "大大的小狗",
         WARG_DESC = "追捕一个座狼。",
 
+        GINGERBREADWARG_TITLE = "Bittersweet",
+        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+
         SPAT_TITLE = "钢羊猎手",
         SPAT_DESC = "追捕一只钢羊。",
 

@@ -166,6 +166,9 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "큰 멍멍이",
         WARG_DESC = "바르그 사냥",
 
+        GINGERBREADWARG_TITLE = "Bittersweet",
+        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+
         SPAT_TITLE = "단조 작업",
         SPAT_DESC = "점액양 사냥",
 

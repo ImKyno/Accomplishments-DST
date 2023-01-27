@@ -166,6 +166,9 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "Filhote Grande",
         WARG_DESC = "Cace um Varg.",
 
+        GINGERBREADWARG_TITLE = "Bittersweet",
+        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+
         SPAT_TITLE = "Aço Temperado",
         SPAT_DESC = "Cace uma Ewecus.",
 
