@@ -714,6 +714,9 @@ ACCOMPLISHMENTS =
 
         BEARGERVEST_TITLE = "冬眠季",
         BEARGERVEST_DESC = "冬天到了，穿上你的冬眠背心。",
+
+        FIRESTAFFPIT_TITLE = "一點星星之火",
+        FIRESTAFFPIT_DESC = "使用火焰法杖點燃石頭營火。",
     },
 }
 }

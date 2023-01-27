@@ -715,6 +715,9 @@ ACCOMPLISHMENTS =
 
         BEARGERVEST_TITLE = "Hibernation Season",
         BEARGERVEST_DESC = "Wear a Hibernation Vest during the Winter.",
+
+        FIRESTAFFPIT_TITLE = "Flame Trickster",
+        FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
     },
 }
 }

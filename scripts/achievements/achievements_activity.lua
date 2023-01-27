@@ -65,6 +65,7 @@ local bool_variables =
     hasHeardLivingLogScream     = false,
     hasHidInBush                = false,
     hasWornBeargerVestInWinter  = false,
+    hasLitFirepitWithStaff      = false,
 }
 
 local weapons = KaAllWeapons
@@ -627,6 +628,11 @@ local function SetupPlayerFunctions(player)
         manager["hasHidInBush"] = true
         manager:DoAchieve({category=categoryName, name="bushhat"}, {"hasHidInBush"})
     end)
+
+    player:ListenForEvent("ka_LitFirepitWithFireStaff", function(inst)
+        manager["hasLitFirepitWithStaff"] = true
+        manager:DoAchieve({category=categoryName, name="firestaffpit"}, {"hasLitFirepitWithStaff"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -987,6 +993,17 @@ local function SetupLivingLogFunctions(inst)
     end
 end
 
+local function SetupFirepitFunctions(inst)
+    -- target:PushEvent("attacked", { attacker = attacker, damage = 0, weapon = inst })
+    inst:ListenForEvent("attacked", function(inst, data)
+        local attacker = data and data.attacker
+        local weapon   = data and data.weapon
+        if data and attacker and attacker:HasTag("player") and weapon and weapon.prefab == "firestaff" then
+            attacker:PushEvent("ka_LitFirepitWithFireStaff")
+        end
+    end)
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1069,6 +1086,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupHalloweenPotionMoonFunctions(inst)
         elseif inst.prefab == "livinglog" then
             SetupLivingLogFunctions(inst)
+        elseif inst.prefab == "firepit" then
+            SetupFirepitFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1460,6 +1479,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "beargervest",
             Record      = function(data) return data and data.hasWornBeargerVestInWinter end,
             Check       = function(data) return data and data.hasWornBeargerVestInWinter or false end,
+        },
+        {
+            name        = "firestaffpit",
+            Record      = function(data) return data and data.hasLitFirepitWithStaff end,
+            Check       = function(data) return data and data.hasLitFirepitWithStaff or false end,
         },
     }
 
