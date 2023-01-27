@@ -118,6 +118,16 @@ _G[registerEntriesFuncName] = function(root)
             SingleOrPlural(var, singular, plural) or ""
     end
 
+    local allhunt_variables =
+    {
+        numKilledKoalaSummer        = true,
+        numKilledKoalaWinter        = true,
+        numKilledWarg               = true,
+        numKilledGingerbreadwarg    = true,
+        numKilledSpat               = true,
+        numKilledGoat               = true,
+    }
+
     local entries =
     {
         {
@@ -186,20 +196,31 @@ _G[registerEntriesFuncName] = function(root)
             name        = "allhunt",
             Record      =
                 function(data)
-                    local numDone = (data.numKilledKoalaSummer > 0 and 1 or 0) +
-                                    (data.numKilledKoalaWinter > 0 and 1 or 0) +
-                                    (data.numKilledWarg > 0 and 1 or 0) +
-                                    (data.numKilledSpat > 0 and 1 or 0) +
-                                    (data.numKilledGoat > 0 and 1 or 0)
-                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=5})
+                    local maxNum  = 0
+                    local numDone = 0
+                    for k,v in pairs(allhunt_variables) do
+                        if allhunt_variables[k] then
+                            maxNum = maxNum + 1
+                            if data[k] > 0 then
+                                numDone = numDone + 1
+                            end
+                        end
+                    end
+                    return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
-                    return ((data.numKilledKoalaSummer > 0 and 1 or 0) +
-                            (data.numKilledKoalaWinter > 0 and 1 or 0) +
-                            (data.numKilledWarg > 0 and 1 or 0) +
-                            (data.numKilledSpat > 0 and 1 or 0) +
-                            (data.numKilledGoat > 0 and 1 or 0)) == 5
+                    local maxNum  = 0
+                    local numDone = 0
+                    for k,v in pairs(allhunt_variables) do
+                        if allhunt_variables[k] then
+                            maxNum = maxNum + 1
+                            if data[k] > 0 then
+                                numDone = numDone + 1
+                            end
+                        end
+                    end
+                    return maxNum == numDone
                 end,
         },
     }
