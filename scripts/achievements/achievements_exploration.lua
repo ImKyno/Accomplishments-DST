@@ -136,6 +136,21 @@ local function SetupPlayerFunctions(player)
                 end
             end
         end
+
+        -- Adai: Fix sometimes hermit island and monkey island do not work well...
+        local x,y,z = player:GetPosition():Get()
+        local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
+
+        if IsLandTile(tile_at_point) then
+            if IsNearPrefabs(player, {"hermithouse", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
+                manager["hasBeenInHermitBiome"] = true
+                manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
+            end
+            if IsNearPrefabs(player, {"monkeyqueen", "monkeyisland_portal"}) then
+                manager["hasBeenInMonkeyBiome"] = true
+                manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
+            end
+        end
     end)
 
     player:ListenForEvent("onchangecanopyzone", function()
