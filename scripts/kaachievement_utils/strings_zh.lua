@@ -710,7 +710,7 @@ ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "回声尖叫",
         LIVINGLOG_DESC = "发现生活日志背后的秘密。",
 
-        BUSHHAT_TITLE = "Hide In Bush",
+        BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
         BEARGERVEST_TITLE = "Hibernation Season",

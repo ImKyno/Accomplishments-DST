@@ -710,7 +710,7 @@ ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "비명이 울린다",
         LIVINGLOG_DESC = "생목에 감춰진 비밀 발견",
 
-        BUSHHAT_TITLE = "Hide In Bush",
+        BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
         BEARGERVEST_TITLE = "Hibernation Season",

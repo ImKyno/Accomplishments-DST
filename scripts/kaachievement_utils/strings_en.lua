@@ -710,7 +710,7 @@ ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "Echoing Screams",
         LIVINGLOG_DESC = "Discover the secret behind the Living Log.",
 
-        BUSHHAT_TITLE = "Hide In Bush",
+        BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
         BEARGERVEST_TITLE = "Hibernation Season",
