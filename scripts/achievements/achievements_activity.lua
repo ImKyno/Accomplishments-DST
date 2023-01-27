@@ -69,6 +69,7 @@ local bool_variables =
     hasBeenInked                = false,
     hasUsedPerdFan              = false,
     hasDetonatedMegaFlare       = false,
+    hasChangedCloths            = false,
 }
 
 local weapons = KaAllWeapons
@@ -679,6 +680,14 @@ local function SetupPlayerFunctions(player)
         manager["hasDetonatedMegaFlare"] = true
         manager:DoAchieve({category=categoryName, name="megaflare"}, {"hasDetonatedMegaFlare"})
     end)
+
+    player:ListenForEvent("ka_ChangedCloths", function(inst)
+        -- Adai: Delay 1 second to wait for the player jumping out of the wardrobe.
+        player:DoTaskInTime(1.0, function()
+            manager["hasChangedCloths"] = true
+            manager:DoAchieve({category=categoryName, name="wardrobe"}, {"hasChangedCloths"})
+        end)
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1075,6 +1084,25 @@ local function SetupMegaFlareFunctions(inst)
     end
 end
 
+local function SetupWardrobeFunctions(inst)
+    local wardrobe = inst.components.wardrobe
+    if wardrobe and inst._DoDoerChanging == nil then
+        -- local function DoDoerChanging(self, doer, skins)
+        local _DoDoerChanging = UpvalueHacker.GetUpvalue(wardrobe.ActivateChanging, "DoDoerChanging")
+        local DoDoerChanging = function(self, doer, skins)
+            local ret = _DoDoerChanging(self, doer, skins)
+            if ret and doer and doer:HasTag("player") then
+                doer:PushEvent("ka_ChangedCloths")
+            end
+            return ret
+        end
+
+        UpvalueHacker.SetUpvalue(wardrobe.ActivateChanging, DoDoerChanging, "DoDoerChanging")
+
+        inst._DoDoerChanging = _DoDoerChanging
+    end
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1161,6 +1189,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupFirepitFunctions(inst)
         elseif inst.prefab == "megaflare" then
             SetupMegaFlareFunctions(inst)
+        elseif inst.prefab == "wardrobe" then
+            SetupWardrobeFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1573,6 +1603,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "megaflare",
             Record      = function(data) return data and data.hasDetonatedMegaFlare end,
             Check       = function(data) return data and data.hasDetonatedMegaFlare or false end,
+        },
+        {
+            name        = "wardrobe",
+            Record      = function(data) return data and data.hasChangedCloths end,
+            Check       = function(data) return data and data.hasChangedCloths or false end,
         },
     }
 

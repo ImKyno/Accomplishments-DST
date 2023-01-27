@@ -727,6 +727,9 @@ ACCOMPLISHMENTS =
 
         MEGAFLARE_TITLE = "Keep 'em Coming!",
         MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
+
+        WARDROBE_TITLE = "Fashion Week",
+        WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
     },
 }
 }

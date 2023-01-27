@@ -726,6 +726,9 @@ ACCOMPLISHMENTS =
 
         MEGAFLARE_TITLE = "來來來！哩來！",
         MEGAFLARE_DESC = "使用 Hostile Flare，叫你的敵人們踹共。",
+
+        WARDROBE_TITLE = "時尚週",
+        WARDROBE_DESC = "使用衣櫃，換上你的時尚新裝。",
     },
 }
 }
