@@ -67,6 +67,7 @@ local bool_variables =
     hasWornBeargerVestInWinter  = false,
     hasLitFirepitWithStaff      = false,
     hasBeenInked                = false,
+    hasUsedPerdFan              = false,
 }
 
 local weapons = KaAllWeapons
@@ -120,6 +121,24 @@ local function SetupWorldFunctions(inst)
         UpvalueHacker.SetUpvalue(_G.Prefabs.bushhat.fn, bush_onuse, "bush_onuse")
 
         _G.Prefabs.bushhat._bush_onuse = _bush_onuse
+    end
+
+    if _G.Prefabs.perdfan._OnChanneling == nil then
+        -- local function OnChanneling(inst, target)
+        local _OnChanneling = UpvalueHacker.GetUpvalue(_G.Prefabs.perdfan.fn, "OnChanneling")
+        local OnChanneling = function(inst, target)
+            _OnChanneling(inst)
+            if inst.prefab == "perdfan" then
+                local caster = inst.components.inventoryitem.owner
+                if caster and caster:HasTag("player") then
+                    caster:PushEvent("ka_UsedPerdFan")
+                end
+            end
+        end
+
+        UpvalueHacker.SetUpvalue(_G.Prefabs.perdfan.fn, OnChanneling, "OnChanneling")
+
+        _G.Prefabs.perdfan._OnChanneling = _OnChanneling
     end
 end
 
@@ -649,6 +668,11 @@ local function SetupPlayerFunctions(player)
             inkable.ka_Ink()
         end
     end
+
+    player:ListenForEvent("ka_UsedPerdFan", function(inst)
+        manager["hasUsedPerdFan"] = true
+        manager:DoAchieve({category=categoryName, name="perdfan"}, {"hasUsedPerdFan"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1505,6 +1529,12 @@ _G[registerEntriesFuncName] = function(root)
             name        = "inked",
             Record      = function(data) return data and data.hasBeenInked end,
             Check       = function(data) return data and data.hasBeenInked or false end,
+        },
+        {
+            name        = "perdfan",
+            Record      = function(data) return data and data.hasUsedPerdFan end,
+            Check       = function(data) return data and data.hasUsedPerdFan or false end,
+            isHidden    = true,
         },
     }
 

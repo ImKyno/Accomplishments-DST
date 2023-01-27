@@ -721,6 +721,9 @@ ACCOMPLISHMENTS =
 
         INKED_TITLE = "Squidward!",
         INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
+
+        PERDFAN_TITLE = "Festive Hurricane",
+        PERDFAN_DESC = "Let Lucky Fan blows your mind.",
     },
 }
 }

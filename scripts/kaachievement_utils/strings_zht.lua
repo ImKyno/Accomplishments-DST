@@ -720,6 +720,9 @@ ACCOMPLISHMENTS =
 
         INKED_TITLE = "墨魚哥，不要！",
         INKED_DESC = "被墨魚噴得滿臉都是。",
+
+        PERDFAN_TITLE = "節慶狂風",
+        PERDFAN_DESC = "使用 Lucky Fan 瘋狂地涼一下。",
     },
 }
 }
