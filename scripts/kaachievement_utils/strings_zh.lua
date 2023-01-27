@@ -733,6 +733,9 @@ ACCOMPLISHMENTS =
 
         FURNACE_TITLE = "Warmth To the Core",
         FURNACE_DESC = "Build a Scaled Furnace.",
+
+        SHELLBLOCK_TITLE = "Defensive Strike",
+        SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
     },
 }
 }

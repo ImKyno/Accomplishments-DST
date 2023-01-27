@@ -71,6 +71,7 @@ local bool_variables =
     hasDetonatedMegaFlare       = false,
     hasChangedCloths            = false,
     hasBuiltFurnace             = false,
+    hasBlockedDamageWithShell   = false,
 }
 
 local weapons = KaAllWeapons
@@ -692,6 +693,12 @@ local function SetupPlayerFunctions(player)
             manager:DoAchieve({category=categoryName, name="wardrobe"}, {"hasChangedCloths"})
         end)
     end)
+
+    player:ListenForEvent("ka_BlockedDamageWithShell", function(inst)
+        manager["hasBlockedDamageWithShell"] = true
+        manager:DoAchieve({category=categoryName, name="shellblock"}, {"hasBlockedDamageWithShell"})
+    end)
+
 end
 
 -- SetupCritterFunctions(critter)
@@ -1107,6 +1114,15 @@ local function SetupWardrobeFunctions(inst)
     end
 end
 
+local function SetupArmorSnurtleShellFunctions(inst)
+    inst:ListenForEvent("armordamaged", function(inst, damage_amount)
+        local owner = inst.components.inventoryitem and inst.components.inventoryitem.owner or nil
+        if owner and owner:HasTag("player") and owner.sg:HasStateTag("shell") then
+            owner:PushEvent("ka_BlockedDamageWithShell")
+        end
+    end)
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1195,6 +1211,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupMegaFlareFunctions(inst)
         elseif inst.prefab == "wardrobe" then
             SetupWardrobeFunctions(inst)
+        elseif inst.prefab == "armorsnurtleshell" then
+            SetupArmorSnurtleShellFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1618,6 +1636,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasBuiltFurnace end,
             Check       = function(data) return data and data.hasBuiltFurnace or false end,
         },
+        {
+            name        = "shellblock",
+            Record      = function(data) return data and data.hasBlockedDamageWithShell end,
+            Check       = function(data) return data and data.hasBlockedDamageWithShell or false end,
+        }
     }
 
     local category = {}

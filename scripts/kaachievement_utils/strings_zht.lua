@@ -732,6 +732,9 @@ ACCOMPLISHMENTS =
 
         FURNACE_TITLE = "暖到心坎裡",
         FURNACE_DESC = "建造一個龍鱗火爐。",
+
+        SHELLBLOCK_TITLE = "採取守備位置",
+        SHELLBLOCK_DESC = "使用蛞蝓龜殼護甲來抵擋攻擊。",
     },
 }
 }
