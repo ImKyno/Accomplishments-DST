@@ -708,7 +708,7 @@ ACCOMPLISHMENTS =
 
         LIVINGLOG_TITLE = "迴響的尖叫",
         LIVINGLOG_DESC = "發現活木的秘密。",
-        
+
         BUSHHAT_TITLE = "躲貓貓",
         BUSHHAT_DESC = "使用漿果叢帽來偽裝自己，融入大自然。",
 
@@ -723,6 +723,9 @@ ACCOMPLISHMENTS =
 
         PERDFAN_TITLE = "節慶狂風",
         PERDFAN_DESC = "使用 Lucky Fan 瘋狂地涼一下。",
+
+        MEGAFLARE_TITLE = "來來來！哩來！",
+        MEGAFLARE_DESC = "使用 Hostile Flare，叫你的敵人們踹共。",
     },
 }
 }

@@ -709,7 +709,7 @@ ACCOMPLISHMENTS =
 
         LIVINGLOG_TITLE = "回声尖叫",
         LIVINGLOG_DESC = "发现生活日志背后的秘密。",
-        
+
         BUSHHAT_TITLE = "Hide In Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
@@ -724,6 +724,9 @@ ACCOMPLISHMENTS =
 
         PERDFAN_TITLE = "Festive Hurricane",
         PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+
+        MEGAFLARE_TITLE = "Keep 'em Coming!",
+        MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
     },
 }
 }

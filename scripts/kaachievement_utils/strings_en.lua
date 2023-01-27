@@ -724,6 +724,9 @@ ACCOMPLISHMENTS =
 
         PERDFAN_TITLE = "Festive Hurricane",
         PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+
+        MEGAFLARE_TITLE = "Keep 'em Coming!",
+        MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
     },
 }
 }

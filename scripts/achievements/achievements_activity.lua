@@ -68,6 +68,7 @@ local bool_variables =
     hasLitFirepitWithStaff      = false,
     hasBeenInked                = false,
     hasUsedPerdFan              = false,
+    hasDetonatedMegaFlare       = false,
 }
 
 local weapons = KaAllWeapons
@@ -673,6 +674,11 @@ local function SetupPlayerFunctions(player)
         manager["hasUsedPerdFan"] = true
         manager:DoAchieve({category=categoryName, name="perdfan"}, {"hasUsedPerdFan"})
     end)
+
+    player:ListenForEvent("ka_DetonatedMegaFlare", function(inst)
+        manager["hasDetonatedMegaFlare"] = true
+        manager:DoAchieve({category=categoryName, name="megaflare"}, {"hasDetonatedMegaFlare"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1044,6 +1050,31 @@ local function SetupFirepitFunctions(inst)
     end)
 end
 
+local function SetupMegaFlareFunctions(inst)
+    local burnable = inst.components.burnable
+
+    if burnable and inst.ka_onignite == nil then
+        local onignite = burnable.onignite
+        if onignite then
+            inst.ka_onignite = function(inst, source, doer)
+                -- Adai: red staff doesn't tell source and doer. Works for torch.
+                onignite(inst, source, doer)
+
+                if doer and doer:HasTag("player") then
+                    doer.megaFlateDetonated_cb = function(inst, data)
+                        doer:PushEvent("ka_DetonatedMegaFlare")
+                        doer:RemoveEventCallback("megaflare_detonated", doer.megaFlateDetonated_cb, TheWorld)
+                    end
+
+                    -- TheWorld:PushEvent("megaflare_detonated",{sourcept = Vector3(inst.Transform:GetWorldPosition()), pt=Vector3(fx, fy, fz)})
+                    doer:ListenForEvent("megaflare_detonated", doer.megaFlateDetonated_cb, TheWorld)
+                end
+            end
+            burnable.onignite = inst.ka_onignite
+        end
+    end
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1128,6 +1159,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupLivingLogFunctions(inst)
         elseif inst.prefab == "firepit" then
             SetupFirepitFunctions(inst)
+        elseif inst.prefab == "megaflare" then
+            SetupMegaFlareFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1535,6 +1568,11 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasUsedPerdFan end,
             Check       = function(data) return data and data.hasUsedPerdFan or false end,
             isHidden    = true,
+        },
+        {
+            name        = "megaflare",
+            Record      = function(data) return data and data.hasDetonatedMegaFlare end,
+            Check       = function(data) return data and data.hasDetonatedMegaFlare or false end,
         },
     }
 
