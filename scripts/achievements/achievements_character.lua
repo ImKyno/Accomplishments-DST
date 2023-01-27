@@ -1199,7 +1199,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "waxwell2",
             Record      = function(data) return data and data.numJailedMobswithPillar end,
-            Check       = function(data) return data and data.numJailedMobswithPillar and data.numJailedMobswithPillar >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
+            Check       = function(data) return data and data.numJailedMobswithPillar and data.numJailedMobswithPillar >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
         },
         {
             name        = "wes1",

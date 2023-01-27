@@ -232,7 +232,7 @@ ACCOMPLISHMENTS =
         -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
         STALKERCAVE_TITLE = "It's Not A Fossil!",
-        STALKERCAVE_DESC = "Defeat a Reanimated Skeleton.",
+        STALKERCAVE_DESC = "Defeat the Reanimated Skeleton.",
 
         STALKERATRIUM_TITLE = "Shadow Redeemer",
         STALKERATRIUM_DESC = "Defeat the Ancient Fuelweaver.",
@@ -393,7 +393,7 @@ ACCOMPLISHMENTS =
         GIVEPLAYER_DESC = "Give resources to a new Player after establishing yourself.",
 
         BOSSFRIEND_TITLE = "Teamwork Is Dreamwork",
-        BOSSFRIEND_DESC = "Defeat a Boss with another Player.",
+        BOSSFRIEND_DESC = "Defeat a Boss with help of another Player.",
 
         REVIVEPLAYER_TITLE = "A Giving Heart",
         REVIVEPLAYER_DESC = "Bring a Player back from the dead.",
@@ -408,7 +408,7 @@ ACCOMPLISHMENTS =
         SLEEPPLAYER_DESC = "Cause a Player to sleep with a Mandrake.",
 
         DOEMOTE_TITLE = "Express Yourself",
-        DOEMOTE_DESC = "Show everyone your true feelings with an emote.",
+        DOEMOTE_DESC = "Show everyone your true feelings with an Emote.",
 
         LITFLARE_TITLE = "Lights On The Sky",
         LITFLARE_DESC = "Show everyone your current location with a Flare.",
@@ -466,12 +466,11 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "As Woodie, defeat a total of 40 mobs with the Weremoose.",
         WOODIE2_LABEL = "Defeated",
 
-        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
-        WAXWELL1_TITLE = "waxwell1",
-        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
+        WAXWELL1_TITLE = "Nightmare Extractor",
+        WAXWELL1_DESC = "As Maxwell, collect a total of 10 Nightmare Fuels from creatures with Shadow Sneak.",
         WAXWELL1_LABEL = "Collected",
-        WAXWELL2_TITLE = "waxwell12",
-        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
+        WAXWELL2_TITLE = "Prison Officer",
+        WAXWELL2_DESC = "As Maxwell, imprison a total of 40 creatures with Shadow Prison.",
         WAXWELL2_LABEL = "Imprisoned",
 
         WES1_TITLE = "Balloonmized!",

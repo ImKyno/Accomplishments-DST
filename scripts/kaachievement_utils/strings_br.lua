@@ -157,7 +157,7 @@ ACCOMPLISHMENTS =
         GREATHUNTER_TITLE = "Caçador Orgulhoso",
         GREATHUNTER_DESC = "Cace um total de 20 Bestas.",
 
-        KOALEFANTSUMMER_TITLE = "Caça de Veraão",
+        KOALEFANTSUMMER_TITLE = "Caça de Verão",
         KOALEFANTSUMMER_DESC = "Cace um Koalefant.",
 
         KOALEFANTWINTER_TITLE = "Está Frio Lá Fora",
@@ -166,8 +166,8 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "Filhote Grande",
         WARG_DESC = "Cace um Varg.",
 
-        GINGERBREADWARG_TITLE = "Bittersweet",
-        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+        GINGERBREADWARG_TITLE = "Agridoce",
+        GINGERBREADWARG_DESC = "Cace um Gingerbread Varg.",
 
         SPAT_TITLE = "Aço Temperado",
         SPAT_DESC = "Cace uma Ewecus.",
@@ -196,7 +196,7 @@ ACCOMPLISHMENTS =
         DRAGONFLY_DESC = "Derrote um Dragonfly",
 
         RAGEDRAGONFLY_TITLE = "Bombeiro",
-        RAGEDRAGONFLY_DESC = "Derrote um Dragonfly enquanto enfurecido.",
+        RAGEDRAGONFLY_DESC = "Derrote um Dragonfly enquanto está enfurecido.",
 
         MALBATROSS_TITLE = "Caça Aquática",
         MALBATROSS_DESC = "Derrote um Malbatross.",
@@ -232,7 +232,7 @@ ACCOMPLISHMENTS =
         -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
         STALKERCAVE_TITLE = "Não É Um Fóssil!",
-        STALKERCAVE_DESC = "Derrote um Reanimated Skeleton.",
+        STALKERCAVE_DESC = "Derrote o Reanimated Skeleton.",
 
         STALKERATRIUM_TITLE = "Redentor das Trevas",
         STALKERATRIUM_DESC = "Derrote o Ancient Fuelweaver.",
@@ -331,7 +331,7 @@ ACCOMPLISHMENTS =
         HERMITBIOME_DESC = "Descubra a Hermit's Island pela primeira vez.",
 
         OASISBIOME_TITLE = "Wonderwall",
-        OASISBIOME_DESC = "Encontra um misterioso lago no meio de um deserto.",
+        OASISBIOME_DESC = "Encontre um misterioso lago no meio de um deserto.",
 
         MONKEYBIOME_TITLE = "Paraíso de Macacos",
         MONKEYBIOME_DESC = "Invada a Moon Quay Island pela primeira vez.",
@@ -353,10 +353,10 @@ ACCOMPLISHMENTS =
         FERTILIZERALL_LABEL = "Utilizado",
 
         GROWCROP_TITLE = "Zelador de Plantas",
-        GROWCROP_DESC = "Cresca uma Safra.",
+        GROWCROP_DESC = "Cresça uma Safra.",
 
         GROWGIANTCROP_TITLE = "Colha O Que Planta",
-        GROWGIANTCROP_DESC = "Cresca uma Safra Gigante.",
+        GROWGIANTCROP_DESC = "Cresça uma Safra Gigante.",
 
         KILLWEED_TITLE = "Jardim Maligno",
         KILLWEED_DESC = "Testemunhe a força de uma Erva Daninha.",
@@ -393,7 +393,7 @@ ACCOMPLISHMENTS =
         GIVEPLAYER_DESC = "Dê recursos à outro Jogador depois de ter se estabelecido.",
 
         BOSSFRIEND_TITLE = "Trabalho Em Equipe É Tudo",
-        BOSSFRIEND_DESC = "Derrote um Gigante com outro Jogador.",
+        BOSSFRIEND_DESC = "Derrote um Gigante com ajuda de outro Jogador.",
 
         REVIVEPLAYER_TITLE = "Segunda Chance",
         REVIVEPLAYER_DESC = "Traga um Jogador de volta dos mortos.",
@@ -408,13 +408,13 @@ ACCOMPLISHMENTS =
         SLEEPPLAYER_DESC = "Faça com que um Jogador durma com uma Mandrake.",
 
         DOEMOTE_TITLE = "Se Expresse-se",
-        DOEMOTE_DESC = "Mostre a todos como você se sente com um emote.",
+        DOEMOTE_DESC = "Mostre a todos como você se sente com um Emote.",
 
         LITFLARE_TITLE = "Luzes No Céu",
-        LITFLARE_DESC = "Mostre a todos sua localização atual com um Flare.",
+        LITFLARE_DESC = "Mostre a todos sua localização atual utilizando um Flare.",
 
         HOLDCOMPASS_TITLE = "Exploradores Intrépidos",
-        HOLDCOMPASS_DESC = "Compartilhe sua localização com alguém com uma Bússola.",
+        HOLDCOMPASS_DESC = "Compartilhe sua localização com alguém utilizando uma Bússola.",
     },
     CHARACTER =
     {
@@ -432,7 +432,7 @@ ACCOMPLISHMENTS =
         WOLFGANG1_TITLE = "Eu Sou Forte!",
         WOLFGANG1_DESC = "Como Wolfgang, alcance o máximo de Mightness enquanto estiver no Mighty Gym.",
         WOLFGANG2_TITLE = "Estômago Vazio",
-        WOLFGANG2_DESC = "Como Wolfgang, derrote um total de 40 criaturas enquanto na forma Wimpy.",
+        WOLFGANG2_DESC = "Como Wolfgang, derrote um total de 40 criaturas enquanto estiver na forma Wimpy.",
         WOLFGANG2_LABEL = "Derrotado",
 
         WENDY1_TITLE = "Gasparzinho Encontra Wendy",
@@ -466,13 +466,12 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "Como Woodie, derrote um total de 40 criaturas com o Weremoose.",
         WOODIE2_LABEL = "Derrotado",
 
-        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
-        WAXWELL1_TITLE = "waxwell1",
-        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
-        WAXWELL1_LABEL = "Collected",
-        WAXWELL2_TITLE = "waxwell12",
-        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
-        WAXWELL2_LABEL = "Imprisoned",
+        WAXWELL1_TITLE = "Extrator de Pesadelos",
+        WAXWELL1_DESC = "Como Maxwell, colete um total de 10 Nightmare Fuels de criaturas com o Shadow Sneak.",
+        WAXWELL1_LABEL = "Coletado",
+        WAXWELL2_TITLE = "Carcereiro",
+        WAXWELL2_DESC = "Como Maxwell, aprisione um total de 40 criaturas com o Shadow Prison.",
+        WAXWELL2_LABEL = "Aprisionado",
 
         WES1_TITLE = "Balãomizado!",
         WES1_DESC = "Como Wes, morra para um Balloon.",
@@ -668,7 +667,7 @@ ACCOMPLISHMENTS =
         HUTCH_DESC = "Transforme o Hutch em uma caixa de música ambulante.",
 
         SLURPER_TITLE = "Chápeu Vivo",
-        SLURPER_DESC = "Traga um Slurper das Cavernas para a Superfície.",
+        SLURPER_DESC = "Traga um Slurper das Caves para a Superfície.",
 
         SEWITEM_TITLE = "Rápido e Dedal",
         SEWITEM_DESC = "Demonstre suas habilidades formidáveis de costura.",
@@ -701,7 +700,7 @@ ACCOMPLISHMENTS =
         SHAVEBEEFALO_DESC = "Demonstre suas habilidades formidáveis de corte em um pobre animal.",
 
         KRAMPUSSACK_TITLE = "Meu Dia de Sorte!",
-        KRAMPUSSACK_DESC = "Consiga uma Krampus Sack. Sortudo!",
+        KRAMPUSSACK_DESC = "Consiga uma Krampus Sack. Que sortudo!",
 
         ALLRELIC_TITLE = "Colecionador de Relíquias",
         ALLRELIC_DESC = "Consiga todas as Blueprints possíveis para as Ruins Relics.",
@@ -711,34 +710,34 @@ ACCOMPLISHMENTS =
         LIVINGLOG_DESC = "Descubra o segredo por trás da Living Log.",
 
         BUSHHAT_TITLE = "Hide On Bush",
-        BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
+        BUSHHAT_DESC = "Utilize um Bush Hat para se camuflar no ambiente.",
 
-        BEARGERVEST_TITLE = "Hibernation Season",
-        BEARGERVEST_DESC = "Wear a Hibernation Vest during the Winter.",
+        BEARGERVEST_TITLE = "Temporada de Hibernação",
+        BEARGERVEST_DESC = "Vista uma Hibearnation Vest durante o Inverno.",
 
-        FIRESTAFFPIT_TITLE = "Flame Trickster",
-        FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
+        FIRESTAFFPIT_TITLE = "Trapaceiro das Chamas",
+        FIRESTAFFPIT_DESC = "Acenda uma Fire Pit utilizando uma Fire Staff.",
 
-        INKED_TITLE = "Squidward!",
-        INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
+        INKED_TITLE = "Lula Molusco!",
+        INKED_DESC = "Tenha sua cara sujada pela tinta de um Skittersquid.",
 
-        PERDFAN_TITLE = "Festive Hurricane",
-        PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+        PERDFAN_TITLE = "Furacão Festivo",
+        PERDFAN_DESC = "Deixe o Lucky Fan explodir sua mente.",
 
-        MEGAFLARE_TITLE = "Keep 'em Coming!",
-        MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
+        MEGAFLARE_TITLE = "Podem Vir!",
+        MEGAFLARE_DESC = "Desafie seus inimigos para uma batalha mortal com o Hostile Flare.",
 
-        WARDROBE_TITLE = "Fashion Week",
-        WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
+        WARDROBE_TITLE = "Semana da Moda",
+        WARDROBE_DESC = "Utilize o Wardrobe para trocar suas roupas e agradar seu novo humor.",
 
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
+        FURNACE_TITLE = "Quente Até o Núcleo",
+        FURNACE_DESC = "Construa uma Scaled Furnace.",
 
-        SHELLBLOCK_TITLE = "Defensive Strike",
-        SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
+        SHELLBLOCK_TITLE = "Ataque Defensivo",
+        SHELLBLOCK_DESC = "Utilize uma Snurtle Shell Armor para bloquear um ataque.",
 
-        FORESTSTALKER_TITLE = "Forest Warden",
-        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves."
+        FORESTSTALKER_TITLE = "Guardião da Floresta",
+        FORESTSTALKER_DESC = "Traga de volta à vida o Reanimated Skeleton fora das Caves."
     },
 }
 }

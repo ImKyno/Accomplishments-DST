@@ -466,12 +466,11 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "作为伍迪，使用 鹿像 击败总共 40 只怪物。",
         WOODIE2_LABEL = "已击败",
 
-        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
-        WAXWELL1_TITLE = "waxwell1",
-        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
+        WAXWELL1_TITLE = "Nightmare Extractor",
+        WAXWELL1_DESC = "As Maxwell, collect a total of 10 Nightmare Fuels from creatures with Shadow Sneak.",
         WAXWELL1_LABEL = "Collected",
-        WAXWELL2_TITLE = "waxwell12",
-        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
+        WAXWELL2_TITLE = "Prison Officer",
+        WAXWELL2_DESC = "As Maxwell, imprison a total of 40 creatures with Shadow Prison.",
         WAXWELL2_LABEL = "Imprisoned",
 
         WES1_TITLE = "气球化了！",

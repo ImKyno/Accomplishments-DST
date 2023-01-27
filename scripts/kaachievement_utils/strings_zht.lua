@@ -470,7 +470,7 @@ ACCOMPLISHMENTS =
         WAXWELL1_DESC = "使用麥斯威爾時，對生物施展 Shadow Sneak 來萃取 10 個噩夢燃料。",
         WAXWELL1_LABEL = "已收集",
         WAXWELL2_TITLE = "我愛柱柱姐",
-        WAXWELL2_DESC = "使用麥斯威爾時，施展 Shadow Prison 來禁錮 100 個生物。",
+        WAXWELL2_DESC = "使用麥斯威爾時，施展 Shadow Prison 來禁錮 40 個生物。",
         WAXWELL2_LABEL = "已禁錮",
 
         WES1_TITLE = "氣球炸彈！",
