@@ -718,6 +718,9 @@ ACCOMPLISHMENTS =
 
         FIRESTAFFPIT_TITLE = "Flame Trickster",
         FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
+
+        INKED_TITLE = "Squidward!",
+        INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
     },
 }
 }

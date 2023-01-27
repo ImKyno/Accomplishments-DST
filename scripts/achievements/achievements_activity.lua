@@ -66,6 +66,7 @@ local bool_variables =
     hasHidInBush                = false,
     hasWornBeargerVestInWinter  = false,
     hasLitFirepitWithStaff      = false,
+    hasBeenInked                = false,
 }
 
 local weapons = KaAllWeapons
@@ -633,6 +634,21 @@ local function SetupPlayerFunctions(player)
         manager["hasLitFirepitWithStaff"] = true
         manager:DoAchieve({category=categoryName, name="firestaffpit"}, {"hasLitFirepitWithStaff"})
     end)
+
+    local inkable = player.components.inkable
+
+    if inkable and inkable.ka_Ink == nil then
+        inkable.ka_Ink = function()
+            manager.hasBeenInked = true
+            manager:DoAchieve({category=categoryName, name="inked"}, {"hasBeenInked"})
+        end
+
+        local _Ink = inkable.Ink
+        inkable.Ink = function(self)
+            _Ink(self)
+            inkable.ka_Ink()
+        end
+    end
 end
 
 -- SetupCritterFunctions(critter)
@@ -1484,6 +1500,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "firestaffpit",
             Record      = function(data) return data and data.hasLitFirepitWithStaff end,
             Check       = function(data) return data and data.hasLitFirepitWithStaff or false end,
+        },
+        {
+            name        = "inked",
+            Record      = function(data) return data and data.hasBeenInked end,
+            Check       = function(data) return data and data.hasBeenInked or false end,
         },
     }
 

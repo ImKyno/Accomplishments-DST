@@ -717,6 +717,9 @@ ACCOMPLISHMENTS =
 
         FIRESTAFFPIT_TITLE = "一點星星之火",
         FIRESTAFFPIT_DESC = "使用火焰法杖點燃石頭營火。",
+
+        INKED_TITLE = "墨魚哥，不要！",
+        INKED_DESC = "被墨魚噴得滿臉都是。",
     },
 }
 }
