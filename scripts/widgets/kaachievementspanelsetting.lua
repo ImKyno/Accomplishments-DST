@@ -8,9 +8,9 @@ local Text        = require("widgets/text")
 
 local modName     = "KaAchievement"
 
-local dialog_w           = 130
+local dialog_w           = 140
 local dialog_h           = 0
-local text_width         = 130
+local text_width         = 140
 local height             = 36
 local row_spacing        = 10
 local divider_h          = 5
@@ -177,6 +177,24 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.group = self.root:AddChild(Widget("group"))
     local offset_h = 0
 
+    -- Checkbox for enabling sound alert for achievement completion
+    self.cboxEnableSound = self.group:AddChild(
+        CreateCheckBox(
+            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ENABLE_SOUND,
+            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ENABLE_SOUND_HOVER,
+            function() return self.cboxEnableSound:OnClick() end,
+            self:ShouldEnableSound()))  -- Default checked status
+
+    self.cboxEnableSound.OnClick = function(cbox)
+        cbox.checked = not cbox.checked
+        self:SetEnableSound(cbox.checked) -- Check means to show
+        self.panel.grid:RefreshView()
+        return cbox.checked
+    end
+
+    self.cboxEnableSound:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
+
     -- Checkbox for timestamp
     self.cboxShowTimeStamp = self.group:AddChild(
         CreateCheckBox(
@@ -321,6 +339,15 @@ end)
 
 function KaAchievementsPanelSetting:InitSettings()
     self.settings = GetKaAchievementSettings()
+end
+
+function KaAchievementsPanelSetting:ShouldEnableSound()
+    return not (self.settings.disableSound and true or false)
+end
+
+function KaAchievementsPanelSetting:SetEnableSound(enable)
+    self.settings.disableSound = not (enable and true or false)
+    self:SaveSettings()
 end
 
 function KaAchievementsPanelSetting:ShouldHideTime()

@@ -185,6 +185,7 @@ function GetKaAchievementSettings()
             if settings == nil then
                 settings =
                 {
+                    disableSound   = false,
                     hideTime       = true,
                     hideCounter    = true,
                     announceTrophy = false,

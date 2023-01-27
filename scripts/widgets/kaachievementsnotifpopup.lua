@@ -158,7 +158,7 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
 
     -- Delay param.sound seconds before playing the sound
     if param.sound and erode_amount >= param.sound then
-        if TheFocalPoint and TheFocalPoint.SoundEmitter then
+        if not GetKaAchievementSettings().disableSound and TheFocalPoint and TheFocalPoint.SoundEmitter then
             TheFocalPoint:DoTaskInTime(0.2, function()
                 TheFocalPoint.SoundEmitter:PlaySound("dontstarve/common/shrine/shrine_final")
             end)

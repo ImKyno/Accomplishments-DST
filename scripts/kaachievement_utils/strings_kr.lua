@@ -27,6 +27,9 @@ ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
+            ENABLE_SOUND = "Enable Sound Effect",
+            ENABLE_SOUND_HOVER = "Enable notification sound",
+
             SHOW_TIME = "타임스탬프 표시",
             SHOW_TIME_HOVER = "도전과제를 달성한 시각 표시",
 
