@@ -729,6 +729,9 @@ ACCOMPLISHMENTS =
 
         WARDROBE_TITLE = "時尚週",
         WARDROBE_DESC = "使用衣櫃，換上你的時尚新裝。",
+
+        FURNACE_TITLE = "暖到心坎裡",
+        FURNACE_DESC = "建造一個龍鱗火爐。",
     },
 }
 }

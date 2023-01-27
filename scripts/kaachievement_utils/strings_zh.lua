@@ -730,6 +730,9 @@ ACCOMPLISHMENTS =
 
         WARDROBE_TITLE = "Fashion Week",
         WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
+
+        FURNACE_TITLE = "Warmth To the Core",
+        FURNACE_DESC = "Build a Scaled Furnace.",
     },
 }
 }

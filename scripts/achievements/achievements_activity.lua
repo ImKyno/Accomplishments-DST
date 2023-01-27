@@ -70,6 +70,7 @@ local bool_variables =
     hasUsedPerdFan              = false,
     hasDetonatedMegaFlare       = false,
     hasChangedCloths            = false,
+    hasBuiltFurnace             = false,
 }
 
 local weapons = KaAllWeapons
@@ -285,6 +286,9 @@ local function SetupPlayerFunctions(player)
             elseif item.prefab == "researchlab3" then
                 manager["hasBuiltLab3"] = true
                 manager:DoAchieve({category=categoryName, name="smanipulator"}, {"hasBuiltLab3"})
+            elseif item.prefab == "dragonflyfurnace" then
+                manager["hasBuiltFurnace"] = true
+                manager:DoAchieve({category=categoryName, name="furnace"}, {"hasBuiltFurnace"})
             end
         end
     end)
@@ -1608,6 +1612,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "wardrobe",
             Record      = function(data) return data and data.hasChangedCloths end,
             Check       = function(data) return data and data.hasChangedCloths or false end,
+        },
+        {
+            name        = "furnace",
+            Record      = function(data) return data and data.hasBuiltFurnace end,
+            Check       = function(data) return data and data.hasBuiltFurnace or false end,
         },
     }
 
