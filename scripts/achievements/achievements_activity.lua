@@ -1,5 +1,7 @@
 require("kaachievement_utils/utils")
 
+local UpvalueHacker = require("kaachievement_utils/upvaluehacker")
+
 local modName = "kaAchievement"
 local categoryName = "Activity"
 
@@ -61,6 +63,7 @@ local bool_variables =
     hasUsedHalloweenPotionMoon  = false,
     hasDiedToNightmarePie       = false,
     hasHeardLivingLogScream     = false,
+    hasHidInBush                = false,
 }
 
 local weapons = KaAllWeapons
@@ -95,6 +98,25 @@ local function BroadcastEvent(inst, range, event, data)
     local players = FindPlayersInRange(x, y, z, range or 30)
     for i,v in ipairs(players) do
         v:PushEvent(event, data)
+    end
+end
+
+-- local function SetupWorldFunctions(inst)
+local function SetupWorldFunctions(inst)
+    if _G.Prefabs.bushhat._bush_onuse == nil then
+        -- local function bush_onuse(inst)
+        local _bush_onuse = UpvalueHacker.GetUpvalue(_G.Prefabs.bushhat.fn, "bush_onuse")
+        local bush_onuse = function(inst)
+            _bush_onuse(inst)
+            local owner = inst.components.inventoryitem.owner
+            if owner then
+                owner:PushEvent("ka_HidInBush")
+            end
+        end
+
+        UpvalueHacker.SetUpvalue(_G.Prefabs.bushhat.fn, bush_onuse, "bush_onuse")
+
+        _G.Prefabs.bushhat._bush_onuse = _bush_onuse
     end
 end
 
@@ -594,6 +616,11 @@ local function SetupPlayerFunctions(player)
             manager:DoAchieve({category=categoryName, name="allrelic"}, {varName})
         end
     end)
+
+    player:ListenForEvent("ka_HidInBush", function(inst)
+        manager["hasHidInBush"] = true
+        manager:DoAchieve({category=categoryName, name="bushhat"}, {"hasHidInBush"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -986,7 +1013,9 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
 
     -- Server only.
     if not TheNet:GetIsClient() then
-        if inst:HasTag("player") then
+        if inst.prefab == "world" then
+            SetupWorldFunctions(inst)
+        elseif inst:HasTag("player") then
             SetupPlayerFunctions(inst)
         elseif inst:HasTag("critter") then
             SetupCritterFunctions(inst)
@@ -1415,6 +1444,11 @@ _G[registerEntriesFuncName] = function(root)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
             isHidden    = true,
+        },
+        {
+            name        = "bushhat",
+            Record      = function(data) return data and data.hasHidInBush end,
+            Check       = function(data) return data and data.hasHidInBush or false end,
         },
     }
 

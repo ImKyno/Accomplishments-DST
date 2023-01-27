@@ -708,6 +708,9 @@ ACCOMPLISHMENTS =
 
         LIVINGLOG_TITLE = "迴響的尖叫",
         LIVINGLOG_DESC = "發現活木的秘密。",
+        
+        BUSHHAT_TITLE = "躲貓貓",
+        BUSHHAT_DESC = "使用漿果叢帽來偽裝自己，融入大自然。",
     },
 }
 }
