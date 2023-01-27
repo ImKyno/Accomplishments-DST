@@ -712,8 +712,8 @@ ACCOMPLISHMENTS =
         BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
-        BEARGERVEST_TITLE = "Hibernation Season",
-        BEARGERVEST_DESC = "Wear a Hibernation Vest during the Winter.",
+        BEARGERVEST_TITLE = "Hibearnation Season",
+        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
 
         FIRESTAFFPIT_TITLE = "Flame Trickster",
         FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
@@ -737,7 +737,10 @@ ACCOMPLISHMENTS =
         SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
 
         FORESTSTALKER_TITLE = "Forest Warden",
-        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves."
+        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves.",
+
+        ANTLIONHAT_TITLE = "The Terraformer",
+        ANTLIONHAT_DESC = "Terraform a total of 400 times with the Turf-Raiser Helm."
     },
 }
 }

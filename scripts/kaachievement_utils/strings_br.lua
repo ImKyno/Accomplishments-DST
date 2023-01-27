@@ -737,7 +737,10 @@ ACCOMPLISHMENTS =
         SHELLBLOCK_DESC = "Utilize uma Snurtle Shell Armor para bloquear um ataque.",
 
         FORESTSTALKER_TITLE = "Guardião da Floresta",
-        FORESTSTALKER_DESC = "Traga de volta à vida o Reanimated Skeleton fora das Caves."
+        FORESTSTALKER_DESC = "Traga de volta à vida o Reanimated Skeleton fora das Caves.",
+
+        ANTLIONHAT_TITLE = "O Terraformador",
+        ANTLIONHAT_DESC = "Terraforme um total de 400 vezes utilizando o Turf-Raiser Helm."
     },
 }
 }

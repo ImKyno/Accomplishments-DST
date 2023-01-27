@@ -737,7 +737,10 @@ ACCOMPLISHMENTS =
         SHELLBLOCK_DESC = "使用蛞蝓龜殼護甲來抵擋攻擊。",
 
         FORESTSTALKER_TITLE = "森林守護者",
-        FORESTSTALKER_DESC = "在洞穴外復活骸骨化石，召喚守護者。"
+        FORESTSTALKER_DESC = "在洞穴外復活骸骨化石，召喚守護者。",
+
+        ANTLIONHAT_TITLE = "The Terraformer",
+        ANTLIONHAT_DESC = "Terraform a total of 400 times with the Turf-Raiser Helm."
     },
 }
 }
