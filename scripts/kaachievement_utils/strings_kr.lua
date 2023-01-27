@@ -460,11 +460,13 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "우디로 사슴인간 상태에서 적 40마리 처치",
         WOODIE2_LABEL = "처치",
 
-        WAXWELL1_TITLE = "인형사",
-        WAXWELL1_DESC = "맥스웰로 그림자 투사를 이용해 적 40마리 처치",
-        WAXWELL1_LABEL = "처치",
-        WAXWELL2_TITLE = "그림자 대소동",
-        WAXWELL2_DESC = "맥스웰로 3분 동안 광기 상태 유지",
+        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
+        WAXWELL1_TITLE = "waxwell1",
+        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
+        WAXWELL1_LABEL = "Collected",
+        WAXWELL2_TITLE = "waxwell12",
+        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
+        WAXWELL2_LABEL = "Imprisoned",
 
         WES1_TITLE = "풍선당했다!",
         WES1_DESC = "웨스로 풍선에 의해 사망",

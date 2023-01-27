@@ -460,11 +460,12 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "使用伍迪時，以鹿型態殺死 40 隻生物。",
         WOODIE2_LABEL = "已殺死",
 
-        WAXWELL1_TITLE = "傀儡大師",
-        WAXWELL1_DESC = "使用麥斯威爾時，用暗影鬥士殺死 40 隻生物。",
-        WAXWELL1_LABEL = "已殺死",
-        WAXWELL2_TITLE = "暗影生物大發生",
-        WAXWELL2_DESC = "使用麥斯威爾時，讓理智維持在瘋狂狀態至少 3 分鐘。",
+        WAXWELL1_TITLE = "這世上，誰沒有黑暗的一面？",
+        WAXWELL1_DESC = "使用麥斯威爾時，對生物施展 Shadow Sneak 來萃取 10 個噩夢燃料。",
+        WAXWELL1_LABEL = "已收集",
+        WAXWELL2_TITLE = "我愛柱柱姐",
+        WAXWELL2_DESC = "使用麥斯威爾時，施展 Shadow Prison 來禁錮 100 個生物。",
+        WAXWELL2_LABEL = "已禁錮",
 
         WES1_TITLE = "氣球炸彈！",
         WES1_DESC = "使用維斯時，被氣球殺死。",

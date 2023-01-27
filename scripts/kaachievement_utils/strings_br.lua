@@ -460,11 +460,13 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "Como Woodie, derrote um total de 40 criaturas com o Weremoose.",
         WOODIE2_LABEL = "Derrotado",
 
-        WAXWELL1_TITLE = "Mestre de Marionetes",
-        WAXWELL1_DESC = "Como Maxwell, derrote um total de 40 criaturas com os Shadow Duelists.",
-        WAXWELL1_LABEL = "Derrotado",
-        WAXWELL2_TITLE = "Caos Total de Sombras",
-        WAXWELL2_DESC = "Como Maxwell, fique insano durante 3 minutos.",
+        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
+        WAXWELL1_TITLE = "waxwell1",
+        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
+        WAXWELL1_LABEL = "Collected",
+        WAXWELL2_TITLE = "waxwell12",
+        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
+        WAXWELL2_LABEL = "Imprisoned",
 
         WES1_TITLE = "Balãomizado!",
         WES1_DESC = "Como Wes, morra para um Balloon.",

@@ -1,5 +1,7 @@
 require("kaachievement_utils/utils")
 
+local UpvalueHacker = require("kaachievement_utils/upvaluehacker")
+
 local spicedfoods = require("spicedfoods")
 
 local modName = "kaAchievement"
@@ -28,8 +30,10 @@ local variables =
     numKilledAsMoose = 0,
 
     -- Waxwell
-    numShadowDuelistKilled = 0,
-    maxInsaneTime = 0,
+    numShadowDuelistKilled = 0, -- outdated 1/27/23
+    maxInsaneTime = 0,          -- outdated 1/27/23
+    numCollectedForceNightmareFuel = 0,
+    numJailedMobswithPillar        = 0,
 
     -- Wathgrithr
     maxSingingSongs = 0,
@@ -334,31 +338,33 @@ end
 local function SetupWaxwellFunctions(player)
     local manager = player.components.kaAchievementManager
 
-    player:ListenForEvent("ka_ShadowDuelistKilled", function()
-        manager.numShadowDuelistKilled = manager.numShadowDuelistKilled + 1
-        manager:DoAchieve({category=categoryName, name="waxwell1"}, {"numShadowDuelistKilled"})
-    end)
+    player:ListenForEvent("killed", function(player, data)
+        local victim = data.victim
 
-    player.ka_insaneTask = nil
+        local candidates =
+        {
+            monkey   = true,
+            rabbit   = true,
+            bunnyman = true,
+        }
 
-    -- self.inst:PushEvent("goinsane")
-    player:ListenForEvent("goinsane", function()
-        player.ka_startInsaneTime = os.time()
-
-        -- 10 seconds to avoid busy saving
-        player.ka_insaneTask = player:DoPeriodicTask(10, function()
-            manager.maxInsaneTime = math.max(manager.maxInsaneTime, os.time() - player.ka_startInsaneTime)
-            manager:DoAchieve({category=categoryName, name="waxwell2"}, {"maxInsaneTime"})
-        end)
-    end)
-
-    -- self.inst:PushEvent("gosane")
-    player:ListenForEvent("gosane", function()
-        if player.ka_insaneTask ~= nil then
-            player.ka_insaneTask:Cancel()
-            player.ka_insaneTask = nil
-            player.ka_startInsaneTime = nil
+        local function IsForcedNightmare(inst)
+            return inst.components.timer:TimerExists("forcenightmare")
         end
+        
+        -- Adai: so actually the counter is incrementing when the mob is killed, not when the nightmare fuel is collected.
+        -- [debug] ka_setvar(ThePlayer, "numCollectedForceNightmareFuel", 9)
+        if victim and candidates[victim.prefab] and IsForcedNightmare(victim) then
+            manager.numCollectedForceNightmareFuel = manager.numCollectedForceNightmareFuel + 1
+            manager:DoAchieve({category=categoryName, name="waxwell1"}, {"numCollectedForceNightmareFuel"})
+        end
+    end)
+
+    -- caster:PushEvent("ka_JailedMobWithPillar", {target=target, caster=caster})
+    -- [debug] ka_setvar(ThePlayer, "numJailedMobswithPillar", 95)
+    player:ListenForEvent("ka_JailedMobWithPillar", function()
+        manager.numJailedMobswithPillar = manager.numJailedMobswithPillar + 1
+        manager:DoAchieve({category=categoryName, name="waxwell2"}, {"numJailedMobswithPillar"})
     end)
 end
 
@@ -780,6 +786,27 @@ local function SetupPlayerFunctions(player)
     end
 end
 
+-- function SetupWorldFunctions(inst)
+local function SetupWorldFunctions(inst)
+    if _G.Prefabs.shadow_pillar_spell._DoPillarsTarget == nil then
+        -- local function DoPillarsTarget(target, caster, item, newpillars, map, x0, z0)
+        local _DoPillarsTarget = UpvalueHacker.GetUpvalue(_G.Prefabs.shadow_pillar_spell.fn, "DoPillars", "DoPillarsTarget")
+        local DoPillarsTarget = function(target, caster, item, newpillars, map, x0, z0)
+            if caster and caster:HasTag("player") then
+                local rooted = target and target:HasTag("rooted") or false
+                _DoPillarsTarget(target, caster, item, newpillars, map, x0, z0)
+                if target and target:HasTag("rooted") and not rooted then
+                    caster:PushEvent("ka_JailedMobWithPillar", {target=target, caster=caster})
+                end
+            end
+        end
+
+        UpvalueHacker.SetUpvalue(_G.Prefabs.shadow_pillar_spell.fn, DoPillarsTarget, "DoPillars", "DoPillarsTarget")
+
+        _G.Prefabs.shadow_pillar_spell._DoPillarsTarget = _DoPillarsTarget
+    end
+end
+
 -- function SetupLighterFunctions(inst)
 local function SetupLighterFunctions(inst)
     local cooker = inst.components.cooker
@@ -983,7 +1010,9 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
 
     -- Server only.
     if not TheNet:GetIsClient() then
-        if inst.prefab == "lighter" then
+        if inst.prefab == "world" then
+            SetupWorldFunctions(inst)
+        elseif inst.prefab == "lighter" then
             SetupLighterFunctions(inst)
         elseif inst.components.book ~= nil then
             SetupBookFunctions(inst)
@@ -1155,13 +1184,13 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "waxwell1",
-            Record      = function(data) return data and data.numShadowDuelistKilled end,
-            Check       = function(data) return data and data.numShadowDuelistKilled and data.numShadowDuelistKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE end,
+            Record      = function(data) return data and data.numCollectedForceNightmareFuel end,
+            Check       = function(data) return data and data.numCollectedForceNightmareFuel and data.numCollectedForceNightmareFuel >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL end,
         },
         {
             name        = "waxwell2",
-            Record      = function(data) return data and data.maxInsaneTime end,
-            Check       = function(data) return data and data.maxInsaneTime and data.maxInsaneTime >= TUNING.KAACHIEVEMENT.VALUE.MINUTE_MEDSMALL end,
+            Record      = function(data) return data and data.numJailedMobswithPillar end,
+            Check       = function(data) return data and data.numJailedMobswithPillar and data.numJailedMobswithPillar >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
         },
         {
             name        = "wes1",

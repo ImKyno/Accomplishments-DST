@@ -460,11 +460,13 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "As Woodie, defeat a total of 40 mobs with the Weremoose.",
         WOODIE2_LABEL = "Defeated",
 
-        WAXWELL1_TITLE = "The Puppetmaster",
-        WAXWELL1_DESC = "As Maxwell, defeat a total of 40 mobs with the Shadow Duelists.",
-        WAXWELL1_LABEL = "Defeated",
-        WAXWELL2_TITLE = "Total Shadow Mayhem",
-        WAXWELL2_DESC = "As Maxwell, stay Insane for 3 minutes.",
+        -- @Todo: Update titles/descriptions for new waxwell1 and waxwell2.
+        WAXWELL1_TITLE = "waxwell1",
+        WAXWELL1_DESC = "As Maxwell, extract nightmare fuels from mobs with Shadow Sneak.",
+        WAXWELL1_LABEL = "Collected",
+        WAXWELL2_TITLE = "waxwell12",
+        WAXWELL2_DESC = "As Maxwell, jail 100 mobs with Shadow Prison.",
+        WAXWELL2_LABEL = "Imprisoned",
 
         WES1_TITLE = "Balloonmized!",
         WES1_DESC = "As Wes, die by a Balloon.",
