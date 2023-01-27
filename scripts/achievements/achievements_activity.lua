@@ -72,6 +72,7 @@ local bool_variables =
     hasChangedCloths            = false,
     hasBuiltFurnace             = false,
     hasBlockedDamageWithShell   = false,
+    hasWitnessedForestStalker   = false,
 }
 
 local weapons = KaAllWeapons
@@ -699,6 +700,10 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="shellblock"}, {"hasBlockedDamageWithShell"})
     end)
 
+    player:ListenForEvent("ka_WitnessedForestStalker", function(inst)
+        manager["hasWitnessedForestStalker"] = true
+        manager:DoAchieve({category=categoryName, name="foreststalker"}, {"hasWitnessedForestStalker"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1123,6 +1128,12 @@ local function SetupArmorSnurtleShellFunctions(inst)
     end)
 end
 
+local function SetupStalkerForestFunctions(inst)
+    inst:DoTaskInTime(3, function()
+        BroadcastEvent(inst, TUNING.KAACHIEVEMENT.ACTIVITY.BROADCAST_RANGE_HALF, "ka_WitnessedForestStalker")
+    end)
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1213,6 +1224,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupWardrobeFunctions(inst)
         elseif inst.prefab == "armorsnurtleshell" then
             SetupArmorSnurtleShellFunctions(inst)
+        elseif inst.prefab == "stalker_forest" then
+            SetupStalkerForestFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1640,6 +1653,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "shellblock",
             Record      = function(data) return data and data.hasBlockedDamageWithShell end,
             Check       = function(data) return data and data.hasBlockedDamageWithShell or false end,
+        },
+        {
+            name        = "foreststalker",
+            Record      = function(data) return data and data.hasWitnessedForestStalker end,
+            Check       = function(data) return data and data.hasWitnessedForestStalker or false end,
         }
     }
 

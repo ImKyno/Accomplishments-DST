@@ -736,6 +736,9 @@ ACCOMPLISHMENTS =
 
         SHELLBLOCK_TITLE = "Defensive Strike",
         SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
+
+        FORESTSTALKER_TITLE = "Forest Warden",
+        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves."
     },
 }
 }

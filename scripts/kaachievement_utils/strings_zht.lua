@@ -735,6 +735,9 @@ ACCOMPLISHMENTS =
 
         SHELLBLOCK_TITLE = "採取守備位置",
         SHELLBLOCK_DESC = "使用蛞蝓龜殼護甲來抵擋攻擊。",
+
+        FORESTSTALKER_TITLE = "森林守護者",
+        FORESTSTALKER_DESC = "在洞穴外復活骸骨化石，召喚守護者。"
     },
 }
 }
