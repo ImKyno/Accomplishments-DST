@@ -711,6 +711,9 @@ ACCOMPLISHMENTS =
         
         BUSHHAT_TITLE = "躲貓貓",
         BUSHHAT_DESC = "使用漿果叢帽來偽裝自己，融入大自然。",
+
+        BEARGERVEST_TITLE = "冬眠季",
+        BEARGERVEST_DESC = "冬天到了，穿上你的冬眠背心。",
     },
 }
 }

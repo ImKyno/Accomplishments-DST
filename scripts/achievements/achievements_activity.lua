@@ -64,6 +64,7 @@ local bool_variables =
     hasDiedToNightmarePie       = false,
     hasHeardLivingLogScream     = false,
     hasHidInBush                = false,
+    hasWornBeargerVestInWinter  = false,
 }
 
 local weapons = KaAllWeapons
@@ -154,6 +155,11 @@ local function SetupPlayerFunctions(player)
                 elseif item.prefab == "eyebrellahat" then
                     manager["hasWornEyebrellaHat"] = true
                     manager:DoAchieve({category=categoryName, name="eyebrella"}, {"hasWornEyebrellaHat"})
+                elseif item.prefab == "beargervest" then
+                    if TheWorld and TheWorld.state.iswinter then
+                        manager["hasWornBeargerVestInWinter"] = true
+                        manager:DoAchieve({category=categoryName, name="beargervest"}, {"hasWornBeargerVestInWinter"})
+                    end
                 elseif item.prefab == "slurper" then
                     if TheWorld and not TheWorld:HasTag("cave") then
                         -- @Note: The player needs to bring it up to the surface world. Delay 5 seconds for HUD to be fully ready.
@@ -1449,6 +1455,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "bushhat",
             Record      = function(data) return data and data.hasHidInBush end,
             Check       = function(data) return data and data.hasHidInBush or false end,
+        },
+        {
+            name        = "beargervest",
+            Record      = function(data) return data and data.hasWornBeargerVestInWinter end,
+            Check       = function(data) return data and data.hasWornBeargerVestInWinter or false end,
         },
     }
 

@@ -712,6 +712,9 @@ ACCOMPLISHMENTS =
         
         BUSHHAT_TITLE = "Hide In Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
+
+        BEARGERVEST_TITLE = "Hibernation Season",
+        BEARGERVEST_DESC = "Wear a Hibernation Vest during the Winter.",
     },
 }
 }
