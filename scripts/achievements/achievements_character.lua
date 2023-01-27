@@ -115,9 +115,18 @@ for k,v in pairs(books) do
 end
 
 local preparedfoods = require("preparedfoods")
+local edibleFoods = {}
 
 for k,v in pairs(preparedfoods) do
-    bool_variables["hasEaten_" .. k] = false
+    local blacklist =
+    {
+        beefalofeed  = true,
+        beefalotreat = true,
+    }
+    if not blacklist[k] then
+        bool_variables["hasEaten_" .. k] = false
+        edibleFoods[k] = true
+    end
 end
 
 local preparedfoods_warly = require("preparedfoods_warly")
@@ -351,7 +360,7 @@ local function SetupWaxwellFunctions(player)
         local function IsForcedNightmare(inst)
             return inst.components.timer:TimerExists("forcenightmare")
         end
-        
+
         -- Adai: so actually the counter is incrementing when the mob is killed, not when the nightmare fuel is collected.
         -- [debug] ka_setvar(ThePlayer, "numCollectedForceNightmareFuel", 9)
         if victim and candidates[victim.prefab] and IsForcedNightmare(victim) then
@@ -1061,8 +1070,8 @@ _G[registerEntriesFuncName] = function(root)
         return KaGetNumDone(books, function(k, v) return data["hasPerused_" .. k] == true end)
     end
 
-    local function GetNumEatenPreparedFoods(data)
-        return KaGetNumDone(preparedfoods, function(k, v) return data["hasEaten_" .. k] == true end)
+    local function GetNumEatenEdibleFoods(data)
+        return KaGetNumDone(edibleFoods, function(k, v) return data["hasEaten_" .. k] == true end)
     end
 
     local function GetNumCookedWarlyPreparedFoods(data)
@@ -1270,17 +1279,17 @@ _G[registerEntriesFuncName] = function(root)
             name        = "warly1",
             Candidates  =
                 function(data)
-                    local numDone, maxNum, candidates = GetNumEatenPreparedFoods(data)
+                    local numDone, maxNum, candidates = GetNumEatenEdibleFoods(data)
                     return candidates
                 end,
             Record      =
                 function(data)
-                    local numDone, maxNum = GetNumEatenPreparedFoods(data)
+                    local numDone, maxNum = GetNumEatenEdibleFoods(data)
                     return subfmt(STRINGS.ACCOMPLISHMENTS.UI.PROGRESS_FMT, {num=numDone, max=maxNum})
                 end,
             Check       =
                 function(data)
-                    local numDone, maxNum = GetNumEatenPreparedFoods(data)
+                    local numDone, maxNum = GetNumEatenEdibleFoods(data)
                     return maxNum ~= 0 and numDone == maxNum
                 end,
         },
