@@ -150,7 +150,6 @@ AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, categor
         end
     end
 
-    local player_name = player and player.name or ""
     local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
     DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, trophy_packet_json)
 
@@ -302,3 +301,45 @@ RequestServerDataBroadcast() | |  RespondServerDataBroadcast()
                          Shard #1 (where Player B is)
 
 --]]
+
+
+-- Adai: Not used for now
+-- AddModRPCHandler(modName, "AnnounceTrophy", ...)
+-- Client side call: SendModRPCToServer(GetModRPC(modName, "AnnounceTrophy"), to_whom, category_name, trophy_name)
+AddModRPCHandler(modName, "AnnounceTrophy", function(requester_player, to_whom, category_name, trophy_name)
+    DebugRpcPrint("RPC: AnnounceTrophy()", "requester_player", requester_player)
+    DebugRpcPrint("RPC: AnnounceTrophy()", "to_whom", to_whom)
+
+    local player = UserToPlayer(to_whom)
+    if player then
+        DebugRpcPrint("RPC: AnnounceTrophy()", string.format("Player (%s) is found. Send RPC directly.", tostring(to_whom)))
+        SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
+            to_whom,
+            requester_player.userid,
+            category_name,
+            trophy_name)
+    else
+        DebugRpcPrint("RPC: AnnounceTrophy()", string.format("Player (%s) is not found. Broadcast the request to all shards.", tostring(to_whom)))
+        SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, requester_player.userid, to_whom, category_name, trophy_name)
+    end
+end)
+
+
+-- AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", ...)
+-- Broadcast server call: SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), sender_list, requester_id, to_whom, category_name, trophy_name)
+AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", function(sender, requester_id, to_whom, category_name, trophy_name)
+    DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", "(sender, requester_id, to_whom, category_name, trophy_name)", sender, requester_id, to_whom, category_name, trophy_name)
+
+    local player = UserToPlayer(to_whom)
+
+    if player then
+        DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", string.format("Player (%s) is found in shard (%s). Send RPC directly (%s).", tostring(to_whom), tostring(TheShard:GetShardId()), tostring(sender)))
+        SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
+            to_whom,
+            requester_id,
+            category_name,
+            trophy_name)
+    else
+        DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", string.format("Player (%s) is not found in shard (%s). Drop in this shard.", tostring(to_whom), tostring(TheShard:GetShardId())))
+    end
+end)

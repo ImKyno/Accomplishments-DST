@@ -229,22 +229,13 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
             for i,client in ipairs(clientTable) do
                 if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
                     print("SendModRPCToClient (clientTable)", "ClientAnnounceTrophy", i, client.name, client.userid)
-                    SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
-                        client.userid,
-                        userid,
-                        category_name,
-                        trophy_name)
+                    SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, client.userid, category_name, trophy_name)
                 end
             end
         else
-            -- @Todo: To support cross-server announcement.
             for i,v in ipairs(AllPlayers) do
                 print("SendModRPCToClient (AllPlayers)", "ClientAnnounceTrophy", i, v, v.userid)
-                SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
-                    v.userid,
-                    userid,
-                    category_name,
-                    trophy_name)
+                SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, v.userid, category_name, trophy_name)
             end
         end
     else
