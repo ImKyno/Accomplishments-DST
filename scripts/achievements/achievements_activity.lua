@@ -1639,6 +1639,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "firestaffpit",
             Record      = function(data) return data and data.hasLitFirepitWithStaff end,
             Check       = function(data) return data and data.hasLitFirepitWithStaff or false end,
+            isHidden    = true,
         },
         {
             name        = "inked",
