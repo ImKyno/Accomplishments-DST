@@ -222,15 +222,30 @@ end
 
 function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
     if userid then
-        -- @Todo: Change to use TheNet:GetClientTable() instead. Make sure to exclude [Host].
-        -- @Todo: To support cross-server announcement.
-        for i,v in ipairs(AllPlayers) do
-            print("SendModRPCToClient", "ClientAnnounceTrophy", i, v, v.userid)
-            SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
-                v.userid,
-                userid,
-                category_name,
-                trophy_name)
+        local clientTable = TheNet:GetClientTable() or nil
+
+        -- SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), to_whom, from_who, category_name, trophy_name)
+        if clientTable ~= nil then
+            for i,client in ipairs(clientTable) do
+                if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
+                    print("SendModRPCToClient (clientTable)", "ClientAnnounceTrophy", i, client.name, client.userid)
+                    SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
+                        client.userid,
+                        userid,
+                        category_name,
+                        trophy_name)
+                end
+            end
+        else
+            -- @Todo: To support cross-server announcement.
+            for i,v in ipairs(AllPlayers) do
+                print("SendModRPCToClient (AllPlayers)", "ClientAnnounceTrophy", i, v, v.userid)
+                SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
+                    v.userid,
+                    userid,
+                    category_name,
+                    trophy_name)
+            end
         end
     else
         print("KaBroadcastAnnounceTrophy", "userid == nil")
