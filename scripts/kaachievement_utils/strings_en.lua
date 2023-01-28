@@ -452,8 +452,8 @@ ACCOMPLISHMENTS =
         WICKERBOTTOM1_DESC = "As Wickerbottom, read Books a total of 40 times.",
         WICKERBOTTOM1_LABEL = "Read",
         WICKERBOTTOM2_TITLE = "Knowledge Is Power!",
-        WICKERBOTTOM2_DESC = "As Wickerbottom, learn every Book possible.",
-        WICKERBOTTOM2_LABEL = "Learned",
+        WICKERBOTTOM2_DESC = "As Wickerbottom, craft every Book possible.",
+        WICKERBOTTOM2_LABEL = "Crafted",
 
         -- I'll miss this one so much...
         -- WICKERBOTTOM2_TITLE = "It's Bedtime",

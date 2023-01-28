@@ -452,8 +452,8 @@ ACCOMPLISHMENTS =
         WICKERBOTTOM1_DESC = "使用薇克伯頓時，總共唸 40 次書。",
         WICKERBOTTOM1_LABEL = "已唸過",
         WICKERBOTTOM2_TITLE = "知識就是力量！",
-        WICKERBOTTOM2_DESC = "使用薇克伯頓時，學會製作每一種書。",
-        WICKERBOTTOM2_LABEL = "已學習",
+        WICKERBOTTOM2_DESC = "使用薇克伯頓時，出版所有已知書籍。",
+        WICKERBOTTOM2_LABEL = "已出版",
 
         -- I'll miss this one so much...
         -- WICKERBOTTOM2_TITLE = "It's Bedtime",
