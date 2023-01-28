@@ -24,6 +24,7 @@ local variables =
     numStruckByLightning        = 0,
     timeFastFished              = 0,
     numFailedDish               = 0,
+    numDugTurfsWithAntlionHat   = 0,
 }
 
 local bool_variables =
@@ -704,6 +705,11 @@ local function SetupPlayerFunctions(player)
         manager["hasWitnessedForestStalker"] = true
         manager:DoAchieve({category=categoryName, name="foreststalker"}, {"hasWitnessedForestStalker"})
     end)
+
+    player:ListenForEvent("ka_DugTurfWithAntlionHat", function(inst)
+        manager["numDugTurfsWithAntlionHat"] = manager["numDugTurfsWithAntlionHat"] + 1
+        manager:DoAchieve({category=categoryName, name="antlionhat"}, {"numDugTurfsWithAntlionHat"})
+    end)
 end
 
 -- SetupCritterFunctions(critter)
@@ -1134,6 +1140,15 @@ local function SetupStalkerForestFunctions(inst)
     end)
 end
 
+local function SetupAntlionHatFunctions(inst)
+    inst:ListenForEvent("onterraform", function(inst)
+        local owner = inst.components.inventoryitem and inst.components.inventoryitem.owner or nil
+        if owner and owner:HasTag("player") then
+            owner:PushEvent("ka_DugTurfWithAntlionHat")
+        end
+    end)
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1226,6 +1241,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupArmorSnurtleShellFunctions(inst)
         elseif inst.prefab == "stalker_forest" then
             SetupStalkerForestFunctions(inst)
+        elseif inst.prefab == "antlionhat" then
+            SetupAntlionHatFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1658,6 +1675,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "foreststalker",
             Record      = function(data) return data and data.hasWitnessedForestStalker end,
             Check       = function(data) return data and data.hasWitnessedForestStalker or false end,
+        },
+        {
+            name        = "antlionhat",
+            Record      = function(data) return data and data.numDugTurfsWithAntlionHat end,
+            Check       = function(data) return data and data.numDugTurfsWithAntlionHat and data.numDugTurfsWithAntlionHat >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
         }
     }
 

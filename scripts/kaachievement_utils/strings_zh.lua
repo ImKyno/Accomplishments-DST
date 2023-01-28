@@ -740,7 +740,8 @@ ACCOMPLISHMENTS =
         FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves.",
 
         ANTLIONHAT_TITLE = "The Terraformer",
-        ANTLIONHAT_DESC = "Terraform a total of 400 times with the Turf-Raiser Helm."
+        ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",
+        ANTLIONHAT_LABEL = "Terraformed",
     },
 }
 }

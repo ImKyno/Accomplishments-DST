@@ -739,8 +739,9 @@ ACCOMPLISHMENTS =
         FORESTSTALKER_TITLE = "森林守護者",
         FORESTSTALKER_DESC = "在洞穴外復活骸骨化石，召喚守護者。",
 
-        ANTLIONHAT_TITLE = "The Terraformer",
-        ANTLIONHAT_DESC = "Terraform a total of 400 times with the Turf-Raiser Helm."
+        ANTLIONHAT_TITLE = "都更大師",
+        ANTLIONHAT_DESC = "使用 Turf-Raiser Helm 來鏟起 100 張地皮。",
+        ANTLIONHAT_LABEL = "已鏟起",
     },
 }
 }
