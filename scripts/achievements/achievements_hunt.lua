@@ -201,7 +201,7 @@ _G[registerEntriesFuncName] = function(root)
                     for k,v in pairs(allhunt_variables) do
                         if allhunt_variables[k] then
                             maxNum = maxNum + 1
-                            if data[k] > 0 then
+                            if data[k] and data[k] > 0 then
                                 numDone = numDone + 1
                             end
                         end
@@ -215,7 +215,7 @@ _G[registerEntriesFuncName] = function(root)
                     for k,v in pairs(allhunt_variables) do
                         if allhunt_variables[k] then
                             maxNum = maxNum + 1
-                            if data[k] > 0 then
+                            if data[k] and data[k] > 0 then
                                 numDone = numDone + 1
                             end
                         end
