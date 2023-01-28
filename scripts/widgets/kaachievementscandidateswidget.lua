@@ -308,9 +308,10 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
             if not candidate.unlocked then
                 img:SetTint(unpack(UICOLOURS.BLACK))
             else
-                img.check_icon = img:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex")) -- This is the "check" icon
-                img.check_icon:ScaleToSize(icon_size*0.5, icon_size*0.5)
-                img.check_icon:SetPosition(icon_size*0.45, -icon_size*0.45)
+                -- This is the "check" icon
+                -- img.check_icon = img:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
+                -- img.check_icon:ScaleToSize(icon_size*0.5, icon_size*0.5)
+                -- img.check_icon:SetPosition(icon_size*0.45, -icon_size*0.45)
             end
 
             page:AddChild(img)
