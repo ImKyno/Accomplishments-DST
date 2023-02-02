@@ -75,6 +75,9 @@ TUNING.KAACHIEVEMENT =
 
 KAACHIEVEMENT =
 {
+    EXTRA_TROPHY_IMAGE_PATH = {},
+    EXTRA_BUTTON_IMAGE_PATH = {},
+
     -- Achievement categories to load
     CATEGORIES =
     {

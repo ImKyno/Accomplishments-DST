@@ -208,16 +208,25 @@ function SaveKaAchievementSettings(settings)
 end
 
 function GetTrophyTitle(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_TITLE"]
+    category_name = string.upper(category_name)
+    trophy_name = string.upper(trophy_name)
+    local category_strings = STRINGS.ACCOMPLISHMENTS[category_name]
+    return category_strings and category_strings[trophy_name .. "_TITLE"]
 end
 
 function GetTrophyDesc(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_DESC"]
+    category_name = string.upper(category_name)
+    trophy_name = string.upper(trophy_name)
+    local category_strings = STRINGS.ACCOMPLISHMENTS[category_name]
+    return category_strings and category_strings[trophy_name .. "_DESC"]
 end
 
 function GetTrophyLabel(category_name, trophy_name)
-    return STRINGS.ACCOMPLISHMENTS[string.upper(category_name)][string.upper(trophy_name) .. "_LABEL"] or
-           STRINGS.ACCOMPLISHMENTS[string.upper(category_name)]["GENERIC_LABEL"]
+    category_name = string.upper(category_name)
+    trophy_name = string.upper(trophy_name)
+    local category_strings = STRINGS.ACCOMPLISHMENTS[category_name]
+    return category_strings and
+           (category_strings[trophy_name .. "_LABEL"] or category_strings["GENERIC_LABEL"])
 end
 
 function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)

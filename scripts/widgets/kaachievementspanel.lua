@@ -173,7 +173,7 @@ function KaAchievementsPanel:BakeButtonBar()
 
             -- The category filter buttons.
             button.overlay_image = button:AddChild(
-                Image("images/achievementsimages/achievements_buttons.xml",
+                Image(KAACHIEVEMENT.EXTRA_BUTTON_IMAGE_PATH[v.category] or "images/achievementsimages/achievements_buttons.xml",
                       string.format("achievements_buttons_%s.tex", string.lower(v.category))))
 
             button.overlay_image:SetScale(overlay_image_scale)
@@ -529,7 +529,7 @@ local function BuildAchievementsExplorer(panel)
 
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-                    widget.icon:SetTexture("images/achievementsimages/achievements_images.xml",
+                    widget.icon:SetTexture(KAACHIEVEMENT.EXTRA_TROPHY_IMAGE_PATH[data.category] or "images/achievementsimages/achievements_images.xml",
                                            string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)),
                                            "achievements_empty.tex")
                 else
