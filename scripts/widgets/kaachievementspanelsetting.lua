@@ -399,26 +399,11 @@ function KaAchievementsPanelSetting:GetLang()
     return self.settings.lang or "en"
 end
 
-local function MergeTable(t1, t2)
-    for k,v in pairs(t2) do
-        if type(v) == "table" then
-            if type(t1[k] or false) == "table" then
-                t1[k] = MergeTable(t1[k] or {}, t2[k] or {})
-            else
-                t1[k] = v
-            end
-        else
-            t1[k] = v
-        end
-    end
-    return t1
-end
-
 function KaAchievementsPanelSetting:SetLang(lang)
     self.settings.lang = lang or "en"
     if lang == nil or lang == "en" then
         LanguageTranslator.defaultlang = nil
-        STRINGS.ACCOMPLISHMENTS = MergeTable(STRINGS.ACCOMPLISHMENTS, loadfile("kaachievement_utils/strings_en")().ACCOMPLISHMENTS)
+        STRINGS.ACCOMPLISHMENTS = KaMergeTable(STRINGS.ACCOMPLISHMENTS, loadfile("kaachievement_utils/strings_en")().ACCOMPLISHMENTS)
     else
         LanguageTranslator.defaultlang = lang
         KaTranslateStringTable(STRINGS)

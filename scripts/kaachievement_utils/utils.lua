@@ -26,6 +26,64 @@ local function DoTranslateStringTable(base, tbl)
     end
 end
 
+
+-- (Helper function) Recursive function to process table structure
+local function LinearizeTable(base, src, dst)
+    _G.assert(dst ~= src)
+    for k,v in pairs(src) do
+        local path = base.."."..k
+        if type(v) == "table" then
+            LinearizeTable(path, v, dst)
+        else
+            dst[path] = v
+        end
+    end
+end
+
+
+-- (Helper function) Recursive function to merge table
+function KaMergeTable(t1, t2)
+    for k,v in pairs(t2) do
+        if type(v) == "table" then
+            if type(t1[k] or false) == "table" then
+                t1[k] = KaMergeTable(t1[k] or {}, t2[k] or {})
+            else
+                t1[k] = v
+            end
+        else
+            t1[k] = v
+        end
+    end
+    return t1
+end
+
+
+-- [API] This is an external API. Modify with caution!
+function KaRegisterTrophyStrings(categoryName, stringTables)
+    local categoryName_upper = string.upper(categoryName)
+
+    -- English strings are mandatory
+    assert(stringTables.trophyStrings ~= nil)
+    assert(stringTables.trophyStrings.en ~= nil)
+    assert(stringTables.fancyNames ~= nil)
+    assert(stringTables.fancyNames.en ~= nil)
+
+    -- Upload the strings into STRINGS.
+    STRINGS.ACCOMPLISHMENTS[categoryName_upper] = KaMergeTable(STRINGS.ACCOMPLISHMENTS[categoryName_upper] or {}, stringTables.trophyStrings.en)
+
+    for langCode,_ in pairs(LanguageTranslator.languages) do
+        LinearizeTable("STRINGS.ACCOMPLISHMENTS." .. categoryName_upper, stringTables.trophyStrings[langCode] or stringTables.trophyStrings.en, LanguageTranslator.languages[langCode])
+    end
+
+    STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(categoryName)] = "Eating is Important"
+
+    for langCode,_ in pairs(LanguageTranslator.languages) do
+        local path = string.format("STRINGS.ACCOMPLISHMENTS.UI.CATEGORY.%s", string.upper(categoryName))
+        LanguageTranslator.languages[langCode][path] = stringTables.fancyNames[langCode] or stringTables.fancyNames.en
+    end
+end
+
+
 -- Copied from Klei
 function KaTranslateStringTable(tbl)
     local root = "STRINGS"
@@ -40,19 +98,6 @@ function ApplyLocalization()
         zht = true,
         br = true,
     }
-
-    -- Recursive function to process table structure
-    local function LinearizeTable(base, src, dst)
-        _G.assert(dst ~= src)
-        for k,v in pairs(src) do
-            local path = base.."."..k
-            if type(v) == "table" then
-                LinearizeTable(path, v, dst)
-            else
-                dst[path] = v
-            end
-        end
-    end
 
     for langCode,_ in pairs(supportedLangs) do
         if _G.LanguageTranslator.languages[langCode] == nil then
