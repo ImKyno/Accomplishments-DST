@@ -23,6 +23,25 @@ function KaAchievementLoader:ImportEntries(categoryName)
     _G["Register" .. FirstToUpper(string.lower(categoryName)) .. "AchievementEntries"](self.entries)
 end
 
+-- [API] This is an external API. Modify with caution!
+function KaAchievementLoader:RegisterCategory(categoryName)
+    print("KaAchievementLoader", string.format("Registering category \"%s\"", categoryName))
+
+    local found = false
+    for i,v in ipairs(KAACHIEVEMENT.CATEGORIES) do
+        if v == categoryName then
+            found = true
+            break
+        end
+    end
+
+    assert(found == false, string.format("The category name \"%s\" is already registered.", categoryName))
+
+    table.insert(KAACHIEVEMENT.CATEGORIES, categoryName)
+
+    TheKaAchievementLoader:ImportEntries(categoryName)
+end
+
 function KaAchievementLoader:LoadFromClient()
     print("KaAchievementLoader:LoadFromClient()")
 
