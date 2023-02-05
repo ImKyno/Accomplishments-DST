@@ -79,7 +79,10 @@ AddPrefabPostInitAny(function(inst)
 
     for i,categoryName in ipairs(_G.KAACHIEVEMENT.CATEGORIES) do
         -- Call RegisterXxxxAchievementEntries()
-        _G["Register" .. _G.FirstToUpper(string.lower(categoryName)) .. "Achievements"](inst)
+        local func_name = string.format("Register%sAchievements", _G.FirstToUpper(string.lower(categoryName)))
+        if _G[func_name] then
+            _G[func_name](inst)
+        end
     end
 end)
 
