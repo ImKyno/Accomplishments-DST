@@ -79,7 +79,29 @@ local function MakeHoverText(prettyName, prefabCode)
 end
 
 function KaAchievementsCandidatesWidget:Prepare(unlockedList)
+    self.candidates = unlockedList.overrideCards
+    self.extraAtlas = unlockedList.extraAtlas
+
+    if self.candidates ~= nil then return end
+
     self.candidates = {}
+
+    if self.extraAtlas ~= nil then
+        for prefab,unlocked in pairs(unlockedList) do
+            if type(prefab) == type("") and type(unlocked) == type(false) then
+                local candidate =
+                {
+                    prefab   = prefab,
+                    hover    = MakeHoverText(STRINGS.NAMES[string.upper(prefab)], prefab),
+                    tex      = prefab .. ".tex",
+                    unlocked = unlocked,
+                }
+
+                table.insert(self.candidates, candidate)
+            end
+        end
+        return
+    end
 
     if true then
         for prefab,bool in KaPairsByKeys(KaAllFish) do
@@ -295,7 +317,8 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
                 table.insert(self.pages, page)
             end
 
-            local img = page:AddChild(Image(GetInventoryItemAtlas(candidate.tex), candidate.tex))
+            local atlas = GetInventoryItemAtlas(candidate.tex, true) or self.extraAtlas or GetInventoryItemAtlas(candidate.tex)
+            local img = page:AddChild(Image(atlas, candidate.tex))
             local col = index_in_page % ICONS_PER_ROW             -- 0-based
             local row = math.floor(index_in_page / ICONS_PER_ROW) -- 0-based
 
