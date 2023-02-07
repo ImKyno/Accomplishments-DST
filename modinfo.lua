@@ -44,7 +44,7 @@ ChooseTranslationTable({
 
 author                      = "Kyno and Adai"
 api_version                 = 10
-priority                    = 0
+priority                    = 1024
 
 dst_compatible              = true
 all_clients_require_mod     = true
