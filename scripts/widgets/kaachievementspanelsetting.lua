@@ -401,13 +401,8 @@ end
 
 function KaAchievementsPanelSetting:SetLang(lang)
     self.settings.lang = lang or "en"
-    if lang == nil or lang == "en" then
-        LanguageTranslator.defaultlang = nil
-        STRINGS.ACCOMPLISHMENTS = KaMergeTable(STRINGS.ACCOMPLISHMENTS, loadfile("kaachievement_utils/strings_en")().ACCOMPLISHMENTS)
-    else
-        LanguageTranslator.defaultlang = lang
-        KaTranslateStringTable(STRINGS)
-    end
+    LanguageTranslator.defaultlang = self.settings.lang
+    KaTranslateStringTable(STRINGS)
     self:SaveSettings()
 end
 

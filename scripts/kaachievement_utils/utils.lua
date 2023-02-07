@@ -68,18 +68,18 @@ function KaRegisterTrophyStrings(categoryName, stringTables)
     assert(stringTables.fancyNames ~= nil)
     assert(stringTables.fancyNames.en ~= nil)
 
+    local trophyStrings = stringTables.trophyStrings
+    local fancyNames    = stringTables.fancyNames
+
     -- Upload the strings into STRINGS.
-    STRINGS.ACCOMPLISHMENTS[categoryName_upper] = KaMergeTable(STRINGS.ACCOMPLISHMENTS[categoryName_upper] or {}, stringTables.trophyStrings.en)
+    STRINGS.ACCOMPLISHMENTS[categoryName_upper] = KaMergeTable(STRINGS.ACCOMPLISHMENTS[categoryName_upper] or {}, trophyStrings.en)
+    STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[categoryName_upper] = fancyNames.en
+
+    local path = string.format("STRINGS.ACCOMPLISHMENTS.UI.CATEGORY.%s", categoryName_upper)
 
     for langCode,_ in pairs(LanguageTranslator.languages) do
-        LinearizeTable("STRINGS.ACCOMPLISHMENTS." .. categoryName_upper, stringTables.trophyStrings[langCode] or stringTables.trophyStrings.en, LanguageTranslator.languages[langCode])
-    end
-
-    STRINGS.ACCOMPLISHMENTS.UI.CATEGORY[string.upper(categoryName)] = "Eating is Important"
-
-    for langCode,_ in pairs(LanguageTranslator.languages) do
-        local path = string.format("STRINGS.ACCOMPLISHMENTS.UI.CATEGORY.%s", string.upper(categoryName))
-        LanguageTranslator.languages[langCode][path] = stringTables.fancyNames[langCode] or stringTables.fancyNames.en
+        LinearizeTable("STRINGS.ACCOMPLISHMENTS." .. categoryName_upper, trophyStrings[langCode] or trophyStrings.en, LanguageTranslator.languages[langCode])
+        LanguageTranslator.languages[langCode][path] = fancyNames[langCode] or fancyNames.en
     end
 end
 
@@ -93,6 +93,7 @@ end
 function ApplyLocalization()
     local supportedLangs =
     {
+        en = true,
         kr = true,
         zh = true,
         zht = true,
