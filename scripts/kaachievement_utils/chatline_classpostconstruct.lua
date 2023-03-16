@@ -165,12 +165,14 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
                                  self.trophy_data.trophy_name and
                                  GetTrophyTitle(self.trophy_data.category_name, self.trophy_data.trophy_name) or
                                  ""
-            local user_colour = s_colour
-            local user_name = sender
 
+            -- Trophy string color
+            -- local r, g, b = unpack(s_colour)
+            -- self.trophy_btn:SetTextColour(r, g, b, alpha)
             self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
             self.trophy_btn.text:UpdateAlpha(alpha)
 
+            -- Trophy name color
             local r, g, b = unpack(UICOLOURS.GOLD_FOCUS)
             self.trophy_txt:SetColour(r, g, b, alpha)
             self.trophy_txt:SetString(trophy_title)
