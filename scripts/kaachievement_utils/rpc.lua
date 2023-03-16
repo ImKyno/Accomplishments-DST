@@ -139,9 +139,10 @@ AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, categor
         local clientTable = TheNet:GetClientTable() or nil
         if clientTable ~= nil then
             for i,client in ipairs(clientTable) do
-                if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() and client.userid == userid then
+                if ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) and client.userid == userid then
                     player_name = client.name
                     player_colour = client.colour
+                    break
                 end
             end
         else
