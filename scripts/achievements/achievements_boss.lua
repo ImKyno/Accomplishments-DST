@@ -37,6 +37,7 @@ local boss_data =
     { index=18, prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
     { index=19, prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
     { index=20, prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
+	{ index=25, prefab = "daywalker",            varName = "numKilledDaywalker",        trophyName = "daywalker" },
 }
 
 local boss_prefabs = {}

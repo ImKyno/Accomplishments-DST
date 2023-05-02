@@ -146,6 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "Back To You, Friend",
         WALRUSDART_DESC = "Defeat a Mac Tusk with a Blow Dart.",
+		
+		BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+		BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
     {
@@ -257,6 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
+		
+		DAYWALKER_TITLE = "Shattered Chains",
+		DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "I See Red",
         DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
@@ -331,7 +337,7 @@ ACCOMPLISHMENTS =
         HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
 
         OASISBIOME_TITLE = "Wonderwall",
-        OASISBIOME_DESC = "Find a mysterious lake in the middle of a desert.",
+        OASISBIOME_DESC = "Find a mysterious Lake in the middle of a desert.",
 
         MONKEYBIOME_TITLE = "Monkey Paradise",
         MONKEYBIOME_DESC = "Breach the Moon Quay Island for the first time.",
@@ -341,6 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "What Lies Beyond?",
         ATRIUMBIOME_DESC = "Breach the Atrium for the first time.",
+		
+		RIFTBIOME_TITLE = "Invaders From Beyond",
+		RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
     },
     FARMING =
     {
@@ -575,6 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "I am Royalty",
         RUINSHAT_DESC = "Wear a Thulecite Suit and a Thulecite Crown at the same time.",
+		
+		TURTLE_TITLE = "Turtle Turtling!",
+        TURTLE_DESC = "Wear a Snurtle Shell Armor and a Shelmet at the same time.",
+		
+		BEARGERVEST_TITLE = "Hibearnation Season",
+        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
+		
+		BRIGHTSHADE_TITLE = "Brightshade Warrior", 
+		BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
@@ -605,6 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "Master of Shadows",
         SMANIPULATOR_DESC = "Build a Shadow Manipulator.",
+		
+		LUNARFORGE_TITLE = "The Celestial Forge",
+		LUNARFORGE_DESC = "Build a Brightsmithy.",
+		
+		EYETURRET_TITLE = "Impenetrable Defense",
+        EYETURRET_DESC = "Build a Houndius Shootius.",
+		
+		FURNACE_TITLE = "Warmth To the Core",
+        FURNACE_DESC = "Build a Scaled Furnace.",
+		
+		MANNEQUIN_TITLE = "Elegance and Style",
+		MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+		
+		DUMMYTARGET_TITLE = "They're All Dummies",
+		DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
 
         PIGKING_TITLE = "Golden Shower",
         PIGKING_DESC = "Strike a deal with Pig King.",
@@ -636,9 +669,6 @@ ACCOMPLISHMENTS =
         WORMHOLE_TITLE = "Worming My Way In",
         WORMHOLE_DESC = "Jump down a gross hole.",
 
-        TURTLE_TITLE = "Turtle Turtling!",
-        TURTLE_DESC = "Wear a Snurtle Shell Armor and a Shelmet at the same time.",
-
         DBEEFALO_TITLE = "Beast of the Bottomless Stomach",
         DBEEFALO_DESC = "Domesticate a wild Beefalo.",
 
@@ -647,9 +677,6 @@ ACCOMPLISHMENTS =
 
         POTATOCUP_TITLE = "There Are Some Who Call Him...",
         POTATOCUP_DESC = "Obtain the legendary Potato Cup.",
-
-        EYETURRET_TITLE = "Impenetrable Defense",
-        EYETURRET_DESC = "Build a Houndius Shootius.",
 
         ONEHP_TITLE = "Not Even Close, Baby!",
         ONEHP_DESC = "Survive an attack with 1 Heath points.",
@@ -712,9 +739,6 @@ ACCOMPLISHMENTS =
         BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
-        BEARGERVEST_TITLE = "Hibearnation Season",
-        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
-
         FIRESTAFFPIT_TITLE = "Flame Trickster",
         FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
 
@@ -729,9 +753,6 @@ ACCOMPLISHMENTS =
 
         WARDROBE_TITLE = "Fashion Week",
         WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
-
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
 
         SHELLBLOCK_TITLE = "Defensive Strike",
         SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",

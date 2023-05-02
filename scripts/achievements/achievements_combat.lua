@@ -19,6 +19,7 @@ local function OnKilledOther(player)
     manager:RegisterVariable("numKilledGhost", 0)
     manager:RegisterVariable("numKilledShark", 0)
     manager:RegisterVariable("numDartKilledWalrus", 0)
+	manager:RegisterVariable("numBrightshadeKilled", 0)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
@@ -88,6 +89,11 @@ local function OnKilledOther(player)
                 manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
                 manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
             end
+			
+			if weapon and weapon.prefab == "staff_lunarplant" then
+				manager.numBrightshadeKilled = manager.numBrightshadeKilled + 1
+				manager:DoAchieve({category=categoryName, name="brightshadestaff"}, {"numBrightshadeKilled"})
+			end
         end
     end)
 end
@@ -107,6 +113,7 @@ function RegisterCombatAchievements(inst)
         player.kaAchievementData.numKilledGhost = net_shortint(player.GUID, "numKilledGhost")
         player.kaAchievementData.numKilledShark = net_shortint(player.GUID, "numKilledShark")
         player.kaAchievementData.numDartKilledWalrus = net_shortint(player.GUID, "numDartKilledWalrus")
+		player.kaAchievementData.numBrightshadeKilled = net_shortint(player.GUID, "numBrightshadeKilled")
 
         -- Server only.
         if not TheNet:GetIsClient() then
@@ -185,6 +192,13 @@ function RegisterCombatAchievementEntries(root)
             RecordLabel = "",
             Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
+		-- Shooting From the Stars
+		{
+            name        = "brightshadestaff",
+            Record      = function(data) return data and data.numBrightshadeKilled end,
+            RecordLabel = "",
+            Check       = function(data) return data and data.numBrightshadeKilled and data.numBrightshadeKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+        }
     }
 
     local category = {}

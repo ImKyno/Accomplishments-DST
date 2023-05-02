@@ -146,6 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "눈에는 눈이라네",
         WALRUSDART_DESC = "맥터스크를 다트로 처치",
+		
+		BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+		BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
     {
@@ -257,6 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "벌레버스터즈",
         LORDFRUITFLY_DESC = "초파리대왕 처치",
+		
+		DAYWALKER_TITLE = "Shattered Chains",
+		DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "온 세상이 빨개",
         DEERCLOPSYULE_DESC = "겨울 축제 이벤트 동안에 외눈사슴 처치",
@@ -341,6 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "저 너머엔 무엇이?",
         ATRIUMBIOME_DESC = "아트리움에 발을 들임",
+		
+		RIFTBIOME_TITLE = "Invaders From Beyond",
+		RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
     },
     FARMING =
     {
@@ -575,6 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "나는 귀족이다",
         RUINSHAT_DESC = "툴레사이트 갑옷과 툴레사이트 왕관을 동시에 착용",
+		
+		TURTLE_TITLE = "거북이 거북하다!",
+        TURTLE_DESC = "스너틀 껍데기와 껍데기 투구를 동시에 장착",
+		
+		BEARGERVEST_TITLE = "Hibearnation Season",
+        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
+		
+		BRIGHTSHADE_TITLE = "Brightshade Warrior", 
+		BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
         FOODKILL_TITLE = "정크푸드",
         FOODKILL_DESC = "음식을 먹어서 사망",
@@ -605,6 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "그림자의 주인",
         SMANIPULATOR_DESC = "그림자 조작기 건설",
+		
+		LUNARFORGE_TITLE = "The Celestial Forge",
+		LUNARFORGE_DESC = "Build a Brightsmithy.",
+		
+		EYETURRET_TITLE = "뚫리지 않는 방패",
+        EYETURRET_DESC = "하운디우스 슈티우스 건설",
+		
+		FURNACE_TITLE = "Warmth To the Core",
+        FURNACE_DESC = "Build a Scaled Furnace.",
+		
+		MANNEQUIN_TITLE = "Elegance and Style",
+		MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+		
+		DUMMYTARGET_TITLE = "They're All Dummies",
+		DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
 
         PIGKING_TITLE = "금빛 줄기",
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
@@ -636,9 +669,6 @@ ACCOMPLISHMENTS =
         WORMHOLE_TITLE = "벌레의 길을 따라",
         WORMHOLE_DESC = "징그러운 구멍 속으로 뛰어들기",
 
-        TURTLE_TITLE = "거북이 거북하다!",
-        TURTLE_DESC = "스너틀 껍데기와 껍데기 투구를 동시에 장착",
-
         DBEEFALO_TITLE = "끝없는 식욕의 짐승",
         DBEEFALO_DESC = "야생 비팔로 길들이기",
 
@@ -647,9 +677,6 @@ ACCOMPLISHMENTS =
 
         POTATOCUP_TITLE = "그 이름하여...",
         POTATOCUP_DESC = "전설의 감자 컵 획득",
-
-        EYETURRET_TITLE = "뚫리지 않는 방패",
-        EYETURRET_DESC = "하운디우스 슈티우스 건설",
 
         ONEHP_TITLE = "아깝기는 무슨!",
         ONEHP_DESC = "공격을 맞고 체력 1만 남기고 생존",
@@ -712,9 +739,6 @@ ACCOMPLISHMENTS =
         BUSHHAT_TITLE = "Hide On Bush",
         BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
 
-        BEARGERVEST_TITLE = "Hibearnation Season",
-        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
-
         FIRESTAFFPIT_TITLE = "Flame Trickster",
         FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
 
@@ -729,9 +753,6 @@ ACCOMPLISHMENTS =
 
         WARDROBE_TITLE = "Fashion Week",
         WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
-
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
 
         SHELLBLOCK_TITLE = "Defensive Strike",
         SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",

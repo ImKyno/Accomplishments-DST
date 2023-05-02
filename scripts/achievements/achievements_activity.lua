@@ -74,6 +74,10 @@ local bool_variables =
     hasBuiltFurnace             = false,
     hasBlockedDamageWithShell   = false,
     hasWitnessedForestStalker   = false,
+	hasWornBrightshade          = false,
+	hasBuiltMannequin           = false,
+	hasBuiltDummyTarget         = false,
+	hasBuiltLunarForge          = false,
 }
 
 local weapons = KaAllWeapons
@@ -266,6 +270,42 @@ local function SetupPlayerFunctions(player)
                     manager.hasWornRuinsHat = true
                     manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
                 end
+				
+				local function CheckBrightshade(inventory)
+                    local brightshade =
+                    {
+                        lunarplanthat    = false,
+                        armor_lunarplant = false,
+						sword_lunarplant = false,
+                    }
+
+                    if inventory and inventory.equipslots then
+                        for k,v in pairs(EQUIPSLOTS) do
+                            for kk,vv in pairs(brightshade) do
+                                if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                    brightshade[kk] = true
+                                end
+                            end
+                        end
+                    end
+
+                    local isBrightshade = true
+
+                    for kk,vv in pairs(brightshade) do
+                        if not vv then
+                            isBrightshade = false
+                        end
+                    end
+
+                    return isBrightshade
+                end
+
+                -- "hasWornBrightshade"
+                local inventory = player.components.inventory
+                if not manager.hasWornBrightshade and CheckBrightshade(inventory) then
+                    manager.hasWornBrightshade = true
+                    manager:DoAchieve({category=categoryName, name="brightshade"}, {"hasWornBrightshade"})
+                end
             end
         end)
     end)
@@ -292,6 +332,18 @@ local function SetupPlayerFunctions(player)
             elseif item.prefab == "dragonflyfurnace" then
                 manager["hasBuiltFurnace"] = true
                 manager:DoAchieve({category=categoryName, name="furnace"}, {"hasBuiltFurnace"})
+			elseif item.prefab == "sewing_mannequin" then
+				manager["hasBuiltMannequin"] = true
+				manager:DoAchieve({category=categoryName, name="mannequin"}, {"hasBuiltMannequin"})
+			elseif item.prefab == "punchingbag" then
+				manager["hasBuiltDummyTarget"] = true
+				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
+			elseif item.prefab == "punchingbag_shadow" then
+				manager["hasBuiltDummyTarget"] = true
+				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
+			elseif item.prefab == "punchingbag_lunar" then
+				manager["hasBuiltDummyTarget"] = true
+				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
             end
         end
     end)
@@ -379,6 +431,9 @@ local function SetupPlayerFunctions(player)
             elseif data.prefab == "eyeturret_item" then
                 manager["hasBuiltEyeTurret"] = true
                 manager:DoAchieve({category=categoryName, name="eyeturret"}, {"hasBuiltEyeTurret"})
+			elseif data.prefab == "lunar_forge_kit" then
+				manager["hasBuiltLunarForge"] = true
+				manager:DoAchieve({category=categoryName, name="lunarforge"}, {"hasBuiltLunarForge"})
             end
         end
     end)
@@ -1383,6 +1438,21 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWornRuinsHat end,
             Check       = function(data) return data and data.hasWornRuinsHat or false end,
         },
+		{
+            name        = "turtle",
+            Record      = function(data) return data and data.hasWornLikeTurtle end,
+            Check       = function(data) return data and data.hasWornLikeTurtle or false end,
+        },
+		{
+            name        = "beargervest",
+            Record      = function(data) return data and data.hasWornBeargerVestInWinter end,
+            Check       = function(data) return data and data.hasWornBeargerVestInWinter or false end,
+        },
+		{
+            name        = "brightshade",
+            Record      = function(data) return data and data.hasWornBrightshade end,
+            Check       = function(data) return data and data.hasWornBrightshade or false end,
+        },
         {
             name        = "foodkill",
             Record      = function(data) return data and data.numKilledByFood end,
@@ -1436,6 +1506,31 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasBuiltLab3 end,
             Check       = function(data) return data and data.hasBuiltLab3 or false end,
         },
+		{
+            name        = "lunarforge",
+            Record      = function(data) return data and data.hasBuiltLunarForge end,
+            Check       = function(data) return data and data.hasBuiltLunarForge or false end,
+        },
+		{
+            name        = "eyeturret",
+            Record      = function(data) return data and data.hasBuiltEyeTurret end,
+            Check       = function(data) return data and data.hasBuiltEyeTurret or false end,
+        },
+		{
+            name        = "furnace",
+            Record      = function(data) return data and data.hasBuiltFurnace end,
+            Check       = function(data) return data and data.hasBuiltFurnace or false end,
+        },
+		{
+            name        = "mannequin",
+            Record      = function(data) return data and data.hasBuiltMannequin end,
+            Check       = function(data) return data and data.hasBuiltMannequin or false end,
+        },
+		{
+            name        = "dummytarget",
+            Record      = function(data) return data and data.hasBuiltDummyTarget end,
+            Check       = function(data) return data and data.hasBuiltDummyTarget or false end,
+        },
         {
             name        = "pigking",
             Record      = function(data) return data and data.numTradedWithPigKing end,
@@ -1487,11 +1582,6 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.numTeleportedWormhole and data.numTeleportedWormhole > 0 end,
         },
         {
-            name        = "turtle",
-            Record      = function(data) return data and data.hasWornLikeTurtle end,
-            Check       = function(data) return data and data.hasWornLikeTurtle or false end,
-        },
-        {
             name        = "dbeefalo",
             Record      = function(data) return data and data.hasTamedBeefalo end,
             Check       = function(data) return data and data.hasTamedBeefalo or false end,
@@ -1506,11 +1596,6 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasObtainedPotatoCup end,
             Check       = function(data) return data and data.hasObtainedPotatoCup or false end,
             isHidden    = true,
-        },
-        {
-            name        = "eyeturret",
-            Record      = function(data) return data and data.hasBuiltEyeTurret end,
-            Check       = function(data) return data and data.hasBuiltEyeTurret or false end,
         },
         {
             name        = "onehp",
@@ -1631,11 +1716,6 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasHidInBush or false end,
         },
         {
-            name        = "beargervest",
-            Record      = function(data) return data and data.hasWornBeargerVestInWinter end,
-            Check       = function(data) return data and data.hasWornBeargerVestInWinter or false end,
-        },
-        {
             name        = "firestaffpit",
             Record      = function(data) return data and data.hasLitFirepitWithStaff end,
             Check       = function(data) return data and data.hasLitFirepitWithStaff or false end,
@@ -1661,11 +1741,6 @@ _G[registerEntriesFuncName] = function(root)
             name        = "wardrobe",
             Record      = function(data) return data and data.hasChangedCloths end,
             Check       = function(data) return data and data.hasChangedCloths or false end,
-        },
-        {
-            name        = "furnace",
-            Record      = function(data) return data and data.hasBuiltFurnace end,
-            Check       = function(data) return data and data.hasBuiltFurnace or false end,
         },
         {
             name        = "shellblock",
