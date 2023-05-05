@@ -7,7 +7,7 @@ local categoryName = "Combat"
 local function OnKilledOther(player)
     print(modName, "OnKilledOther()")
 
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register a variable.
     manager:RegisterVariable("numKilledHound", 0)
@@ -89,7 +89,7 @@ local function OnKilledOther(player)
                 manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
                 manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
             end
-			
+
 			if weapon and weapon.prefab == "staff_lunarplant" then
 				manager.numBrightshadeKilled = manager.numBrightshadeKilled + 1
 				manager:DoAchieve({category=categoryName, name="brightshadestaff"}, {"numBrightshadeKilled"})

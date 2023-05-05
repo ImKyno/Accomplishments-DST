@@ -45,7 +45,7 @@ end
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(bool_variables) do
@@ -65,7 +65,7 @@ local function SetupPlayerFunctions(player)
                                               "monkeyisland_portal"}) then
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
-					
+
 				elseif IsNearPrefabs(player, {"lunarrift_portal"}) then
 					manager["hasBeenInRiftBiome"] = true
 					manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})

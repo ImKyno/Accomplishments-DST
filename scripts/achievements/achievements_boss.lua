@@ -73,7 +73,7 @@ end
 local function OnPlayerKilledBoss(player)
     print(modName, "OnPlayerKilledBoss()")
 
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(variables) do

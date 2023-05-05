@@ -154,7 +154,7 @@ end
 
 -- SetupPlayerFunctions(player)
 local function SetupPlayerFunctions(player)
-    local manager = player.components.kaAchievementManager
+    local manager = player.components.kaachievementmanager
 
     -- Register the variables.
     for k,v in pairs(variables) do
@@ -270,7 +270,7 @@ local function SetupPlayerFunctions(player)
                     manager.hasWornRuinsHat = true
                     manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
                 end
-				
+
 				local function CheckBrightshade(inventory)
                     local brightshade =
                     {

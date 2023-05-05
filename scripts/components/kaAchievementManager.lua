@@ -2,8 +2,8 @@ require("kaachievement_utils/rpc")
 
 local modName = "KaAchievement"
 
--- Class KaAchievementManager
-local KaAchievementManager = Class(
+-- Class kaachievementmanager
+local kaachievementmanager = Class(
     nil,
     function(self, player)
         self.player    = player
@@ -24,8 +24,8 @@ local KaAchievementManager = Class(
     {}
 )
 
--- KaAchievementManager:OnSave()
-function KaAchievementManager:OnSave()
+-- kaachievementmanager:OnSave()
+function kaachievementmanager:OnSave()
     -- print(modName, "OnSave()")
     local data = {}
     for i,v in ipairs(self.variables) do
@@ -35,8 +35,8 @@ function KaAchievementManager:OnSave()
     return data
 end
 
--- KaAchievementManager:OnLoad(...)
-function KaAchievementManager:OnLoad(data)
+-- kaachievementmanager:OnLoad(...)
+function kaachievementmanager:OnLoad(data)
     -- print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
         -- print(i, v, data[v])
@@ -46,8 +46,8 @@ function KaAchievementManager:OnLoad(data)
     end
 end
 
--- KaAchievementManager:Reset()
-function KaAchievementManager:Reset()
+-- kaachievementmanager:Reset()
+function kaachievementmanager:Reset()
     -- print(modName, "Reset()")
     for i,v in ipairs(self.variables) do
         if self.initVals[v] ~= nil then
@@ -71,8 +71,8 @@ local function GetAchievedTime()
     return data
 end
 
--- KaAchievementManager:DoAchieve(...)
-function KaAchievementManager:DoAchieve(trophyData, varNameList)
+-- kaachievementmanager:DoAchieve(...)
+function kaachievementmanager:DoAchieve(trophyData, varNameList)
     for _,varName in pairs(varNameList or {}) do
         local varVal = self[varName]
         local announceMessage = string.format("%s: %s: %s", tostring(self.player and self.player.name), tostring(varName), tostring(varVal))
@@ -133,21 +133,21 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
     self.isDirty = false
 end
 
--- KaAchievementManager:GetInitVal(...)
--- ThePlayer.components.kaAchievementManager:GetInitVal("numKilledPig")
-function KaAchievementManager:GetInitVal(name)
+-- kaachievementmanager:GetInitVal(...)
+-- ThePlayer.components.kaachievementmanager:GetInitVal("numKilledPig")
+function kaachievementmanager:GetInitVal(name)
     return self.initVals[name]
 end
 
--- KaAchievementManager:DebugReset(...)
--- ThePlayer.components.kaAchievementManager:DebugReset("numKilledPig")
-function KaAchievementManager:DebugReset(name)
+-- kaachievementmanager:DebugReset(...)
+-- ThePlayer.components.kaachievementmanager:DebugReset("numKilledPig")
+function kaachievementmanager:DebugReset(name)
     self:DebugSet(name, self:GetInitVal(name))
 end
 
--- KaAchievementManager:DebugSet(...)
--- ThePlayer.components.kaAchievementManager:DebugSet("numKilledPig", 99)
-function KaAchievementManager:DebugSet(name, value)
+-- kaachievementmanager:DebugSet(...)
+-- ThePlayer.components.kaachievementmanager:DebugSet("numKilledPig", 99)
+function kaachievementmanager:DebugSet(name, value)
     if self[name] ~= nil then
         self[name] = value
         print(modName, string.format("\"%s\" is set to %s.", name, tostring(value)))
@@ -156,8 +156,8 @@ function KaAchievementManager:DebugSet(name, value)
     end
 end
 
--- KaAchievementManager:RegisterVariable(...)
-function KaAchievementManager:RegisterVariable(name, initVal)
+-- kaachievementmanager:RegisterVariable(...)
+function kaachievementmanager:RegisterVariable(name, initVal)
     print(modName, "RegisterVariable()", name)
 
     table.insert(self.variables, name)
@@ -176,4 +176,4 @@ function KaAchievementManager:RegisterVariable(name, initVal)
     self.initVals[name] = initVal
 end
 
-return KaAchievementManager
+return kaachievementmanager
