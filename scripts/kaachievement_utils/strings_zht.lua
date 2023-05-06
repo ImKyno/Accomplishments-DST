@@ -260,9 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "除蟲大師",
         LORDFRUITFLY_DESC = "擊敗果蠅王。",
-        
-        DAYWALKER_TITLE = "Shattered Chains",
-        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+
+        DAYWALKER_TITLE = "斷開鎖練",
+        DAYWALKER_DESC = "擊敗 Nightmare Werepig。",
 
         DEERCLOPSYULE_TITLE = "我看到處都是紅的",
         DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗冬王。",

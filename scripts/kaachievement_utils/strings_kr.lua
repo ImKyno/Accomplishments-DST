@@ -146,7 +146,7 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "눈에는 눈이라네",
         WALRUSDART_DESC = "맥터스크를 다트로 처치",
-        
+
         BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
@@ -260,7 +260,7 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "벌레버스터즈",
         LORDFRUITFLY_DESC = "초파리대왕 처치",
-        
+
         DAYWALKER_TITLE = "Shattered Chains",
         DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 

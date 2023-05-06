@@ -146,7 +146,7 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "回到你身边，朋友",
         WALRUSDART_DESC = "使用吹镖击海象爸爸。",
-        
+
         BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
@@ -260,7 +260,7 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "杀虫剂",
         LORDFRUITFLY_DESC = "击败果蝇之王。",
-        
+
         DAYWALKER_TITLE = "Shattered Chains",
         DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 

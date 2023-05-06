@@ -260,7 +260,7 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Caça-Insetos",
         LORDFRUITFLY_DESC = "Derrote o Lord of the Fruit Flies.",
-        
+
         DAYWALKER_TITLE = "Correntes Estilhaçadas",
         DAYWALKER_DESC = "Derrote o Nightmare Werepig.",
 
