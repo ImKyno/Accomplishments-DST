@@ -349,7 +349,7 @@ KaAllWeapons =
     waterplant_bomb  = true,
     cutless          = true,
     fence_rotator    = true,
-	sword_lunarplant = true,
+    sword_lunarplant = true,
 }
 
 KaAllRelics =

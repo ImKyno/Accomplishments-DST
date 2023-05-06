@@ -146,9 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "De Volta Para Você, Amigo",
         WALRUSDART_DESC = "Derrote um Mac Tusk usando um Blow Dart.",
-		
-		BRIGHTSHADESTAFF_TITLE = "Atirando das Estrelas",
-		BRIGHTSHADESTAFF_DESC = "Derrote um total de 20 criaturas usando uma Brightshade Staff.",
+        
+        BRIGHTSHADESTAFF_TITLE = "Atirando das Estrelas",
+        BRIGHTSHADESTAFF_DESC = "Derrote um total de 20 criaturas usando uma Brightshade Staff.",
     },
     HUNT =
     {
@@ -260,9 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Caça-Insetos",
         LORDFRUITFLY_DESC = "Derrote o Lord of the Fruit Flies.",
-		
-		DAYWALKER_TITLE = "Correntes Estilhaçadas",
-		DAYWALKER_DESC = "Derrote o Nightmare Werepig.",
+        
+        DAYWALKER_TITLE = "Correntes Estilhaçadas",
+        DAYWALKER_DESC = "Derrote o Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "Eu Vejo Em Vermelho",
         DEERCLOPSYULE_DESC = "Derrote um Deerclops durante o evento de Winter's Feast.",
@@ -347,9 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "O Que Há Além?",
         ATRIUMBIOME_DESC = "Invada o Atrium pela primeira vez.",
-		
-		RIFTBIOME_TITLE = "Invasores do Além",
-		RIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar do mundo.",
+        
+        RIFTBIOME_TITLE = "Invasores do Além",
+        RIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar do mundo.",
     },
     FARMING =
     {
@@ -584,15 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "Realeza",
         RUINSHAT_DESC = "Vista uma Thulecite Suit e uma Thulecite Crown ao mesmo tempo.",
-		
-		TURTLE_TITLE = "Tartaruga Tartarugando!",
+        
+        TURTLE_TITLE = "Tartaruga Tartarugando!",
         TURTLE_DESC = "Vista uma Snurtle Shell Armor e um Shelmet ao mesmo tempo.",
-		
-		BEARGERVEST_TITLE = "Temporada de Hibernação",
+        
+        BEARGERVEST_TITLE = "Temporada de Hibernação",
         BEARGERVEST_DESC = "Vista uma Hibearnation Vest durante o Inverno.",
-		
-		BRIGHTSHADE_TITLE = "Guerreiro Sombraclara", 
-		BRIGHTSHADE_DESC = "Vista um Brightshade Helm, Brightshade Armor e uma Brightshade Sword ao mesmo tempo.",
+        
+        BRIGHTSHADE_TITLE = "Guerreiro Sombraclara", 
+        BRIGHTSHADE_DESC = "Vista um Brightshade Helm, Brightshade Armor e uma Brightshade Sword ao mesmo tempo.",
 
         FOODKILL_TITLE = "Comida Podre",
         FOODKILL_DESC = "Se mate de tanto comer.",
@@ -623,21 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "Mastre das Sombras",
         SMANIPULATOR_DESC = "Construa um Shadow Manipulator.",
-		
-		LUNARFORGE_TITLE = "A Forja Celestial",
-		LUNARFORGE_DESC = "Construa um Brightsmithy.",
-		
-		EYETURRET_TITLE = "Defesa Impenetrável",
+        
+        LUNARFORGE_TITLE = "A Forja Celestial",
+        LUNARFORGE_DESC = "Construa um Brightsmithy.",
+        
+        EYETURRET_TITLE = "Defesa Impenetrável",
         EYETURRET_DESC = "Construa um Houndius Shootius.",
 
         FURNACE_TITLE = "Quente Até o Núcleo",
         FURNACE_DESC = "Construa uma Scaled Furnace.",
-		
-		MANNEQUIN_TITLE = "Elegancia e Estilo",
-		MANNEQUIN_DESC = "Construa um Manequim para demonstrar suas combinações estilosas.",
-		
-		DUMMYTARGET_TITLE = "São Todos Sacos de Pancada",
-		DUMMYTARGET_DESC = "Construa um Punching Bag de qualquer tipo e teste sua força!",
+        
+        MANNEQUIN_TITLE = "Elegancia e Estilo",
+        MANNEQUIN_DESC = "Construa um Manequim para demonstrar suas combinações estilosas.",
+        
+        DUMMYTARGET_TITLE = "São Todos Sacos de Pancada",
+        DUMMYTARGET_DESC = "Construa um Punching Bag de qualquer tipo e teste sua força!",
 
         PIGKING_TITLE = "Golden Shower",
         PIGKING_DESC = "Faça uma negociação com o Pig King.",

@@ -74,10 +74,10 @@ local bool_variables =
     hasBuiltFurnace             = false,
     hasBlockedDamageWithShell   = false,
     hasWitnessedForestStalker   = false,
-	hasWornBrightshade          = false,
-	hasBuiltMannequin           = false,
-	hasBuiltDummyTarget         = false,
-	hasBuiltLunarForge          = false,
+    hasWornBrightshade          = false,
+    hasBuiltMannequin           = false,
+    hasBuiltDummyTarget         = false,
+    hasBuiltLunarForge          = false,
 }
 
 local weapons = KaAllWeapons
@@ -271,12 +271,12 @@ local function SetupPlayerFunctions(player)
                     manager:DoAchieve({category=categoryName, name="ruinshat"}, {"hasWornRuinsHat"})
                 end
 
-				local function CheckBrightshade(inventory)
+                local function CheckBrightshade(inventory)
                     local brightshade =
                     {
                         lunarplanthat    = false,
                         armor_lunarplant = false,
-						sword_lunarplant = false,
+                        sword_lunarplant = false,
                     }
 
                     if inventory and inventory.equipslots then
@@ -332,18 +332,18 @@ local function SetupPlayerFunctions(player)
             elseif item.prefab == "dragonflyfurnace" then
                 manager["hasBuiltFurnace"] = true
                 manager:DoAchieve({category=categoryName, name="furnace"}, {"hasBuiltFurnace"})
-			elseif item.prefab == "sewing_mannequin" then
-				manager["hasBuiltMannequin"] = true
-				manager:DoAchieve({category=categoryName, name="mannequin"}, {"hasBuiltMannequin"})
-			elseif item.prefab == "punchingbag" then
-				manager["hasBuiltDummyTarget"] = true
-				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
-			elseif item.prefab == "punchingbag_shadow" then
-				manager["hasBuiltDummyTarget"] = true
-				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
-			elseif item.prefab == "punchingbag_lunar" then
-				manager["hasBuiltDummyTarget"] = true
-				manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
+            elseif item.prefab == "sewing_mannequin" then
+                manager["hasBuiltMannequin"] = true
+                manager:DoAchieve({category=categoryName, name="mannequin"}, {"hasBuiltMannequin"})
+            elseif item.prefab == "punchingbag" then
+                manager["hasBuiltDummyTarget"] = true
+                manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
+            elseif item.prefab == "punchingbag_shadow" then
+                manager["hasBuiltDummyTarget"] = true
+                manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
+            elseif item.prefab == "punchingbag_lunar" then
+                manager["hasBuiltDummyTarget"] = true
+                manager:DoAchieve({category=categoryName, name="dummytarget"}, {"hasBuiltDummyTarget"})
             end
         end
     end)
@@ -431,9 +431,9 @@ local function SetupPlayerFunctions(player)
             elseif data.prefab == "eyeturret_item" then
                 manager["hasBuiltEyeTurret"] = true
                 manager:DoAchieve({category=categoryName, name="eyeturret"}, {"hasBuiltEyeTurret"})
-			elseif data.prefab == "lunar_forge_kit" then
-				manager["hasBuiltLunarForge"] = true
-				manager:DoAchieve({category=categoryName, name="lunarforge"}, {"hasBuiltLunarForge"})
+            elseif data.prefab == "lunar_forge_kit" then
+                manager["hasBuiltLunarForge"] = true
+                manager:DoAchieve({category=categoryName, name="lunarforge"}, {"hasBuiltLunarForge"})
             end
         end
     end)
@@ -1438,17 +1438,17 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasWornRuinsHat end,
             Check       = function(data) return data and data.hasWornRuinsHat or false end,
         },
-		{
+        {
             name        = "turtle",
             Record      = function(data) return data and data.hasWornLikeTurtle end,
             Check       = function(data) return data and data.hasWornLikeTurtle or false end,
         },
-		{
+        {
             name        = "beargervest",
             Record      = function(data) return data and data.hasWornBeargerVestInWinter end,
             Check       = function(data) return data and data.hasWornBeargerVestInWinter or false end,
         },
-		{
+        {
             name        = "brightshade",
             Record      = function(data) return data and data.hasWornBrightshade end,
             Check       = function(data) return data and data.hasWornBrightshade or false end,
@@ -1506,27 +1506,27 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasBuiltLab3 end,
             Check       = function(data) return data and data.hasBuiltLab3 or false end,
         },
-		{
+        {
             name        = "lunarforge",
             Record      = function(data) return data and data.hasBuiltLunarForge end,
             Check       = function(data) return data and data.hasBuiltLunarForge or false end,
         },
-		{
+        {
             name        = "eyeturret",
             Record      = function(data) return data and data.hasBuiltEyeTurret end,
             Check       = function(data) return data and data.hasBuiltEyeTurret or false end,
         },
-		{
+        {
             name        = "furnace",
             Record      = function(data) return data and data.hasBuiltFurnace end,
             Check       = function(data) return data and data.hasBuiltFurnace or false end,
         },
-		{
+        {
             name        = "mannequin",
             Record      = function(data) return data and data.hasBuiltMannequin end,
             Check       = function(data) return data and data.hasBuiltMannequin or false end,
         },
-		{
+        {
             name        = "dummytarget",
             Record      = function(data) return data and data.hasBuiltDummyTarget end,
             Check       = function(data) return data and data.hasBuiltDummyTarget or false end,

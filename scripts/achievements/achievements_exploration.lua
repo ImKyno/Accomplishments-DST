@@ -22,7 +22,7 @@ local bool_variables =
     hasBeenInMonkeyBiome        = false,
     hasBeenInWaterlogBiome      = false,
     hasBeenInAtriumBiome        = false,
-	hasBeenInRiftBiome          = false,
+    hasBeenInRiftBiome          = false,
 }
 
 local function IsNearPrefabs(inst, prefabList, radius)
@@ -66,9 +66,9 @@ local function SetupPlayerFunctions(player)
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
 
-				elseif IsNearPrefabs(player, {"lunarrift_portal"}) then
-					manager["hasBeenInRiftBiome"] = true
-					manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
+                elseif IsNearPrefabs(player, {"lunarrift_portal"}) then
+                    manager["hasBeenInRiftBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
                 end
             end
         end)
@@ -155,10 +155,10 @@ local function SetupPlayerFunctions(player)
                 manager["hasBeenInMonkeyBiome"] = true
                 manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
             end
-			if IsNearPrefabs(player, {"lunarrift_portal"}) then
+            if IsNearPrefabs(player, {"lunarrift_portal"}) then
                 manager["hasBeenInRiftBiome"] = true
                 manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
-			end
+            end
         end
     end)
 
@@ -282,7 +282,7 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasBeenInAtriumBiome end,
             Check       = function(data) return data and data.hasBeenInAtriumBiome end,
         },
-		{
+        {
             name        = "riftbiome",
             Record      = function(data) return data and data.hasBeenInRiftBiome end,
             Check       = function(data) return data and data.hasBeenInRiftBiome end,

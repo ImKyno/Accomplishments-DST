@@ -146,9 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "以牙還牙",
         WALRUSDART_DESC = "使用吹箭殺死 1 隻海象。",
-		
-		BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
-		BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+        
+        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
     {
@@ -260,9 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "除蟲大師",
         LORDFRUITFLY_DESC = "擊敗果蠅王。",
-		
-		DAYWALKER_TITLE = "Shattered Chains",
-		DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+        
+        DAYWALKER_TITLE = "Shattered Chains",
+        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "我看到處都是紅的",
         DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗冬王。",
@@ -347,9 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "這通往哪裡？",
         ATRIUMBIOME_DESC = "第一次到達中庭。",
-		
-		RIFTBIOME_TITLE = "Invaders From Beyond",
-		RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
+        
+        RIFTBIOME_TITLE = "Invaders From Beyond",
+        RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
     },
     FARMING =
     {
@@ -584,15 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "滿城盡帶黃金甲",
         RUINSHAT_DESC = "同時穿戴圖勒盔甲和圖勒皇冠。",
-		
-		TURTLE_TITLE = "我要一步一步往上爬",
+        
+        TURTLE_TITLE = "我要一步一步往上爬",
         TURTLE_DESC = "同時穿戴蝸牛盔甲和甲殼頭盔。",
-		
-		BEARGERVEST_TITLE = "冬眠季",
+        
+        BEARGERVEST_TITLE = "冬眠季",
         BEARGERVEST_DESC = "冬天到了，穿上你的冬眠背心。",
-		
-		BRIGHTSHADE_TITLE = "Brightshade Warrior", 
-		BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
+        
+        BRIGHTSHADE_TITLE = "Brightshade Warrior", 
+        BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
         FOODKILL_TITLE = "垃圾食物",
         FOODKILL_DESC = "靠吃東西自殺。",
@@ -623,21 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "暗影大師",
         SMANIPULATOR_DESC = "建造一個暗影操縱儀。",
-		
-		LUNARFORGE_TITLE = "The Celestial Forge",
-		LUNARFORGE_DESC = "Build a Brightsmithy.",
-		
-		EYETURRET_TITLE = "固若金湯",
+        
+        LUNARFORGE_TITLE = "The Celestial Forge",
+        LUNARFORGE_DESC = "Build a Brightsmithy.",
+        
+        EYETURRET_TITLE = "固若金湯",
         EYETURRET_DESC = "建造一個狗狗射射塔。",
-		
-		FURNACE_TITLE = "暖到心坎裡",
+        
+        FURNACE_TITLE = "暖到心坎裡",
         FURNACE_DESC = "建造一個龍鱗火爐。",
-		
-		MANNEQUIN_TITLE = "Elegance and Style",
-		MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
-		
-		DUMMYTARGET_TITLE = "They're All Dummies",
-		DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
+        
+        MANNEQUIN_TITLE = "Elegance and Style",
+        MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+        
+        DUMMYTARGET_TITLE = "They're All Dummies",
+        DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
 
         PIGKING_TITLE = "怎麼有黃金從天上掉下來",
         PIGKING_DESC = "和豬王交易。",

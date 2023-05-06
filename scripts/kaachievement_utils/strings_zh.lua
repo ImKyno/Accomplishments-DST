@@ -146,9 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "回到你身边，朋友",
         WALRUSDART_DESC = "使用吹镖击海象爸爸。",
-		
-		BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
-		BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+        
+        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
     {
@@ -260,9 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "杀虫剂",
         LORDFRUITFLY_DESC = "击败果蝇之王。",
-		
-		DAYWALKER_TITLE = "Shattered Chains",
-		DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+        
+        DAYWALKER_TITLE = "Shattered Chains",
+        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "我看到红色",
         DEERCLOPSYULE_DESC = "在冬季盛宴活动中击败巨鹿。",
@@ -347,9 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "后面是什么？",
         ATRIUMBIOME_DESC = "第一次突破中庭。",
-		
-		RIFTBIOME_TITLE = "Invaders From Beyond",
-		RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
+        
+        RIFTBIOME_TITLE = "Invaders From Beyond",
+        RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
     },
     FARMING =
     {
@@ -584,15 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "我是皇室成员",
         RUINSHAT_DESC = "同时穿戴图勒套装和图勒王冠。",
-		
-		TURTLE_TITLE = "龟龟龟！",
+        
+        TURTLE_TITLE = "龟龟龟！",
         TURTLE_DESC = "同时穿戴 蜗壳护甲 和 背壳头盔",
-		
-		BEARGERVEST_TITLE = "Hibearnation Season",
+        
+        BEARGERVEST_TITLE = "Hibearnation Season",
         BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
-		
-		BRIGHTSHADE_TITLE = "Brightshade Warrior", 
-		BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
+        
+        BRIGHTSHADE_TITLE = "Brightshade Warrior", 
+        BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
         FOODKILL_TITLE = "垃圾食品",
         FOODKILL_DESC = "吃东西自杀。",
@@ -623,21 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "阴影大师",
         SMANIPULATOR_DESC = "建造一个影子操纵器。",
-		
-		LUNARFORGE_TITLE = "The Celestial Forge",
-		LUNARFORGE_DESC = "Build a Brightsmithy.",
-		
-		EYETURRET_TITLE = "进攻就是最好的防御",
+        
+        LUNARFORGE_TITLE = "The Celestial Forge",
+        LUNARFORGE_DESC = "Build a Brightsmithy.",
+        
+        EYETURRET_TITLE = "进攻就是最好的防御",
         EYETURRET_DESC = "建造一个眼睛炮塔。",
-		
-		FURNACE_TITLE = "Warmth To the Core",
+        
+        FURNACE_TITLE = "Warmth To the Core",
         FURNACE_DESC = "Build a Scaled Furnace.",
-		
-		MANNEQUIN_TITLE = "Elegance and Style",
-		MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
-		
-		DUMMYTARGET_TITLE = "They're All Dummies",
-		DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
+        
+        MANNEQUIN_TITLE = "Elegance and Style",
+        MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+        
+        DUMMYTARGET_TITLE = "They're All Dummies",
+        DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
 
         PIGKING_TITLE = "金色淋浴",
         PIGKING_DESC = "与猪王达成协议。",

@@ -146,9 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "Back To You, Friend",
         WALRUSDART_DESC = "Defeat a Mac Tusk with a Blow Dart.",
-		
-		BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
-		BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+        
+        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
     {
@@ -260,9 +260,9 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
-		
-		DAYWALKER_TITLE = "Shattered Chains",
-		DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+        
+        DAYWALKER_TITLE = "Shattered Chains",
+        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
         DEERCLOPSYULE_TITLE = "I See Red",
         DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
@@ -347,9 +347,9 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "What Lies Beyond?",
         ATRIUMBIOME_DESC = "Breach the Atrium for the first time.",
-		
-		RIFTBIOME_TITLE = "Invaders From Beyond",
-		RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
+        
+        RIFTBIOME_TITLE = "Invaders From Beyond",
+        RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
     },
     FARMING =
     {
@@ -584,15 +584,15 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "I am Royalty",
         RUINSHAT_DESC = "Wear a Thulecite Suit and a Thulecite Crown at the same time.",
-		
-		TURTLE_TITLE = "Turtle Turtling!",
+        
+        TURTLE_TITLE = "Turtle Turtling!",
         TURTLE_DESC = "Wear a Snurtle Shell Armor and a Shelmet at the same time.",
-		
-		BEARGERVEST_TITLE = "Hibearnation Season",
+        
+        BEARGERVEST_TITLE = "Hibearnation Season",
         BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
-		
-		BRIGHTSHADE_TITLE = "Brightshade Warrior", 
-		BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
+        
+        BRIGHTSHADE_TITLE = "Brightshade Warrior", 
+        BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
         FOODKILL_TITLE = "Junk Food",
         FOODKILL_DESC = "Kill yourself by eating food.",
@@ -623,21 +623,21 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "Master of Shadows",
         SMANIPULATOR_DESC = "Build a Shadow Manipulator.",
-		
-		LUNARFORGE_TITLE = "The Celestial Forge",
-		LUNARFORGE_DESC = "Build a Brightsmithy.",
-		
-		EYETURRET_TITLE = "Impenetrable Defense",
+        
+        LUNARFORGE_TITLE = "The Celestial Forge",
+        LUNARFORGE_DESC = "Build a Brightsmithy.",
+        
+        EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius.",
-		
-		FURNACE_TITLE = "Warmth To the Core",
+        
+        FURNACE_TITLE = "Warmth To the Core",
         FURNACE_DESC = "Build a Scaled Furnace.",
-		
-		MANNEQUIN_TITLE = "Elegance and Style",
-		MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
-		
-		DUMMYTARGET_TITLE = "They're All Dummies",
-		DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
+        
+        MANNEQUIN_TITLE = "Elegance and Style",
+        MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+        
+        DUMMYTARGET_TITLE = "They're All Dummies",
+        DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
 
         PIGKING_TITLE = "Golden Shower",
         PIGKING_DESC = "Strike a deal with Pig King.",
