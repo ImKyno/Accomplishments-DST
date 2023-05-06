@@ -12,7 +12,7 @@ ChooseTranslationTable({
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
 󰀌 Mod Version: 2.4-A
-󰀧 Update: From the Stars and Beyond
+󰀧 Update: To the Stars and Beyond
 ]],
 ["zht"] =
 [[
