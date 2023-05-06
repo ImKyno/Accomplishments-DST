@@ -46,6 +46,56 @@ function kaachievementmanager:OnLoad(data)
     end
 end
 
+-- kaachievementmanager:Merge(...)
+function kaachievementmanager:Merge(data)
+    print(modName, "Merge()")
+
+    local function IsCompletedVar(t)
+        local s = "completed_"
+        return tostring(t):sub(1,#s) == s
+    end
+
+    for i,v in ipairs(self.variables) do
+        print(i, v, data[v])
+        if data[v] then
+            if self[v] == nil then
+                -- If self is nil, just accept the data.
+                print("merge nil:", v, self[v], data[v])
+                self[v] = data[v]
+            elseif IsCompletedVar(v)  then
+                -- For completed_* variables, we use the one with the oldest completion time in record.
+                if type(data[v].irl) == "number" and type(self[v].irl) == "number" and data[v].irl < self[v].irl then
+                    print("merge completed_*:", v, self[v].irl, data[v].irl)
+                    self[v] = data[v]
+                end
+            elseif type(self[v]) == "number" and type(data[v]) == "number" then
+                -- For number type variables
+                print("merge number:", v, self[v], data[v])
+                if v == "timeFastFished" then
+                    -- For "timeFastFished", we accept the smaller value
+                    if data[v] < self[v] then
+                        self[v] = data[v]
+                    end
+                else
+                    -- Accept the larger counter
+                    if data[v] > self[v] then
+                        self[v] = data[v]
+                    end
+                end
+            elseif type(self[v]) == "boolean" and type(data[v]) == "boolean" then
+                -- For boolean type variables
+                print("merge boolean:", v, self[v], data[v])
+                self[v] = self[v] or data[v]
+            else
+                -- Discard
+                print("Discard:")
+                dumptable(self[v])
+                dumptable(data[v])
+            end
+        end
+    end
+end
+
 -- kaachievementmanager:Reset()
 function kaachievementmanager:Reset()
     -- print(modName, "Reset()")

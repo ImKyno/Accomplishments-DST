@@ -75,6 +75,21 @@ AddPrefabPostInitAny(function(inst)
         end
 
         PatchRerollFunctions(player)
+
+        -- Backward compatible with kaAchievementManager (old camelcase manager)
+        local old_OnLoad = player.OnLoad
+        player.OnLoad = function(inst, data)
+            old_OnLoad(inst, data)
+            print("data.kaachievementmanager", data.kaachievementmanager)
+            if data.kaachievementmanager then print("completed_Time_firstnight", data.kaachievementmanager.completed_Time_firstnight) end
+            print("data.kaAchievementManager", data.kaAchievementManager)
+            if data.kaAchievementManager then print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight) end
+
+            local cmp = player.components.kaachievementmanager
+            if data.kaAchievementManager and cmp and cmp.Merge then
+                cmp:Merge(data.kaAchievementManager)
+            end
+        end
     end
 
     for i,categoryName in ipairs(_G.KAACHIEVEMENT.CATEGORIES) do
