@@ -147,7 +147,7 @@ ACCOMPLISHMENTS =
         WALRUSDART_TITLE = "Back To You, Friend",
         WALRUSDART_DESC = "Defeat a Mac Tusk with a Blow Dart.",
 
-        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =

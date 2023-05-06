@@ -147,7 +147,7 @@ ACCOMPLISHMENTS =
         WALRUSDART_TITLE = "눈에는 눈이라네",
         WALRUSDART_DESC = "맥터스크를 다트로 처치",
 
-        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =

@@ -200,7 +200,6 @@ function RegisterCombatAchievementEntries(root)
         {
             name        = "brightshadestaff",
             Record      = function(data) return data and data.numBrightshadeKilled end,
-            RecordLabel = "",
             Check       = function(data) return data and data.numBrightshadeKilled and data.numBrightshadeKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         }
     }

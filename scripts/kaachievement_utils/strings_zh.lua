@@ -147,7 +147,7 @@ ACCOMPLISHMENTS =
         WALRUSDART_TITLE = "回到你身边，朋友",
         WALRUSDART_DESC = "使用吹镖击海象爸爸。",
 
-        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
+        BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
     HUNT =
