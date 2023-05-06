@@ -146,7 +146,7 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "Back To You, Friend",
         WALRUSDART_DESC = "Defeat a Mac Tusk with a Blow Dart.",
-        
+
         BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
     },
@@ -260,7 +260,7 @@ ACCOMPLISHMENTS =
 
         LORDFRUITFLY_TITLE = "Bugbusters",
         LORDFRUITFLY_DESC = "Defeat the Lord of the Fruit Flies.",
-        
+
         DAYWALKER_TITLE = "Shattered Chains",
         DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 

@@ -89,11 +89,15 @@ local function OnKilledOther(player)
                 manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
                 manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
             end
+        end
+    end)
 
-            if weapon and weapon.prefab == "staff_lunarplant" then
-                manager.numBrightshadeKilled = manager.numBrightshadeKilled + 1
-                manager:DoAchieve({category=categoryName, name="brightshadestaff"}, {"numBrightshadeKilled"})
-            end
+    -- @Note: "ka_KilledOtherWithWeapon" event has dependency on achievement_character.lua
+    player:ListenForEvent("ka_KilledOtherWithWeapon", function(player, data)
+        local weapon = data.weapon
+        if weapon and weapon.prefab == "staff_lunarplant" then
+            manager.numBrightshadeKilled = manager.numBrightshadeKilled + 1
+            manager:DoAchieve({category=categoryName, name="brightshadestaff"}, {"numBrightshadeKilled"})
         end
     end)
 end

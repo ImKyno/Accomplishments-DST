@@ -146,9 +146,9 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "以牙還牙",
         WALRUSDART_DESC = "使用吹箭殺死 1 隻海象。",
-        
-        BRIGHTSHADESTAFF_TITLE = "Shooting From the Stars",
-        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+
+        BRIGHTSHADESTAFF_TITLE = "我要代替月亮懲罰你！",
+        BRIGHTSHADESTAFF_DESC = "使用 Brightshade Staff 殺死 20 隻生物。",
     },
     HUNT =
     {
