@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "수염 괴물",
-        WILSON1_DESC = "윌슨으로 20일 이상 수염 깎지 말기",
-        WILSON2_TITLE = "매끈매끈",
-        WILSON2_DESC = "윌슨으로 수염 없이 겨울나기",
+        WILSON1_TITLE = "The Chosen One",
+        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
+        WILSON2_TITLE = "Emergency Food",
+        WILSON2_DESC = "As Wilson, store something inside your beard.",
 
         WILLOW1_TITLE = "난연성",
         WILLOW1_DESC = "윌로우로 라이터를 이용해 음식 40개 요리",

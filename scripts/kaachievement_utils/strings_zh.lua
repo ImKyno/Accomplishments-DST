@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "胡须怪物",
-        WILSON1_DESC = "作为威尔逊，20 天内不要刮胡子。",
-        WILSON2_TITLE = "无胡子",
-        WILSON2_DESC = "扮演威尔逊，在没有胡子的情况下度过冬天。",
+        WILSON1_TITLE = "The Chosen One",
+        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
+        WILSON2_TITLE = "Emergency Food",
+        WILSON2_DESC = "As Wilson, store something inside your beard.",
 
         WILLOW1_TITLE = "易燃",
         WILLOW1_DESC = "作为薇洛，打火机烹饪总共 40 件物品。",

@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "The Beard Monster",
-        WILSON1_DESC = "As Wilson, don't shave your beard during 20 days.",
-        WILSON2_TITLE = "Beardless",
-        WILSON2_DESC = "As Wilson, survive the Winter without your beard.",
+        WILSON1_TITLE = "The Chosen One",
+        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
+        WILSON2_TITLE = "Emergency Food",
+        WILSON2_DESC = "As Wilson, store something inside your beard.",
 
         WILLOW1_TITLE = "Inflammable",
         WILLOW1_DESC = "As Willow, cook a total of 40 items with Willow's Lighter.",

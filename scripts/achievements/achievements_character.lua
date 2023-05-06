@@ -9,9 +9,6 @@ local categoryName = "Character"
 
 local variables =
 {
-    -- Wilson
-    maxBeardedDay = 0,
-
     -- Willow
     numCookedWithLighter = 0,
 
@@ -61,7 +58,8 @@ local variables =
 local bool_variables =
 {
     -- Wilson
-    beardlessWinter = false,
+    hasBecameLunarOrShadowAllegiance = false,
+    hasPutItemInBeard = false,
 
     -- Willow
     hasPassedWillow2 = false,
@@ -143,32 +141,18 @@ end
 local function SetupWilsonFunctions(player)
     local manager = player.components.kaachievementmanager
 
-    local beard = player.components.beard
-    if beard then
-        beard:WatchWorldState("cycles", function(beard)
-            manager.maxBeardedDay = math.max(manager.maxBeardedDay, beard.daysgrowth)
-            manager:DoAchieve({category=categoryName, name="wilson1"}, {"maxBeardedDay"})
-        end)
-
-        -- Initialize this when player joins the world.
-        player.ka_isWinter = TheWorld.state.iswinter
-
-        player.WatcherIsWinter = function()
-            if TheWorld.state.iswinter then
-                player.ka_isWinter = true
-            else
-                -- Was winter and now it's not.
-                local skin, length = beard:GetBeardSkinAndLength()
-                if player.ka_isWinter == true and length == nil and not IsEntityDeadOrGhost(player) then
-                    manager.beardlessWinter = true
-                    manager:DoAchieve({category=categoryName, name="wilson2"}, {"beardlessWinter"})
-                    -- player:StopWatchingWorldState("iswinter", player.WatcherIsWinter)    -- Comment this to support trophy reset
-                end
-                player.ka_isWinter = false
-            end
+    player:ListenForEvent("onactivateskill_server", function(inst, data)
+        local skill = data and data.skill
+        if skill == "wilson_allegiance_lunar" or skill == "wilson_allegiance_shadow" then
+            manager.hasBecameLunarOrShadowAllegiance = true
+            manager:DoAchieve({category=categoryName, name="wilson1"}, {"hasBecameLunarOrShadowAllegiance"})
         end
-        player:WatchWorldState("iswinter", player.WatcherIsWinter)
-    end
+    end)
+
+    player:ListenForEvent("ka_PutItemInBeard", function()
+        manager.hasPutItemInBeard = true
+        manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
+    end)
 end
 
 -- Willow
@@ -983,6 +967,17 @@ local function SetupWx78ScannerFunctions(inst)
     end
 end
 
+-- function SetupBeardSackFunctions(inst)
+local function SetupBeardSackFunctions(inst)
+    -- self.inst:PushEvent("itemget", { item = inst, slot = slot, src_pos = src_pos })
+    inst:ListenForEvent("itemget", function(inst, data)
+        local owner = inst.components.inventoryitem:GetGrandOwner()
+        if owner and owner:HasTag("player") then
+            owner:PushEvent("ka_PutItemInBeard", data)
+        end
+    end)
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -1043,6 +1038,10 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupChessJunkFunctions(inst)
         elseif inst.prefab == "wx78_scanner" then
             SetupWx78ScannerFunctions(inst)
+        elseif inst.prefab == "beard_sack_1" or
+               inst.prefab == "beard_sack_2" or
+               inst.prefab == "beard_sack_3" then
+            SetupBeardSackFunctions(inst)
         end
 
         -- @Note: "killed" event will be triggered even if mob is killed in hands, which is not expected.
@@ -1090,13 +1089,13 @@ _G[registerEntriesFuncName] = function(root)
     {
         {
             name        = "wilson1",
-            Record      = function(data) return data and data.maxBeardedDay end,
-            Check       = function(data) return data and data.maxBeardedDay and data.maxBeardedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
+            Record      = function(data) return data and data.hasBecameLunarOrShadowAllegiance end,
+            Check       = function(data) return data and data.hasBecameLunarOrShadowAllegiance or false end,
         },
         {
             name        = "wilson2",
-            Record      = function(data) return data and data.beardlessWinter end,
-            Check       = function(data) return data and data.beardlessWinter or false end,
+            Record      = function(data) return data and data.hasPutItemInBeard end,
+            Check       = function(data) return data and data.hasPutItemInBeard or false end,
         },
         {
             name        = "willow1",

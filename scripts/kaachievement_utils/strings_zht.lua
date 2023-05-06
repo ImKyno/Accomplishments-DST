@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "鬍子怪",
-        WILSON1_DESC = "使用威爾森時，超過 20 天不刮鬍子。",
-        WILSON2_TITLE = "嘴上無毛，辦事不牢！",
-        WILSON2_DESC = "使用威爾森時，在沒有蓄鬍子的狀況下活過冬天。",
+        WILSON1_TITLE = "天選之人",
+        WILSON1_DESC = "使用威爾森時，選擇成為 Shadow Courtier 或 Lunar Innovator。",
+        WILSON2_TITLE = "備用糧食",
+        WILSON2_DESC = "使用威爾森時，把東西藏在鬍子裡面。",
 
         WILLOW1_TITLE = "烤熟了再上",
         WILLOW1_DESC = "使用薇洛時，用你的打火機烤 40 個食物。",

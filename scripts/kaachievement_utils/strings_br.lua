@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "O Monstro da Barba",
-        WILSON1_DESC = "Como Wilson, Não se barbeie por 20 dias consecutivos.",
-        WILSON2_TITLE = "Sem Barba",
-        WILSON2_DESC = "Como Wilson, sobreviva ao Inverno sem sua barba.",
+        WILSON1_TITLE = "The Chosen One",
+        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
+        WILSON2_TITLE = "Emergency Food",
+        WILSON2_DESC = "As Wilson, store something inside your beard.",
 
         WILLOW1_TITLE = "Inflamável",
         WILLOW1_DESC = "Como Willow, cozinhe um total de 40 itens com o Willow's Lighter.",
