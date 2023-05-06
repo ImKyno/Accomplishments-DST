@@ -37,7 +37,7 @@ local boss_data =
     { index=18, prefab = "eyeofterror",          varName = "numKilledEyeOfTerror",      trophyName = "eyeofterror" },
     { index=19, prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
     { index=20, prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
-	{ index=25, prefab = "daywalker",            varName = "numKilledDaywalker",        trophyName = "daywalker" },
+    { index=25, prefab = "daywalker",            varName = "numKilledDaywalker",        trophyName = "daywalker" },
 }
 
 local boss_prefabs = {}
@@ -188,6 +188,14 @@ local function OnPlayerKilledBoss(player)
     end)
 end
 
+local function SetupDayWalkerFunctions(inst)
+    inst:ListenForEvent("minhealth", function(inst)
+        if not POPULATING then
+            BroadcastEventForNearPlayers(inst, { victim = inst })
+        end
+    end)
+end
+
 -- RegisterBossAchievements(inst)
 function RegisterBossAchievements(inst)
     if inst:HasTag("player") then
@@ -201,6 +209,13 @@ function RegisterBossAchievements(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             OnPlayerKilledBoss(player)
+        end
+    end
+
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if inst.prefab == "daywalker" then
+            SetupDayWalkerFunctions(inst)
         end
     end
 end
