@@ -237,7 +237,7 @@ local function SetupMandrakeFunctions(inst)
                 not (v.components.pinnable ~= nil and v.components.pinnable:IsStuck()) and
                 not (v.components.fossilizable ~= nil and v.components.fossilizable:IsFossilized()) then
 
-                if v ~= inst and v:HasTag("player") then
+                if v ~= inst and v:HasTag("player") and inst.userid then
                     if v.mandrake_effecting == nil then
                         v.mandrake_effecting = {}
                     end
