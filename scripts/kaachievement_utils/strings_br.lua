@@ -427,10 +427,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "The Chosen One",
-        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
-        WILSON2_TITLE = "Emergency Food",
-        WILSON2_DESC = "As Wilson, store something inside your beard.",
+        WILSON1_TITLE = "O Escolhido",
+        WILSON1_DESC = "Como Wilson, se torne um Shadow Courtier ou um Lunar Innovator.",
+        WILSON2_TITLE = "Comida de Emergência",
+        WILSON2_DESC = "Como Wilson, guarde comida dentro de sua própria barba.",
 
         WILLOW1_TITLE = "Inflamável",
         WILLOW1_DESC = "Como Willow, cozinhe um total de 40 itens com o Willow's Lighter.",

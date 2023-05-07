@@ -430,7 +430,7 @@ ACCOMPLISHMENTS =
         WILSON1_TITLE = "天選之人",
         WILSON1_DESC = "使用威爾森時，選擇成為 Shadow Courtier 或 Lunar Innovator。",
         WILSON2_TITLE = "備用糧食",
-        WILSON2_DESC = "使用威爾森時，把東西藏在鬍子裡面。",
+        WILSON2_DESC = "使用威爾森時，把食物藏在鬍子裡面。",
 
         WILLOW1_TITLE = "烤熟了再上",
         WILLOW1_DESC = "使用薇洛時，用你的打火機烤 40 個食物。",

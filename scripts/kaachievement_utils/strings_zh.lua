@@ -430,7 +430,7 @@ ACCOMPLISHMENTS =
         WILSON1_TITLE = "The Chosen One",
         WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
         WILSON2_TITLE = "Emergency Food",
-        WILSON2_DESC = "As Wilson, store something inside your beard.",
+        WILSON2_DESC = "As Wilson, stash food inside your beard.",
 
         WILLOW1_TITLE = "易燃",
         WILLOW1_DESC = "作为薇洛，打火机烹饪总共 40 件物品。",
