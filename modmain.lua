@@ -85,9 +85,31 @@ AddPrefabPostInitAny(function(inst)
             print("data.kaAchievementManager", data.kaAchievementManager)
             if data.kaAchievementManager then print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight) end
 
-            local cmp = player.components.kaachievementmanager
-            if data.kaAchievementManager and cmp and cmp.Merge then
-                cmp:Merge(data.kaAchievementManager)
+            local manager = player.components.kaachievementmanager
+            if data.kaAchievementManager and manager and manager.Merge then
+                manager:Merge(data.kaAchievementManager)
+            end
+
+            -- Hotfix for wilson1 and wilson2
+            -- Reset wilson1 and wilson2 trophy states if it was completed before timestamp 1683427080 (6 May @ 7:38pm PDT).
+            -- The wilson1 and wilson2 trophies was replaced with new trophy rules at that time.
+            local completedVarName = _G.GetCompletedVarName("Character", "wilson1")
+            local completedState = manager[completedVarName]
+            if completedState and
+               completedState.irl and
+               type(completedState.irl) == "number" and
+               completedState.irl < 1683427080 then
+                manager[completedVarName] = nil
+                manager:DoAchieve({category=categoryName, name="wilson1"}, {"hasBecameLunarOrShadowAllegiance"})
+            end
+            completedVarName = _G.GetCompletedVarName("Character", "wilson2")
+            completedState = manager[completedVarName]
+            if completedState and
+               completedState.irl and
+               type(completedState.irl) == "number" and
+               completedState.irl < 1683427080 then
+                manager[completedVarName] = nil
+                manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
         end
     end
