@@ -643,8 +643,11 @@ local function SetupPlayerFunctions(player)
                 manager:DoAchieve({category=categoryName, name="catchfish"}, {varName})
             end
 
-            manager.timeFastFished = os.time() - player.ka_startFishingTime
-            manager:DoAchieve({category=categoryName, name="fastfish"}, {"timeFastFished"})
+            local timeFastFished = os.time() - player.ka_startFishingTime
+            if timeFastFished < manager.timeFastFished then
+                manager.timeFastFished = timeFastFished
+                manager:DoAchieve({category=categoryName, name="fastfish"}, {"timeFastFished"})
+            end
         end
 
         player.ka_startFishingTime = nil
