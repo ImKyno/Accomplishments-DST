@@ -387,7 +387,7 @@ function KaAchievementsPanelSetting:SetFilter(filter)
 end
 
 function KaAchievementsPanelSetting:GetSort()
-    return self.settings.sort or 0
+    return self.settings.sort and math.mod(self.settings.sort, #KAACHIEVEMENT.SORT) or 0
 end
 
 function KaAchievementsPanelSetting:SetSort(sort)
