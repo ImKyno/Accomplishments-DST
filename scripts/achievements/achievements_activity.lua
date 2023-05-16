@@ -860,7 +860,7 @@ local function SetupPigKingFunctions(inst)
         inst.GetMinigameScore = function(inst)
             local score = old_GetMinigameScore(inst)
             if score >= TUNING.KAACHIEVEMENT.ACTIVITY.PIGKING_MINIGAME_SCORE_MIN then
-                BroadcastEvent(inst, TUNING.PIG_MINIGAME_ARENA_RADIUS / 2, "ka_WonPigkingMiniGame")
+                BroadcastEvent(inst, TUNING.PIG_MINIGAME_ARENA_RADIUS, "ka_WonPigkingMiniGame")
             end
             return score
         end
