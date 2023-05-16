@@ -602,17 +602,33 @@ local function BuildAchievementsExplorer(panel)
                         assert(KAACHIEVEMENT.SORT[2] == "Alphabetically")
                         assert(KAACHIEVEMENT.SORT[3] == "Unlocked_Locked")
                         assert(KAACHIEVEMENT.SORT[4] == "Locked_Unlocked")
+                        assert(KAACHIEVEMENT.SORT[5] == "Completed_Time")
 
                         local entries = category_entries
-                        if sort == 1 then
+
+                        -- While lua array is 1-indexed, our sort variable is 0-indexed.
+                        if sort == 1 or sort == 4 then
                             -- Perform deepcopy so the sorting doesn't affect the original order.
                             entries = deepcopy(entries)
 
-                            -- Sort the title strings alphabetically
-                            table.sort(entries,
-                                function (k1, k2)
-                                    return GetTrophyTitle(category_name, k1.name) < GetTrophyTitle(category_name, k2.name)
-                                end)
+                            if sort == 1 then
+                                -- Sort the title strings alphabetically
+                                table.sort(entries,
+                                    function (k1, k2)
+                                        return GetTrophyTitle(category_name, k1.name) < GetTrophyTitle(category_name, k2.name)
+                                    end)
+                            elseif sort == 4 then
+                                -- Sort the trophies by completed time
+                                table.sort(entries,
+                                    function (k1, k2)
+                                        local when1 = data[GetCompletedVarName(category_name, k1.name)]
+                                        when1 = when1 and -when1.irl or 0
+                                        local when2 = data[GetCompletedVarName(category_name, k2.name)]
+                                        when2 = when2 and -when2.irl or 0
+
+                                        return when1 < when2
+                                    end)
+                            end
                         end
 
                         -- Insert the incompleted achievements at first

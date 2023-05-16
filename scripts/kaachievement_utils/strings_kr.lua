@@ -80,6 +80,7 @@ ACCOMPLISHMENTS =
             ALPHABETICALLY = "정렬: 가나다순",
             UNLOCKED_LOCKED = "정렬: 달성 우선",
             LOCKED_UNLOCKED = "정렬: 미달성 우선",
+            COMPLETED_TIME = "Sort: Completed Time",
         },
     },
     MASTERY =

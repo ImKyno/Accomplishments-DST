@@ -98,6 +98,7 @@ KAACHIEVEMENT =
         "Alphabetically",
         "Unlocked_Locked",
         "Locked_Unlocked",
+        "Completed_Time",
     },
     LANGS =
     {
