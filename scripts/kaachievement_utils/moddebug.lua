@@ -125,13 +125,14 @@ _G.ka_unlockallcombattrophy = function(player)
     if manager then
         manager:DebugSet("numKilledHound", math.max(manager["numKilledHound"], 100))
         manager:DebugSet("numKilledWorm", math.max(manager["numKilledWorm"], 100))
-        manager:DebugSet("numKilledPigman", math.max(manager["numKilledPigman"], 30))
-        manager:DebugSet("numKilledBunnyman", math.max(manager["numKilledBunnyman"], 30))
+        manager:DebugSet("numKilledPigman", math.max(manager["numKilledPigman"], 40))
+        manager:DebugSet("numKilledBunnyman", math.max(manager["numKilledBunnyman"], 40))
         manager:DebugSet("numKilledKrampus", math.max(manager["numKilledKrampus"], 10))
         manager:DebugSet("numKilledRocky", math.max(manager["numKilledRocky"], 5))
         manager:DebugSet("numKilledGhost", math.max(manager["numKilledGhost"], 1))
         manager:DebugSet("numKilledShark", math.max(manager["numKilledShark"], 1))
         manager:DebugSet("numDartKilledWalrus", math.max(manager["numDartKilledWalrus"], 1))
+        manager:DebugSet("numBrightshadeKilled", math.max(manager["numBrightshadeKilled"], 20))
 
         -- Update trophy status
         manager:DoAchieve()
