@@ -80,7 +80,7 @@ ACCOMPLISHMENTS =
             ALPHABETICALLY = "Sort: Alphabetically",
             UNLOCKED_LOCKED = "Sort: Unlocked/Locked",
             LOCKED_UNLOCKED = "Sort: Locked/Unlocked",
-            COMPLETED_TIME = "Sort: Completed Time",
+            COMPLETED_TIME = "Sort: Last Accomplished",
         },
     },
     MASTERY =

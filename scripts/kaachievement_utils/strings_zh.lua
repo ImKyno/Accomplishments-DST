@@ -80,7 +80,7 @@ ACCOMPLISHMENTS =
             ALPHABETICALLY = "排序：按字母顺序",
             UNLOCKED_LOCKED = "排序：解锁/锁定",
             LOCKED_UNLOCKED = "排序：锁定/解锁",
-            COMPLETED_TIME = "Sort: Completed Time",
+            COMPLETED_TIME = "排序：解鎖順序",
         },
     },
     MASTERY =

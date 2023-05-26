@@ -152,9 +152,11 @@ function KaAchievementsPanel:BakeButtonBar()
         "achievements_buttons_alphabetic.tex",      -- Alphabetically
         "achievements_buttons_unlockedonly.tex",    -- Unlocked Only
         "achievements_buttons_lockedonly.tex",      -- Locked Only
-        "achievements_buttons_unlocked.tex",        -- Unlocked/Locked
-        "achievements_buttons_locked.tex",          -- Locked/Unlocked
+        -- "achievements_buttons_unlocked.tex",        -- Unlocked/Locked
+        -- "achievements_buttons_locked.tex",          -- Locked/Unlocked
+        "achievements_buttons_latest.tex",         -- Completed Time
     }
+    assert(#sort_tex == #KAACHIEVEMENT.SORT);
 
     for i,v in ipairs(button_list) do
         local button = self.button_bar:AddChild(

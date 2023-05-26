@@ -80,7 +80,7 @@ ACCOMPLISHMENTS =
             ALPHABETICALLY = "Filtrar: Alfabeticamente",
             UNLOCKED_LOCKED = "Filtrar: Desbloqueado/Bloqueado",
             LOCKED_UNLOCKED = "Filtrar: Bloqueado/Desbloqueado",
-            COMPLETED_TIME = "Sort: Completed Time",
+            COMPLETED_TIME = "Filtrar: Conquistado Recentemente",
         },
     },
     MASTERY =
