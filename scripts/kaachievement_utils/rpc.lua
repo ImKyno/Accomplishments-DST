@@ -64,8 +64,10 @@ local function KaSaveInClient(save_now)
 
                 local compress = true
                 TheSim:SetPersistentString(modName, json.encode(dataFromClient), compress)
-                ThePlayer.ka_load_task:Cancel()
-                ThePlayer.ka_load_task = nil
+                if ThePlayer.ka_load_task then
+                    ThePlayer.ka_load_task:Cancel()
+                    ThePlayer.ka_load_task = nil
+                end
             elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
                 -- assert(false and "Cannot save client data. Failed to request from server.")
                 print(modName, "[Error] Cannot save client data. Failed to request from server.")
@@ -86,6 +88,7 @@ end
 -- AddClientModRPCHandler(modName, "SaveInClient", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modName, "SaveInClient"), _player.userid, save_now)
 AddClientModRPCHandler(modName, "SaveInClient", function(save_now)
+    print(modName, "SaveInClient", save_now)
     KaSaveInClient(save_now)
 end)
 

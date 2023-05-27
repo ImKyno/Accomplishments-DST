@@ -154,13 +154,11 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
                             SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
                             self[completedVarName] = GetAchievedTime()
                             KaBroadcastAnnounceTrophy(self.player.userid, kk, v.name)
-                            self.isDirty = true
                         end
                     else
                         if self[completedVarName] ~= nil then
                             print(modName, string.format("Reset %s to nil", completedVarName))
                             self[completedVarName] = nil
-                            self.isDirty = true
                         end
                     end
 
@@ -173,14 +171,7 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
         end
     end
 
-    print(modName, "self.isDirty", self.isDirty)
-
-    if self.isDirty == true then
-        local save_now = false
-        KaUnifiedClientSave(self.player, save_now)
-    end
-
-    self.isDirty = false
+    -- Adai: We don't save here. We save the data in client only when world saves or player leaves.
 end
 
 -- KaAchievementManager:GetInitVal(...)

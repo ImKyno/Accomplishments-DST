@@ -123,6 +123,17 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
+-- For saving user data in client before leaving the server.
+if _G.TheNet:GetIsClient() then
+    local old_SerializeUserSession = _G.SerializeUserSession
+    _G.SerializeUserSession = function(player, isnewspawn)
+        print(modName, "SerializeUserSession(): Save trophy data in client.")
+        local save_now = true
+        _G.KaUnifiedClientSave(player, save_now)
+        old_SerializeUserSession(player, isnewspawn)
+    end
+end
+
 -- For debugging.
 if _G.TheNet:GetIsClient() then
     _G.TheInput:AddKeyHandler(_G.KaAchievementKeyHandler)
