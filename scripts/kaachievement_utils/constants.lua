@@ -4,7 +4,7 @@ TUNING.KAACHIEVEMENT =
 {
     RPC =
     {
-        SAVE_DELAY       = 3,
+        SAVE_DELAY       = TUNING.TOTAL_DAY_TIME / 4,
         POPUP_FADE_DELAY = 5,
     },
     BOSS =

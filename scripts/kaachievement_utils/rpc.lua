@@ -78,7 +78,7 @@ local function KaSaveInClient(save_now)
         print(modName, "KaSaveInClient()", "Save now.")
         _KaSaveInClient()
     else
-        print(modName, "KaSaveInClient()", "Save in 3 seconds.")
+        print(modName, "KaSaveInClient()", "Save in " .. tostring(delay) ..  " seconds.")
         ThePlayer:DoTaskInTime(delay, _KaSaveInClient)
     end
 end
