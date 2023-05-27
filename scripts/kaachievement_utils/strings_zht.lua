@@ -265,8 +265,8 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "斷開鎖練",
         DAYWALKER_DESC = "擊敗 Nightmare Werepig。",
 
-        DEERCLOPSYULE_TITLE = "我看到處都是紅的",
-        DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗冬王。",
+        DEERCLOPSYULE_TITLE = "殺紅眼",
+        DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗雷射眼冬王。",
 
         ALLBOSSES_TITLE = "征服者入侵",
         ALLBOSSES_DESC = "擊敗所有頭目。",
