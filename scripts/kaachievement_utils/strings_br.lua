@@ -27,8 +27,8 @@ ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
-            ENABLE_SOUND = "Enable Sound Effect",
-            ENABLE_SOUND_HOVER = "Enable notification sound",
+            VOLUME = "Volume: ",
+            VOLUME_HOVER = "Ajustar volume da notificação",
 
             SHOW_TIME = "Ver Conclusão",
             SHOW_TIME_HOVER = "Mostrar tempo concluído",

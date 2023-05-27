@@ -27,8 +27,8 @@ ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
-            ENABLE_SOUND = "Enable Sound Effect",
-            ENABLE_SOUND_HOVER = "Enable notification sound",
+            VOLUME = "提示音量: ",
+            VOLUME_HOVER = "设定成就提示音效音量",
 
             SHOW_TIME = "显示时间戳记",
             SHOW_TIME_HOVER = "显示成就完成的时间",

@@ -27,8 +27,8 @@ ACCOMPLISHMENTS =
         },
         PANEL_SETTING =
         {
-            ENABLE_SOUND = "開啟音效提示",
-            ENABLE_SOUND_HOVER = "成就達成時跳出音效提示",
+            VOLUME = "提示音量：",
+            VOLUME_HOVER = "設定成就提示音效音量",
 
             SHOW_TIME = "顯示時間戳記",
             SHOW_TIME_HOVER = "顯示成就完成的時間",

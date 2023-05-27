@@ -177,24 +177,6 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     self.group = self.root:AddChild(Widget("group"))
     local offset_h = 0
 
-    -- Checkbox for enabling sound alert for achievement completion
-    self.cboxEnableSound = self.group:AddChild(
-        CreateCheckBox(
-            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ENABLE_SOUND,
-            STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.ENABLE_SOUND_HOVER,
-            function() return self.cboxEnableSound:OnClick() end,
-            self:ShouldEnableSound()))  -- Default checked status
-
-    self.cboxEnableSound.OnClick = function(cbox)
-        cbox.checked = not cbox.checked
-        self:SetEnableSound(cbox.checked) -- Check means to show
-        self.panel.grid:RefreshView()
-        return cbox.checked
-    end
-
-    self.cboxEnableSound:SetPosition(0, offset_h-0.5*height)
-    offset_h = offset_h - height - row_spacing
-
     -- Checkbox for timestamp
     self.cboxShowTimeStamp = self.group:AddChild(
         CreateCheckBox(
@@ -250,6 +232,28 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
     end
 
     self.cboxAnnounceTrophy:SetPosition(0, offset_h-0.5*height)
+    offset_h = offset_h - height - row_spacing
+
+    -- Spinner for volume of sound alert for achievement completion
+    local selectedIndex = 1
+    local volumes = {}
+    local volume_count = 20
+    for i = 0,volume_count do
+        local data = i / volume_count
+        table.insert(volumes, {text=STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.VOLUME .. tostring(100*i/volume_count) .. "%", data=data})
+        if self:GetVolume() == data then
+            selectedIndex = i
+        end
+    end
+    self.spinnerVolume = self.group:AddChild(CreateTextSpinner(volumes, selectedIndex, STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.VOLUME_HOVER))
+
+    self.spinnerVolume:SetOnChangedFn(function(volume)
+        if volume and type(volume) == "number" then
+            self:SetVolume(volume)
+        end
+    end)
+
+    self.spinnerVolume:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
     -- Spinner for language
@@ -341,12 +345,12 @@ function KaAchievementsPanelSetting:InitSettings()
     self.settings = GetKaAchievementSettings()
 end
 
-function KaAchievementsPanelSetting:ShouldEnableSound()
-    return not (self.settings.disableSound and true or false)
+function KaAchievementsPanelSetting:GetVolume()
+    return type(self.settings.volume) == "number" and self.settings.volume or 1.0
 end
 
-function KaAchievementsPanelSetting:SetEnableSound(enable)
-    self.settings.disableSound = not (enable and true or false)
+function KaAchievementsPanelSetting:SetVolume(volume)
+    self.settings.volume = volume
     self:SaveSettings()
 end
 

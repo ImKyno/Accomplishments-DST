@@ -216,7 +216,22 @@ end
 function GetKaAchievementSettings()
     local settings = TheFrontEnd and TheFrontEnd.KaAchievementSettings
 
+    local default_settings =
+    {
+        volume         = 0.5,     -- in range [0.0, 1.0]
+        hideTime       = true,
+        hideCounter    = true,
+        announceTrophy = false,
+        filter         = false,
+        sort           = 0,
+        lang           = "en",
+        showSetting    = false,
+        hotkey         = KEY_F4,
+    }
+
     if settings == nil then
+        settings = {}
+
         TheSim:GetPersistentString(settingsFileName, function(load_success, data)
             if load_success and data then
                 local status, data = pcall(function() return json.decode(data) end)
@@ -227,22 +242,13 @@ function GetKaAchievementSettings()
             else
                 print(modName, 'Failed to load persistent data', settingsFileName)
             end
-
-            if settings == nil then
-                settings =
-                {
-                    disableSound   = false,
-                    hideTime       = true,
-                    hideCounter    = true,
-                    announceTrophy = false,
-                    filter         = false,
-                    sort           = 0,
-                    lang           = "en",
-                    showSetting    = false,
-                    hotkey         = KEY_F4,
-                }
-            end
         end)
+    end
+
+    for k,v in pairs(default_settings) do
+        if settings[k] == nil then
+            settings[k] = v
+        end
     end
 
     return settings
