@@ -21,6 +21,34 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "Settings",
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} has accomplished: ",
+
+        -- For status announcement
+        ANNOUNCE_TYPE =
+        {
+            TODO =
+            {
+                "{mouse_icon} I need to accomplish the trophy \"{trophy_name}\".",
+                "{mouse_icon} Can someone help me accomplish the trophy \"{trophy_name}\"?",
+                "{mouse_icon} Let's accomplish the trophy \"{trophy_name}\" together!",
+            },
+            DONE =
+            {
+                "{mouse_icon} I have accomplished the trophy \"{trophy_name}\"!"
+            },
+            DATE_GAME =
+            {
+                "{mouse_icon} I accomplished the trophy \"{trophy_name}\" on {date_game}."
+            },
+            DATE_IRL =
+            {
+                "{mouse_icon} I accomplished the trophy \"{trophy_name}\" on {date_irl}."
+            },
+            LABEL =
+            {
+                "{mouse_icon} My \"{trophy_name}\" trophy progress: {progress}."
+            },
+        },
+
         PANEL =
         {
             DELETE = "Delete your progress",

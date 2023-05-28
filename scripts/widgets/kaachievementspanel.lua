@@ -31,9 +31,10 @@ local dialog_w = row_w
 local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
 
 -- Class KaAchievementsPanel.
-local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)
+local KaAchievementsPanel = Class(Widget, function(self, parent_screen, session_identifier, userid)
     Widget._ctor(self, "KaAchievementsPanel")
 
+    self.parent_screen = parent_screen
     self.session_identifier = session_identifier
     self.userid = userid
 
@@ -90,6 +91,30 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
 
     self:LoadAndBakePage()
 end)
+
+
+local function AnnounceTrophy(data, announceType)
+    if announceType == nil then return end
+
+    local fmt = nil
+    for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
+        local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
+        if announceType == type and candidates ~= nil then
+            fmt = GetRandomItem(candidates)
+            break
+        end
+    end
+
+    if fmt ~= nil then
+        local replacement =
+        {
+            mouse_icon = STRINGS.LMB,
+            trophy_name = data.title,
+        }
+        TheNet:Say(subfmt(fmt, replacement))
+    end
+end
+
 
 function KaAchievementsPanel:OnSettingButtonShow(button, visible)
     if visible then
@@ -440,6 +465,33 @@ local function BuildAchievementsExplorer(panel)
             widget.candidateBtn:Hide()
             widget.data = data
 
+            local _OnControl = widget.OnControl
+            widget.OnControl = function(self, control, down)
+                if control == CONTROL_ACCEPT and TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
+                    if down then
+                        TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
+                    else
+                        dumptable(data)
+                        if InGamePlay() then
+                            local announceType = nil
+
+                            if not data.is_category then
+                                if data.completed then
+                                    announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.DONE
+                                else
+                                    announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.TODO
+                                end
+                            end
+
+                            AnnounceTrophy(data, announceType)
+                            context.parent_screen:_Close()
+                            return false
+                        end
+                    end
+                end
+                -- return _OnControl(self, control, down)
+            end
+
             if data.is_category == true then
                 widget.title:SetString(data.title)
                 widget.count:SetString(data.count)
@@ -674,6 +726,7 @@ local function BuildAchievementsExplorer(panel)
             {
                 settingWidget    = panel.settingWidget,
                 candidatesWidget = panel.candidatesWidget,
+                parent_screen    = panel.parent_screen,
             },
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,

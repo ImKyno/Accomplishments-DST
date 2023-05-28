@@ -78,6 +78,16 @@ KAACHIEVEMENT =
     EXTRA_TROPHY_IMAGE_PATH = {},
     EXTRA_BUTTON_IMAGE_PATH = {},
 
+    -- For status announcement
+    ANNOUNCE_TYPE =
+    {
+        TODO = "todo",
+        DONE = "done",
+        DATE_GAME = "date_game",
+        DATE_IRL = "date_irl",
+        LABEL = "label"
+    },
+
     -- Achievement categories to load
     CATEGORIES =
     {
