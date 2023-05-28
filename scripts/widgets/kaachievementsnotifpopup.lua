@@ -11,6 +11,8 @@ local fade_alpha = 0.0
 local rect_w, rect_h = 429 * scale, 104 * scale
 local text_extra_offset_x = -5 * scale
 
+require "scheduler"
+
 -- Class KaAchievementsNotifPopUp
 local KaAchievementsNotifPopUp = Class(Widget, function(self, player)
     Widget._ctor(self, "KaAchievementsNotifPopUp")
@@ -158,11 +160,11 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
 
     -- Delay param.sound seconds before playing the sound
     if param.sound and erode_amount >= param.sound then
-        if GetKaAchievementSettings().volume and GetKaAchievementSettings().volume > 0 and TheFocalPoint and TheFocalPoint.SoundEmitter ~= nil then
-            tfp:DoTaskInTime(0.2, function()
+        if GetKaAchievementSettings().volume and GetKaAchievementSettings().volume > 0 then
+            scheduler:ExecuteInTime(0.2, function()
                 local identifier = "kaachievement_notify"
-                tfp.SoundEmitter:PlaySound("dontstarve/common/shrine/shrine_final", identifier)
-                tfp.SoundEmitter:SetVolume(identifier, GetKaAchievementSettings().volume)
+                TheFrontEnd:GetSound():PlaySound("dontstarve/common/shrine/shrine_final", identifier)
+                TheFrontEnd:GetSound():SetVolume(identifier, GetKaAchievementSettings().volume)
             end)
         end
         param.sound = nil
