@@ -246,6 +246,7 @@ _G.ka_giveallbooks = function(player)
 end
 
 -- ka_debugservertrophyannounce(TheNet:GetClientTable()[1])
+-- ka_debugservertrophyannounce(TheNet:GetClientTable()[1], "Time", "firstnight")
 _G.ka_debugservertrophyannounce = function(player, category_name, trophy_name)
     local userid = TheNet:GetUserID()
     player = player or _G.ConsoleCommandPlayer()

@@ -285,18 +285,24 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
     if userid then
         local clientTable = TheNet:GetClientTable() or nil
 
+        local function sendRpcTo(receiver_userid)
+            SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, receiver_userid, category_name, trophy_name)
+            -- local data_str = json.encode({from_who=userid, to_whom=receiver_userid, category_name=category_name, trophy_name=trophy_name})
+            -- SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), nil, data_str)
+        end
+
         -- SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), to_whom, from_who, category_name, trophy_name)
         if clientTable ~= nil then
             for i,client in ipairs(clientTable) do
                 if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
                     print("SendModRPCToClient (clientTable)", "ClientAnnounceTrophy", i, client.name, client.userid)
-                    SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, client.userid, category_name, trophy_name)
+                    sendRpcTo(client.userid)
                 end
             end
         else
             for i,v in ipairs(AllPlayers) do
                 print("SendModRPCToClient (AllPlayers)", "ClientAnnounceTrophy", i, v, v.userid)
-                SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, v.userid, category_name, trophy_name)
+                sendRpcTo(v.userid)
             end
         end
     else
