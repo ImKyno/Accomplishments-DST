@@ -283,37 +283,70 @@ end
 
 function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
     if userid then
-        local clientTable = TheNet:GetClientTable() or nil
+        local player = UserToPlayer(userid)
+        local clientTable = TheNet:GetClientTable()
+        local player_name = nil
+        local player_colour = nil
 
-        local function sendRpcTo(receiver_userid)
-            SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, receiver_userid, category_name, trophy_name)
-            -- local data_str = json.encode({from_who=userid, to_whom=receiver_userid, category_name=category_name, trophy_name=trophy_name})
-            -- SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), nil, data_str)
-        end
-
-        -- SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), to_whom, from_who, category_name, trophy_name)
-        if clientTable ~= nil then
+        if player then
+            player_name = player.name
+            player_colour = player.playercolour
+        elseif clientTable then
             for i,client in ipairs(clientTable) do
                 if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
-                    print("SendModRPCToClient (clientTable)", "ClientAnnounceTrophy", i, client.name, client.userid)
-                    sendRpcTo(client.userid)
+                    if client.userid == userid then
+                        player_name = client.name
+                        player_colour = client.colour
+                        break
+                    end
+                end
+            end
+        end
+
+        if player_name and player_colour then
+            local clientTable = TheNet:GetClientTable() or nil
+
+            local function sendRpc(data)
+                local data_str = json.encode(data)
+                print("KaBroadcastAnnounceTrophy(): ", data_str)
+                SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), nil, data_str)
+            end
+            local data =
+            {
+                from_who      = userid,
+                to_whom       = nil,
+                packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_COMPLETION,
+                player_name   = player_name,
+                player_colour = player_colour,
+                category_name = category_name,
+                trophy_name   = trophy_name
+            }
+
+            if clientTable ~= nil then
+                for i,client in ipairs(clientTable) do
+                    if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
+                        data.to_whom = client.userid
+                        sendRpc(data)
+                    end
+                end
+            else
+                for i,v in ipairs(AllPlayers) do
+                    data.to_whom = v.userid
+                    sendRpc(data)
                 end
             end
         else
-            for i,v in ipairs(AllPlayers) do
-                print("SendModRPCToClient (AllPlayers)", "ClientAnnounceTrophy", i, v, v.userid)
-                sendRpcTo(v.userid)
-            end
+            print("KaBroadcastAnnounceTrophy", string.format("player (%s) == nil", userid))
         end
     else
         print("KaBroadcastAnnounceTrophy", "userid == nil")
     end
 end
 
-function KaTrophyAnnounce(user_name, user_colour, trophy_title, sender_userid, sender_netid)
-    print("KaTrophyAnnounce", user_name, user_colour, trophy_title, sender_userid, sender_netid)
-    if user_name and user_colour and trophy_title then
-        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title, sender_userid, sender_netid)
+function KaTrophyAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    print("KaTrophyAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if user_name and user_colour and trophy_packet_json_str then
+        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     end
 end
 

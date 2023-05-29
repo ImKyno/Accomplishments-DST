@@ -78,6 +78,12 @@ KAACHIEVEMENT =
     EXTRA_TROPHY_IMAGE_PATH = {},
     EXTRA_BUTTON_IMAGE_PATH = {},
 
+    -- For RPC broadcast
+    RPC_PACKET_TYPE =
+    {
+        ANNOUNCE_TROPHY_COMPLETION = "announce_trophy_completion",
+    },
+
     -- For status announcement
     ANNOUNCE_TYPE =
     {
