@@ -123,13 +123,18 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
--- For saving user data in client before leaving the server.
+-- For saving user data in client, we inject the saving code in SerializeUserSession().
 if _G.TheNet:GetIsClient() then
     local old_SerializeUserSession = _G.SerializeUserSession
     _G.SerializeUserSession = function(player, isnewspawn)
-        print(modName, "SerializeUserSession(): Save trophy data in client.")
-        local save_now = true
-        _G.KaUnifiedClientSave(player, save_now)
+        -- We need TheWorld.net for masterSessionId for saving
+        print(modName, player, isnewspawn, _G.TheWorld.net, "SerializeUserSession(): Try saving trophy data in client.")
+        if _G.TheWorld.net then
+            local save_now = true
+            _G.KaUnifiedClientSave(player, save_now)
+        else
+            print(modName, "SerializeUserSession(): TheWorld.net is nil. Skip saving.")
+        end
         old_SerializeUserSession(player, isnewspawn)
     end
 end
