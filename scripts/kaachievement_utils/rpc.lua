@@ -50,9 +50,10 @@ local function KaSaveInClient(save_now)
         local data = {}
         local giveup_time  = 5
         local retry_period = 0.1
-        ThePlayer.ka_load_task = ThePlayer:DoPeriodicTask(retry_period, function()
+
+        local task = nil
+        task = scheduler:ExecutePeriodic(retry_period, function()
             -- Poll data from loader
-            ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if GetKaAchievementLoader().data ~= nil then
                 local dataFromServer = GetKaAchievementLoader().data
                 local dataFromClient = clientData
@@ -64,15 +65,13 @@ local function KaSaveInClient(save_now)
 
                 local compress = true
                 TheSim:SetPersistentString(modName, json.encode(dataFromClient), compress)
-                if ThePlayer.ka_load_task then
-                    ThePlayer.ka_load_task:Cancel()
-                    ThePlayer.ka_load_task = nil
+
+                if task then
+                    task:Cancel()
+                    task = nil
                 end
-            elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
-                -- assert(false and "Cannot save client data. Failed to request from server.")
-                print(modName, "[Error] Cannot save client data. Failed to request from server.")
             end
-        end)
+        end, giveup_time)
     end
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
