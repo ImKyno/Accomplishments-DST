@@ -245,6 +245,7 @@ _G.ka_giveallbooks = function(player)
     player.components.inventory:GiveItem(_G.DebugSpawn("book_research_station"))
 end
 
+-- ka_debugservertrophyannounce(TheNet:GetClientTable()[1])
 _G.ka_debugservertrophyannounce = function(player, category_name, trophy_name)
     local userid = TheNet:GetUserID()
     player = player or _G.ConsoleCommandPlayer()

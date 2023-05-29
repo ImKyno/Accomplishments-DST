@@ -129,47 +129,6 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
     end
 end)
 
--- AddClientModRPCHandler(modName, "ClientAnnounceTrophy", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, userid, category_name, trophy_name)
-AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, category_name, trophy_name)
-    local player = UserToPlayer(userid)
-    local player_name = nil
-    local player_colour = nil
-    if player then
-        player_name = player.name
-        player_colour = player.playercolour
-    else
-        local clientTable = TheNet:GetClientTable() or nil
-        if clientTable ~= nil then
-            for i,client in ipairs(clientTable) do
-                if ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) and client.userid == userid then
-                    player_name = client.name
-                    player_colour = client.colour
-                    break
-                end
-            end
-        else
-            print("RPC: ClientAnnounceTrophy:", "[Error] Both player and clientTable are not available")
-            return
-        end
-    end
-
-    local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
-    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, trophy_packet_json)
-
-    if player_name ~= nil and player_colour ~= nil then
-        if GetKaAchievementSettings().announceTrophy then
-            local sender_userid = userid
-            local sender_netid = TheNet:GetNetIdForUser(userid)
-            KaTrophyAnnounce(player_name, player_colour, trophy_packet_json, sender_userid, sender_netid)
-        else
-            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.", trophy_packet_json)
-        end
-    else
-        print("RPC: ClientAnnounceTrophy:", "player_name == nil or player_colour == nil", trophy_packet_json)
-    end
-end)
-
 local function GetDataToSend(player)
     assert(player ~= nil)
 
@@ -331,6 +290,8 @@ end)
 
 -- AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", ...)
 -- Broadcast server call: SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), sender_list, requester_id, to_whom, category_name, trophy_name)
+-- @note:
+--     Used in KaBroadcastAnnounceTrophy(), called in server side.
 AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", function(sender, requester_id, to_whom, category_name, trophy_name)
     DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", "(sender, requester_id, to_whom, category_name, trophy_name)", sender, requester_id, to_whom, category_name, trophy_name)
 
@@ -345,5 +306,47 @@ AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", function(sender, reque
             trophy_name)
     else
         DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", string.format("Player (%s) is not found in shard (%s). Drop in this shard.", tostring(to_whom), tostring(TheShard:GetShardId())))
+    end
+end)
+
+
+-- AddClientModRPCHandler(modName, "ClientAnnounceTrophy", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, userid, category_name, trophy_name)
+AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, category_name, trophy_name)
+    local player = UserToPlayer(userid)
+    local player_name = nil
+    local player_colour = nil
+    if player then
+        player_name = player.name
+        player_colour = player.playercolour
+    else
+        local clientTable = TheNet:GetClientTable() or nil
+        if clientTable ~= nil then
+            for i,client in ipairs(clientTable) do
+                if ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) and client.userid == userid then
+                    player_name = client.name
+                    player_colour = client.colour
+                    break
+                end
+            end
+        else
+            print("RPC: ClientAnnounceTrophy:", "[Error] Both player and clientTable are not available")
+            return
+        end
+    end
+
+    local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
+    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, trophy_packet_json)
+
+    if player_name ~= nil and player_colour ~= nil then
+        if GetKaAchievementSettings().announceTrophy then
+            local sender_userid = userid
+            local sender_netid = TheNet:GetNetIdForUser(userid)
+            KaTrophyAnnounce(player_name, player_colour, trophy_packet_json, sender_userid, sender_netid)
+        else
+            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.", trophy_packet_json)
+        end
+    else
+        print("RPC: ClientAnnounceTrophy:", "player_name == nil or player_colour == nil", trophy_packet_json)
     end
 end)
