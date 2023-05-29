@@ -338,6 +338,13 @@ function KaTrophyAnnounce(user_name, user_colour, trophy_packet_json_str, sender
     end
 end
 
+function KaTrophyStatusAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    print("KaTrophyStatusAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if user_name and user_colour and trophy_packet_json_str then
+        ChatHistory:OnTrophyStatusAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    end
+end
+
 function KaGetNumDone(dict, fn)
     local maxNum = 0
     local numDone = 0

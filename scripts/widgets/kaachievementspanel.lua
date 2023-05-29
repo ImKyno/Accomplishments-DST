@@ -93,26 +93,27 @@ local KaAchievementsPanel = Class(Widget, function(self, parent_screen, session_
 end)
 
 
-local function AnnounceTrophy(data, announceType)
-    if announceType == nil then return end
-
-    local fmt = nil
-    for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
-        local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
-        if announceType == type and candidates ~= nil then
-            fmt = GetRandomItem(candidates)
-            break
-        end
+-- Status announcement
+local function AnnounceTrophyStatus(data, announceType)
+    local function sendRpc(data)
+        local data_str = json.encode(data)
+        print("AnnounceTrophyStatus(): ", data_str)
+        SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
     end
 
-    if fmt ~= nil then
-        local replacement =
-        {
-            mouse_icon = STRINGS.LMB,
-            trophy_name = data.title,
-        }
-        TheNet:Say(subfmt(fmt, replacement))
-    end
+    local packet_data =
+    {
+        from_who      = ThePlayer.userid,
+        to_whom       = nil,    -- nil means to broadcast to every online user.
+        packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS,
+        player_name   = ThePlayer.name,
+        player_colour = ThePlayer.playercolour,
+        category_name = data.category,
+        trophy_name   = data.name,
+        announce_type = announceType,
+    }
+
+    sendRpc(packet_data)
 end
 
 
@@ -483,7 +484,7 @@ local function BuildAchievementsExplorer(panel)
                                 end
                             end
 
-                            AnnounceTrophy(data, announceType)
+                            AnnounceTrophyStatus(data, announceType)
                             context.parent_screen:_Close()
                             return false
                         end

@@ -82,6 +82,7 @@ KAACHIEVEMENT =
     RPC_PACKET_TYPE =
     {
         ANNOUNCE_TROPHY_COMPLETION = "announce_trophy_completion",
+        ANNOUNCE_TROPHY_STATUS     = "announce_trophy_status",
     },
 
     -- For status announcement

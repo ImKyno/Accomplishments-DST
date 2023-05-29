@@ -55,6 +55,31 @@ local function UpdateTrophyAnnouncementSize(self, size)
     self:UpdateTrophyAnnouncementPosition()
 end
 
+-- local function GetFormattedTrophyStatusString(data, announceType)
+--     if announceType == nil then return nil end
+
+--     local fmt = nil
+--     for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
+--         local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
+--         if announceType == type and candidates ~= nil then
+--             fmt = GetRandomItem(candidates)
+--             break
+--         end
+--     end
+
+--     if fmt then
+--         local replacement =
+--         {
+--             -- mouse_icon = STRINGS.LMB,    -- json cannot decode STRINGS.LMB, let's delay this replacement in chatline.
+--             trophy_name = data.title,
+--         }
+
+--         return subfmt(fmt, replacement)
+--     end
+
+--     return nil
+-- end
+
 local function chatline_classpostconstruct(self, chat_font, user_width, user_max_chars, message_width, message_max_chars)
     -- print("chatline_classpostconstruct")
 
@@ -114,7 +139,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
     self.UpdateAlpha = function(self, alpha)
         _UpdateAlpha(self, alpha)
         if alpha > 0 then
-            if self.type == ChatTypes.TrophyAnnouncement then
+            if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then
                 self.message:UpdateAlpha(0)
                 self.user:UpdateAlpha(0)
                 self.user:UpdateAlpha(alpha)
@@ -133,14 +158,19 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
     end
 
     local _SetChatData = self.SetChatData
-    self.SetChatData = function(self, type, alpha, message, m_colour, sender, s_colour, icondata)
-        _SetChatData(self, type, alpha, message, m_colour, sender, s_colour, icondata)
+    self.SetChatData = function(self, type, alpha, trophy_packet_json_str, m_colour, sender, s_colour, icondata)
+        _SetChatData(self, type, alpha, trophy_packet_json_str, m_colour, sender, s_colour, icondata)
 
-        if self.type == ChatTypes.TrophyAnnouncement then
+        if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then
             self.message:Hide()
 
             -- Use the way how skin announcement works.
             local SHOW_USER_NAME_ON_LEFT = false
+
+            if self.type == ChatTypes.TrophyStatusAnnouncement then
+                SHOW_USER_NAME_ON_LEFT = true
+            end
+
             if not SHOW_USER_NAME_ON_LEFT then
                 self.user:Hide()
             else
@@ -159,7 +189,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             self.trophy_btn:Show()
             self.trophy_txt:Show()
 
-            self.trophy_data = json.decode(message)
+            self.trophy_data = json.decode(trophy_packet_json_str)
 
             local trophy_title = self.trophy_data.category_name and
                                  self.trophy_data.trophy_name and
@@ -169,7 +199,12 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             -- Trophy string color
             -- local r, g, b = unpack(s_colour)
             -- self.trophy_btn:SetTextColour(r, g, b, alpha)
-            self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
+
+            if self.type == ChatTypes.TrophyAnnouncement then
+                self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
+            elseif self.type == ChatTypes.TrophyStatusAnnouncement then
+                self.trophy_btn:SetText(STRINGS.LMB .. " I need to accomplish the trophy: ")
+            end
             self.trophy_btn.text:UpdateAlpha(alpha)
 
             -- Trophy name color
@@ -183,7 +218,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             self.trophy_txt:Hide()
         end
 
-        if self.type == ChatTypes.TrophyAnnouncement then
+        if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then
             self.announcement:SetAnnouncement("trophy")
             self.announcement:SetAlpha(alpha)
             -- Add some offset to fit in the circle bg.

@@ -277,15 +277,16 @@ AddModRPCHandler(modName, "ClientRequestBroadcast", function(requester_player, d
 
     local data = json.decode(data_str)
 
-    if data and data.to_whom then
-        local player = UserToPlayer(data.to_whom)
+    if data then
+        local player = UserToPlayer(data.to_whom) -- to_whom could be nil, meaning to broadcast to all players.
+
         if player then
             -- The target player is in the same shard, send RPC directly.
             DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s: %s) is found. Call RPC::ShardToClient", player.userid, player.name))
             SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), data.to_whom, data_str)
         else
             -- The target player is not in the same shard, broadcast RPC.
-            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Call RPC::ServerBroadcast", data.to_whom))
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Call RPC::ServerBroadcast", tostring(data.to_whom)))
             SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), data.sender_list, data_str)
         end
     end
@@ -359,5 +360,12 @@ AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
             trophy_name   = data.trophy_name
         }
         KaTrophyAnnounce(data.player_name, data.player_colour, json.encode(trophy_packet), data.from_who, TheNet:GetNetIdForUser(data.from_who))
+    elseif data.packet_type == KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS then
+        dumptable(data)
+        local userid = data.from_who
+        local clientTable = TheNet:GetClientTableForUser(userid)
+        dumptable(clientTable)
+        local trophy_packet = {userid=userid, category_name=data.category_name or "Boss", trophy_name=data.trophy_name or "dragonfly"}
+        KaTrophyStatusAnnounce(clientTable.name, clientTable.colour, json.encode(trophy_packet), userid, TheNet:GetNetIdForUser(userid))
     end
 end)
