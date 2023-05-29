@@ -299,22 +299,42 @@ end)
 --     sender       is the shard ID. Master is usually 1, while other shards (e.g. Caves) could be some other number.
 --     sender_list  is usually nil, which means it's to be broadcast to all shards.
 --     from_who     is the userid from which this RPC is sent.
---     to_whom      is the userid to which this RPC will be sent.
+--     to_whom      is the userid to which this RPC will be sent. If nil, broadcast to all online players.
 --     data_str     is the json-encoded string of the RPC packet.
 AddShardModRPCHandler(modName, "ServerBroadcast", function(sender, data_str)
     DebugRpcPrint("RPC: ServerBroadcast()", "(sender, data_str)", sender, data_str)
 
-    local data = json.decode(data_str)
-
-    if data and data.to_whom then
-        local player = UserToPlayer(data.to_whom)
+    local function ServerBroadcastOne(to_whom, data_str)
+        local player = UserToPlayer(to_whom)
         if player then
             -- The target player is in the same shard, send RPC directly.
             DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s: %s) is found. Call RPC::ShardToClient", player.userid, player.name))
-            SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), data.to_whom, data_str)
+            SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), to_whom, data_str)
         else
             -- The target player is not in the same shard, drop it.
-            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Drop in this shard.", data.to_whom))
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Drop in this shard.", to_whom))
+        end
+    end
+
+    local data = json.decode(data_str)
+
+    if data then
+        if data.to_whom then
+            ServerBroadcastOne(data.to_whom)
+        else
+            local clientTable = TheNet:GetClientTable() or nil
+
+            if clientTable ~= nil then
+                for i,client in ipairs(clientTable) do
+                    if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
+                        ServerBroadcastOne(client.userid, data_str)
+                    end
+                end
+            else
+                for i,v in ipairs(AllPlayers) do
+                    ServerBroadcastOne(v.userid, data_str)
+                end
+            end
         end
     end
 end)

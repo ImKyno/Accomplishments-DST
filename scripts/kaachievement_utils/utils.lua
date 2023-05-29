@@ -314,7 +314,7 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
             local data =
             {
                 from_who      = userid,
-                to_whom       = nil,
+                to_whom       = nil,    -- nil means to broadcast to every online user.
                 packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_COMPLETION,
                 player_name   = player_name,
                 player_colour = player_colour,
@@ -322,19 +322,7 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
                 trophy_name   = trophy_name
             }
 
-            if clientTable ~= nil then
-                for i,client in ipairs(clientTable) do
-                    if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
-                        data.to_whom = client.userid
-                        sendRpc(data)
-                    end
-                end
-            else
-                for i,v in ipairs(AllPlayers) do
-                    data.to_whom = v.userid
-                    sendRpc(data)
-                end
-            end
+            sendRpc(data)
         else
             print("KaBroadcastAnnounceTrophy", string.format("player (%s) == nil", userid))
         end
