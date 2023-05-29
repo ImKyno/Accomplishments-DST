@@ -162,9 +162,7 @@ function KaAchievementsNotifPopUp:OnUpdate(dt)
     if param.sound and erode_amount >= param.sound then
         if GetKaAchievementSettings().volume and GetKaAchievementSettings().volume > 0 then
             scheduler:ExecuteInTime(0.2, function()
-                local identifier = "kaachievement_notify"
-                TheFrontEnd:GetSound():PlaySound("dontstarve/common/shrine/shrine_final", identifier)
-                TheFrontEnd:GetSound():SetVolume(identifier, GetKaAchievementSettings().volume)
+                KaPlayNotificationSound()
             end)
         end
         param.sound = nil

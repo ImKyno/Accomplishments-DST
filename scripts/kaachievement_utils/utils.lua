@@ -435,3 +435,12 @@ function KaPairsByKeys(t, f)
     end
     return iter
 end
+
+function KaPlayNotificationSound()
+    local identifier = "kaachievement_notify"
+    local soundEmitter = TheFocalPoint and TheFocalPoint.SoundEmitter or TheFrontEnd:GetSound()
+    if soundEmitter then
+        soundEmitter:KillSound(identifier)
+        soundEmitter:PlaySound("dontstarve/common/shrine/shrine_final", identifier, GetKaAchievementSettings().volume or 1.0)
+    end
+end

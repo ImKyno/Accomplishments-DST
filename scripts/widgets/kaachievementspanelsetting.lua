@@ -253,6 +253,18 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         end
     end)
 
+    local Old_OnControl = self.spinnerVolume.text.OnControl
+    self.spinnerVolume.text.OnControl = function(_self, control, down)
+        if (not down) and (control == CONTROL_ACCEPT) then
+            KaPlayNotificationSound()
+            if TheNet:IsServerPaused() then
+                self.panel.parent_screen:_Close()
+            end
+        end
+
+        return Old_OnControl(_self, control, down)
+    end
+
     self.spinnerVolume:SetPosition(0, offset_h-0.5*height)
     offset_h = offset_h - height - row_spacing
 
