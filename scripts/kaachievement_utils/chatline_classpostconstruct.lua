@@ -83,6 +83,9 @@ end
 local function chatline_classpostconstruct(self, chat_font, user_width, user_max_chars, message_width, message_max_chars)
     -- print("chatline_classpostconstruct")
 
+    self.message_width = 9999
+    self.message_max_chars = 9999
+
     local chat_size = 30
     local focus_chat_size = chat_size * 1.167
 
@@ -158,10 +161,29 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
     end
 
     local _SetChatData = self.SetChatData
-    self.SetChatData = function(self, type, alpha, trophy_packet_json_str, m_colour, sender, s_colour, icondata)
-        _SetChatData(self, type, alpha, trophy_packet_json_str, m_colour, sender, s_colour, icondata)
+    self.SetChatData = function(self, type, alpha, message, m_colour, sender, s_colour, icondata)
+        self.type = type
 
         if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then
+            if icondata == nil then
+                return
+            end
+
+            self.trophy_data = json.decode(icondata)
+
+            self.skin_data = nil
+
+            if alpha > 0 then
+                self.root:Show()
+                self.skin_btn:Hide()
+                self.skin_txt:Hide()
+                self.flair:Hide()
+                self.announcement:Hide()
+                self.systemmessage:Hide()
+            else
+                self.root:Hide()
+            end
+
             self.message:Hide()
 
             -- Use the way how skin announcement works.
@@ -189,8 +211,6 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             self.trophy_btn:Show()
             self.trophy_txt:Show()
 
-            self.trophy_data = json.decode(trophy_packet_json_str)
-
             local trophy_title = self.trophy_data.category_name and
                                  self.trophy_data.trophy_name and
                                  GetTrophyTitle(self.trophy_data.category_name, self.trophy_data.trophy_name) or
@@ -203,7 +223,17 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             if self.type == ChatTypes.TrophyAnnouncement then
                 self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
             elseif self.type == ChatTypes.TrophyStatusAnnouncement then
-                self.trophy_btn:SetText(STRINGS.LMB .. " I need to accomplish the trophy: ")
+                local fmt = STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING
+                for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
+                    if type == self.trophy_data.announce_type then
+                        local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
+                        fmt = GetRandomItem(candidates)
+                        break
+                    end
+                end
+                if fmt then
+                    self.trophy_btn:SetText(subfmt(fmt, {who=sender, mouse_icon=STRINGS.LMB}))
+                end
             end
             self.trophy_btn.text:UpdateAlpha(alpha)
 
@@ -216,6 +246,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
         else
             self.trophy_btn:Hide()
             self.trophy_txt:Hide()
+            _SetChatData(self, type, alpha, message, m_colour, sender, s_colour, icondata)
         end
 
         if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then

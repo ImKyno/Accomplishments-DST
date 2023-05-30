@@ -21,6 +21,34 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "設定",
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} 達成了成就：",
+
+        -- For status announcement
+        ANNOUNCE_TYPE =
+        {
+            TODO =
+            {
+                "{mouse_icon} 我想要來達成這個成就：",
+                "{mouse_icon} 有人可以幫我達成這個成就嗎？",
+                "{mouse_icon} 我們一起來達成這個成就吧！",
+            },
+            DONE =
+            {
+                "{mouse_icon} 我已經達成了這個成就："
+            },
+            DATE_GAME =
+            {
+                "{mouse_icon} 在{date_game}的時候，我達成了這個成就："
+            },
+            DATE_IRL =
+            {
+                "{mouse_icon} 在{date_irl}的時候，我達成了這個成就："
+            },
+            LABEL =
+            {
+                "{mouse_icon} 我的成就進度：{progress}。"
+            },
+        },
+
         PANEL =
         {
             DELETE = "刪除你目前的進度",

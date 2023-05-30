@@ -360,11 +360,16 @@ AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
         }
         KaTrophyAnnounce(data.player_name, data.player_colour, json.encode(trophy_packet), data.from_who, TheNet:GetNetIdForUser(data.from_who))
     elseif data.packet_type == KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS then
-        dumptable(data)
         local userid = data.from_who
         local clientTable = TheNet:GetClientTableForUser(userid)
-        dumptable(clientTable)
-        local trophy_packet = {userid=userid, category_name=data.category_name or "Boss", trophy_name=data.trophy_name or "dragonfly"}
-        KaTrophyStatusAnnounce(clientTable.name, clientTable.colour, json.encode(trophy_packet), userid, TheNet:GetNetIdForUser(userid))
+        local trophy_packet =
+        {
+            userid        = userid,
+            category_name = data.category_name,
+            trophy_name   = data.trophy_name,
+            announce_type = data.announce_type
+        }
+        local trophy_str = json.encode(trophy_packet)
+        KaTrophyStatusAnnounce(clientTable.name, clientTable.colour, trophy_str, userid, TheNet:GetNetIdForUser(userid))
     end
 end)

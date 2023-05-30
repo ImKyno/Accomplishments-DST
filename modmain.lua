@@ -231,14 +231,16 @@ _G.NoWordFilterForChatType[ChatTypes.TrophyStatusAnnouncement] = false
 AddClassPostConstruct("widgets/redux/chatline", require("kaachievement_utils/chatline_classpostconstruct"))
 AddClassPostConstruct("widgets/redux/lobbychatline", require("kaachievement_utils/lobbychatline_classpostconstruct"))
 
-ChatHistory.OnTrophyAnnouncement = function(self, user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+ChatHistory.OnTrophyAnnouncement = function(self, sender_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     if self.join_server then return end
-    self:AddToHistory(ChatTypes.TrophyAnnouncement, sender_userid, sender_netid, user_name, trophy_packet_json_str, user_colour)
+    -- AddToHistory(type, sender_userid, sender_netid, sender_name, message, colour, icondata, whisper, localonly, text_filter_context)
+    self:AddToHistory(ChatTypes.TrophyAnnouncement, sender_userid, sender_netid, sender_name, "<Trophy Announcement Message>", user_colour, trophy_packet_json_str)
 end
 
-ChatHistory.OnTrophyStatusAnnouncement = function(self, user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+ChatHistory.OnTrophyStatusAnnouncement = function(self, sender_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     if self.join_server then return end
-    self:AddToHistory(ChatTypes.TrophyStatusAnnouncement, sender_userid, sender_netid, user_name, trophy_packet_json_str, user_colour)
+    -- AddToHistory(type, sender_userid, sender_netid, sender_name, message, colour, icondata, whisper, localonly, text_filter_context)
+    self:AddToHistory(ChatTypes.TrophyStatusAnnouncement, sender_userid, sender_netid, sender_name, "<Trophy Status Announcement Message>", user_colour, trophy_packet_json_str)
 end
 
 _G.ANNOUNCEMENT_ICONS["trophy"] = { atlas = "images/achievementsimages/achievements_buttons.xml", texture = "achievements_buttons_showall.tex" }
