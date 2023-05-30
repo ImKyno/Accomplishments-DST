@@ -367,9 +367,15 @@ AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
             userid        = userid,
             category_name = data.category_name,
             trophy_name   = data.trophy_name,
-            announce_type = data.announce_type
+            announce_type = data.announce_type,
+            when_cycle    = data.when_cycle,
+            when_irl      = data.when_irl,
+            random_seed   = math.floor(math.random() * 100) + 1,
         }
+
         local trophy_str = json.encode(trophy_packet)
+        DebugRpcPrint("RPC: ShardToClient()", "trophy_str", trophy_str)
+
         KaTrophyStatusAnnounce(clientTable.name, clientTable.colour, trophy_str, userid, TheNet:GetNetIdForUser(userid))
     end
 end)

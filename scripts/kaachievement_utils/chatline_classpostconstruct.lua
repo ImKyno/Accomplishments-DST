@@ -171,6 +171,10 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
 
             self.trophy_data = json.decode(icondata)
 
+            -- Debug
+            -- print("self.trophy_data", self.trophy_data)
+            -- dumptable(self.trophy_data)
+
             self.skin_data = nil
 
             if alpha > 0 then
@@ -227,12 +231,20 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
                 for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
                     if type == self.trophy_data.announce_type then
                         local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
-                        fmt = GetRandomItem(candidates)
+                        fmt = KaGetTheIndexedItem(candidates, self.trophy_data.random_seed or 1)
                         break
                     end
                 end
                 if fmt then
-                    self.trophy_btn:SetText(subfmt(fmt, {who=sender, mouse_icon=STRINGS.LMB}))
+                    self.trophy_btn:SetText(subfmt(fmt,
+                        {
+                            who        = sender,
+                            mouse_icon = STRINGS.LMB,
+                            when_cycle = self.trophy_data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, self.trophy_data.when_cycle + 1)
+                                                                     or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN,
+                            when_irl   = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
+                                                                   or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
+                        }))
                 end
             end
             self.trophy_btn.text:UpdateAlpha(alpha)

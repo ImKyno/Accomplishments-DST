@@ -90,8 +90,8 @@ KAACHIEVEMENT =
     {
         TODO = "todo",
         DONE = "done",
-        DATE_GAME = "date_game",
-        DATE_IRL = "date_irl",
+        WHEN_CYCLE = "when_cycle",
+        WHEN_IRL = "when_irl",
         LABEL = "label"
     },
 

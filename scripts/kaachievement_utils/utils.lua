@@ -478,3 +478,25 @@ function KaPlayNotificationSound()
         soundEmitter:PlaySound("dontstarve/common/shrine/shrine_final", identifier, GetKaAchievementSettings().volume or 1.0)
     end
 end
+
+function KaGetTheIndexedItem(choices, index)
+    if index == nil then return GetRandomItem(choices) end
+    local numChoices = GetTableSize(choices)
+
+    if numChoices < 1 then
+        return
+    end
+
+    local choice = index % numChoices
+
+    local picked = nil
+    for k,v in pairs(choices) do
+        picked = v
+        if choice <= 0 then
+            break
+        end
+        choice = choice - 1
+    end
+    assert(picked~=nil)
+    return picked
+end

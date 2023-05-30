@@ -35,13 +35,13 @@ ACCOMPLISHMENTS =
             {
                 "{mouse_icon} 我已經達成了這個成就："
             },
-            DATE_GAME =
+            WHEN_CYCLE =
             {
-                "{mouse_icon} 在{date_game}的時候，我達成了這個成就："
+                "{mouse_icon} 我在{when_cycle}的時候，達成了這個成就："
             },
-            DATE_IRL =
+            WHEN_IRL =
             {
-                "{mouse_icon} 在{date_irl}的時候，我達成了這個成就："
+                "{mouse_icon} 我在 {when_irl} 的時候，達成了這個成就："
             },
             LABEL =
             {
