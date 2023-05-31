@@ -33,19 +33,19 @@ ACCOMPLISHMENTS =
             },
             DONE =
             {
-                "{mouse_icon} 我已經達成了這個成就："
+                "{mouse_icon} 我已經達成了這個成就：",
             },
             WHEN_CYCLE =
             {
-                "{mouse_icon} 我在{when_cycle}的時候，達成了這個成就："
+                "{mouse_icon} 我在{when_cycle}的時候，達成了這個成就：",
             },
             WHEN_IRL =
             {
-                "{mouse_icon} 我在 {when_irl} 的時候，達成了這個成就："
+                "{mouse_icon} 我在 {when_irl} 的時候，達成了這個成就：",
             },
             LABEL =
             {
-                "{mouse_icon} 我的成就進度：{progress}。"
+                "{mouse_icon} 我的成就進度：{record} {record_label}。",
             },
         },
 

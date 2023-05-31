@@ -27,25 +27,25 @@ ACCOMPLISHMENTS =
         {
             TODO =
             {
-                "{mouse_icon} I need to accomplish the trophy: ",
-                "{mouse_icon} Can someone help me accomplish this trophy: ",
-                "{mouse_icon} Let's accomplish the trophy together: ",
+                "{mouse_icon} I need to accomplish this trophy! ",
+                "{mouse_icon} Can someone help me accomplish this trophy? ",
+                "{mouse_icon} Let's accomplish the trophy together! ",
             },
             DONE =
             {
-                "{mouse_icon} I have accomplished the trophy: "
+                "{mouse_icon} I have accomplished ",
             },
             WHEN_CYCLE =
             {
-                "{mouse_icon} On {when_cycle}, I accomplished the trophy: "
+                "{mouse_icon} On {when_cycle}, I accomplished ",
             },
             WHEN_IRL =
             {
-                "{mouse_icon} On {when_irl}, I accomplished the trophy: "
+                "{mouse_icon} On {when_irl}, I accomplished ",
             },
             LABEL =
             {
-                "{mouse_icon} {progress}, My progress of the trophy: "
+                "{mouse_icon} Progress: {record} {record_label}. ",
             },
         },
 

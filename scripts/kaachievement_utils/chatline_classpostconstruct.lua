@@ -238,12 +238,14 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
                 if fmt then
                     self.trophy_btn:SetText(subfmt(fmt,
                         {
-                            who        = sender,
-                            mouse_icon = STRINGS.LMB,
-                            when_cycle = self.trophy_data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, self.trophy_data.when_cycle + 1)
-                                                                     or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN,
-                            when_irl   = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
-                                                                   or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
+                            who          = sender,
+                            mouse_icon   = STRINGS.LMB,
+                            when_cycle   = self.trophy_data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, self.trophy_data.when_cycle + 1)
+                                                                       or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN,
+                            when_irl     = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
+                                                                     or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
+                            record       = self.trophy_data.record or "",
+                            record_label = GetTrophyLabel(self.trophy_data.category_name, self.trophy_data.trophy_name) or "",
                         }))
                 end
             end

@@ -370,6 +370,7 @@ AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
             announce_type = data.announce_type,
             when_cycle    = data.when_cycle,
             when_irl      = data.when_irl,
+            record        = data.record,
             random_seed   = math.floor(math.random() * 100) + 1,
         }
 

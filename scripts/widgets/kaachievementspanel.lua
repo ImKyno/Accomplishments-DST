@@ -114,6 +114,7 @@ local function AnnounceTrophyStatus(data, announceType)
         announce_type = announceType,
         when_cycle    = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_CYCLE and data.when_cycle or nil,
         when_irl      = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL and data.when_irl or nil,
+        record        = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL and data.record or nil
     }
 
     sendRpc(packet_data)
@@ -364,16 +365,6 @@ local function BuildAchievementsExplorer(panel)
         w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2 + 5*scale)
 
-        local recordNum_x = row_w/2-record_width/2-5
-        w.recordNum = w:AddChild(Text(HEADERFONT, 22*scale))
-        w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.recordNum:SetRegionSize(record_width, 22*scale)
-        w.recordNum:SetPosition(recordNum_x, 8*scale)
-        w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale))
-        w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.recordLabel:SetRegionSize(record_width, 16*scale)
-        w.recordLabel:SetPosition(recordNum_x, -13*scale)
-
         local icon_padding = row_h - icon_size
         local icon_x = -row_w/2+icon_size/2+icon_padding
         w.icon = w:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
@@ -413,6 +404,18 @@ local function BuildAchievementsExplorer(panel)
             w.desc_shadow:SetTint(0,1,0,0.2)
             w.desc_shadow:SetPosition(w.desc:GetPosition())
         end
+
+        local recordNum_x = row_w/2-record_width/2-5
+        w.recordNum = w:AddChild(TextButton("recordNum"))
+        w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.recordNum.text:SetFont(HEADERFONT)
+        w.recordNum.text:SetSize(22*scale)
+        w.recordNum.text:SetRegionSize(record_width, 22*scale)
+        w.recordNum:SetPosition(recordNum_x, 8*scale)
+        w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale))
+        w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
+        w.recordLabel:SetRegionSize(record_width, 16*scale)
+        w.recordLabel:SetPosition(recordNum_x, -13*scale)
 
         local when_x = recordNum_x - record_width/2 - when_width/2 - 10
         w.when_cycle = w:AddChild(TextButton("when_cycle"))
@@ -525,6 +528,9 @@ local function BuildAchievementsExplorer(panel)
                 widget.when_irl.announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL
                 widget.when_irl.OnControl    = OnControl
 
+                widget.recordNum.announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL
+                widget.recordNum.OnControl    = OnControl
+
                 --[[
                 widget:SetHoverText("Hover Text",
                     {
@@ -543,7 +549,7 @@ local function BuildAchievementsExplorer(panel)
 
                 -- Counter
                 if data.recordLabel and data.recordLabel ~= "" and not context.settingWidget:ShouldHideCounter() then
-                    widget.recordNum:SetString(data.record)
+                    widget.recordNum:SetText(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
                     widget.recordNum:Show()
                     widget.recordLabel:Show()
