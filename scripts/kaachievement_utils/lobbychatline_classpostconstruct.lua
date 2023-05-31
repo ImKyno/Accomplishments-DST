@@ -164,7 +164,11 @@ local function UpdatePositions(self)
 
         local extra_trophy_line_height = UpdateTextWidget(self, self.trophy_txt, GetLastLineLength(self.trophy_btn.text), extra_line_height * -0.5)
 
-        self.extra_line_count = (#self.trophy_btn.text:GetString():split("\n") - 1) + (#self.trophy_txt:GetString():split("\n") - 1)
+        local extra_trophy_line_height2 = UpdateTextWidget(self, self.trophy_txt2, GetLastLineLength(self.trophy_txt), extra_line_height * -0.5 - extra_trophy_line_height)
+
+        self.extra_line_count = math.max(0, #self.trophy_btn.text:GetString():split("\n") - 1) +
+                                math.max(0, #self.trophy_txt:GetString():split("\n") - 1) +
+                                math.max(0, #self.trophy_txt2:GetString():split("\n") - 1)
 
         self.trophy_btn:SetPosition(self.trophy_btn.text:GetPosition())
         self.trophy_btn.text:SetPosition(0, 0, 0)
@@ -172,10 +176,10 @@ local function UpdatePositions(self)
         local prev_pos = self.trophy_txt:GetPosition()
         self.trophy_txt:SetPosition((prev_pos + Vector3(-self.trophy_btn:GetPosition().x, 0, 0)):Get())
 
-        local image_btn_width, image_btn_height = self.trophy_btn.text:GetRegionSize()
-        local image_width = math.max(self.trophy_txt:GetRegionSize(), image_btn_width)
+        local prev_pos = self.trophy_txt2:GetPosition()
+        self.trophy_txt2:SetPosition((prev_pos + Vector3(-self.trophy_btn:GetPosition().x, 0, 0)):Get())
 
-        self.trophy_btn:ForceImageSize(image_width, image_btn_height + extra_trophy_line_height)
+        self.trophy_btn:ForceImageSize(0, 0)
 
         -- Debug self.trophy_txt
         -- if not self.shadow then
@@ -190,6 +194,13 @@ local function UpdatePositions(self)
         -- end
         -- self.shadow2:ScaleToSize(self.trophy_btn.text:GetRegionSize())
         -- self.shadow2:SetTint(0,1,0,0.2)
+
+        -- Debug self.trophy_txt2
+        -- if not self.shadow3 then
+        --     self.shadow3 = self.trophy_txt2:AddChild(Image("images/global.xml", "square.tex"))
+        -- end
+        -- self.shadow3:ScaleToSize(self.trophy_txt2:GetRegionSize())
+        -- self.shadow3:SetTint(0,0,1,0.2)
     end
 
     self.inital_update = true
@@ -225,28 +236,12 @@ local function lobbychatline_classpostconstruct(self, chat_font, type, message, 
         self.trophy_btn:SetImageNormalColour(0, 0, 0, 0)
         self.trophy_btn:SetTextColour(1, 1, 1, 1)
         self.trophy_btn:SetTextFocusColour(1, 1, 1, 1)
-        self.trophy_btn:SetOnClick(function()
-            if self.trophy_data == nil then
-                print("### NO trophy data received")
-                return
-            end
 
-            -- Adai: Apparently in lobby screen you cannot send ModRPC to server.
-            --       Will get "Invalid RPC sender: expected player, got userid" in function HandleModRPC().
-            if CAN_CLICK then
-                print("PushAchievementScreen()", "self.trophy_data")
-                dumptable(self.trophy_data)
-
-                PushAchievementScreen(self.trophy_data.userid)
-
-                if TheFrontEnd.screenroot.achievementScreen ~= nil then
-                    TheFrontEnd.screenroot.achievementScreen:ScrollToTrophy(self.trophy_data.category_name, self.trophy_data.trophy_name)
-                end
-            end
-        end)
+        local trophy_chat_string = nil
+        local trophy_chat_string2 = nil
 
         if self.type == ChatTypes.TrophyAnnouncement then
-            self.trophy_btn:SetText(subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender}))
+            trophy_chat_string = subfmt(STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TROPHY_FMT, {who=sender})
         elseif self.type == ChatTypes.TrophyStatusAnnouncement then
             local fmt = STRINGS.ACCOMPLISHMENTS.UI.DESC_MISSING
             for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
@@ -257,16 +252,29 @@ local function lobbychatline_classpostconstruct(self, chat_font, type, message, 
                 end
             end
             if fmt then
-                self.trophy_btn:SetText(subfmt(fmt,
+                local chat_string = subfmt(fmt,
                     {
-                        who        = sender,
-                        mouse_icon = STRINGS.LMB,
-                        when_cycle = self.trophy_data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, self.trophy_data.when_cycle + 1)
-                                                                 or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN,
-                        when_irl   = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
-                                                               or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
-                    }))
+                        who          = sender,
+                        mouse_icon   = STRINGS.LMB,
+                        when_cycle   = self.trophy_data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, self.trophy_data.when_cycle + 1)
+                                                                   or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN,
+                        when_irl     = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
+                                                                 or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
+                        record       = self.trophy_data.record or "",
+                        record_label = GetTrophyLabel(self.trophy_data.category_name, self.trophy_data.trophy_name) or "",
+                    })
+                local st, en = string.find(chat_string, "{trophy_name}")
+                if st and en then
+                    trophy_chat_string = chat_string:sub(1, st-1)
+                    trophy_chat_string2 = chat_string:sub(en+1)
+                end
             end
+        end
+
+        if trophy_chat_string then
+            self.trophy_btn:SetText(trophy_chat_string)
+        else
+            self.trophy_btn:Hide()
         end
 
         if not CAN_CLICK then
@@ -287,6 +295,12 @@ local function lobbychatline_classpostconstruct(self, chat_font, type, message, 
                              ""
         self.trophy_txt:SetColour(UICOLOURS.GOLD_FOCUS)
         self.trophy_txt:SetString(trophy_title)
+
+        self.trophy_txt2 = self.trophy_btn:AddChild(Text(chat_font, chat_size))
+        self.trophy_txt2:SetHAlign(ANCHOR_LEFT)
+        self.trophy_txt2:SetPosition(0, 0)
+        self.trophy_txt2:SetColour(UICOLOURS.WHITE)
+        self.trophy_txt2:SetString(trophy_chat_string2 or "")
 
         -------------------------------
         self.message:Kill()
