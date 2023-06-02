@@ -28,24 +28,24 @@ ACCOMPLISHMENTS =
             TODO =
             {
                 "{mouse_icon} 我想要完成這個成就：{trophy_name}",
-                "{mouse_icon} 有人可以幫我達成「{trophy_name}」嗎？",
-                "{mouse_icon} 我們一起來完成「{trophy_name}」吧！",
+                "{mouse_icon} 有人可以幫我達成《{trophy_name}》嗎？",
+                "{mouse_icon} 我們一起來完成《{trophy_name}》吧！",
             },
             DONE =
             {
-                "{mouse_icon} 我已經達成了「{trophy_name}」！",
+                "{mouse_icon} 我已經達成了《{trophy_name}》！",
             },
             WHEN_CYCLE =
             {
-                "{mouse_icon} 我在{when_cycle}的時候，達成了「{trophy_name}」。",
+                "{mouse_icon} 我在{when_cycle}的時候，達成了《{trophy_name}》。",
             },
             WHEN_IRL =
             {
-                "{mouse_icon} 我在 {when_irl} 的時候，達成了「{trophy_name}」。",
+                "{mouse_icon} 我在 {when_irl} 的時候，達成了《{trophy_name}》。",
             },
             LABEL =
             {
-                "{mouse_icon} 我的「{trophy_name}」成就進度：{record} {record_label}。",
+                "{mouse_icon} 我的《{trophy_name}》成就進度：{record} {record_label}。",
             },
         },
 

@@ -504,11 +504,12 @@ local function BuildAchievementsExplorer(panel)
                     -- end
 
                     if self.announceType ~= nil then
-                        if control == CONTROL_ACCEPT and TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
+                        if control == CONTROL_ACCEPT then
                             if down then
                                 TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
-                            else
-                                if InGamePlay() then
+                            elseif TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
+                                -- Adai: Do not allow one player announce another player's trophy.
+                                if InGamePlay() and panel.userid == ThePlayer.userid then
                                     AnnounceTrophyStatus(data, self.announceType)
                                     context.parent_screen:_Close()
                                     return false

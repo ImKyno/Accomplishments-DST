@@ -1,4 +1,5 @@
 local Widget = require "widgets/widget"
+local Image = require "widgets/image"
 local Text = require "widgets/text"
 local TextButton = require "widgets/textbutton"
 
@@ -99,6 +100,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
     --TROPHIES--
     self.trophy_btn = self.root:AddChild(TextButton("trophy_btn"))
     self.trophy_btn.text:SetHAlign(ANCHOR_LEFT)
+    self.trophy_btn.text:SetVAlign(ANCHOR_MIDDLE)
     self.trophy_btn:SetFont(chat_font)
     self.trophy_btn:SetTextSize(chat_size)
     -- self.trophy_btn:SetImageNormalColour(0, 0, 0, 0)
@@ -123,11 +125,11 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
 
     -- This is the middle part of the string, basically the "{trophy_name}".
     self.trophy_txt = self.trophy_btn:AddChild(Text(chat_font, chat_size))
-    self.trophy_txt:SetPosition(0, 2)
+    self.trophy_txt:SetVAlign(ANCHOR_MIDDLE)
 
     -- This is the last part of the string.
     self.trophy_txt2 = self.trophy_btn:AddChild(Text(chat_font, chat_size))
-    self.trophy_txt2:SetPosition(0, 2)
+    self.trophy_txt2:SetVAlign(ANCHOR_MIDDLE)
 
     --ICONS--
     self.trophymessage = self.root:AddChild(TrophyMessageBadge())
