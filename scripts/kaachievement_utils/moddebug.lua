@@ -301,4 +301,15 @@ _G.ka_testwx781 = function(player, unlock)
     player.components.inventory:GiveItem(_G.SpawnPrefab("lightflier"))
 end
 
+_G.ka_saveplayerdata = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    _G.KaSavePlayerData(player)
+end
+
+-- ka_loadplayerdata(nil, function(data) dumptable(data.completed_Time_firstnight) end)
+_G.ka_loadplayerdata = function(player, callback_fn, dump)
+    player = player or _G.ConsoleCommandPlayer()
+    _G.KaLoadPlayerData(player, callback_fn, dump)
+end
+
 print(modName, "loaded moddebug.lua successfully.")

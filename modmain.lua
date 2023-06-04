@@ -80,9 +80,9 @@ AddPrefabPostInitAny(function(inst)
         local old_OnLoad = player.OnLoad
         player.OnLoad = function(inst, data)
             old_OnLoad(inst, data)
-            print("data.kaachievementmanager", data.kaachievementmanager)
+            print(modName, "data.kaachievementmanager", data.kaachievementmanager)
             if data.kaachievementmanager then print("completed_Time_firstnight", data.kaachievementmanager.completed_Time_firstnight) end
-            print("data.kaAchievementManager", data.kaAchievementManager)
+            print(modName, "data.kaAchievementManager", data.kaAchievementManager)
             if data.kaAchievementManager then print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight) end
 
             local manager = player.components.kaachievementmanager
@@ -111,6 +111,12 @@ AddPrefabPostInitAny(function(inst)
                 manager[completedVarName] = nil
                 manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
+
+            print(modName, "player.OnLoad", "KaLoadPlayerData()")
+            _G.KaLoadPlayerData(player, function(data)
+                print(modName, "player.OnLoad", "KaLoadPlayerData()", "merge")
+                manager:Merge(data)
+            end)
         end
     end
 
@@ -123,21 +129,42 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
--- For saving user data in client, we inject the saving code in SerializeUserSession().
-if _G.TheNet:GetIsClient() then
-    local old_SerializeUserSession = _G.SerializeUserSession
-    _G.SerializeUserSession = function(player, isnewspawn)
-        -- We need TheWorld.net for masterSessionId for saving
+-- AddPrefabPostInit("world", function(world)
+AddPrefabPostInit("world", function(world)
+    world:ListenForEvent("ms_playerdespawn", function(player)
+        print(modName, "ms_playerdespawn")
+        _G.KaSavePlayerData(player)
+    end)
+
+    world:ListenForEvent("ms_save", function(inst)
+        print(modName, "ms_save")
+        for i,player in ipairs(_G.AllPlayers) do
+            _G.KaSavePlayerData(player)
+        end
+    end)
+end)
+
+-- inject the saving code in SerializeUserSession().
+local old_SerializeUserSession = _G.SerializeUserSession
+_G.SerializeUserSession = function(player, isnewspawn)
+    if _G.TheNet:GetIsClient() then
+        -- For saving user data in client
         print(modName, player, isnewspawn, _G.TheWorld.net, "SerializeUserSession(): Try saving trophy data in client.")
+        -- We need TheWorld.net for masterSessionId for saving
         if _G.TheWorld.net then
             local save_now = true
             _G.KaUnifiedClientSave(player, save_now)
         else
             print(modName, "SerializeUserSession(): TheWorld.net is nil. Skip saving.")
         end
-        old_SerializeUserSession(player, isnewspawn)
+    else
+        -- Save player data in server_temp
+        _G.KaSavePlayerData(player)
     end
+
+    old_SerializeUserSession(player, isnewspawn)
 end
+
 
 -- For debugging.
 if _G.TheNet:GetIsClient() then

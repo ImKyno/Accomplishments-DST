@@ -500,3 +500,46 @@ function KaGetTheIndexedItem(choices, index)
     assert(picked~=nil)
     return picked
 end
+
+function KaSavePlayerData(player)
+    if not TheNet:GetIsClient() then
+        local manager = player and player.components and player.components.kaachievementmanager or nil
+        if manager then
+            local varname = nil
+            local fastmode = true
+            local data_str = DataDumper(ZipAndEncodeSaveData(player.components.kaachievementmanager:OnSave()), varname, fastmode)
+            local compress = true
+            local save_file_name = string.format("server_temp/kaachievementmanager_%s", player.userid)
+            TheSim:SetPersistentString(save_file_name, data_str, compress)
+            print(modName, string.format("Saved player (%s, %s) data in server_temp.", player.userid, player.name))
+        else
+            print(modName, "KaSavePlayerData():", "manager == nil")
+        end
+    end
+end
+
+-- KaLoadPlayerData(nil, function(data) dumptable(data.completed_Time_firstnight) end)
+function KaLoadPlayerData(player_or_userid, callback_fn, dump)
+    if player_or_userid then
+        local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+        local save_file_name = string.format("server_temp/kaachievementmanager_%s", userid)
+        TheSim:GetPersistentString(save_file_name, function(success, data)
+            if success and data ~= nil then
+                local fn = loadstring(data)
+                if fn then
+                    local data_for_load = DecodeAndUnzipSaveData(fn())
+                    if dump then
+                        dumptable(data_for_load)
+                    end
+                    if callback_fn then
+                        FunctionOrValue(callback_fn, data_for_load)
+                    end
+                end
+            else
+                print(modName, "KaLoadPlayerData():", "Failed to load file", save_file_name)
+            end
+        end)
+    else
+        print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+    end
+end
