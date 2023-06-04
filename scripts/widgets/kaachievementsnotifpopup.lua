@@ -28,6 +28,11 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player)
 
     -- The group is the entire group of images/buttons/rectangles, moving up and down.
     self.group = self.root:AddChild(Widget("KaAchievementsNotifPopUp_GROUP"))
+    self.normal_offset = Vector3(0,0)
+    self.focus_offset  = Vector3(1,2) * scale
+    self.click_offset  = Vector3(1,-2) * scale
+    self:SetOnGainFocus(function() self.root:SetPosition(self.focus_offset) end)
+    self:SetOnLoseFocus(function() self.root:SetPosition(self.normal_offset) end)
 
     self.alpha = pop_alpha
 
@@ -35,7 +40,6 @@ local KaAchievementsNotifPopUp = Class(Widget, function(self, player)
     self.rect = self.group:AddChild(Image("images/achievementsimages/achievements_bg_black.xml", "achievements_bg_black.tex"))
     self.rect:ScaleToSize(rect_w, rect_h)
     self.rect:SetTint(0,0,0,0.8)
-    self.rect:SetPosition(0,0)
 
     local icon_size = 60 * scale
     local icon_padding = (rect_h - icon_size)/2
@@ -122,19 +126,20 @@ end
 
 -- function KaAchievementsNotifPopUp:OnControl(control, down)
 function KaAchievementsNotifPopUp:OnControl(control, down)
-    if down and control == CONTROL_ACCEPT then
-        -- Single click to pin the notif box.
-        self.stay = true
+    if control == CONTROL_ACCEPT then
+        if down then
+            self.root:SetPosition(self.click_offset)
+        else
+            self.root:SetPosition(self.focus_offset)
 
-        -- Double click check. If double-clicked, FadeOut().
-        local t1 = self.lastClickedTime
-        local t2 = os.clock()
-
-        self.lastClickedTime = t2
-
-        if t1 ~= nil and t2 - t1 <= TUNING.KAACHIEVEMENT.DOUBLE_CLICK_TIME then
-            self.lastClickedTime = nil
-            self:FadeOut()
+            if not self.stay then
+                -- Single click to pin the notif box.
+                self.stay = true
+            else
+                -- Second click to fade out
+                self.stay = false
+                self:FadeOut()
+            end
         end
     end
 end
