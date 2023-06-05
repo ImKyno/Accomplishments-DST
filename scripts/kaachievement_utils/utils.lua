@@ -543,3 +543,32 @@ function KaLoadPlayerData(player_or_userid, callback_fn, dump)
         print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
     end
 end
+
+-- Status announcement
+function KaAnnounceTrophyStatus(data, announceType)
+    local function sendRpc(data)
+        local data_str = json.encode(data)
+        SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
+    end
+
+    assert(#KAACHIEVEMENT.ANNOUNCE_TYPE == #STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE)
+
+    local packet_data =
+    {
+        from_who      = ThePlayer.userid,
+        to_whom       = nil,    -- nil means to broadcast to every online user.
+        packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS,
+        player_name   = ThePlayer.name,
+        player_colour = ThePlayer.playercolour,
+        category_name = data.category,
+        trophy_name   = data.name,
+        announce_type = announceType,
+        when_cycle    = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_CYCLE and data.when_cycle or nil,
+        when_irl      = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL and data.when_irl or nil,
+        record        = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL and data.record or nil,
+        prefab        = (announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB or
+                         announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB_DONE) and data.prefab or nil
+    }
+
+    sendRpc(packet_data)
+end

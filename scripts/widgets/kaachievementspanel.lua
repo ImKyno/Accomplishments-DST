@@ -94,33 +94,6 @@ local KaAchievementsPanel = Class(Widget, function(self, parent_screen, session_
 end)
 
 
--- Status announcement
-local function AnnounceTrophyStatus(data, announceType)
-    local function sendRpc(data)
-        local data_str = json.encode(data)
-        print("AnnounceTrophyStatus(): ", data_str)
-        SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
-    end
-
-    local packet_data =
-    {
-        from_who      = ThePlayer.userid,
-        to_whom       = nil,    -- nil means to broadcast to every online user.
-        packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS,
-        player_name   = ThePlayer.name,
-        player_colour = ThePlayer.playercolour,
-        category_name = data.category,
-        trophy_name   = data.name,
-        announce_type = announceType,
-        when_cycle    = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_CYCLE and data.when_cycle or nil,
-        when_irl      = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL and data.when_irl or nil,
-        record        = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL and data.record or nil
-    }
-
-    sendRpc(packet_data)
-end
-
-
 function KaAchievementsPanel:OnSettingButtonShow(button, visible)
     if visible then
         button:SetTextures("images/global_redux.xml",           -- atlas
@@ -441,7 +414,7 @@ local function BuildAchievementsExplorer(panel)
 
         local candidateBtn_offset = {-icon_size*0.43, -icon_size*0.43}
         local candidateBtn_size   = icon_size*0.6
-        local candidateBtnClickFn = function() if w.data then context.candidatesWidget:Bake(w.data.candidates) end end
+        local candidateBtnClickFn = function() if w.data then context.candidatesWidget:Bake(w.data.candidates, w.data) end end
 
         w.candidateBtn = w:AddChild(TEMPLATES.StandardButton(candidateBtnClickFn, nil, {icon_size*0.4, icon_size*0.4}))
         w.candidateBtn:SetPosition(icon_x +candidateBtn_offset[1], candidateBtn_offset[2])
@@ -512,7 +485,7 @@ local function BuildAchievementsExplorer(panel)
                                 if TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
                                     -- Adai: Do not allow one player announce another player's trophy.
                                     if InGamePlay() and panel.userid == ThePlayer.userid then
-                                        AnnounceTrophyStatus(data, self.announceType)
+                                        KaAnnounceTrophyStatus(data, self.announceType)
                                         context.parent_screen:_Close()
                                         return false
                                     end
@@ -907,7 +880,7 @@ end
 
 -- KaAchievementsPanel:CreateCandidatesWidget()
 function KaAchievementsPanel:CreateCandidatesWidget()
-    local candidatesWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
+    local candidatesWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget(self.parent_screen))
 
     candidatesWidget:SetPosition(-520, 0)
     -- candidatesWidget:Hide()

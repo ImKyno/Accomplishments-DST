@@ -3,6 +3,8 @@ local Image = require "widgets/image"
 local Text = require "widgets/text"
 local TextButton = require "widgets/textbutton"
 
+local modName = "KaAchievement"
+
 require("kaachievement_utils/utils")
 
 local function TrophyMessageBadge()
@@ -62,31 +64,6 @@ local function UpdateTrophyAnnouncementSize(self, size)
     self.trophy_txt2:SetSize(size)
     self:UpdateTrophyAnnouncementPosition()
 end
-
--- local function GetFormattedTrophyStatusString(data, announceType)
---     if announceType == nil then return nil end
-
---     local fmt = nil
---     for TYPE,type in pairs(KAACHIEVEMENT.ANNOUNCE_TYPE) do
---         local candidates = STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE[TYPE]
---         if announceType == type and candidates ~= nil then
---             fmt = GetRandomItem(candidates)
---             break
---         end
---     end
-
---     if fmt then
---         local replacement =
---         {
---             -- mouse_icon = STRINGS.LMB,    -- json cannot decode STRINGS.LMB, let's delay this replacement in chatline.
---             trophy_name = data.title,
---         }
-
---         return subfmt(fmt, replacement)
---     end
-
---     return nil
--- end
 
 local function chatline_classpostconstruct(self, chat_font, user_width, user_max_chars, message_width, message_max_chars)
     -- print("chatline_classpostconstruct")
@@ -265,12 +242,15 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
                                                                      or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
                             record       = self.trophy_data.record or "",
                             record_label = GetTrophyLabel(self.trophy_data.category_name, self.trophy_data.trophy_name) or "",
+                            prefab       = self.trophy_data.prefab and STRINGS.NAMES[string.upper(self.trophy_data.prefab)] or self.trophy_data.prefab or "MISSING NAME",
                         })
                     local st, en = string.find(chat_string, "{trophy_name}")
                     if st and en then
                         trophy_chat_string = chat_string:sub(1, st-1)
                         trophy_chat_string2 = chat_string:sub(en+1)
                     end
+                else
+                    print(modName, "[Error] fmt == nil")
                 end
             end
 
@@ -286,7 +266,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             self.trophy_txt:SetColour(r, g, b, alpha)
             self.trophy_txt:SetString(trophy_title)
 
-            if trophy_chat_string2 then
+            if trophy_chat_string2 and #trophy_chat_string2 > 0 then
                 local r, g, b = unpack(UICOLOURS.WHITE)
                 self.trophy_txt2:SetColour(r, g, b, alpha)
                 self.trophy_txt2:SetString(trophy_chat_string2)

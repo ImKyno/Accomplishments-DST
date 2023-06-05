@@ -92,7 +92,9 @@ KAACHIEVEMENT =
         DONE = "done",
         WHEN_CYCLE = "when_cycle",
         WHEN_IRL = "when_irl",
-        LABEL = "label"
+        LABEL = "label",
+        PREFAB_DONE = "prefab_done",
+        PREFAB = "prefab",
     },
 
     -- Achievement categories to load

@@ -18,8 +18,10 @@ local spacing     = (total_width - ICONS_PER_ROW * icon_size) / (ICONS_PER_ROW +
 local v_spacing   = math.max(spacing, 3)
 
 -- Class KaAchievementsCandidatesWidget
-local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList)
+local KaAchievementsCandidatesWidget = Class(Widget, function(self, parent_screen)
     Widget._ctor(self, "KaAchievementsCandidatesWidget")
+
+    self.parent_screen = parent_screen
 
     self.root = self:AddChild(Widget("root"))
 
@@ -40,8 +42,10 @@ local KaAchievementsCandidatesWidget = Class(Widget, function(self, unlockedList
     self.dialog.OnControl = function(_self, control, down)
         if down then
             if control == CONTROL_SCROLLBACK then
+                TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
                 self:PageUp()
             elseif control == CONTROL_SCROLLFWD  then
+                TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
                 self:PageDown()
             end
         end
@@ -142,6 +146,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
             {
+                alternate_prefab = texName, -- for passing to status announcement
                 prefab   = prefab,
                 hover    = MakeHoverText(STRINGS.NAMES[string.upper(texName)], texName),
                 tex      = texName .. ".tex",
@@ -161,6 +166,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
             local unlocked = unlockedList[prefab] and true or nil
             local candidate =
             {
+                alternate_prefab = fertDef.name,
                 prefab   = prefab,
                 hover    = MakeHoverText(STRINGS.NAMES[fertDef.name], prefab),
                 tex      = fertDef.inventoryimage,
@@ -276,7 +282,7 @@ function KaAchievementsCandidatesWidget:Prepare(unlockedList)
     end
 end
 
-function KaAchievementsCandidatesWidget:Bake(unlockedList)
+function KaAchievementsCandidatesWidget:Bake(unlockedList, trophy_data)
     unlockedList = unlockedList or {}
 
     self:Prepare(unlockedList)
@@ -307,6 +313,11 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
     self.currentPage = 1
 
     local page = nil
+    self.trophy_data =
+    {
+        category = trophy_data.category,
+        name     = trophy_data.name,
+    }
 
     for i,candidate in ipairs(self.candidates) do
         if unlockedList[candidate.prefab] ~= nil or candidate.unlocked then
@@ -319,6 +330,27 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
 
             local atlas = GetInventoryItemAtlas(candidate.tex, true) or self.extraAtlas or GetInventoryItemAtlas(candidate.tex)
             local img = page:AddChild(Image(atlas, candidate.tex))
+
+            img.candidate = candidate
+            img.OnControl = function(img, control, down)
+                if control == CONTROL_ACCEPT then
+                    if not down and (TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT)) then
+                        TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
+
+                        local data =
+                        {
+                            category = trophy_data.category,
+                            name     = trophy_data.name,
+                            prefab   = img.candidate.alternate_prefab or img.candidate.prefab,
+                        }
+                        KaAnnounceTrophyStatus(data, img.candidate.unlocked and KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB_DONE or KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB)
+                        if self.parent_screen then
+                            self.parent_screen:_Close()
+                        end
+                    end
+                end
+            end
+
             local col = index_in_page % ICONS_PER_ROW             -- 0-based
             local row = math.floor(index_in_page / ICONS_PER_ROW) -- 0-based
 
@@ -326,16 +358,25 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList)
 
             img:ScaleToSize(icon_size * 0.9, icon_size * 0.9)
             img:SetPosition(icon_size/2 + spacing + col * (icon_size + spacing), - icon_size/2 - v_spacing - row * (icon_size + v_spacing))
-            img:SetHoverText(candidate.hover)
+            img:SetHoverText(candidate.hover, {offset_y = 56, attach_to_parent = img})
+            img.hovertext_root:SetScale(1.5,1.5)
 
-            if not candidate.unlocked then
-                img:SetTint(unpack(UICOLOURS.BLACK))
-            else
-                -- This is the "check" icon
-                -- img.check_icon = img:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
-                -- img.check_icon:ScaleToSize(icon_size*0.5, icon_size*0.5)
-                -- img.check_icon:SetPosition(icon_size*0.45, -icon_size*0.45)
+            img.UpdateTint = function(img)
+                if img.candidate.unlocked then
+                    img:SetTint(unpack(UICOLOURS.WHITE))
+                else
+                    img:SetTint(unpack(UICOLOURS.BLACK))
+                end
             end
+
+            img:UpdateTint()
+            img:SetOnGainFocus(function() img:SetTint(unpack(UICOLOURS.WHITE)) end)
+            img:SetOnLoseFocus(function() img:UpdateTint() end)
+
+            -- This is the "check" icon
+            -- img.check_icon = img:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex"))
+            -- img.check_icon:ScaleToSize(icon_size*0.5, icon_size*0.5)
+            -- img.check_icon:SetPosition(icon_size*0.45, -icon_size*0.45)
 
             page:AddChild(img)
             counter = counter + 1

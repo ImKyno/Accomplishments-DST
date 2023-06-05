@@ -47,6 +47,14 @@ ACCOMPLISHMENTS =
             {
                 "{mouse_icon} 我的《{trophy_name}》成就進度：{record} {record_label}。",
             },
+            PREFAB_DONE =
+            {
+                "{mouse_icon} 我已經完成《{trophy_name}》中的「{prefab}」。",
+            },
+            PREFAB =
+            {
+                "{mouse_icon} 我還缺少「{prefab}」來達成《{trophy_name}》成就。",
+            },
         },
 
         PANEL =

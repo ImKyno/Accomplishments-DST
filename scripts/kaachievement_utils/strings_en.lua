@@ -47,6 +47,14 @@ ACCOMPLISHMENTS =
             {
                 "{mouse_icon} My progress of {trophy_name}: {record} {record_label}",
             },
+            PREFAB_DONE =
+            {
+                "{mouse_icon} I've already got \"{prefab}\" for {trophy_name}",
+            },
+            PREFAB =
+            {
+                "{mouse_icon} I need to get \"{prefab}\" in order to accomplish: {trophy_name}",
+            },
         },
 
         PANEL =

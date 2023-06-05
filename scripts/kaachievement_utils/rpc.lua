@@ -372,6 +372,7 @@ AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
             when_irl      = data.when_irl,
             record        = data.record,
             random_seed   = math.floor(math.random() * 100) + 1,
+            prefab        = data.prefab,
         }
 
         local trophy_str = json.encode(trophy_packet)
