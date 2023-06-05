@@ -507,12 +507,28 @@ local function BuildAchievementsExplorer(panel)
                         if control == CONTROL_ACCEPT then
                             if down then
                                 TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
-                            elseif TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
-                                -- Adai: Do not allow one player announce another player's trophy.
-                                if InGamePlay() and panel.userid == ThePlayer.userid then
-                                    AnnounceTrophyStatus(data, self.announceType)
-                                    context.parent_screen:_Close()
-                                    return false
+                            else
+                                -- button up
+                                if TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
+                                    -- Adai: Do not allow one player announce another player's trophy.
+                                    if InGamePlay() and panel.userid == ThePlayer.userid then
+                                        AnnounceTrophyStatus(data, self.announceType)
+                                        context.parent_screen:_Close()
+                                        return false
+                                    end
+                                else
+                                    -- Replay the trophy popup window
+                                    if self.announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.DONE then
+                                        local popupWidget = GetKaAchievementPopupWidget(ThePlayer and ThePlayer.HUD or TheFrontEnd:GetActiveScreen())
+                                        if popupWidget ~= nil then
+                                            popupWidget:PopAndNext()
+                                            popupWidget:PushBack(data)
+                                            if ThePlayer then
+                                                context.parent_screen:_Close()
+                                            end
+                                            return false
+                                        end
+                                    end
                                 end
                             end
                         end
