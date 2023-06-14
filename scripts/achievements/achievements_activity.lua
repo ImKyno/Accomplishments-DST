@@ -78,7 +78,29 @@ local bool_variables =
     hasBuiltMannequin           = false,
     hasBuiltDummyTarget         = false,
     hasBuiltLunarForge          = false,
+    hasWornVoidcloth            = false,
+    hasBuiltShadowForge         = false,
+    hasMetWagstaff              = false,
+    hasMetCharlie               = false,
 }
+
+local function IsNearPrefabs(inst, prefabList, radius)
+    local x,y,z = inst:GetPosition():Get()
+    local ents = TheSim:FindEntities(x,y,z, radius or TUNING.KAACHIEVEMENT.EXPLORATION.BROADCAST_RANGE)
+    if type(prefabList) == "string" then prefabList = {prefabList} end
+    for k,v in pairs(ents) do
+        for _,prefab in pairs(prefabList) do
+            if v.prefab == prefab then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function IsOnLand(inst)
+    return TheWorld.Map:IsVisualGroundAtPoint(inst.Transform:GetWorldPosition())
+end
 
 local weapons = KaAllWeapons
 
@@ -164,6 +186,38 @@ local function SetupPlayerFunctions(player)
     for k,v in pairs(bool_variables) do
         manager:RegisterVariable(k, v)
     end
+
+    player:ListenForEvent("onhop", function(inst)
+        player:DoTaskInTime(1, function()
+            if IsOnLand(player) then
+                if IsNearPrefabs(player, {"charlie_npc"}) then
+                    manager["hasMetCharlie"] = true
+                    manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
+                elseif IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}) then
+                    manager["hasMetWagstaff"] = true
+                    manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
+                end
+            end
+        end)
+    end)
+
+    -- @Note: "changearea" does not guarentee that it's in the correct biome.
+    --        There must be some inconsistency in Klei's code.
+    player:ListenForEvent("changearea", function(inst, data)
+        local x,y,z = player:GetPosition():Get()
+        local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
+
+        if IsLandTile(tile_at_point) then
+            if IsNearPrefabs(player, {"charlie_npc"}) then
+                manager["hasMetCharlie"] = true
+                manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
+            end
+            if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}) then
+                manager["hasMetWagstaff"] = true
+                manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
+            end
+        end
+    end)
 
     -- Register event callback functions.
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
@@ -306,6 +360,42 @@ local function SetupPlayerFunctions(player)
                     manager.hasWornBrightshade = true
                     manager:DoAchieve({category=categoryName, name="brightshade"}, {"hasWornBrightshade"})
                 end
+
+                local function CheckVoidcloth(inventory)
+                    local voidcloth =
+                    {
+                        voidclothhat     = false,
+                        armor_voidcloth  = false,
+                        voidcloth_scythe = false,
+                    }
+
+                    if inventory and inventory.equipslots then
+                        for k,v in pairs(EQUIPSLOTS) do
+                            for kk,vv in pairs(voidcloth) do
+                                if inventory.equipslots[v] ~= nil and inventory.equipslots[v].prefab == kk then
+                                    voidcloth[kk] = true
+                                end
+                            end
+                        end
+                    end
+
+                    local isVoidcloth = true
+
+                    for kk,vv in pairs(voidcloth) do
+                        if not vv then
+                            isVoidcloth = false
+                        end
+                    end
+
+                    return isVoidcloth
+                end
+
+                -- "hasWornVoidcloth"
+                local inventory = player.components.inventory
+                if not manager.hasWornVoidcloth and CheckVoidcloth(inventory) then
+                    manager.hasWornVoidcloth = true
+                    manager:DoAchieve({category=categoryName, name="voidcloth"}, {"hasWornVoidcloth"})
+                end
             end
         end)
     end)
@@ -434,6 +524,9 @@ local function SetupPlayerFunctions(player)
             elseif data.prefab == "lunar_forge_kit" then
                 manager["hasBuiltLunarForge"] = true
                 manager:DoAchieve({category=categoryName, name="lunarforge"}, {"hasBuiltLunarForge"})
+            elseif data.prefab == "shadow_forge_kit" then
+                manager["hasBuiltShadowForge"] = true
+                manager:DoAchieve({category=categoryName, name="shadowforge"}, {"hasBuiltShadowForge"})
             end
         end
     end)
@@ -1457,6 +1550,11 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasWornBrightshade or false end,
         },
         {
+            name        = "voidcloth",
+            Record      = function(data) return data and data.hasWornVoidcloth end,
+            Check       = function(data) return data and data.hasWornVoidcloth or false end,
+        },
+        {
             name        = "foodkill",
             Record      = function(data) return data and data.numKilledByFood end,
             Check       = function(data) return data and data.numKilledByFood and data.numKilledByFood > 0 end,
@@ -1513,6 +1611,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "lunarforge",
             Record      = function(data) return data and data.hasBuiltLunarForge end,
             Check       = function(data) return data and data.hasBuiltLunarForge or false end,
+        },
+        {
+            name        = "shadowforge",
+            Record      = function(data) return data and data.hasBuiltShadowForge end,
+            Check       = function(data) return data and data.hasBuiltShadowForge or false end,
         },
         {
             name        = "eyeturret",
@@ -1759,6 +1862,16 @@ _G[registerEntriesFuncName] = function(root)
             name        = "antlionhat",
             Record      = function(data) return data and data.numDugTurfsWithAntlionHat end,
             Check       = function(data) return data and data.numDugTurfsWithAntlionHat and data.numDugTurfsWithAntlionHat >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
+        },
+        {
+            name        = "meetwagstaff",
+            Record      = function(data) return data and data.hasMetWagstaff end,
+            Check       = function(data) return data and data.hasMetWagstaff or false end,
+        },
+        {
+            name        = "meetcharlie",
+            Record      = function(data) return data and data.hasMetCharlie end,
+            Check       = function(data) return data and data.hasMetCharlie or false end,
         }
     }
 

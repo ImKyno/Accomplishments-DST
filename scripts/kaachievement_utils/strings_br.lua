@@ -147,9 +147,12 @@ ACCOMPLISHMENTS =
 
         WALRUSDART_TITLE = "De Volta Para Você, Amigo",
         WALRUSDART_DESC = "Derrote um Mac Tusk usando um Blow Dart.",
-        
+
         BRIGHTSHADESTAFF_TITLE = "Atirando das Estrelas",
         BRIGHTSHADESTAFF_DESC = "Derrote um total de 20 criaturas usando uma Brightshade Staff.",
+
+		SHADOWSCYTHE_TITLE = "Colheita Sombria",
+		SHADOWSCYTHE_DESC = "Derrote um total de 20 criaturas usando o Shadow Reaper.",
     },
     HUNT =
     {
@@ -304,7 +307,7 @@ ACCOMPLISHMENTS =
     EXPLORATION =
     {
         CAVESBIOME_TITLE = "Para As Minas!",
-        CAVESBIOME_DESC = "Vá para as Caves pela primeira vez.",
+        CAVESBIOME_DESC = "Vá para as Cavernas pela primeira vez.",
 
         RUINSBIOME_TITLE = "Corsário de Ruínas",
         RUINSBIOME_DESC = "Invada as Ruins pela primeira vez.",
@@ -348,9 +351,12 @@ ACCOMPLISHMENTS =
 
         ATRIUMBIOME_TITLE = "O Que Há Além?",
         ATRIUMBIOME_DESC = "Invada o Atrium pela primeira vez.",
-        
+
         RIFTBIOME_TITLE = "Invasores do Além",
         RIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar do mundo.",
+
+		SHADOWRIFTBIOME_TITLE = "Terrores das Profundezas",
+		SHADOWRIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar das cavernas.",
     },
     FARMING =
     {
@@ -585,15 +591,18 @@ ACCOMPLISHMENTS =
 
         RUINSHAT_TITLE = "Realeza",
         RUINSHAT_DESC = "Vista uma Thulecite Suit e uma Thulecite Crown ao mesmo tempo.",
-        
+
         TURTLE_TITLE = "Tartaruga Tartarugando!",
         TURTLE_DESC = "Vista uma Snurtle Shell Armor e um Shelmet ao mesmo tempo.",
-        
+
         BEARGERVEST_TITLE = "Temporada de Hibernação",
         BEARGERVEST_DESC = "Vista uma Hibearnation Vest durante o Inverno.",
-        
-        BRIGHTSHADE_TITLE = "Guerreiro Sombraclara", 
+
+        BRIGHTSHADE_TITLE = "Guerreiro Sombraclara",
         BRIGHTSHADE_DESC = "Vista um Brightshade Helm, Brightshade Armor e uma Brightshade Sword ao mesmo tempo.",
+
+		VOIDCLOTH_TITLE = "Remanescente do Vazio",
+		VOIDCLOTH_DESC = "Vista um Void Cowl, Robe e o Shadow Reaper ao mesmo tempo.",
 
         FOODKILL_TITLE = "Comida Podre",
         FOODKILL_DESC = "Se mate de tanto comer.",
@@ -624,19 +633,22 @@ ACCOMPLISHMENTS =
 
         SMANIPULATOR_TITLE = "Mastre das Sombras",
         SMANIPULATOR_DESC = "Construa um Shadow Manipulator.",
-        
+
         LUNARFORGE_TITLE = "A Forja Celestial",
         LUNARFORGE_DESC = "Construa um Brightsmithy.",
-        
+
+		SHADOWFORGE_TITLE = "A Forja Negra",
+		SHADOWFORGE_DESC = "Construa um Shadowcraft Plinth.",
+
         EYETURRET_TITLE = "Defesa Impenetrável",
         EYETURRET_DESC = "Construa um Houndius Shootius.",
 
         FURNACE_TITLE = "Quente Até o Núcleo",
         FURNACE_DESC = "Construa uma Scaled Furnace.",
-        
+
         MANNEQUIN_TITLE = "Elegancia e Estilo",
         MANNEQUIN_DESC = "Construa um Manequim para demonstrar suas combinações estilosas.",
-        
+
         DUMMYTARGET_TITLE = "São Todos Sacos de Pancada",
         DUMMYTARGET_DESC = "Construa um Punching Bag de qualquer tipo e teste sua força!",
 
@@ -764,6 +776,12 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "O Terraformador",
         ANTLIONHAT_DESC = "Terraforme um total de 100 vezes utilizando o Turf-Raiser Helm.",
         ANTLIONHAT_LABEL = "Terraformado",
+
+        MEETWAGSTAFF_TITLE = "O Fundador Enigmático",
+        MEETWAGSTAFF_DESC = "Encontre o Robert Wagstaff pela primeira vez.",
+
+        MEETCHARLIE_TITLE = "A Rainha das Sombras",
+        MEETCHARLIE_DESC = "Encontre a Charlie pela primeira vez.",
     },
 }
 }

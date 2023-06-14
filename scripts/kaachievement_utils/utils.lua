@@ -356,6 +356,7 @@ KaAllWeapons =
     cutless          = true,
     fence_rotator    = true,
     sword_lunarplant = true,
+    voidcloth_scythe = true,
 }
 
 KaAllRelics =

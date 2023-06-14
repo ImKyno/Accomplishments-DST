@@ -23,6 +23,7 @@ local bool_variables =
     hasBeenInWaterlogBiome      = false,
     hasBeenInAtriumBiome        = false,
     hasBeenInRiftBiome          = false,
+	hasBeenInRiftShadowBiome    = false,
 }
 
 local function IsNearPrefabs(inst, prefabList, radius)
@@ -69,6 +70,9 @@ local function SetupPlayerFunctions(player)
                 elseif IsNearPrefabs(player, {"lunarrift_portal"}) then
                     manager["hasBeenInRiftBiome"] = true
                     manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
+                elseif IsNearPrefabs(player, {"shadowrift_portal"}) then
+                    manager["hasBeenInRiftShadowBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="shadowriftbiome"}, {"hasBeenInRiftShadowBiome"})
                 end
             end
         end)
@@ -158,6 +162,10 @@ local function SetupPlayerFunctions(player)
             if IsNearPrefabs(player, {"lunarrift_portal"}) then
                 manager["hasBeenInRiftBiome"] = true
                 manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
+            end
+            if IsNearPrefabs(player, {"shadowrift_portal"}) then
+                manager["hasBeenInRiftShadowBiome"] = true
+                manager:DoAchieve({category=categoryName, name="shadowriftbiome"}, {"hasBeenInRiftShadowBiome"})
             end
         end
     end)
@@ -286,7 +294,12 @@ _G[registerEntriesFuncName] = function(root)
             name        = "riftbiome",
             Record      = function(data) return data and data.hasBeenInRiftBiome end,
             Check       = function(data) return data and data.hasBeenInRiftBiome end,
-        }
+        },
+        {
+            name        = "shadowriftbiome",
+            Record      = function(data) return data and data.hasBeenInRiftShadowBiome end,
+            Check       = function(data) return data and data.hasBeenInRiftShadowBiome end,
+        },
     }
 
     local category = {}

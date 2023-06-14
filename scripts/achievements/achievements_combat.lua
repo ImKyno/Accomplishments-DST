@@ -10,16 +10,17 @@ local function OnKilledOther(player)
     local manager = player.components.kaachievementmanager
 
     -- Register a variable.
-    manager:RegisterVariable("numKilledHound", 0)
-    manager:RegisterVariable("numKilledWorm", 0)
-    manager:RegisterVariable("numKilledPigman", 0)
-    manager:RegisterVariable("numKilledBunnyman", 0)
-    manager:RegisterVariable("numKilledKrampus", 0)
-    manager:RegisterVariable("numKilledRocky", 0)
-    manager:RegisterVariable("numKilledGhost", 0)
-    manager:RegisterVariable("numKilledShark", 0)
-    manager:RegisterVariable("numDartKilledWalrus", 0)
+    manager:RegisterVariable("numKilledHound",       0)
+    manager:RegisterVariable("numKilledWorm",        0)
+    manager:RegisterVariable("numKilledPigman",      0)
+    manager:RegisterVariable("numKilledBunnyman",    0)
+    manager:RegisterVariable("numKilledKrampus",     0)
+    manager:RegisterVariable("numKilledRocky",       0)
+    manager:RegisterVariable("numKilledGhost",       0)
+    manager:RegisterVariable("numKilledShark",       0)
+    manager:RegisterVariable("numDartKilledWalrus",  0)
     manager:RegisterVariable("numBrightshadeKilled", 0)
+    manager:RegisterVariable("numScytheKilled",      0)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
@@ -98,6 +99,9 @@ local function OnKilledOther(player)
         if weapon and weapon.prefab == "staff_lunarplant" then
             manager.numBrightshadeKilled = manager.numBrightshadeKilled + 1
             manager:DoAchieve({category=categoryName, name="brightshadestaff"}, {"numBrightshadeKilled"})
+        elseif weapon and weapon.prefab == "voidcloth_scythe" then
+            manager.numScytheKilled = manager.numScytheKilled + 1
+            manager:DoAchieve({category=categoryName, name="shadowscythe"}, {"numScytheKilled"})
         end
     end)
 end
@@ -108,16 +112,17 @@ function RegisterCombatAchievements(inst)
         local player = inst
 
         -- Register network variable on both server and client sides.
-        player.kaAchievementData.numKilledHound = net_shortint(player.GUID, "numKilledHound")
-        player.kaAchievementData.numKilledWorm = net_shortint(player.GUID, "numKilledWorm")
-        player.kaAchievementData.numKilledPigman = net_shortint(player.GUID, "numKilledPigman")
-        player.kaAchievementData.numKilledBunnyman = net_shortint(player.GUID, "numKilledBunnyman")
-        player.kaAchievementData.numKilledKrampus = net_shortint(player.GUID, "numKilledKrampus")
-        player.kaAchievementData.numKilledRocky = net_shortint(player.GUID, "numKilledRocky")
-        player.kaAchievementData.numKilledGhost = net_shortint(player.GUID, "numKilledGhost")
-        player.kaAchievementData.numKilledShark = net_shortint(player.GUID, "numKilledShark")
-        player.kaAchievementData.numDartKilledWalrus = net_shortint(player.GUID, "numDartKilledWalrus")
+        player.kaAchievementData.numKilledHound       = net_shortint(player.GUID, "numKilledHound")
+        player.kaAchievementData.numKilledWorm        = net_shortint(player.GUID, "numKilledWorm")
+        player.kaAchievementData.numKilledPigman      = net_shortint(player.GUID, "numKilledPigman")
+        player.kaAchievementData.numKilledBunnyman    = net_shortint(player.GUID, "numKilledBunnyman")
+        player.kaAchievementData.numKilledKrampus     = net_shortint(player.GUID, "numKilledKrampus")
+        player.kaAchievementData.numKilledRocky       = net_shortint(player.GUID, "numKilledRocky")
+        player.kaAchievementData.numKilledGhost       = net_shortint(player.GUID, "numKilledGhost")
+        player.kaAchievementData.numKilledShark       = net_shortint(player.GUID, "numKilledShark")
+        player.kaAchievementData.numDartKilledWalrus  = net_shortint(player.GUID, "numDartKilledWalrus")
         player.kaAchievementData.numBrightshadeKilled = net_shortint(player.GUID, "numBrightshadeKilled")
+        player.kaAchievementData.numScytheKilled      = net_shortint(player.GUID, "numScytheKilled")
 
         -- Server only.
         if not TheNet:GetIsClient() then
@@ -201,6 +206,12 @@ function RegisterCombatAchievementEntries(root)
             name        = "brightshadestaff",
             Record      = function(data) return data and data.numBrightshadeKilled end,
             Check       = function(data) return data and data.numBrightshadeKilled and data.numBrightshadeKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+        },
+        -- Dark Harvest
+        {
+            name        = "shadowscythe",
+            Record      = function(data) return data and data.numScytheKilled end,
+            Check       = function(data) return data and data.numScytheKilled and data.numScytheKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         }
     }
 
