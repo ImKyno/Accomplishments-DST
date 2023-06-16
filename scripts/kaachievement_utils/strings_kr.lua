@@ -151,8 +151,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
 
-		SHADOWSCYTHE_TITLE = "Dark Harvest",
-		SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
+        SHADOWSCYTHE_TITLE = "Dark Harvest",
+        SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
     },
     HUNT =
     {
@@ -355,8 +355,8 @@ ACCOMPLISHMENTS =
         RIFTBIOME_TITLE = "Invaders From Beyond",
         RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
 
-		SHADOWRIFTBIOME_TITLE = "Terrors From Below",
-		SHADOWRIFTBIOME_DESC = "Find a mysterious Rift somewhere in the caves.",
+        SHADOWRIFTBIOME_TITLE = "Terrors From Below",
+        SHADOWRIFTBIOME_DESC = "Find a mysterious Rift somewhere in the caves.",
     },
     FARMING =
     {
@@ -601,8 +601,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADE_TITLE = "Brightshade Warrior",
         BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
 
-		VOIDCLOTH_TITLE = "Void Remnant",
-		VOIDCLOTH_DESC = "Wear a Void Cowl, Robe and the Shadow Reaper at the same time.",
+        VOIDCLOTH_TITLE = "Void Remnant",
+        VOIDCLOTH_DESC = "Wear a Void Cowl, Robe and the Shadow Reaper at the same time.",
 
         FOODKILL_TITLE = "정크푸드",
         FOODKILL_DESC = "음식을 먹어서 사망",
@@ -637,8 +637,8 @@ ACCOMPLISHMENTS =
         LUNARFORGE_TITLE = "The Celestial Forge",
         LUNARFORGE_DESC = "Build a Brightsmithy.",
 
-		SHADOWFORGE_TITLE = "The Darkest Forge",
-		SHADOWFORGE_DESC = "Build a Shadowcraft Plinth.",
+        SHADOWFORGE_TITLE = "The Darkest Forge",
+        SHADOWFORGE_DESC = "Build a Shadowcraft Plinth.",
 
         EYETURRET_TITLE = "뚫리지 않는 방패",
         EYETURRET_DESC = "하운디우스 슈티우스 건설",

@@ -151,8 +151,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "Atirando das Estrelas",
         BRIGHTSHADESTAFF_DESC = "Derrote um total de 20 criaturas usando uma Brightshade Staff.",
 
-		SHADOWSCYTHE_TITLE = "Colheita Sombria",
-		SHADOWSCYTHE_DESC = "Derrote um total de 20 criaturas usando o Shadow Reaper.",
+        SHADOWSCYTHE_TITLE = "Colheita Sombria",
+        SHADOWSCYTHE_DESC = "Derrote um total de 20 criaturas usando o Shadow Reaper.",
     },
     HUNT =
     {
@@ -355,8 +355,8 @@ ACCOMPLISHMENTS =
         RIFTBIOME_TITLE = "Invasores do Além",
         RIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar do mundo.",
 
-		SHADOWRIFTBIOME_TITLE = "Terrores das Profundezas",
-		SHADOWRIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar das cavernas.",
+        SHADOWRIFTBIOME_TITLE = "Terrores das Profundezas",
+        SHADOWRIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar das cavernas.",
     },
     FARMING =
     {
@@ -601,8 +601,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADE_TITLE = "Guerreiro Sombraclara",
         BRIGHTSHADE_DESC = "Vista um Brightshade Helm, Brightshade Armor e uma Brightshade Sword ao mesmo tempo.",
 
-		VOIDCLOTH_TITLE = "Remanescente do Vazio",
-		VOIDCLOTH_DESC = "Vista um Void Cowl, Robe e o Shadow Reaper ao mesmo tempo.",
+        VOIDCLOTH_TITLE = "Remanescente do Vazio",
+        VOIDCLOTH_DESC = "Vista um Void Cowl, Robe e o Shadow Reaper ao mesmo tempo.",
 
         FOODKILL_TITLE = "Comida Podre",
         FOODKILL_DESC = "Se mate de tanto comer.",
@@ -637,8 +637,8 @@ ACCOMPLISHMENTS =
         LUNARFORGE_TITLE = "A Forja Celestial",
         LUNARFORGE_DESC = "Construa um Brightsmithy.",
 
-		SHADOWFORGE_TITLE = "A Forja Negra",
-		SHADOWFORGE_DESC = "Construa um Shadowcraft Plinth.",
+        SHADOWFORGE_TITLE = "A Forja Negra",
+        SHADOWFORGE_DESC = "Construa um Shadowcraft Plinth.",
 
         EYETURRET_TITLE = "Defesa Impenetrável",
         EYETURRET_DESC = "Construa um Houndius Shootius.",

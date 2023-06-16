@@ -151,8 +151,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "我要代替月亮懲罰你！",
         BRIGHTSHADESTAFF_DESC = "使用 Brightshade Staff 殺死 20 隻生物。",
 
-		SHADOWSCYTHE_TITLE = "Dark Harvest",
-		SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
+        SHADOWSCYTHE_TITLE = "割韭菜",
+        SHADOWSCYTHE_DESC = "使用 Shadow Reaper 擊殺共 20 個生物。",
     },
     HUNT =
     {
@@ -355,8 +355,8 @@ ACCOMPLISHMENTS =
         RIFTBIOME_TITLE = "植物殺手傳送門",
         RIFTBIOME_DESC = "找到神秘的裂隙。",
 
-		SHADOWRIFTBIOME_TITLE = "Terrors From Below",
-		SHADOWRIFTBIOME_DESC = "Find a mysterious Rift somewhere in the caves.",
+        SHADOWRIFTBIOME_TITLE = "超可愛的恐懼史萊姆傳送門",
+        SHADOWRIFTBIOME_DESC = "找到神秘的地底裂隙。",
     },
     FARMING =
     {
@@ -601,8 +601,8 @@ ACCOMPLISHMENTS =
         BRIGHTSHADE_TITLE = "光之戰士",
         BRIGHTSHADE_DESC = "同時裝備全套 Brightshade 頭盔、護甲和武器。",
 
-		VOIDCLOTH_TITLE = "Void Remnant",
-		VOIDCLOTH_DESC = "Wear a Void Cowl, Robe and the Shadow Reaper at the same time.",
+        VOIDCLOTH_TITLE = "紅衣小女孩",
+        VOIDCLOTH_DESC = "同時裝備全套 Void Cowl、Robe 和 Shadow Reaper。",
 
         FOODKILL_TITLE = "垃圾食物",
         FOODKILL_DESC = "靠吃東西自殺。",
@@ -637,8 +637,8 @@ ACCOMPLISHMENTS =
         LUNARFORGE_TITLE = "月光鐵匠",
         LUNARFORGE_DESC = "建造一個 Brightsmithy。",
 
-		SHADOWFORGE_TITLE = "The Darkest Forge",
-		SHADOWFORGE_DESC = "Build a Shadowcraft Plinth.",
+        SHADOWFORGE_TITLE = "暗影鐵匠",
+        SHADOWFORGE_DESC = "建造一個 Shadowcraft Plinth。",
 
         EYETURRET_TITLE = "固若金湯",
         EYETURRET_DESC = "建造一個狗狗射射塔。",
@@ -777,11 +777,11 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_DESC = "使用 Turf-Raiser Helm 來鏟起 100 張地皮。",
         ANTLIONHAT_LABEL = "已鏟起",
 
-        MEETWAGSTAFF_TITLE = "The Cryptic Founder",
-        MEETWAGSTAFF_DESC = "Meet Robert Wagstaff for the first time.",
+        MEETWAGSTAFF_TITLE = "那個發明家",
+        MEETWAGSTAFF_DESC = "第一次見到 Robert Wagstaff。",
 
-        MEETCHARLIE_TITLE = "The Shadow Queen",
-        MEETCHARLIE_DESC = "Meet Charlie for the first time.",
+        MEETCHARLIE_TITLE = "嘿！查理！",
+        MEETCHARLIE_DESC = "第一次見到查理本人。",
     },
 }
 }
