@@ -27,7 +27,7 @@ ACCOMPLISHMENTS =
         {
             TODO =
             {
-                "{mouse_icon} 我想要完成這個成就：{trophy_name}",
+                "{mouse_icon} 我想要完成這個成就：{trophy_name}。",
                 "{mouse_icon} 有人可以幫我達成《{trophy_name}》嗎？",
                 "{mouse_icon} 我們一起來完成《{trophy_name}》吧！",
             },

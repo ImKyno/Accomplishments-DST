@@ -21,6 +21,42 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "Configurações",
         PROGRESS_FMT = "{num} de {max}",
         ANNOUNCE_TROPHY_FMT = "{who} acaba de conquistar: ",
+		
+		-- For status announcement
+        ANNOUNCE_TYPE =
+        {
+            TODO =
+            {
+                "{mouse_icon} Eu ainda preciso conquistar:  {trophy_name}",
+                -- "{mouse_icon} Can someone help me accomplish: {trophy_name}.",
+                -- "{mouse_icon} Let's accomplish: {trophy_name} together!",
+            },
+            DONE =
+            {
+                "{mouse_icon} Eu conquistei:  {trophy_name}",
+            },
+            WHEN_CYCLE =
+            {
+                "{mouse_icon} Eu conquistei:  {trophy_name} no {when_cycle}.",
+            },
+            WHEN_IRL =
+            {
+                "{mouse_icon} Eu conquistei:  {trophy_name} em {when_irl}.",
+            },
+            LABEL =
+            {
+                "{mouse_icon} Meu progresso de  {trophy_name}: {record} {record_label}.",
+            },
+            PREFAB_DONE =
+            {
+                "{mouse_icon} Eu já possuo \"{prefab}\" para a conquista:  {trophy_name}",
+            },
+            PREFAB =
+            {
+                "{mouse_icon} Eu preciso de \"{prefab}\" para completar a conquista:  {trophy_name}",
+            },
+			
+        },
         PANEL =
         {
             DELETE = "Deletar seu Progresso",
