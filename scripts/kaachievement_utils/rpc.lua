@@ -48,11 +48,12 @@ local function KaSaveInClient(save_now)
         SendModRPCToServer(GetModRPC(modName, "RequestServerData"), ThePlayer.userid)
 
         local data = {}
-        local giveup_time  = 5
-        local retry_period = 0.1
+        local retry = 5
+        local retry_period = 1
 
         local task = nil
         task = scheduler:ExecutePeriodic(retry_period, function()
+            print(modName, "Wait for server data...")
             -- Poll data from loader
             if GetKaAchievementLoader().data ~= nil then
                 local dataFromServer = GetKaAchievementLoader().data
@@ -71,7 +72,7 @@ local function KaSaveInClient(save_now)
                     task = nil
                 end
             end
-        end, giveup_time)
+        end, retry)
     end
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
