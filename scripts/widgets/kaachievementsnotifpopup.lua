@@ -126,20 +126,21 @@ end
 
 -- function KaAchievementsNotifPopUp:OnControl(control, down)
 function KaAchievementsNotifPopUp:OnControl(control, down)
-    if control == CONTROL_ACCEPT then
+    if control == CONTROL_ACCEPT or control == CONTROL_SECONDARY then
         if down then
             self.root:SetPosition(self.click_offset)
         else
             self.root:SetPosition(self.focus_offset)
 
-            if not self.stay then
-                -- Single click to pin the notif box.
-                self.stay = true
-            else
-                -- Second click to fade out
-                self.stay = false
-                self:FadeOut()
+            if control == CONTROL_ACCEPT and self.player then
+                PushAchievementScreen(self.player.userid)
+
+                if TheFrontEnd and TheFrontEnd.screenroot and TheFrontEnd.screenroot.achievementScreen ~= nil then
+                    TheFrontEnd.screenroot.achievementScreen:ScrollToTrophy(self.lastData.category, self.lastData.name)
+                end
             end
+
+            self:FadeOut()
         end
     end
 end
