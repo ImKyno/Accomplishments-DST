@@ -44,14 +44,17 @@ local function CreateTextSpinner(spinnerdata, selectedIndex, hovertext)
             offset_y = 60,
         })
 
+    wdg.control_prev = CONTROL_SCROLLBACK
+    wdg.control_next = CONTROL_SCROLLFWD
+
     wdg.OnControl = function(self, control, down)
         if self._base.OnControl(self, control, down) then return true end
 
         if down then
-            if control == self.control_prev or control == CONTROL_SCROLLBACK then
+            if control == self.control_prev then
                 self:Prev()
                 return true
-            elseif control == self.control_next or control == CONTROL_SCROLLFWD  then
+            elseif control == self.control_next then
                 self:Next()
                 return true
             end
@@ -246,6 +249,8 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         end
     end
     self.spinnerVolume = self.group:AddChild(CreateTextSpinner(volumes, selectedIndex, STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.VOLUME_HOVER))
+    self.spinnerVolume.control_prev = CONTROL_SCROLLFWD
+    self.spinnerVolume.control_next = CONTROL_SCROLLBACK
 
     self.spinnerVolume:SetOnChangedFn(function(volume)
         if volume and type(volume) == "number" then

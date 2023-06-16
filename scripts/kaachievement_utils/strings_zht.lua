@@ -21,6 +21,42 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "設定",
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} 達成了成就：",
+
+        -- For status announcement
+        ANNOUNCE_TYPE =
+        {
+            TODO =
+            {
+                "{mouse_icon} 我想要完成這個成就：{trophy_name}",
+                "{mouse_icon} 有人可以幫我達成《{trophy_name}》嗎？",
+                "{mouse_icon} 我們一起來完成《{trophy_name}》吧！",
+            },
+            DONE =
+            {
+                "{mouse_icon} 我已經達成了《{trophy_name}》！",
+            },
+            WHEN_CYCLE =
+            {
+                "{mouse_icon} 我在{when_cycle}的時候，達成了《{trophy_name}》。",
+            },
+            WHEN_IRL =
+            {
+                "{mouse_icon} 我在 {when_irl} 的時候，達成了《{trophy_name}》。",
+            },
+            LABEL =
+            {
+                "{mouse_icon} 我的《{trophy_name}》成就進度：{record} {record_label}。",
+            },
+            PREFAB_DONE =
+            {
+                "{mouse_icon} 我已經完成《{trophy_name}》中的「{prefab}」。",
+            },
+            PREFAB =
+            {
+                "{mouse_icon} 我還缺少「{prefab}」來達成《{trophy_name}》成就。",
+            },
+        },
+
         PANEL =
         {
             DELETE = "刪除你目前的進度",

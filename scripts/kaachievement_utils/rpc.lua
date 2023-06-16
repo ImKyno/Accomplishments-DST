@@ -50,9 +50,10 @@ local function KaSaveInClient(save_now)
         local data = {}
         local giveup_time  = 5
         local retry_period = 0.1
-        ThePlayer.ka_load_task = ThePlayer:DoPeriodicTask(retry_period, function()
+
+        local task = nil
+        task = scheduler:ExecutePeriodic(retry_period, function()
             -- Poll data from loader
-            ThePlayer.ka_load_task_counter = (ThePlayer.ka_load_task_counter or 0) + 1
             if GetKaAchievementLoader().data ~= nil then
                 local dataFromServer = GetKaAchievementLoader().data
                 local dataFromClient = clientData
@@ -64,15 +65,13 @@ local function KaSaveInClient(save_now)
 
                 local compress = true
                 TheSim:SetPersistentString(modName, json.encode(dataFromClient), compress)
-                if ThePlayer.ka_load_task then
-                    ThePlayer.ka_load_task:Cancel()
-                    ThePlayer.ka_load_task = nil
+
+                if task then
+                    task:Cancel()
+                    task = nil
                 end
-            elseif ThePlayer.ka_load_task_counter > (giveup_time / retry_period) then
-                -- assert(false and "Cannot save client data. Failed to request from server.")
-                print(modName, "[Error] Cannot save client data. Failed to request from server.")
             end
-        end)
+        end, giveup_time)
     end
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
@@ -126,47 +125,6 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
     else
         print(modName, "ClientPopUp: popupWidget is nil")
         print(debugstack())
-    end
-end)
-
--- AddClientModRPCHandler(modName, "ClientAnnounceTrophy", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), _player.userid, userid, category_name, trophy_name)
-AddClientModRPCHandler(modName, "ClientAnnounceTrophy", function(userid, category_name, trophy_name)
-    local player = UserToPlayer(userid)
-    local player_name = nil
-    local player_colour = nil
-    if player then
-        player_name = player.name
-        player_colour = player.playercolour
-    else
-        local clientTable = TheNet:GetClientTable() or nil
-        if clientTable ~= nil then
-            for i,client in ipairs(clientTable) do
-                if ((client.performance == nil) or _G.TheNet:GetServerIsClientHosted()) and client.userid == userid then
-                    player_name = client.name
-                    player_colour = client.colour
-                    break
-                end
-            end
-        else
-            print("RPC: ClientAnnounceTrophy:", "[Error] Both player and clientTable are not available")
-            return
-        end
-    end
-
-    local trophy_packet_json = json.encode({userid=userid, category_name=category_name, trophy_name=trophy_name})
-    DebugRpcPrint("RPC: ClientAnnounceTrophy:", player_name, trophy_packet_json)
-
-    if player_name ~= nil and player_colour ~= nil then
-        if GetKaAchievementSettings().announceTrophy then
-            local sender_userid = userid
-            local sender_netid = TheNet:GetNetIdForUser(userid)
-            KaTrophyAnnounce(player_name, player_colour, trophy_packet_json, sender_userid, sender_netid)
-        else
-            print("RPC: ClientAnnounceTrophy:", "announceTrophy is OFF, skip announcement.", trophy_packet_json)
-        end
-    else
-        print("RPC: ClientAnnounceTrophy:", "player_name == nil or player_colour == nil", trophy_packet_json)
     end
 end)
 
@@ -307,43 +265,119 @@ RequestServerDataBroadcast() | |  RespondServerDataBroadcast()
 --]]
 
 
--- Adai: Not used for now
--- AddModRPCHandler(modName, "AnnounceTrophy", ...)
--- Client side call: SendModRPCToServer(GetModRPC(modName, "AnnounceTrophy"), to_whom, category_name, trophy_name)
-AddModRPCHandler(modName, "AnnounceTrophy", function(requester_player, to_whom, category_name, trophy_name)
-    DebugRpcPrint("RPC: AnnounceTrophy()", "requester_player", requester_player)
-    DebugRpcPrint("RPC: AnnounceTrophy()", "to_whom", to_whom)
 
-    local player = UserToPlayer(to_whom)
-    if player then
-        DebugRpcPrint("RPC: AnnounceTrophy()", string.format("Player (%s) is found. Send RPC directly.", tostring(to_whom)))
-        SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
-            to_whom,
-            requester_player.userid,
-            category_name,
-            trophy_name)
-    else
-        DebugRpcPrint("RPC: AnnounceTrophy()", string.format("Player (%s) is not found. Broadcast the request to all shards.", tostring(to_whom)))
-        SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, requester_player.userid, to_whom, category_name, trophy_name)
+-- ClientRequestBroadcast
+-- @brief
+--     This function is called from client side.
+-- Client side call: SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
+-- Example: SendModRPCToServer(GetModRPC("KaAchievement", "ClientRequestBroadcast"), json.encode({from_who=TheNet:GetClientTable()[1].userid, to_whom=TheNet:GetClientTable()[1].userid}))
+AddModRPCHandler(modName, "ClientRequestBroadcast", function(requester_player, data_str)
+    DebugRpcPrint("RPC: ClientRequestBroadcast()", requester_player, data_str)
+
+    local data = json.decode(data_str)
+
+    if data then
+        local player = UserToPlayer(data.to_whom) -- to_whom could be nil, meaning to broadcast to all players.
+
+        if player then
+            -- The target player is in the same shard, send RPC directly.
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s: %s) is found. Call RPC::ShardToClient", player.userid, player.name))
+            SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), data.to_whom, data_str)
+        else
+            -- The target player is not in the same shard, broadcast RPC.
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Call RPC::ServerBroadcast", tostring(data.to_whom)))
+            SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), data.sender_list, data_str)
+        end
     end
 end)
 
 
--- AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", ...)
--- Broadcast server call: SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), sender_list, requester_id, to_whom, category_name, trophy_name)
-AddShardModRPCHandler(modName, "AnnounceTrophyBroadcast", function(sender, requester_id, to_whom, category_name, trophy_name)
-    DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", "(sender, requester_id, to_whom, category_name, trophy_name)", sender, requester_id, to_whom, category_name, trophy_name)
+-- AddShardModRPCHandler(modName, "ServerBroadcast", ...)
+-- Server call: SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), sender_list, data_str)
+-- Example: SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, TheNet:GetClientTable()[1].userid, TheNet:GetClientTable()[1].userid, json.encode{from_who=TheNet:GetClientTable()[1].userid, to_whom=TheNet:GetClientTable()[1].userid})
+-- @note:
+--     sender       is the shard ID. Master is usually 1, while other shards (e.g. Caves) could be some other number.
+--     sender_list  is usually nil, which means it's to be broadcast to all shards.
+--     from_who     is the userid from which this RPC is sent.
+--     to_whom      is the userid to which this RPC will be sent. If nil, broadcast to all online players.
+--     data_str     is the json-encoded string of the RPC packet.
+AddShardModRPCHandler(modName, "ServerBroadcast", function(sender, data_str)
+    DebugRpcPrint("RPC: ServerBroadcast()", "(sender, data_str)", sender, data_str)
 
-    local player = UserToPlayer(to_whom)
+    local function ServerBroadcastOne(to_whom, data_str)
+        local player = UserToPlayer(to_whom)
+        if player then
+            -- The target player is in the same shard, send RPC directly.
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s: %s) is found. Call RPC::ShardToClient", player.userid, player.name))
+            SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), to_whom, data_str)
+        else
+            -- The target player is not in the same shard, drop it.
+            DebugRpcPrint("RPC: ClientRequestBroadcast()", string.format("Player (%s) is not found. Drop in this shard.", to_whom))
+        end
+    end
 
-    if player then
-        DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", string.format("Player (%s) is found in shard (%s). Send RPC directly (%s).", tostring(to_whom), tostring(TheShard:GetShardId()), tostring(sender)))
-        SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"),
-            to_whom,
-            requester_id,
-            category_name,
-            trophy_name)
-    else
-        DebugRpcPrint("RPC: AnnounceTrophyBroadcast()", string.format("Player (%s) is not found in shard (%s). Drop in this shard.", tostring(to_whom), tostring(TheShard:GetShardId())))
+    local data = json.decode(data_str)
+
+    if data then
+        if data.to_whom then
+            ServerBroadcastOne(data.to_whom)
+        else
+            local clientTable = TheNet:GetClientTable() or nil
+
+            if clientTable ~= nil then
+                for i,client in ipairs(clientTable) do
+                    if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
+                        ServerBroadcastOne(client.userid, data_str)
+                    end
+                end
+            else
+                for i,v in ipairs(AllPlayers) do
+                    ServerBroadcastOne(v.userid, data_str)
+                end
+            end
+        end
+    end
+end)
+
+
+-- AddClientModRPCHandler(modName, "ShardToClient", ...)
+-- Server side call: SendModRPCToClient(GetClientModRPC(modName, "ShardToClient"), to_whom, data_str)
+-- Example: SendModRPCToClient(GetClientModRPC("KaAchievement", "ShardToClient"), TheNet:GetClientTable()[1].userid, json.encode{from_who=TheNet:GetClientTable()[1].userid, to_whom=TheNet:GetClientTable()[1].userid})
+-- @note:
+--     to_whom      is the userid to which this RPC will be sent. The player must be in the caller shard.
+--     data_str     is the json-encoded string of the RPC packet.
+AddClientModRPCHandler(modName, "ShardToClient", function(data_str)
+    DebugRpcPrint("RPC: ShardToClient()", data_str)
+
+    local data = json.decode(data_str)
+
+    if data.packet_type == KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_COMPLETION then
+        local trophy_packet =
+        {
+            userid        = data.from_who,
+            category_name = data.category_name,
+            trophy_name   = data.trophy_name
+        }
+        KaTrophyAnnounce(data.player_name, data.player_colour, json.encode(trophy_packet), data.from_who, TheNet:GetNetIdForUser(data.from_who))
+    elseif data.packet_type == KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS then
+        local userid = data.from_who
+        local clientTable = TheNet:GetClientTableForUser(userid)
+        local trophy_packet =
+        {
+            userid        = userid,
+            category_name = data.category_name,
+            trophy_name   = data.trophy_name,
+            announce_type = data.announce_type,
+            when_cycle    = data.when_cycle,
+            when_irl      = data.when_irl,
+            record        = data.record,
+            random_seed   = math.floor(math.random() * 100) + 1,
+            prefab        = data.prefab,
+        }
+
+        local trophy_str = json.encode(trophy_packet)
+        DebugRpcPrint("RPC: ShardToClient()", "trophy_str", trophy_str)
+
+        KaTrophyStatusAnnounce(clientTable.name, clientTable.colour, trophy_str, userid, TheNet:GetNetIdForUser(userid))
     end
 end)

@@ -6,6 +6,7 @@ local KaAchievementsCandidatesWidget = require("widgets/kaachievementscandidates
 local Image       = require("widgets/image")
 local Widget      = require("widgets/widget")
 local Text        = require("widgets/text")
+local TextButton  = require("widgets/textbutton")
 local TEMPLATES   = require("widgets/redux/templates")
 local ImageButton = require("widgets/imagebutton")
 
@@ -31,9 +32,10 @@ local dialog_w = row_w
 local dialog_h = (row_h+row_spacing)*num_visible_rows + 2*dialog_border_h
 
 -- Class KaAchievementsPanel.
-local KaAchievementsPanel = Class(Widget, function(self, session_identifier, userid)
+local KaAchievementsPanel = Class(Widget, function(self, parent_screen, session_identifier, userid)
     Widget._ctor(self, "KaAchievementsPanel")
 
+    self.parent_screen = parent_screen
     self.session_identifier = session_identifier
     self.userid = userid
 
@@ -90,6 +92,7 @@ local KaAchievementsPanel = Class(Widget, function(self, session_identifier, use
 
     self:LoadAndBakePage()
 end)
+
 
 function KaAchievementsPanel:OnSettingButtonShow(button, visible)
     if visible then
@@ -287,9 +290,7 @@ local function InsertEntry(data, scrollitems, category_name, entry)
     local when_irl = nil
     local when_cycle = nil
     if type(when) == "table" then
-        -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
-        when_cycle = string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, when.cycles + 1)
-
+        when_cycle = when.cycles
         when_irl = when.irl
     end
 
@@ -337,27 +338,6 @@ local function BuildAchievementsExplorer(panel)
         w.divider:ScaleToSize(row_w,5)
         w.divider:SetPosition(0,-row_h/2 + 5*scale)
 
-        local recordNum_x = row_w/2-record_width/2-5
-        w.recordNum = w:AddChild(Text(HEADERFONT, 22*scale))
-        w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.recordNum:SetRegionSize(record_width, 22*scale)
-        w.recordNum:SetPosition(recordNum_x, 8*scale)
-        w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale))
-        w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
-        w.recordLabel:SetRegionSize(record_width, 16*scale)
-        w.recordLabel:SetPosition(recordNum_x, -13*scale)
-
-        local when_x = recordNum_x - record_width/2 - when_width/2 - 10
-        w.when_cycle = w:AddChild(Text(HEADERFONT, 15*scale))
-        w.when_cycle:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.when_cycle:SetRegionSize(when_width, 15*scale)
-        w.when_cycle:SetPosition(when_x, 10*scale)
-
-        w.when_irl = w:AddChild(Text(HEADERFONT, 15*scale))
-        w.when_irl:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.when_irl:SetRegionSize(when_width, 15*scale)
-        w.when_irl:SetPosition(when_x, -10*scale)
-
         local icon_padding = row_h - icon_size
         local icon_x = -row_w/2+icon_size/2+icon_padding
         w.icon = w:AddChild(Image("images/achievementsimages/achievements_images.xml", "achievements_locked2.tex"))
@@ -366,10 +346,12 @@ local function BuildAchievementsExplorer(panel)
 
         local desc_width = (row_w - icon_size - record_width - icon_padding - 2*icon_spacing)
         local desc_x = -row_w/2 + desc_width/2 + (icon_size + icon_padding) + icon_spacing
-        w.name = w:AddChild(Text(HEADERFONT, 18*scale))
+        w.name = w:AddChild(TextButton("name"))
         w.name:SetColour(UICOLOURS.GOLD_SELECTED)
-        w.name:SetRegionSize(desc_width, 18*scale)
-        w.name:SetHAlign(ANCHOR_LEFT)
+        w.name.text:SetFont(HEADERFONT)
+        w.name.text:SetSize(18*scale)
+        w.name.text:SetRegionSize(desc_width, 18*scale)
+        w.name.text:SetHAlign(ANCHOR_LEFT)
         w.name:SetPosition(desc_x, 12*scale)
 
         w.desc = w:AddChild(Text(CHATFONT, 18*scale))
@@ -396,6 +378,33 @@ local function BuildAchievementsExplorer(panel)
             w.desc_shadow:SetPosition(w.desc:GetPosition())
         end
 
+        local recordNum_x = row_w/2-record_width/2-5
+        w.recordNum = w:AddChild(TextButton("recordNum"))
+        w.recordNum:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.recordNum.text:SetFont(HEADERFONT)
+        w.recordNum.text:SetSize(22*scale)
+        w.recordNum.text:SetRegionSize(record_width, 22*scale)
+        w.recordNum:SetPosition(recordNum_x, 8*scale)
+        w.recordLabel = w:AddChild(Text(HEADERFONT, 16*scale))
+        w.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
+        w.recordLabel:SetRegionSize(record_width, 16*scale)
+        w.recordLabel:SetPosition(recordNum_x, -13*scale)
+
+        local when_x = recordNum_x - record_width/2 - when_width/2 - 10
+        w.when_cycle = w:AddChild(TextButton("when_cycle"))
+        w.when_cycle:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.when_cycle.text:SetFont(HEADERFONT)
+        w.when_cycle.text:SetSize(15*scale)
+        w.when_cycle.text:SetRegionSize(when_width, 15*scale)
+        w.when_cycle:SetPosition(when_x, 10*scale)
+
+        w.when_irl = w:AddChild(TextButton("when_irl"))
+        w.when_irl:SetColour(UICOLOURS.GOLD_SELECTED)
+        w.when_irl.text:SetFont(HEADERFONT)
+        w.when_irl.text:SetSize(15*scale)
+        w.when_irl.text:SetRegionSize(when_width, 15*scale)
+        w.when_irl:SetPosition(when_x, -10*scale)
+
         local ic_hidden_offset = {icon_size*0.43, -icon_size*0.43}
         local ic_hidden_size   = icon_size*0.4
         -- w.ic_hidden = w:AddChild(Image("images/frontend_redux.xml", "accountitem_frame_arrow.tex")) -- This is the "check" icon
@@ -405,7 +414,7 @@ local function BuildAchievementsExplorer(panel)
 
         local candidateBtn_offset = {-icon_size*0.43, -icon_size*0.43}
         local candidateBtn_size   = icon_size*0.6
-        local candidateBtnClickFn = function() if w.data then context.candidatesWidget:Bake(w.data.candidates) end end
+        local candidateBtnClickFn = function() if w.data then context.candidatesWidget:Bake(w.data.candidates, w.data) end end
 
         w.candidateBtn = w:AddChild(TEMPLATES.StandardButton(candidateBtnClickFn, nil, {icon_size*0.4, icon_size*0.4}))
         w.candidateBtn:SetPosition(icon_x +candidateBtn_offset[1], candidateBtn_offset[2])
@@ -457,6 +466,61 @@ local function BuildAchievementsExplorer(panel)
                 widget.ic_hidden:Hide()
                 widget.ic_new:Hide()
             else
+                local function OnControl(self, control, down)
+                    -- Debug
+                    -- if down and control == CONTROL_ACCEPT then
+                    --     print(self.focus, self, self.announceType)
+                    --     for k,v in pairs(self.children) do
+                    --         -- if v.focus and v:OnControl(control, down) then return true end
+                    --         print(v.focus, v)
+                    --     end
+                    -- end
+
+                    if self.announceType ~= nil then
+                        if control == CONTROL_ACCEPT then
+                            if down then
+                                TheFrontEnd:GetSound():PlaySound("dontstarve/HUD/click_move")
+                            else
+                                -- button up
+                                if TheInput:IsKeyDown(KEY_SHIFT) and TheInput:IsKeyDown(KEY_ALT) then
+                                    -- Adai: Do not allow one player announce another player's trophy.
+                                    if InGamePlay() and panel.userid == ThePlayer.userid then
+                                        KaAnnounceTrophyStatus(data, self.announceType)
+                                        context.parent_screen:_Close()
+                                        return false
+                                    end
+                                else
+                                    -- Replay the trophy popup window
+                                    if self.announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.DONE then
+                                        local popupWidget = GetKaAchievementPopupWidget(ThePlayer and ThePlayer.HUD or TheFrontEnd:GetActiveScreen())
+                                        if popupWidget ~= nil then
+                                            popupWidget:PopAndNext()
+                                            popupWidget:PushBack(data)
+                                            if ThePlayer then
+                                                context.parent_screen:_Close()
+                                            end
+                                            return false
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+
+                widget.name:Show()
+                widget.name.announceType = data.completed and KAACHIEVEMENT.ANNOUNCE_TYPE.DONE or KAACHIEVEMENT.ANNOUNCE_TYPE.TODO
+                widget.name.OnControl    = OnControl
+
+                widget.when_cycle.announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_CYCLE
+                widget.when_cycle.OnControl    = OnControl
+
+                widget.when_irl.announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL
+                widget.when_irl.OnControl    = OnControl
+
+                widget.recordNum.announceType = KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL
+                widget.recordNum.OnControl    = OnControl
+
                 --[[
                 widget:SetHoverText("Hover Text",
                     {
@@ -470,12 +534,12 @@ local function BuildAchievementsExplorer(panel)
                 widget.title:Hide()
                 widget.count:Hide()
                 widget.divider:Hide()
-                widget.name:SetString(data.title)
+                widget.name:SetText(data.title)
                 widget.desc:SetString(data.desc)
 
                 -- Counter
                 if data.recordLabel and data.recordLabel ~= "" and not context.settingWidget:ShouldHideCounter() then
-                    widget.recordNum:SetString(data.record)
+                    widget.recordNum:SetText(data.record)
                     widget.recordLabel:SetString(data.recordLabel)
                     widget.recordNum:Show()
                     widget.recordLabel:Show()
@@ -484,7 +548,6 @@ local function BuildAchievementsExplorer(panel)
                     widget.recordLabel:Hide()
                 end
 
-                widget.name:Show()
                 widget.desc:Show()
                 widget.icon:Show()
                 widget.frame:Show()
@@ -516,14 +579,13 @@ local function BuildAchievementsExplorer(panel)
                     -- Time stamp
                     if not data.hideTime and not context.settingWidget:ShouldHideTime() then
                         widget.when_cycle:Show()
-                        widget.when_cycle:SetString(data.when_cycle or STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN)
+                        -- The cycle is 0-based, but cycle 0 should be displayed as day 1.
+                        widget.when_cycle:SetText(data.when_cycle and string.format(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME, data.when_cycle + 1)
+                                                                  or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_TIME_UNKNOWN)
 
                         widget.when_irl:Show()
-                        if data.when_irl then
-                            widget.when_irl:SetString(os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, data.when_irl))
-                        else
-                            widget.when_irl:SetString(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN)
-                        end
+                        widget.when_irl:SetText(data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, data.when_irl)
+                                                              or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN)
                     else
                         widget.when_cycle:Hide()
                         widget.when_irl:Hide()
@@ -536,8 +598,6 @@ local function BuildAchievementsExplorer(panel)
                                            "achievements_empty.tex")
                 else
                     if data.isHidden == true then
-                        -- Show the title of hidden trophies.
-                        -- widget.name:SetString(STRINGS.ACCOMPLISHMENTS.UI.TITLE_HIDDEN)
                         widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)
                         widget.recordNum:Hide()
                         widget.recordLabel:Hide()
@@ -674,6 +734,7 @@ local function BuildAchievementsExplorer(panel)
             {
                 settingWidget    = panel.settingWidget,
                 candidatesWidget = panel.candidatesWidget,
+                parent_screen    = panel.parent_screen,
             },
             widget_width            = row_w,
             widget_height           = row_h+row_spacing,
@@ -819,7 +880,7 @@ end
 
 -- KaAchievementsPanel:CreateCandidatesWidget()
 function KaAchievementsPanel:CreateCandidatesWidget()
-    local candidatesWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget())
+    local candidatesWidget = self.achievements_root:AddChild(KaAchievementsCandidatesWidget(self.parent_screen))
 
     candidatesWidget:SetPosition(-520, 0)
     -- candidatesWidget:Hide()

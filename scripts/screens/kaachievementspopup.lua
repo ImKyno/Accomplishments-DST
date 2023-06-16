@@ -55,7 +55,7 @@ function KaAchievementsPopup:DoInit(userid)
     self.badge2:SetPosition(-w/2 -40, 270)
     --]]
 
-    self.achievements = self.root:AddChild(KaAchievementsPanel(self.session_identifier, userid))
+    self.achievements = self.root:AddChild(KaAchievementsPanel(self, self.session_identifier, userid))
     self.achievements:SetPosition(0, 0)
 end
 

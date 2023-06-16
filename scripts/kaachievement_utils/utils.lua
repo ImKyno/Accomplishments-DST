@@ -283,31 +283,65 @@ end
 
 function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
     if userid then
-        local clientTable = TheNet:GetClientTable() or nil
+        local player = UserToPlayer(userid)
+        local clientTable = TheNet:GetClientTable()
+        local player_name = nil
+        local player_colour = nil
 
-        -- SendModRPCToClient(GetClientModRPC(modName, "ClientAnnounceTrophy"), to_whom, from_who, category_name, trophy_name)
-        if clientTable ~= nil then
+        if player then
+            player_name = player.name
+            player_colour = player.playercolour
+        elseif clientTable then
             for i,client in ipairs(clientTable) do
                 if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
-                    print("SendModRPCToClient (clientTable)", "ClientAnnounceTrophy", i, client.name, client.userid)
-                    SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, client.userid, category_name, trophy_name)
+                    if client.userid == userid then
+                        player_name = client.name
+                        player_colour = client.colour
+                        break
+                    end
                 end
             end
-        else
-            for i,v in ipairs(AllPlayers) do
-                print("SendModRPCToClient (AllPlayers)", "ClientAnnounceTrophy", i, v, v.userid)
-                SendModRPCToShard(GetShardModRPC(modName, "AnnounceTrophyBroadcast"), nil, userid, v.userid, category_name, trophy_name)
+        end
+
+        if player_name and player_colour then
+            local clientTable = TheNet:GetClientTable() or nil
+
+            local function sendRpc(data)
+                local data_str = json.encode(data)
+                print("KaBroadcastAnnounceTrophy(): ", data_str)
+                SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), nil, data_str)
             end
+            local data =
+            {
+                from_who      = userid,
+                to_whom       = nil,    -- nil means to broadcast to every online user.
+                packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_COMPLETION,
+                player_name   = player_name,
+                player_colour = player_colour,
+                category_name = category_name,
+                trophy_name   = trophy_name
+            }
+
+            sendRpc(data)
+        else
+            print("KaBroadcastAnnounceTrophy", string.format("player (%s) == nil", userid))
         end
     else
         print("KaBroadcastAnnounceTrophy", "userid == nil")
     end
 end
 
-function KaTrophyAnnounce(user_name, user_colour, trophy_title, sender_userid, sender_netid)
-    print("KaTrophyAnnounce", user_name, user_colour, trophy_title, sender_userid, sender_netid)
-    if user_name and user_colour and trophy_title then
-        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_title, sender_userid, sender_netid)
+function KaTrophyAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    print("KaTrophyAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if user_name and user_colour and trophy_packet_json_str then
+        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    end
+end
+
+function KaTrophyStatusAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    print("KaTrophyStatusAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if user_name and user_colour and trophy_packet_json_str then
+        ChatHistory:OnTrophyStatusAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     end
 end
 
@@ -444,4 +478,98 @@ function KaPlayNotificationSound()
         soundEmitter:KillSound(identifier)
         soundEmitter:PlaySound("dontstarve/common/shrine/shrine_final", identifier, GetKaAchievementSettings().volume or 1.0)
     end
+end
+
+function KaGetTheIndexedItem(choices, index)
+    if index == nil then return GetRandomItem(choices) end
+    local numChoices = GetTableSize(choices)
+
+    if numChoices < 1 then
+        return
+    end
+
+    local choice = index % numChoices
+
+    local picked = nil
+    for k,v in pairs(choices) do
+        picked = v
+        if choice <= 0 then
+            break
+        end
+        choice = choice - 1
+    end
+    assert(picked~=nil)
+    return picked
+end
+
+function KaSavePlayerData(player)
+    if not TheNet:GetIsClient() then
+        local manager = player and player.components and player.components.kaachievementmanager or nil
+        if manager then
+            local varname = nil
+            local fastmode = true
+            local data_str = DataDumper(ZipAndEncodeSaveData(player.components.kaachievementmanager:OnSave()), varname, fastmode)
+            local compress = true
+            local save_file_name = string.format("server_temp/kaachievementmanager_%s", player.userid)
+            TheSim:SetPersistentString(save_file_name, data_str, compress)
+            print(modName, string.format("Saved player (%s, %s) data in server_temp.", player.userid, player.name))
+        else
+            print(modName, "KaSavePlayerData():", "manager == nil")
+        end
+    end
+end
+
+-- KaLoadPlayerData(nil, function(data) dumptable(data.completed_Time_firstnight) end)
+function KaLoadPlayerData(player_or_userid, callback_fn, dump)
+    if player_or_userid then
+        local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+        local save_file_name = string.format("server_temp/kaachievementmanager_%s", userid)
+        TheSim:GetPersistentString(save_file_name, function(success, data)
+            if success and data ~= nil then
+                local fn = loadstring(data)
+                if fn then
+                    local data_for_load = DecodeAndUnzipSaveData(fn())
+                    if dump then
+                        dumptable(data_for_load)
+                    end
+                    if callback_fn then
+                        FunctionOrValue(callback_fn, data_for_load)
+                    end
+                end
+            else
+                print(modName, "KaLoadPlayerData():", "Failed to load file", save_file_name)
+            end
+        end)
+    else
+        print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+    end
+end
+
+-- Status announcement
+function KaAnnounceTrophyStatus(data, announceType)
+    local function sendRpc(data)
+        local data_str = json.encode(data)
+        SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
+    end
+
+    assert(#KAACHIEVEMENT.ANNOUNCE_TYPE == #STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE)
+
+    local packet_data =
+    {
+        from_who      = ThePlayer.userid,
+        to_whom       = nil,    -- nil means to broadcast to every online user.
+        packet_type   = KAACHIEVEMENT.RPC_PACKET_TYPE.ANNOUNCE_TROPHY_STATUS,
+        player_name   = ThePlayer.name,
+        player_colour = ThePlayer.playercolour,
+        category_name = data.category,
+        trophy_name   = data.name,
+        announce_type = announceType,
+        when_cycle    = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_CYCLE and data.when_cycle or nil,
+        when_irl      = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.WHEN_IRL and data.when_irl or nil,
+        record        = announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.LABEL and data.record or nil,
+        prefab        = (announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB or
+                         announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB_DONE) and data.prefab or nil
+    }
+
+    sendRpc(packet_data)
 end

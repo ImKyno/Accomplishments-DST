@@ -78,6 +78,25 @@ KAACHIEVEMENT =
     EXTRA_TROPHY_IMAGE_PATH = {},
     EXTRA_BUTTON_IMAGE_PATH = {},
 
+    -- For RPC broadcast
+    RPC_PACKET_TYPE =
+    {
+        ANNOUNCE_TROPHY_COMPLETION = "announce_trophy_completion",
+        ANNOUNCE_TROPHY_STATUS     = "announce_trophy_status",
+    },
+
+    -- For status announcement
+    ANNOUNCE_TYPE =
+    {
+        TODO = "todo",
+        DONE = "done",
+        WHEN_CYCLE = "when_cycle",
+        WHEN_IRL = "when_irl",
+        LABEL = "label",
+        PREFAB_DONE = "prefab_done",
+        PREFAB = "prefab",
+    },
+
     -- Achievement categories to load
     CATEGORIES =
     {

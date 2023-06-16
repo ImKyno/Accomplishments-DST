@@ -80,9 +80,9 @@ AddPrefabPostInitAny(function(inst)
         local old_OnLoad = player.OnLoad
         player.OnLoad = function(inst, data)
             old_OnLoad(inst, data)
-            print("data.kaachievementmanager", data.kaachievementmanager)
+            print(modName, "data.kaachievementmanager", data.kaachievementmanager)
             if data.kaachievementmanager then print("completed_Time_firstnight", data.kaachievementmanager.completed_Time_firstnight) end
-            print("data.kaAchievementManager", data.kaAchievementManager)
+            print(modName, "data.kaAchievementManager", data.kaAchievementManager)
             if data.kaAchievementManager then print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight) end
 
             local manager = player.components.kaachievementmanager
@@ -111,6 +111,12 @@ AddPrefabPostInitAny(function(inst)
                 manager[completedVarName] = nil
                 manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
+
+            print(modName, "player.OnLoad", "KaLoadPlayerData()")
+            _G.KaLoadPlayerData(player, function(data)
+                print(modName, "player.OnLoad", "KaLoadPlayerData()", "merge")
+                manager:Merge(data)
+            end)
         end
     end
 
@@ -123,21 +129,42 @@ AddPrefabPostInitAny(function(inst)
     end
 end)
 
--- For saving user data in client, we inject the saving code in SerializeUserSession().
-if _G.TheNet:GetIsClient() then
-    local old_SerializeUserSession = _G.SerializeUserSession
-    _G.SerializeUserSession = function(player, isnewspawn)
-        -- We need TheWorld.net for masterSessionId for saving
+-- AddPrefabPostInit("world", function(world)
+AddPrefabPostInit("world", function(world)
+    world:ListenForEvent("ms_playerdespawn", function(player)
+        print(modName, "ms_playerdespawn")
+        _G.KaSavePlayerData(player)
+    end)
+
+    world:ListenForEvent("ms_save", function(inst)
+        print(modName, "ms_save")
+        for i,player in ipairs(_G.AllPlayers) do
+            _G.KaSavePlayerData(player)
+        end
+    end)
+end)
+
+-- inject the saving code in SerializeUserSession().
+local old_SerializeUserSession = _G.SerializeUserSession
+_G.SerializeUserSession = function(player, isnewspawn)
+    if _G.TheNet:GetIsClient() then
+        -- For saving user data in client
         print(modName, player, isnewspawn, _G.TheWorld.net, "SerializeUserSession(): Try saving trophy data in client.")
+        -- We need TheWorld.net for masterSessionId for saving
         if _G.TheWorld.net then
             local save_now = true
             _G.KaUnifiedClientSave(player, save_now)
         else
             print(modName, "SerializeUserSession(): TheWorld.net is nil. Skip saving.")
         end
-        old_SerializeUserSession(player, isnewspawn)
+    else
+        -- Save player data in server_temp
+        _G.KaSavePlayerData(player)
     end
+
+    old_SerializeUserSession(player, isnewspawn)
 end
+
 
 -- For debugging.
 if _G.TheNet:GetIsClient() then
@@ -222,16 +249,25 @@ local ChatHistory = _G.ChatHistory
 for k,v in pairs(ChatTypes) do
     if v > maxChatTypes then maxChatTypes = v end
 end
-ChatTypes.TrophyAnnouncement = maxChatTypes + 1
+ChatTypes.TrophyAnnouncement       = maxChatTypes + 1
+ChatTypes.TrophyStatusAnnouncement = ChatTypes.TrophyAnnouncement + 1
 
-_G.NoWordFilterForChatType[ChatTypes.TrophyAnnouncement] = false
+_G.NoWordFilterForChatType[ChatTypes.TrophyAnnouncement]       = false
+_G.NoWordFilterForChatType[ChatTypes.TrophyStatusAnnouncement] = false
 
 AddClassPostConstruct("widgets/redux/chatline", require("kaachievement_utils/chatline_classpostconstruct"))
 AddClassPostConstruct("widgets/redux/lobbychatline", require("kaachievement_utils/lobbychatline_classpostconstruct"))
 
-ChatHistory.OnTrophyAnnouncement = function(self, user_name, user_colour, trophy_name, sender_userid, sender_netid)
+ChatHistory.OnTrophyAnnouncement = function(self, sender_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     if self.join_server then return end
-    self:AddToHistory(ChatTypes.TrophyAnnouncement, sender_userid, sender_netid, user_name, trophy_name, user_colour)
+    -- AddToHistory(type, sender_userid, sender_netid, sender_name, message, colour, icondata, whisper, localonly, text_filter_context)
+    self:AddToHistory(ChatTypes.TrophyAnnouncement, sender_userid, sender_netid, sender_name, "<Trophy Announcement Message>", user_colour, trophy_packet_json_str)
+end
+
+ChatHistory.OnTrophyStatusAnnouncement = function(self, sender_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if self.join_server then return end
+    -- AddToHistory(type, sender_userid, sender_netid, sender_name, message, colour, icondata, whisper, localonly, text_filter_context)
+    self:AddToHistory(ChatTypes.TrophyStatusAnnouncement, sender_userid, sender_netid, sender_name, "<Trophy Status Announcement Message>", user_colour, trophy_packet_json_str)
 end
 
 _G.ANNOUNCEMENT_ICONS["trophy"] = { atlas = "images/achievementsimages/achievements_buttons.xml", texture = "achievements_buttons_showall.tex" }
