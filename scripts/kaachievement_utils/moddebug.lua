@@ -307,9 +307,9 @@ _G.ka_saveplayerdata = function(player)
 end
 
 -- ka_loadplayerdata(nil, function(data) dumptable(data.completed_Time_firstnight) end)
-_G.ka_loadplayerdata = function(player, callback_fn, dump)
-    player = player or _G.ConsoleCommandPlayer()
-    _G.KaLoadPlayerData(player, callback_fn, dump)
-end
+-- _G.ka_loadplayerdata = function(player, callback_fn, dump)
+--     player = player or _G.ConsoleCommandPlayer()
+--     _G.KaLoadPlayerData(player, callback_fn, dump)
+-- end
 
 print(modName, "loaded moddebug.lua successfully.")

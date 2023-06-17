@@ -112,11 +112,11 @@ AddPrefabPostInitAny(function(inst)
                 manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
 
-            print(modName, "player.OnLoad", "KaLoadPlayerData()")
-            _G.KaLoadPlayerData(player, function(data)
-                print(modName, "player.OnLoad", "KaLoadPlayerData()", "merge")
-                manager:Merge(data)
-            end)
+            -- print(modName, "player.OnLoad", "KaLoadPlayerData()")
+            -- _G.KaLoadPlayerData(player, function(data)
+            --     print(modName, "player.OnLoad", "KaLoadPlayerData()", "merge")
+            --     manager:Merge(data)
+            -- end)
         end
     end
 

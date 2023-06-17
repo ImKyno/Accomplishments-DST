@@ -520,30 +520,30 @@ function KaSavePlayerData(player)
 end
 
 -- KaLoadPlayerData(nil, function(data) dumptable(data.completed_Time_firstnight) end)
-function KaLoadPlayerData(player_or_userid, callback_fn, dump)
-    if player_or_userid then
-        local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
-        local save_file_name = string.format("server_temp/kaachievementmanager_%s", userid)
-        TheSim:GetPersistentString(save_file_name, function(success, data)
-            if success and data ~= nil then
-                local fn = loadstring(data)
-                if fn then
-                    local data_for_load = DecodeAndUnzipSaveData(fn())
-                    if dump then
-                        dumptable(data_for_load)
-                    end
-                    if callback_fn then
-                        FunctionOrValue(callback_fn, data_for_load)
-                    end
-                end
-            else
-                print(modName, "KaLoadPlayerData():", "Failed to load file", save_file_name)
-            end
-        end)
-    else
-        print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
-    end
-end
+-- function KaLoadPlayerData(player_or_userid, callback_fn, dump)
+--     if player_or_userid then
+--         local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+--         local save_file_name = string.format("server_temp/kaachievementmanager_%s", userid)
+--         TheSim:GetPersistentString(save_file_name, function(success, data)
+--             if success and data ~= nil then
+--                 local fn = loadstring(data)
+--                 if fn then
+--                     local data_for_load = DecodeAndUnzipSaveData(fn())
+--                     if dump then
+--                         dumptable(data_for_load)
+--                     end
+--                     if callback_fn then
+--                         FunctionOrValue(callback_fn, data_for_load)
+--                     end
+--                 end
+--             else
+--                 print(modName, "KaLoadPlayerData():", "Failed to load file", save_file_name)
+--             end
+--         end)
+--     else
+--         print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+--     end
+-- end
 
 -- Status announcement
 function KaAnnounceTrophyStatus(data, announceType)
