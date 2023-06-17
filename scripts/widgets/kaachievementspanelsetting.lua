@@ -245,7 +245,7 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         local data = i / volume_count
         table.insert(volumes, {text=STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.VOLUME .. tostring(100*i/volume_count) .. "%", data=data})
         if self:GetVolume() == data then
-            selectedIndex = i
+            selectedIndex = i + 1
         end
     end
     self.spinnerVolume = self.group:AddChild(CreateTextSpinner(volumes, selectedIndex, STRINGS.ACCOMPLISHMENTS.UI.PANEL_SETTING.VOLUME_HOVER))
