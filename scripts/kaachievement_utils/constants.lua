@@ -81,8 +81,14 @@ KAACHIEVEMENT =
     -- For RPC broadcast
     RPC_PACKET_TYPE =
     {
+        -- Client packets
         ANNOUNCE_TROPHY_COMPLETION = "announce_trophy_completion",
         ANNOUNCE_TROPHY_STATUS     = "announce_trophy_status",
+
+        -- Server packets
+        SERVER_SAVE_DATA           = "server_save_data",
+        SERVER_LOAD_DATA           = "server_load_data",
+        SERVER_MERGE_PLAYER_DATA   = "server_merge_player_data",
     },
 
     -- For status announcement

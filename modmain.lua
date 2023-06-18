@@ -112,11 +112,14 @@ AddPrefabPostInitAny(function(inst)
                 manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
 
-            -- print(modName, "player.OnLoad", "KaLoadPlayerData()")
-            -- _G.KaLoadPlayerData(player, function(data)
-            --     print(modName, "player.OnLoad", "KaLoadPlayerData()", "merge")
-            --     manager:Merge(data)
-            -- end)
+            if not _G.TheNet:GetIsClient() then
+                if manager.completed_Time_firstnight == nil then
+                    print(modName, "manager.completed_Time_firstnight == nil", "Try retrieving player data from previous save...")
+                    _G.KaLoadPlayerData(player)
+                else
+                    print(modName, "manager.completed_Time_firstnight ~= nil", "Looks good!")
+                end
+            end
         end
     end
 

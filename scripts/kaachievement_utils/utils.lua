@@ -502,56 +502,140 @@ function KaGetTheIndexedItem(choices, index)
     return picked
 end
 
+-- data can be table
+function KaSaveFileServer(save_file_name, data, compress)
+    if not TheNet:GetIsClient() then
+        local varname = nil
+        local fastmode = true
+        local data_str = DataDumper(ZipAndEncodeSaveData(data), varname, fastmode)
+        print(modName, "KaSaveFileServer():", "Trying to save file", save_file_name)
+        TheSim:SetPersistentString(save_file_name, data_str, compress)
+    else
+        print(modName, "KaSaveFileServer():", "This is server-side function. Are you server?")
+    end
+end
+
+
+function KaLoadFileServer(save_file_name, dump, callback_fn)
+    if not TheNet:GetIsClient() then
+        print(modName, "KaLoadFileServer():", "Trying to load file", save_file_name)
+        TheSim:GetPersistentString(save_file_name, function(success, data)
+            if success and data ~= nil then
+                local fn = loadstring(data)
+                if fn then
+                    local data_decoded = DecodeAndUnzipSaveData(fn())
+                    if dump then
+                        dumptable(data_decoded)
+                    end
+                    if callback_fn then
+                        FunctionOrValue(callback_fn, data_decoded)
+                    end
+                else
+                    print(modName, "KaLoadFileServer():", "fn == nil")
+                end
+            else
+                print(modName, "KaLoadFileServer():", "Failed to load file", save_file_name)
+            end
+        end)
+    else
+        print(modName, "KaLoadFileServer():", "This is server-side function. Are you server?")
+    end
+end
+
+function KaGetMaseterSessionId()
+    if TheWorld and TheWorld.net and TheWorld.net.components.shardstate then
+        return TheWorld.net.components.shardstate:GetMasterSessionId()
+    end
+    return nil
+end
+
+
+local temp_file_path = "./"
 function KaSavePlayerData(player)
     if not TheNet:GetIsClient() then
         local manager = player and player.components and player.components.kaachievementmanager or nil
-        if manager then
+        local master_session_id = KaGetMaseterSessionId()
+        if manager and master_session_id then
             local varname = nil
             local fastmode = true
             local data_str = DataDumper(ZipAndEncodeSaveData(player.components.kaachievementmanager:OnSave()), varname, fastmode)
             local compress = true
-            local save_file_name = string.format("server_temp/kaachievementmanager_%s", player.userid)
-            TheSim:SetPersistentString(save_file_name, data_str, compress)
-            print(modName, string.format("Saved player (%s, %s) data in server_temp.", player.userid, player.name))
+            local save_file_name = temp_file_path .. string.format("kaachievementmanager_%s", player.userid)
+
+            SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
+                {
+                    packet_type    = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_SAVE_DATA,
+                    to_server      = master_session_id,
+                    save_file_name = save_file_name,
+                    string_to_save = data_str,
+                }))
+            -- TheSim:SetPersistentString(save_file_name, data_str, compress)
+            -- print(modName, string.format("Saved player (%s, %s) data in %s.", player.userid, player.name, temp_file_path))
         else
             print(modName, "KaSavePlayerData():", "manager == nil")
         end
     end
 end
 
--- KaLoadPlayerData(nil, function(data) dumptable(data.completed_Time_firstnight) end)
--- function KaLoadPlayerData(player_or_userid, callback_fn, dump)
---     if player_or_userid then
---         local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
---         local save_file_name = string.format("server_temp/kaachievementmanager_%s", userid)
---         TheSim:GetPersistentString(save_file_name, function(success, data)
---             if success and data ~= nil then
---                 local fn = loadstring(data)
---                 if fn then
---                     local data_for_load = DecodeAndUnzipSaveData(fn())
---                     if dump then
---                         dumptable(data_for_load)
---                     end
---                     if callback_fn then
---                         FunctionOrValue(callback_fn, data_for_load)
---                     end
---                 end
---             else
---                 print(modName, "KaLoadPlayerData():", "Failed to load file", save_file_name)
---             end
---         end)
---     else
---         print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
---     end
--- end
+function KaMergePlayerData(userid, data)
+    if type(userid) == "string" then
+        local player = UserToPlayer(userid)
+        if player and player.components.kaachievementmanager then
+            print(modName, "KaMergePlayerData():", player.name)
+
+            local fn = loadstring(data)
+            if fn then
+                local data_for_merge = DecodeAndUnzipSaveData(fn())
+                -- dumptable(data_for_merge)
+                player.components.kaachievementmanager:Merge(data_for_merge)
+            else
+                print(modName, "KaMergePlayerData():", "fn == nil")
+            end
+        end
+    end
+end
+
+-- KaLoadPlayerData(nil)
+function KaLoadPlayerData(player_or_userid)
+    if not TheNet:GetIsClient() then
+        if player_or_userid then
+            local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+            local load_file_name = temp_file_path .. string.format("kaachievementmanager_%s", userid)
+            print(modName, "KaLoadPlayerData():", "Try loading...", load_file_name)
+
+            local master_session_id = KaGetMaseterSessionId()
+            if master_session_id == TheWorld.meta.session_identifier then
+                -- It's the master server, load directly.
+                local dump = false
+                KaLoadFileServer(load_file_name, dump, function(data)
+                    KaMergePlayerData(userid, data)
+                end)
+            else
+                -- It's the slave server, request from master.
+                SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
+                    {
+                        packet_type         = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_LOAD_DATA,
+                        to_server           = master_session_id,
+                        load_file_name      = load_file_name,
+                        requester_server    = TheWorld.meta.session_identifier,
+                        merge_player_userid = userid,
+                    }))
+            end
+        else
+            print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+        end
+    end
+end
+
+
+function KaClientRequestBroadcast(data)
+    local data_str = json.encode(data)
+    SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
+end
+
 
 -- Status announcement
 function KaAnnounceTrophyStatus(data, announceType)
-    local function sendRpc(data)
-        local data_str = json.encode(data)
-        SendModRPCToServer(GetModRPC(modName, "ClientRequestBroadcast"), data_str)
-    end
-
     assert(#KAACHIEVEMENT.ANNOUNCE_TYPE == #STRINGS.ACCOMPLISHMENTS.UI.ANNOUNCE_TYPE)
 
     local packet_data =
@@ -571,5 +655,5 @@ function KaAnnounceTrophyStatus(data, announceType)
                          announceType == KAACHIEVEMENT.ANNOUNCE_TYPE.PREFAB_DONE) and data.prefab or nil
     }
 
-    sendRpc(packet_data)
+    KaClientRequestBroadcast(packet_data)
 end
