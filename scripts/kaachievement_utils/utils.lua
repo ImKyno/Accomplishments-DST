@@ -552,29 +552,29 @@ end
 
 local temp_file_path = "./"
 function KaSavePlayerData(player)
-    if not TheNet:GetIsClient() then
-        local manager = player and player.components and player.components.kaachievementmanager or nil
-        local master_session_id = KaGetMaseterSessionId()
-        if manager and master_session_id then
-            local varname = nil
-            local fastmode = true
-            local data_str = DataDumper(ZipAndEncodeSaveData(player.components.kaachievementmanager:OnSave()), varname, fastmode)
-            local compress = true
-            local save_file_name = temp_file_path .. string.format("kaachievementmanager_%s", player.userid)
+    -- if not TheNet:GetIsClient() then
+    --     local manager = player and player.components and player.components.kaachievementmanager or nil
+    --     local master_session_id = KaGetMaseterSessionId()
+    --     if manager and master_session_id then
+    --         local varname = nil
+    --         local fastmode = true
+    --         local data_str = DataDumper(ZipAndEncodeSaveData(player.components.kaachievementmanager:OnSave()), varname, fastmode)
+    --         local compress = true
+    --         local save_file_name = temp_file_path .. string.format("kaachievementmanager_%s", player.userid)
 
-            SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
-                {
-                    packet_type    = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_SAVE_DATA,
-                    to_server      = master_session_id,
-                    save_file_name = save_file_name,
-                    string_to_save = data_str,
-                }))
-            -- TheSim:SetPersistentString(save_file_name, data_str, compress)
-            -- print(modName, string.format("Saved player (%s, %s) data in %s.", player.userid, player.name, temp_file_path))
-        else
-            print(modName, "KaSavePlayerData():", "manager == nil")
-        end
-    end
+    --         SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
+    --             {
+    --                 packet_type    = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_SAVE_DATA,
+    --                 to_server      = master_session_id,
+    --                 save_file_name = save_file_name,
+    --                 string_to_save = data_str,
+    --             }))
+    --         -- TheSim:SetPersistentString(save_file_name, data_str, compress)
+    --         -- print(modName, string.format("Saved player (%s, %s) data in %s.", player.userid, player.name, temp_file_path))
+    --     else
+    --         print(modName, "KaSavePlayerData():", "manager == nil")
+    --     end
+    -- end
 end
 
 function KaMergePlayerData(userid, data)
@@ -597,34 +597,34 @@ end
 
 -- KaLoadPlayerData(nil)
 function KaLoadPlayerData(player_or_userid)
-    if not TheNet:GetIsClient() then
-        if player_or_userid then
-            local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
-            local load_file_name = temp_file_path .. string.format("kaachievementmanager_%s", userid)
-            print(modName, "KaLoadPlayerData():", "Try loading...", load_file_name)
+    -- if not TheNet:GetIsClient() then
+    --     if player_or_userid then
+    --         local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+    --         local load_file_name = temp_file_path .. string.format("kaachievementmanager_%s", userid)
+    --         print(modName, "KaLoadPlayerData():", "Try loading...", load_file_name)
 
-            local master_session_id = KaGetMaseterSessionId()
-            if master_session_id == TheWorld.meta.session_identifier then
-                -- It's the master server, load directly.
-                local dump = false
-                KaLoadFileServer(load_file_name, dump, function(data)
-                    KaMergePlayerData(userid, data)
-                end)
-            else
-                -- It's the slave server, request from master.
-                SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
-                    {
-                        packet_type         = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_LOAD_DATA,
-                        to_server           = master_session_id,
-                        load_file_name      = load_file_name,
-                        requester_server    = TheWorld.meta.session_identifier,
-                        merge_player_userid = userid,
-                    }))
-            end
-        else
-            print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
-        end
-    end
+    --         local master_session_id = KaGetMaseterSessionId()
+    --         if master_session_id == TheWorld.meta.session_identifier then
+    --             -- It's the master server, load directly.
+    --             local dump = false
+    --             KaLoadFileServer(load_file_name, dump, function(data)
+    --                 KaMergePlayerData(userid, data)
+    --             end)
+    --         else
+    --             -- It's the slave server, request from master.
+    --             SendModRPCToShard(GetShardModRPC("KaAchievement", "ServerBroadcast"), nil, json.encode(
+    --                 {
+    --                     packet_type         = KAACHIEVEMENT.RPC_PACKET_TYPE.SERVER_LOAD_DATA,
+    --                     to_server           = master_session_id,
+    --                     load_file_name      = load_file_name,
+    --                     requester_server    = TheWorld.meta.session_identifier,
+    --                     merge_player_userid = userid,
+    --                 }))
+    --         end
+    --     else
+    --         print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+    --     end
+    -- end
 end
 
 
