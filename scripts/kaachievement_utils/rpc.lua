@@ -22,17 +22,6 @@ local function DebugDumpTable(...)
     end
 end
 
--- AddClientModRPCHandler(modName, "Say", ...)
--- Server side call: SendModRPCToClient(GetClientModRPC(modName, "Say"), _player.userid, _player, _player.name)
-AddClientModRPCHandler(modName, "Say", function(player, message)
-    if _G.KA_DEBUG_RPC then
-        print(modName, 'Say::', player, message)
-        -- if player and name then
-        --     player.components.talker:Say(name.." Saved!!")
-        -- end
-    end
-end)
-
 -- KaSaveInClient()
 local function KaSaveInClient(save_now)
     if ThePlayer == nil then
@@ -115,7 +104,6 @@ function KaUnifiedClientSave(player, save_now)
     else
         for i, _player in ipairs(AllPlayers) do
             if player == nil or player.userid == _player.userid then
-                SendModRPCToClient(GetClientModRPC(modName, "Say"), _player.userid, _player, _player.name)
                 SendModRPCToClient(GetClientModRPC(modName, "SaveInClient"), _player.userid, save_now)
             end
         end
