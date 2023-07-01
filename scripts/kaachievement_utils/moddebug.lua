@@ -307,6 +307,8 @@ _G.ka_saveplayerdata = function(player)
 end
 
 -- ka_loadplayerdata(nil)
+-- For debug:
+-- TheSim:GetPersistentString("bak.txt", function(suc, data) print(suc) if suc then dumptable(DecodeAndUnzipSaveData(loadstring(DecodeAndUnzipSaveData(loadstring(data)()))())) end end)
 _G.ka_loadplayerdata = function(player)
     player = player or _G.ConsoleCommandPlayer()
     _G.KaLoadPlayerData(player)
@@ -331,6 +333,25 @@ _G.ka_clientBroadcastToMaster = function(data)
     else
         print(modName, "ka_clientBroadcastToServer(): TheWorld or TheWorld.net is not available. Skipped.")
     end
+end
+
+_G.ka_recoverplayerdata = function(player_or_userid, filename)
+    player_or_userid = player_or_userid or _G.ConsoleCommandPlayer()
+    local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
+    local load_file_name = filename or _G.KaGetPlayerTempFilePath(userid)
+    TheSim:GetPersistentString(load_file_name, function(success, data)
+        if success and data ~= nil then
+            local fn = _G.loadstring(data)
+            if fn then
+                local data_decoded = _G.DecodeAndUnzipSaveData(fn())
+                _G.KaMergePlayerData(userid, data_decoded)
+            else
+                print(modName, "ka_recoverplayerdata():", "fn == nil")
+            end
+        else
+            print(modName, "ka_recoverplayerdata():", "Failed to load file", save_file_name)
+        end
+    end)
 end
 
 print(modName, "loaded moddebug.lua successfully.")
