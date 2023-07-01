@@ -112,6 +112,12 @@ AddPrefabPostInitAny(function(inst)
                 manager:DoAchieve({category=categoryName, name="wilson2"}, {"hasPutItemInBeard"})
             end
 
+
+            -- For bad server_temp saving clean-up.
+            local save_file_name = string.format("server_temp/kaachievementmanager_%s", player.userid)
+            _G.EraseFiles(nil, {save_file_name})
+
+
             -- if not _G.TheNet:GetIsClient() then
             --     if manager.completed_Time_firstnight == nil then
             --         print(modName, "manager.completed_Time_firstnight == nil", "Try retrieving player data from previous save...")
