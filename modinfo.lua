@@ -1,5 +1,5 @@
-name                        = "Accomplishments"
-version                     = "2.5-C"
+name                        = "Accomplishments (beta)"
+version                     = "2.5-D-beta"
 description                 =
 ChooseTranslationTable({
 [[
