@@ -4,10 +4,8 @@ local require   = _G.require
 local dumptable = _G.dumptable
 local modName   = "KaAchievement"
 
-_G.TheKaAchievementLoader = nil
+_G.TheKaAchievementLoader = env.TheKaAchievementLoader or nil
 require("kaachievement_utils/utils")
-_G.TheKaAchievementLoader = _G.GetKaAchievementLoader()
-
 require("kaachievement_utils/rpc")
 
 local PlayerStatusScreen  = require("screens/playerstatusscreen")

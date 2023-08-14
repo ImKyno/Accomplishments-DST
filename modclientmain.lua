@@ -2,9 +2,8 @@ local _G                   = GLOBAL
 local modName              = "KaAchievement"
 local screenname           = modName
 
-_G.TheKaAchievementLoader = nil
+_G.TheKaAchievementLoader = env.TheKaAchievementLoader or nil
 require("kaachievement_utils/utils")
-_G.TheKaAchievementLoader = _G.GetKaAchievementLoader()
 
 -- Mod Assets.
 Assets =
