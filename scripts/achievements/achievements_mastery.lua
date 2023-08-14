@@ -65,7 +65,9 @@ _G[registerEntriesFuncName] = function(root)
     }
 
     for _,v in pairs(KAACHIEVEMENT.CATEGORIES) do
-        if v ~= categoryName then
+        -- 1. Skip "Mastery" category.
+        -- 2. If the string ALLXXXX_TITLE is not defined, we don't add the mastery achievement for that category.
+        if v ~= categoryName and STRINGS.ACCOMPLISHMENTS.MASTERY["ALL" .. string.upper(v) .. "_TITLE"] ~= nil then
             table.insert(entries,
             {
                 name   = string.format("all%s", string.lower(v)),
