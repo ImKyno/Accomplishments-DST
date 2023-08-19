@@ -333,8 +333,12 @@ end
 
 function KaTrophyAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     print("KaTrophyAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
-    if user_name and user_colour and trophy_packet_json_str then
-        ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    if GetKaAchievementSettings().announceTrophy then
+        if user_name and user_colour and trophy_packet_json_str then
+            ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+        end
+    else
+        print("KaTrophyAnnounce", "Trophy announcement is disabled. Skipped.")
     end
 end
 
