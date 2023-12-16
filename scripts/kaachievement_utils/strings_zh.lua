@@ -1,4 +1,4 @@
-return { -- Translation Credit: 去码头整点薯条
+return { -- Translation Credit: 去码头整点薯条, 好黑好黑的大黑(hhhhddh)
 ACCOMPLISHMENTS =
 {
     UI =
@@ -21,7 +21,7 @@ ACCOMPLISHMENTS =
         SETTINGS_BUTTON = "设置",
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} 达成了成就：",
-		
+
 		-- For status announcement
         ANNOUNCE_TYPE =
         {
@@ -56,7 +56,7 @@ ACCOMPLISHMENTS =
                 "{mouse_icon} I need to get \"{prefab}\" in order to accomplish:  {trophy_name}",
             },
         },
-		
+
         PANEL =
         {
             DELETE = "删除您的进度",
@@ -170,7 +170,7 @@ ACCOMPLISHMENTS =
         BUNNYMAN_DESC = "总共击败 40 个兔人。",
 
         KRAMPUS_TITLE = "淘气又可爱",
-        KRAMPUS_DESC = "总共击败 10 个 坎普斯",
+        KRAMPUS_DESC = "总共击败 10 个坎普斯",
 
         ROCKY_TITLE = "这不是一块岩石！",
         ROCKY_DESC = "总共击败 5 只岩龙虾。",
@@ -184,11 +184,11 @@ ACCOMPLISHMENTS =
         WALRUSDART_TITLE = "回到你身边，朋友",
         WALRUSDART_DESC = "使用吹镖击海象爸爸。",
 
-        BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
-        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+        BRIGHTSHADESTAFF_TITLE = "流星",
+        BRIGHTSHADESTAFF_DESC = "使用亮茄法杖总共击败 20 个生物.",
 
-        SHADOWSCYTHE_TITLE = "Dark Harvest",
-        SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
+        SHADOWSCYTHE_TITLE = "黑暗收割",
+        SHADOWSCYTHE_DESC = "使用暗影镰刀总共击败 20 个生物.",
     },
     HUNT =
     {
@@ -209,8 +209,8 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "大大的小狗",
         WARG_DESC = "追捕一个座狼。",
 
-        GINGERBREADWARG_TITLE = "Bittersweet",
-        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+        GINGERBREADWARG_TITLE = "苦甜参半",
+        GINGERBREADWARG_DESC = "追捕一只姜饼座狼.",
 
         SPAT_TITLE = "钢羊猎手",
         SPAT_DESC = "追捕一只钢羊。",
@@ -301,8 +301,8 @@ ACCOMPLISHMENTS =
         LORDFRUITFLY_TITLE = "杀虫剂",
         LORDFRUITFLY_DESC = "击败果蝇之王。",
 
-        DAYWALKER_TITLE = "Shattered Chains",
-        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+        DAYWALKER_TITLE = "碎链者",
+        DAYWALKER_DESC = "击败噩梦疯猪.",
 
         DEERCLOPSYULE_TITLE = "我看到红色",
         DEERCLOPSYULE_DESC = "在冬季盛宴活动中击败巨鹿。",
@@ -388,11 +388,11 @@ ACCOMPLISHMENTS =
         ATRIUMBIOME_TITLE = "后面是什么？",
         ATRIUMBIOME_DESC = "第一次突破中庭。",
 
-        RIFTBIOME_TITLE = "Invaders From Beyond",
-        RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
+        RIFTBIOME_TITLE = "来自上空的侵略者",
+        RIFTBIOME_DESC = "在地表某处找到神秘的裂缝。",
 
-        SHADOWRIFTBIOME_TITLE = "Terrors From Below",
-        SHADOWRIFTBIOME_DESC = "Find a mysterious Rift somewhere in the caves.",
+        SHADOWRIFTBIOME_TITLE = "来自下方的恐怖",
+        SHADOWRIFTBIOME_DESC = "在洞穴某处找到神秘的裂缝。",
     },
     FARMING =
     {
@@ -470,10 +470,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "The Chosen One",
-        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
-        WILSON2_TITLE = "Emergency Food",
-        WILSON2_DESC = "As Wilson, stash food inside your beard.",
+        WILSON1_TITLE = "天选之人",
+        WILSON1_DESC = "作为威尔逊, 成为暗影朝臣或月亮创新者.",
+        WILSON2_TITLE = "应急食品",
+        WILSON2_DESC = "作为威尔逊, 在胡子中储存食物.",
 
         WILLOW1_TITLE = "易燃",
         WILLOW1_DESC = "作为薇洛，打火机烹饪总共 40 件物品。",
@@ -518,12 +518,12 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "作为伍迪，使用 鹿像 击败总共 40 只怪物。",
         WOODIE2_LABEL = "已击败",
 
-        WAXWELL1_TITLE = "Nightmare Extractor",
-        WAXWELL1_DESC = "As Maxwell, collect a total of 10 Nightmare Fuels from creatures with Shadow Sneak.",
-        WAXWELL1_LABEL = "Collected",
-        WAXWELL2_TITLE = "Prison Officer",
-        WAXWELL2_DESC = "As Maxwell, imprison a total of 40 creatures with Shadow Prison.",
-        WAXWELL2_LABEL = "Imprisoned",
+        WAXWELL1_TITLE = "暗影萃取者",
+        WAXWELL1_DESC = "作为麦斯威尔, 从被暗影陷阱影响的生物身上收集 10 个噩梦燃料。",
+        WAXWELL1_LABEL = "已收集",
+        WAXWELL2_TITLE = "狱卒",
+        WAXWELL2_DESC = "作为麦斯威尔, 使用暗影牢笼总共囚禁 40 个生物。",
+        WAXWELL2_LABEL = "已囚禁",
 
         WES1_TITLE = "气球化了！",
         WES1_DESC = "作为韦斯，死于气球。",
@@ -631,14 +631,14 @@ ACCOMPLISHMENTS =
         TURTLE_TITLE = "龟龟龟！",
         TURTLE_DESC = "同时穿戴 蜗壳护甲 和 背壳头盔",
 
-        BEARGERVEST_TITLE = "Hibearnation Season",
-        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
+        BEARGERVEST_TITLE = "冬眠季",
+        BEARGERVEST_DESC = "在冬天穿着熊獾背心。",
 
-        BRIGHTSHADE_TITLE = "Brightshade Warrior",
-        BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
+        BRIGHTSHADE_TITLE = "亮茄勇士",
+        BRIGHTSHADE_DESC = "同时穿戴亮茄盔甲，亮茄头盔和亮茄剑。",
 
-        VOIDCLOTH_TITLE = "Void Remnant",
-        VOIDCLOTH_DESC = "Wear a Void Cowl, Robe and the Shadow Reaper at the same time.",
+        VOIDCLOTH_TITLE = "虚空遗民",
+        VOIDCLOTH_DESC = "同时穿戴虚空斗篷，虚空长袍和暗影收割者。",
 
         FOODKILL_TITLE = "垃圾食品",
         FOODKILL_DESC = "吃东西自杀。",
@@ -652,8 +652,8 @@ ACCOMPLISHMENTS =
         SUMMERFREEZE_TITLE = "冷！",
         SUMMERFREEZE_DESC = "夏天冻死。",
 
-        GRIMGALETTE_TITLE = "承办者",
-        GRIMGALETTE_DESC = "死于吃冷面饼。",
+        GRIMGALETTE_TITLE = "殡仪员",
+        GRIMGALETTE_DESC = "死于吃恐怖国王饼。",
 
         ORANGESTAFF_TITLE = "还有...噗！",
         ORANGESTAFF_DESC = "用懒惰的探险家传送自己。",
@@ -670,23 +670,23 @@ ACCOMPLISHMENTS =
         SMANIPULATOR_TITLE = "阴影大师",
         SMANIPULATOR_DESC = "建造一个影子操纵器。",
 
-        LUNARFORGE_TITLE = "The Celestial Forge",
-        LUNARFORGE_DESC = "Build a Brightsmithy.",
+        LUNARFORGE_TITLE = "天堂熔炉",
+        LUNARFORGE_DESC = "建造一个亮茄熔炉。",
 
-        SHADOWFORGE_TITLE = "The Darkest Forge",
-        SHADOWFORGE_DESC = "Build a Shadowcraft Plinth.",
+        SHADOWFORGE_TITLE = "黑暗熔炉",
+        SHADOWFORGE_DESC = "建造一个暗影制造基座。",
 
         EYETURRET_TITLE = "进攻就是最好的防御",
         EYETURRET_DESC = "建造一个眼睛炮塔。",
 
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
+        FURNACE_TITLE = "暖到心里了",
+        FURNACE_DESC = "建造一个龙鳞火炉。",
 
-        MANNEQUIN_TITLE = "Elegance and Style",
-        MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+        MANNEQUIN_TITLE = "优雅又有范",
+        MANNEQUIN_DESC = "制作一个人体模型来展示你的时尚服装。",
 
-        DUMMYTARGET_TITLE = "They're All Dummies",
-        DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
+        DUMMYTARGET_TITLE = "它们都是蠢货",
+        DUMMYTARGET_DESC = "建造任意一种拳击沙袋并测试你的力量！",
 
         PIGKING_TITLE = "金色淋浴",
         PIGKING_DESC = "与猪王达成协议。",
@@ -785,42 +785,39 @@ ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "回声尖叫",
         LIVINGLOG_DESC = "发现生活日志背后的秘密。",
 
-        BUSHHAT_TITLE = "Hide On Bush",
-        BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
+        BUSHHAT_TITLE = "藏在草丛里",
+        BUSHHAT_DESC = "使用浆果丛帽让你隐于自然。",
 
-        FIRESTAFFPIT_TITLE = "Flame Trickster",
-        FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
+        FIRESTAFFPIT_TITLE = "火焰魔术师",
+        FIRESTAFFPIT_DESC = "使用火魔杖点燃石头营火。",
 
-        INKED_TITLE = "Squidward!",
-        INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
+        INKED_TITLE = "章鱼哥！",
+        INKED_DESC = "让乌贼用墨水把你的脸弄脏.",
 
-        PERDFAN_TITLE = "Festive Hurricane",
-        PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+        PERDFAN_TITLE = "节日龙卷风",
+        PERDFAN_DESC = "让幸运转轮震撼你的心。",
 
-        MEGAFLARE_TITLE = "Keep 'em Coming!",
-        MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
+        MEGAFLARE_TITLE = "放马过来！",
+        MEGAFLARE_DESC = "使用敌对信号弹挑衅你的敌人。",
 
-        WARDROBE_TITLE = "Fashion Week",
-        WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
+        WARDROBE_TITLE = "时尚周",
+        WARDROBE_DESC = "使用衣柜更换衣物。",
 
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
+        SHELLBLOCK_TITLE = "抵御攻击",
+        SHELLBLOCK_DESC = "使用蜗牛护甲阻止一次攻击",
 
-        SHELLBLOCK_TITLE = "Defensive Strike",
-        SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
+        FORESTSTALKER_TITLE = "森林管理员",
+        FORESTSTALKER_DESC = "在洞穴外复活骨架。",
 
-        FORESTSTALKER_TITLE = "Forest Warden",
-        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves.",
+        ANTLIONHAT_TITLE = "地形改造家",
+        ANTLIONHAT_DESC = "使用挖地皮头盔改变 100 次地形。",
+        ANTLIONHAT_LABEL = "已改变",
 
-        ANTLIONHAT_TITLE = "The Terraformer",
-        ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",
-        ANTLIONHAT_LABEL = "Terraformed",
+        MEETWAGSTAFF_TITLE = "神秘创始人",
+        MEETWAGSTAFF_DESC = "第一次面见罗伯特·瓦格斯塔夫。",
 
-        MEETWAGSTAFF_TITLE = "The Cryptic Founder",
-        MEETWAGSTAFF_DESC = "Meet Robert Wagstaff for the first time.",
-
-        MEETCHARLIE_TITLE = "The Shadow Queen",
-        MEETCHARLIE_DESC = "Meet Charlie for the first time.",
+        MEETCHARLIE_TITLE = "暗影女王",
+        MEETCHARLIE_DESC = "第一次面见查理。",
     },
 }
 }
