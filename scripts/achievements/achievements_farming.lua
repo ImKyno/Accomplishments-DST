@@ -1,8 +1,6 @@
 require("kaachievement_utils/utils")
 
 local modName = "kaAchievement"
-local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
-local FERTILIZER_DEFS = require("prefabs/fertilizer_nutrient_defs").FERTILIZER_DEFS
 local categoryName = "Farming"
 
 local variables =
@@ -24,14 +22,6 @@ end
 
 local function GetFertVarName(prefab)
     return string.format("numUsedFert_%s", prefab)
-end
-
-for k,v in pairs(PLANT_DEFS) do
-    variables[GetSeedVarName(k == "randomseed" and "random" or k)] = 0
-end
-
-for k,v in pairs(FERTILIZER_DEFS) do
-    bool_variables[GetFertVarName(k)] = false
 end
 
 -- SetupPlayerFunctions(player)
@@ -192,6 +182,19 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
         local player = inst
 
+        --@note Adai: Moved PLANT_DEFS and FERTILIZER_DEFS from global scope to here,
+        --            so if other mods add new defs, we can still be able to grab all
+        --            of them.
+        local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
+        local FERTILIZER_DEFS = require("prefabs/fertilizer_nutrient_defs").FERTILIZER_DEFS
+        for k,v in pairs(PLANT_DEFS) do
+            variables[GetSeedVarName(k == "randomseed" and "random" or k)] = 0
+        end
+
+        for k,v in pairs(FERTILIZER_DEFS) do
+            bool_variables[GetFertVarName(k)] = false
+        end
+
         -- Register network variable on both server and client sides.
         for k,v in pairs(variables) do
             player.kaAchievementData[k] = net_shortint(player.GUID, k)
@@ -225,6 +228,8 @@ end
 -- RegisterXxxxAchievementEntries(root)
 local registerEntriesFuncName = string.format("Register%sAchievementEntries", categoryName)
 _G[registerEntriesFuncName] = function(root)
+    local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
+    local FERTILIZER_DEFS = require("prefabs/fertilizer_nutrient_defs").FERTILIZER_DEFS
 
     -- GetNumTypeOfSeedsPlanted(data)
     local function GetNumTypeOfSeedsPlanted(data)
