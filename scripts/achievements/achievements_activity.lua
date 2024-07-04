@@ -737,7 +737,7 @@ local function SetupPlayerFunctions(player)
             end
 
             local timeFastFished = os.time() - player.ka_startFishingTime
-            if timeFastFished < manager.timeFastFished then
+            if manager.timeFastFished == 0 or timeFastFished < manager.timeFastFished then
                 manager.timeFastFished = timeFastFished
                 manager:DoAchieve({category=categoryName, name="fastfish"}, {"timeFastFished"})
             end
