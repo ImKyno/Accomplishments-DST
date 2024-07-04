@@ -22,7 +22,7 @@ ACCOMPLISHMENTS =
         PROGRESS_FMT = "{num}/{max}",
         ANNOUNCE_TROPHY_FMT = "{who} 达成了成就：",
 
-		-- For status announcement
+        -- For status announcement
         ANNOUNCE_TYPE =
         {
             TODO =
@@ -105,7 +105,7 @@ ACCOMPLISHMENTS =
             TIME = "时间",
             EXPLORATION = "探索",
             FARMING = "农业",
-            SOCIAL = "农业",
+            SOCIAL = "社交",
             CHARACTER = "幸存者",
             ACTIVITY = "活动",
             MOD = "其他",

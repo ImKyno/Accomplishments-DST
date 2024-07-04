@@ -4,10 +4,10 @@ ACCOMPLISHMENTS =
     UI =
     {
         TITLE = "도전과제",
-        PLAYER_VIEW_TITLE = "{name} 의 도전과제",
-        ACHIEVEMENT_VIEW_TITLE = "{name} 의 도전과제 보기",
+        PLAYER_VIEW_TITLE = "{name}의 도전과제",
+        ACHIEVEMENT_VIEW_TITLE = "{name}의 도전과제 보기",
         DESC = "달성한 도전과제를 돌아봅니다",
-        UNLOCKED = "도젼과제 달성!",
+        UNLOCKED = "도전과제 달성!",
         TITLE_MISSING = "제목 없음",
         DESC_MISSING = "설명 없음",
         TITLE_HIDDEN = "숨겨진 도전과제",
@@ -20,9 +20,9 @@ ACCOMPLISHMENTS =
         FILTER_BUTTON_ALL = "전부 표시",
         SETTINGS_BUTTON = "설정",
         PROGRESS_FMT = "{num}/{max}",
-        ANNOUNCE_TROPHY_FMT = "{who} has accomplished: ",
-		
-		-- For status announcement
+        ANNOUNCE_TROPHY_FMT = "{who} 님이 도전과제 달성: ",
+
+        -- For status announcement
         ANNOUNCE_TYPE =
         {
             TODO =
@@ -33,38 +33,38 @@ ACCOMPLISHMENTS =
             },
             DONE =
             {
-                "{mouse_icon} I have accomplished:  {trophy_name}",
+                "{mouse_icon} 도전과제 '{trophy_name}' 달성",
             },
             WHEN_CYCLE =
             {
-                "{mouse_icon} I have accomplished:  {trophy_name} on {when_cycle}.",
+                "{mouse_icon} {when_cycle}에 도전과제 '{trophy_name} 달성",
             },
             WHEN_IRL =
             {
-                "{mouse_icon} I have accomplished:  {trophy_name} at {when_irl}.",
+                "{mouse_icon} {when_irl}에 도전과제 '{trophy_name}' 달성",
             },
             LABEL =
             {
-                "{mouse_icon} My progress of  {trophy_name}: {record} {record_label}.",
+                "{mouse_icon} 도전과제 '{trophy_name}' 진행 상황: {record} {record_label}",
             },
             PREFAB_DONE =
             {
-                "{mouse_icon} I've already got \"{prefab}\" for the:  {trophy_name} accomplishment.",
+                "{mouse_icon} 도전과제 '{trophy_name}' 달성에 필요한 \"{prefab}\" 이미 있음",
             },
             PREFAB =
             {
-                "{mouse_icon} I need to get \"{prefab}\" in order to accomplish:  {trophy_name}",
+                "{mouse_icon} 도전과제 '{trophy_name}' 달성에 \"{prefab}\" 필요",
             },
         },
-		
+
         PANEL =
         {
             DELETE = "진행 상황 삭제",
         },
         PANEL_SETTING =
         {
-            VOLUME = "Volume: ",
-            VOLUME_HOVER = "Set notification volume",
+            VOLUME = "음량: ",
+            VOLUME_HOVER = "알림음 음량을 조정합니다",
 
             SHOW_TIME = "타임스탬프 표시",
             SHOW_TIME_HOVER = "도전과제를 달성한 시각 표시",
@@ -72,17 +72,17 @@ ACCOMPLISHMENTS =
             SHOW_COUNTER = "진행 상황 표시",
             SHOW_COUNTER_HOVER = "도전과제 진행 상황 표시",
 
-            ANNOUNEC_TROPHY = "Announce Trophy",
-            ANNOUNEC_TROPHY_HOVER = "Receive accomplishment announcement",
+            ANNOUNEC_TROPHY = "달성 알림",
+            ANNOUNEC_TROPHY_HOVER = "도전과제 달성 알림을 표시합니다",
 
             DELETE = "진행 상황 초기화",
             DELETE_HOVER = "도전과제 진행 상황 초기화",
             DELETE_TITLE = "초기화하시겠습니까?",
             DELETE_DESC = "정말로 도전과제 데이터를 초기화하시겠습니까?\n(이 작업은 되돌릴 수 없습니다.)",
 
-            LANG = "Choose Language",
-            HOTKEY = "Bind Hotkey",
-            HOTKEY_NONE = "Unbind",
+            LANG = "언어 선택",
+            HOTKEY = "단축키 설정",
+            HOTKEY_NONE = "설정 해제",
         },
         CLUSTER_PANEL =
         {
@@ -116,14 +116,14 @@ ACCOMPLISHMENTS =
             ALPHABETICALLY = "정렬: 가나다순",
             UNLOCKED_LOCKED = "정렬: 달성 우선",
             LOCKED_UNLOCKED = "정렬: 미달성 우선",
-            COMPLETED_TIME = "정렬: Last Accomplished",
+            COMPLETED_TIME = "정렬: 최근 달성순",
         },
     },
     MASTERY =
     {
         GENERIC_LABEL = "달성",
 
-        ALLTROPHY_TITLE = "역경을 견뎌내다",
+        ALLTROPHY_TITLE = "모든 고난을 넘어",
         ALLTROPHY_DESC = "모든 도전과제 달성. 축하합니다!",
 
         ALLCOMBAT_TITLE = "불굴의 전사",
@@ -135,7 +135,7 @@ ACCOMPLISHMENTS =
         ALLBOSS_TITLE = "세계를 죽인 자",
         ALLBOSS_DESC = "거인 카테고리의 모든 도전과제 달성",
 
-        ALLTIME_TITLE = "시간은 감옥이다",
+        ALLTIME_TITLE = "시간이라는 감옥",
         ALLTIME_DESC = "시간 카테고리의 모든 도전과제 달성",
 
         ALLEXPLORATION_TITLE = "진정한 탐험가",
@@ -169,7 +169,7 @@ ACCOMPLISHMENTS =
         BUNNYMAN_TITLE = "깡총! 깡총!",
         BUNNYMAN_DESC = "토끼인간 40마리 처치",
 
-        KRAMPUS_TITLE = "나쁜 아이, 착한 아이",
+        KRAMPUS_TITLE = "착한 아이, 나쁜 아이",
         KRAMPUS_DESC = "크람푸스 10마리 처치",
 
         ROCKY_TITLE = "그냥 돌이 아니라구!",
@@ -181,18 +181,18 @@ ACCOMPLISHMENTS =
         SHARK_TITLE = "식인 상어",
         SHARK_DESC = "바다 한가운데에서 바위턱상어 처치",
 
-        WALRUSDART_TITLE = "눈에는 눈이라네",
+        WALRUSDART_TITLE = "눈에는 눈",
         WALRUSDART_DESC = "맥터스크를 다트로 처치",
 
-        BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
-        BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
+        BRIGHTSHADESTAFF_TITLE = "별을 쏘다",
+        BRIGHTSHADESTAFF_DESC = "빛말풀 지팡이로 생물 20마리 처치",
 
-        SHADOWSCYTHE_TITLE = "Dark Harvest",
-        SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
+        SHADOWSCYTHE_TITLE = "어둠의 수확",
+        SHADOWSCYTHE_DESC = "그림자 수확낫으로 생물 20마리 처치",
     },
     HUNT =
     {
-        GENERIC_LABEL = "사냥 완료",
+        GENERIC_LABEL = "사냥",
 
         GENERIC_TITLE = "사냥꾼",
         GENERIC_DESC = "짐승 10마리 사냥",
@@ -232,7 +232,7 @@ ACCOMPLISHMENTS =
         DEERCLOPS_TITLE = "죽음의 눈길",
         DEERCLOPS_DESC = "외눈사슴 처치",
 
-        MOOSE_TITLE = "바람과 함께 사라지다",
+        MOOSE_TITLE = "봄바람과 함께 사라지다",
         MOOSE_DESC = "큰사슴거위 처치. 큰거위사슴이 맞나? 뭐지?",
 
         DRAGONFLY_TITLE = "비행금지구역",
@@ -256,7 +256,7 @@ ACCOMPLISHMENTS =
         MINOTAUR_TITLE = "고대사",
         MINOTAUR_DESC = "고대의 수호자 처치",
 
-        BEARGER_TITLE = "괌전사!",
+        BEARGER_TITLE = "곰-전-사!",
         BEARGER_DESC = "곰소리 처치",
 
         BEEQUEEN_TITLE = "내 꿀이 어디 갔지?",
@@ -271,8 +271,8 @@ ACCOMPLISHMENTS =
         MTOADSTOOL_TITLE = "독하다 독해",
         MTOADSTOOL_DESC = "비참해진 독꺼비버섯 처치",
         -- I personally thought this was a good idea, no fun.
-        -- TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
-        -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
+        -- TOADSTOOLAXE_TITLE = "어째서 우린 아직도 살아있는 거지? 그저 고통받기 위해서?",
+        -- TOADSTOOLAXE_DESC = "독꺼비버섯을 도끼로 처치",
 
         STALKERCAVE_TITLE = "화석이 아니야!",
         STALKERCAVE_DESC = "되살아난 해골 처치",
@@ -301,8 +301,8 @@ ACCOMPLISHMENTS =
         LORDFRUITFLY_TITLE = "벌레버스터즈",
         LORDFRUITFLY_DESC = "초파리대왕 처치",
 
-        DAYWALKER_TITLE = "Shattered Chains",
-        DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
+        DAYWALKER_TITLE = "끊어진 사슬",
+        DAYWALKER_DESC = "악몽화된 늑대돼지 처치",
 
         DEERCLOPSYULE_TITLE = "온 세상이 빨개",
         DEERCLOPSYULE_DESC = "겨울 축제 이벤트 동안에 외눈사슴 처치",
@@ -312,8 +312,8 @@ ACCOMPLISHMENTS =
     },
     TIME =
     {
-        GENERIC_LABEL = "생존",
-        GENERIC_LABEL_PLURAL = "생존",
+        GENERIC_LABEL = "일 생존",
+        GENERIC_LABEL_PLURAL = "일 생존",
 
         FIRSTNIGHT_TITLE = "시작",
         FIRSTNIGHT_DESC = "첫 밤 생존",
@@ -337,7 +337,7 @@ ACCOMPLISHMENTS =
         ONETHOUSAND_DESC = "1000일 연속 생존",
 
         POWCAKE_TITLE = "(대충 클래식 음악)",
-        POWCAKE_DESC = "수단 방법이 어찌 됐든 파우더케이크 썩게 하기",
+        POWCAKE_DESC = "수단 방법 가리지 않고 파우더케이크 썩게 하기",
         POWCAKE_LABEL = "썩힘",
     },
     EXPLORATION =
@@ -345,7 +345,7 @@ ACCOMPLISHMENTS =
         CAVESBIOME_TITLE = "광산으로!",
         CAVESBIOME_DESC = "동굴에 발을 들임",
 
-        RUINSBIOME_TITLE = "유적털이",
+        RUINSBIOME_TITLE = "유적털이범",
         RUINSBIOME_DESC = "유적에 발을 들임",
 
         ARCHIVESBIOME_TITLE = "금단의 지식",
@@ -368,7 +368,7 @@ ACCOMPLISHMENTS =
 
         ALLMUSHBIOME_TITLE = "버섯 탐험가",
         ALLMUSHBIOME_DESC = "버섯 숲 세 곳에 발을 들임",
-        ALLMUSHBIOME_LABEL = "탐험 완료",
+        ALLMUSHBIOME_LABEL = "탐험함",
 
         LUNARBIOME_TITLE = "달에 가고 싶어요",
         LUNARBIOME_DESC = "달섬에 발을 들임",
@@ -388,21 +388,21 @@ ACCOMPLISHMENTS =
         ATRIUMBIOME_TITLE = "저 너머엔 무엇이?",
         ATRIUMBIOME_DESC = "아트리움에 발을 들임",
 
-        RIFTBIOME_TITLE = "Invaders From Beyond",
-        RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
+        RIFTBIOME_TITLE = "저 너머의 침략자",
+        RIFTBIOME_DESC = "지상에 생성된 수수께끼의 균열 발견",
 
-        SHADOWRIFTBIOME_TITLE = "Terrors From Below",
-        SHADOWRIFTBIOME_DESC = "Find a mysterious Rift somewhere in the caves.",
+        SHADOWRIFTBIOME_TITLE = "저 아래의 공포",
+        SHADOWRIFTBIOME_DESC = "동굴에 생성된 수수께끼의 균열 발견",
     },
     FARMING =
     {
         SOWALL_TITLE = "파종기",
         SOWALL_DESC = "모든 종류의 씨앗 심음",
-        SOWALL_LABEL = "파종 완료",
+        SOWALL_LABEL = "파종",
 
         FERTILIZERALL_TITLE = "냄새 확실하네!",
         FERTILIZERALL_DESC = "모든 종류의 거름 사용",
-        FERTILIZERALL_LABEL = "사용 완료",
+        FERTILIZERALL_LABEL = "사용",
 
         GROWCROP_TITLE = "식물 돌보미",
         GROWCROP_DESC = "작물 길러내기",
@@ -470,10 +470,10 @@ ACCOMPLISHMENTS =
     },
     CHARACTER =
     {
-        WILSON1_TITLE = "The Chosen One",
-        WILSON1_DESC = "As Wilson, become a Shadow Courtier or a Lunar Innovator.",
-        WILSON2_TITLE = "Emergency Food",
-        WILSON2_DESC = "As Wilson, stash food inside your beard.",
+        WILSON1_TITLE = "선택받은 자",
+        WILSON1_DESC = "윌슨으로 그림자의 권신 또는 월광의 혁신가 선택",
+        WILSON2_TITLE = "비상식량",
+        WILSON2_DESC = "윌슨으로 수염 안에 음식 보관",
 
         WILLOW1_TITLE = "난연성",
         WILLOW1_DESC = "윌로우로 라이터를 이용해 음식 40개 요리",
@@ -508,8 +508,8 @@ ACCOMPLISHMENTS =
         WICKERBOTTOM2_LABEL = "개발",
 
         -- I'll miss this one so much...
-        -- WICKERBOTTOM2_TITLE = "It's Bedtime",
-        -- WICKERBOTTOM2_DESC = "As Wickerbottom, fall asleep.",
+        -- WICKERBOTTOM2_TITLE = "꿈나라로 갈 시간",
+        -- WICKERBOTTOM2_DESC = "위커바텀으로 잠들기",
 
         WOODIE1_TITLE = "환경운동가",
         WOODIE1_DESC = "우디로 비버인간 상태에서 나무 500그루 벌목",
@@ -518,12 +518,12 @@ ACCOMPLISHMENTS =
         WOODIE2_DESC = "우디로 사슴인간 상태에서 적 40마리 처치",
         WOODIE2_LABEL = "처치",
 
-        WAXWELL1_TITLE = "Nightmare Extractor",
-        WAXWELL1_DESC = "As Maxwell, collect a total of 10 Nightmare Fuels from creatures with Shadow Sneak.",
-        WAXWELL1_LABEL = "Collected",
-        WAXWELL2_TITLE = "Prison Officer",
-        WAXWELL2_DESC = "As Maxwell, imprison a total of 40 creatures with Shadow Prison.",
-        WAXWELL2_LABEL = "Imprisoned",
+        WAXWELL1_TITLE = "악몽 추출",
+        WAXWELL1_DESC = "맥스웰로 그림자 암습을 이용하여 악몽 연료 10개 획득",
+        WAXWELL1_LABEL = "개 획득",
+        WAXWELL2_TITLE = "교도관",
+        WAXWELL2_DESC = "맥스웰로 그림자 감옥을 이용하여 생물 40마리 가두기",
+        WAXWELL2_LABEL = "가둠",
 
         WES1_TITLE = "풍선당했다!",
         WES1_DESC = "웨스로 풍선에 의해 사망",
@@ -540,7 +540,7 @@ ACCOMPLISHMENTS =
         WEBBER1_DESC = "웨버로 거미를 이용해 여왕거미 처치",
         WEBBER2_TITLE = "털북숭이 친구들",
         WEBBER2_DESC = "웨버로 모든 거미들과 친구 되기",
-        WEBBER2_LABEL = "Befriended",
+        WEBBER2_LABEL = "친해짐",
 
         WINONA1_TITLE = "만능 테이프!",
         WINONA1_DESC = "위노나로 테이프를 사용해 40회 수리",
@@ -581,9 +581,9 @@ ACCOMPLISHMENTS =
         WANDA2_DESC = "완다로 노년 상태에서 깜짝시계를 이용해 적 40마리 처치",
 
         WONKEY1_TITLE = "나나! 나나!",
-        WONKEY1_DESC = "우끼끼로 바나나 40개 섭취",
+        WONKEY1_DESC = "웡키로 바나나 40개 섭취",
         WONKEY2_TITLE = "잭 도주기",
-        WONKEY2_DESC = "우끼끼로 해적 반다나와 커틀리스를 장착하고 1분간 달리기",
+        WONKEY2_DESC = "웡키로 해적 반다나와 커틀리스를 장착하고 1분간 달리기",
     },
     ACTIVITY =
     {
@@ -599,12 +599,12 @@ ACCOMPLISHMENTS =
 
         CATCHFISH_TITLE = "강태공",
         CATCHFISH_DESC = "모든 종류의 물고기 낚음",
-        CATCHFISH_LABEL = "Caught",
+        CATCHFISH_LABEL = "잡음",
 
         FASTFISH_TITLE = "분노의 낚시",
         FASTFISH_DESC = "찌 던지고 30초 안에 물고기 낚음",
-        FASTFISH_LABEL = "Second",
-        FASTFISH_LABEL_PLURAL = "Seconds",
+        FASTFISH_LABEL = "초",
+        FASTFISH_LABEL_PLURAL = "초",
 
         ALLWEAPON_TITLE = "전쟁광",
         ALLWEAPON_DESC = "모든 종류의 무기 장착",
@@ -631,14 +631,14 @@ ACCOMPLISHMENTS =
         TURTLE_TITLE = "거북이 거북하다!",
         TURTLE_DESC = "스너틀 껍데기와 껍데기 투구를 동시에 장착",
 
-        BEARGERVEST_TITLE = "Hibearnation Season",
-        BEARGERVEST_DESC = "Wear a Hibearnation Vest during the Winter.",
+        BEARGERVEST_TITLE = "동면기",
+        BEARGERVEST_DESC = "겨울에 동면곰 조끼 착용",
 
-        BRIGHTSHADE_TITLE = "Brightshade Warrior",
-        BRIGHTSHADE_DESC = "Wear a Brightshade Helm, Armor and Sword at the same time.",
+        BRIGHTSHADE_TITLE = "빛말풀 전사",
+        BRIGHTSHADE_DESC = "빛말풀 투구, 빛말풀 갑옷, 빛말풀 검을 동시에 착용",
 
-        VOIDCLOTH_TITLE = "Void Remnant",
-        VOIDCLOTH_DESC = "Wear a Void Cowl, Robe and the Shadow Reaper at the same time.",
+        VOIDCLOTH_TITLE = "공허의 유산",
+        VOIDCLOTH_DESC = "공허의 두건, 공허의 로브, 그림자 수확낫을 동시에 착용",
 
         FOODKILL_TITLE = "정크푸드",
         FOODKILL_DESC = "음식을 먹어서 사망",
@@ -670,23 +670,23 @@ ACCOMPLISHMENTS =
         SMANIPULATOR_TITLE = "그림자의 주인",
         SMANIPULATOR_DESC = "그림자 조작기 건설",
 
-        LUNARFORGE_TITLE = "The Celestial Forge",
-        LUNARFORGE_DESC = "Build a Brightsmithy.",
+        LUNARFORGE_TITLE = "천상의 대장간",
+        LUNARFORGE_DESC = "대황간 건설",
 
-        SHADOWFORGE_TITLE = "The Darkest Forge",
-        SHADOWFORGE_DESC = "Build a Shadowcraft Plinth.",
+        SHADOWFORGE_TITLE = "가장 어두운 대장간",
+        SHADOWFORGE_DESC = "암영술 제단 건설",
 
         EYETURRET_TITLE = "뚫리지 않는 방패",
         EYETURRET_DESC = "하운디우스 슈티우스 건설",
 
-        FURNACE_TITLE = "Warmth To the Core",
-        FURNACE_DESC = "Build a Scaled Furnace.",
+        FURNACE_TITLE = "뼛속까지 따뜻하게",
+        FURNACE_DESC = "용비늘 화로 건설",
 
-        MANNEQUIN_TITLE = "Elegance and Style",
-        MANNEQUIN_DESC = "Build a Mannequin to show off your stylish outfits.",
+        MANNEQUIN_TITLE = "멋지고 우아하게",
+        MANNEQUIN_DESC = "멋진 의상을 자랑할 마네킹 건설",
 
-        DUMMYTARGET_TITLE = "They're All Dummies",
-        DUMMYTARGET_DESC = "Build a Punching Bag of any kind and test your might!",
+        DUMMYTARGET_TITLE = "동네북",
+        DUMMYTARGET_DESC = "힘을 시험해볼 아무 종류의 동네북씨 건설",
 
         PIGKING_TITLE = "금빛 줄기",
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
@@ -785,39 +785,39 @@ ACCOMPLISHMENTS =
         LIVINGLOG_TITLE = "비명이 울린다",
         LIVINGLOG_DESC = "생목에 감춰진 비밀 발견",
 
-        BUSHHAT_TITLE = "Hide On Bush",
-        BUSHHAT_DESC = "Use a Bush Hat to camouflage yourself into the wilderness.",
+        BUSHHAT_TITLE = "부시에서 대기",
+        BUSHHAT_DESC = "덤불 모자를 사용하여 주변 환경에 녹아들게 위장",
 
-        FIRESTAFFPIT_TITLE = "Flame Trickster",
-        FIRESTAFFPIT_DESC = "Light up a Firepit with a Fire Staff.",
+        FIRESTAFFPIT_TITLE = "불춤꾼",
+        FIRESTAFFPIT_DESC = "불꽃 지팡이로 화덕에 불 붙이기",
 
-        INKED_TITLE = "Squidward!",
-        INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
+        INKED_TITLE = "이봐 징징이!",
+        INKED_DESC = "얼굴에 날쌘징어의 먹물 묻히기",
 
-        PERDFAN_TITLE = "Festive Hurricane",
-        PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+        PERDFAN_TITLE = "명절에 태풍",
+        PERDFAN_DESC = "행운의 부채로 어이없는 상황 연출",
 
-        MEGAFLARE_TITLE = "Keep 'em Coming!",
-        MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",
+        MEGAFLARE_TITLE = "오게 두어라",
+        MEGAFLARE_DESC = "도발 조명탄으로 적을 불러 한판 붙기",
 
-        WARDROBE_TITLE = "Fashion Week",
-        WARDROBE_DESC = "Use the Wardrobe to change your clothes and fit your new mood.",
+        WARDROBE_TITLE = "패션 주간",
+        WARDROBE_DESC = "옷장에서 기분에 맞춰 새 옷으로 갈아입기",
 
-        SHELLBLOCK_TITLE = "Defensive Strike",
-        SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
+        SHELLBLOCK_TITLE = "방어가 곧 공격",
+        SHELLBLOCK_DESC = "스너틀 갑옷으로 공격 막기",
 
-        FORESTSTALKER_TITLE = "Forest Warden",
-        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves.",
+        FORESTSTALKER_TITLE = "숲지기",
+        FORESTSTALKER_DESC = "되살아난 해골을 동굴 밖에서 소생",
 
-        ANTLIONHAT_TITLE = "The Terraformer",
-        ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",
-        ANTLIONHAT_LABEL = "Terraformed",
+        ANTLIONHAT_TITLE = "땅밟기",
+        ANTLIONHAT_DESC = "땅엎기 투구로 바닥을 100회 뒤엎음",
+        ANTLIONHAT_LABEL = "뒤엎음",
 
-        MEETWAGSTAFF_TITLE = "The Cryptic Founder",
-        MEETWAGSTAFF_DESC = "Meet Robert Wagstaff for the first time.",
+        MEETWAGSTAFF_TITLE = "비밀스러운 창립자",
+        MEETWAGSTAFF_DESC = "로버트 와그스태프와 처음으로 조우",
 
-        MEETCHARLIE_TITLE = "The Shadow Queen",
-        MEETCHARLIE_DESC = "Meet Charlie for the first time.",
+        MEETCHARLIE_TITLE = "그림자 여왕",
+        MEETCHARLIE_DESC = "찰리와 처음으로 조우",
     },
 }
 }
