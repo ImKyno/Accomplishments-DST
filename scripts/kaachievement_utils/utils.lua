@@ -94,6 +94,7 @@ function ApplyLocalization()
     local supportedLangs =
     {
         en = true,
+        es = true,
         kr = true,
         zh = true,
         zht = true,
