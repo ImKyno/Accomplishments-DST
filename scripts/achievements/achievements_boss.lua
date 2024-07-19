@@ -71,7 +71,7 @@ end
 
 -- OnPlayerKilledBoss(player)
 local function OnPlayerKilledBoss(player)
-    print(modName, "OnPlayerKilledBoss()")
+    -- print(modName, "OnPlayerKilledBoss()")
 
     local manager = player.components.kaachievementmanager
 
@@ -83,19 +83,23 @@ local function OnPlayerKilledBoss(player)
     -- Register event callback functions.
     player:ListenForEvent("killed", function(player, data)
         local victim = data.victim
+        local killed = false
 
         if victim then
             if boss_prefabs[victim.prefab] ~= nil then
+                killed = true
                 BroadcastEventForNearPlayers(victim, data)
             elseif victim.prefab == "klaus" then
                 -- Has to be phase two.
                 if victim:IsUnchained() then
+                    killed = true
                     BroadcastEventForNearPlayers(victim, data)
                 end
             elseif victim.prefab == "shadow_rook"   or
                    victim.prefab == "shadow_knight" or
                    victim.prefab == "shadow_bishop" then
                 if victim.level >= 3 then
+                    killed = true
                     BroadcastEventForNearPlayers(victim, data)
                 end
             elseif victim.prefab == "twinofterror1" or victim.prefab == "twinofterror2" then
@@ -113,11 +117,20 @@ local function OnPlayerKilledBoss(player)
                     local t1 = et:GetEntity("twin1")
                     local t2 = et:GetEntity("twin2")
                     if (t1 == nil or t1.components.health:IsDead()) and
-                    (t2 == nil or t2.components.health:IsDead()) then
+                       (t2 == nil or t2.components.health:IsDead()) then
+                        killed = true
                         BroadcastEventForNearPlayers(victim, data)
                     end
                 else
                     print(modName, "Error: twinmanager is not available.")
+                end
+            end
+
+            if killed then
+                if data.killed_by_follower then
+                    print("[OnPlayerKilledBoss()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
+                else
+                    print("[OnPlayerKilledBoss()] player", player, "killed", victim)
                 end
             end
         end
@@ -126,7 +139,7 @@ local function OnPlayerKilledBoss(player)
     player:ListenForEvent("ka_KilledBoss", function(player, data)
         local victim = data.victim
 
-        print(modName, "ListenForEvent(): ka_KilledBoss", player, victim)
+        -- print(modName, "ListenForEvent(): ka_KilledBoss", player, victim)
 
         -- @Todo: Make the achievement delayed after a few seconds for stalker_atrium and alterguardian_phase3
 
@@ -188,6 +201,24 @@ local function OnPlayerKilledBoss(player)
     end)
 end
 
+local function OnNonPlayerKilled(inst)
+    if inst:HasTag("player") then return end
+    if inst.OnNonPlayerKilled then return end
+    inst.OnNonPlayerKilled = true
+
+    -- Register event callback functions.
+    inst:ListenForEvent("killed", function(inst, data)
+        local follower = inst.components.follower
+        local leader = follower and follower:GetLeader()
+        -- print(inst, "killed", data and data.victim or "nil", "leader:", leader)
+        if leader and leader:HasTag("player") then
+            -- print("Push killed event to ", leader)
+            data.killed_by_follower = inst
+            leader:PushEvent("killed", data)
+        end
+    end)
+end
+
 local function SetupDayWalkerFunctions(inst)
     inst:ListenForEvent("minhealth", function(inst)
         if not POPULATING then
@@ -217,6 +248,8 @@ function RegisterBossAchievements(inst)
         if inst.prefab == "daywalker" then
             SetupDayWalkerFunctions(inst)
         end
+
+        OnNonPlayerKilled(inst)
     end
 end
 

@@ -25,6 +25,7 @@ local function OnKilledOther(player)
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
         local victim = data.victim
+        local killed = false
 
         print(modName, "ListenForEvent(): killed", player, victim)
 
@@ -35,48 +36,64 @@ local function OnKilledOther(player)
             if victim:HasTag("hound") then
                 manager.numKilledHound = manager.numKilledHound + stackCount
                 manager:DoAchieve({category=categoryName, name="hound"}, {"numKilledHound"})
+                killed = true
             end
 
             -- Any worm is killed, increment numKilledWorm.
             if victim:HasTag("worm") then
                 manager.numKilledWorm = manager.numKilledWorm + stackCount
                 manager:DoAchieve({category=categoryName, name="worm"}, {"numKilledWorm"})
+                killed = true
             end
 
             -- Any pigman is killed, increment numKilledPigman.
             if victim:HasTag("pig") and not victim:HasTag("manrabbit") then
                 manager.numKilledPigman = manager.numKilledPigman + stackCount
                 manager:DoAchieve({category=categoryName, name="pigman"}, {"numKilledPigman"})
+                killed = true
             end
 
             -- Any bunnyman is killed, increment numKilledBunnyman.
             if victim:HasTag("manrabbit") then
                 manager.numKilledBunnyman = manager.numKilledBunnyman + stackCount
                 manager:DoAchieve({category=categoryName, name="bunnyman"}, {"numKilledBunnyman"})
+                killed = true
             end
 
             -- Any krampus is killed, increment numKilledKrampus.
             if victim.prefab == "krampus" then
                 manager.numKilledKrampus = manager.numKilledKrampus + stackCount
                 manager:DoAchieve({category=categoryName, name="krampus"}, {"numKilledKrampus"})
+                killed = true
             end
 
             -- Any rocky is killed, increment numKilledRocky.
             if victim:HasTag("rocky") then
                 manager.numKilledRocky = manager.numKilledRocky + stackCount
                 manager:DoAchieve({category=categoryName, name="rocky"}, {"numKilledRocky"})
+                killed = true
             end
 
             -- Any ghost is killed at night, increment numKilledGhost.
             if victim:HasTag("ghost") and TheWorld.state.isfullmoon then
                 manager.numKilledGhost = manager.numKilledGhost + stackCount
                 manager:DoAchieve({category=categoryName, name="ghost"}, {"numKilledGhost"})
+                killed = true
             end
 
             -- Any shark is killed, increment numKilledShark.
             if victim:HasTag("shark") then
                 manager.numKilledShark = manager.numKilledShark + stackCount
                 manager:DoAchieve({category=categoryName, name="shark"}, {"numKilledShark"})
+                killed = true
+            end
+
+            if killed then
+                if data.killed_by_follower then
+                    print("[OnKilledOther()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
+                else
+                    print("[OnKilledOther()] player", player, "killed", victim)
+                end
             end
         end
     end)
@@ -106,6 +123,24 @@ local function OnKilledOther(player)
     end)
 end
 
+local function OnNonPlayerKilled(inst)
+    if inst:HasTag("player") then return end
+    if inst.OnNonPlayerKilled then return end
+    inst.OnNonPlayerKilled = true
+
+    -- Register event callback functions.
+    inst:ListenForEvent("killed", function(inst, data)
+        local follower = inst.components.follower
+        local leader = follower and follower:GetLeader()
+        -- print(inst, "killed", data and data.victim or "nil", "leader:", leader)
+        if leader and leader:HasTag("player") then
+            -- print("Push killed event to ", leader)
+            data.killed_by_follower = inst
+            leader:PushEvent("killed", data)
+        end
+    end)
+end
+
 -- RegisterCombatAchievements(inst)
 function RegisterCombatAchievements(inst)
     if inst:HasTag("player") then
@@ -127,6 +162,11 @@ function RegisterCombatAchievements(inst)
         -- Server only.
         if not TheNet:GetIsClient() then
             OnKilledOther(player)
+        end
+    else
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            OnNonPlayerKilled(inst)
         end
     end
 
