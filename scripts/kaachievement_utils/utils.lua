@@ -172,8 +172,12 @@ end
 
 -- function KeyHandler(key, down)
 -- For debugging.
+local lastKeyDownTimeStamp = nil
 function KaAchievementKeyHandler(key, down)
-    if down then
+    local timestamp = GetTime()
+    local deltaTime = timestamp - (lastKeyDownTimeStamp or 0)
+    if down and deltaTime > 0.2 then
+        lastKeyDownTimeStamp = timestamp
         if TheFrontEnd then
             if KA_DEBUG_UTILS then
                 local popupWidget = GetKaAchievementPopupWidget(TheFrontEnd:GetActiveScreen())
