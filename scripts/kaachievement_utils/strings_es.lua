@@ -300,8 +300,23 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "Cadenas rotas",
         DAYWALKER_DESC = "Derrota al Hombre-Cerdo de Pesadilla.",
 
+        DAYWALKER2_TITLE = "Junk Hoarder",
+        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+
         DEERCLOPSYULE_TITLE = "Veo rojo",
         DEERCLOPSYULE_DESC = "Derrota a un Ciervo Cíclope durante el evento de la Fiesta de Invierno.",
+
+        SHARKBOI_TITLE = "Frostbite",
+        SHARKBOI_DESC = "Defeat the Frostjaw.",
+
+        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
+        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+
+        ALTERGUARDIAN2_TITLE = "Rematch!",
+        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+
+        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
+        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
 
         ALLBOSSES_TITLE = "Conquistador del Constante",
         ALLBOSSES_DESC = "Derrota a todos los Gigantes.",

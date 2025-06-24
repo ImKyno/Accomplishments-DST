@@ -230,25 +230,25 @@ ACCOMPLISHMENTS =
         GENERIC_LABEL = "Defeated",
 
         DEERCLOPS_TITLE = "Death Perception",
-        DEERCLOPS_DESC = "Defeat a Deerclops.",
+        DEERCLOPS_DESC = "Defeat the Deerclops.",
 
         MOOSE_TITLE = "Gone South",
-        MOOSE_DESC = "Defeat a Moose. Or a Goose. Or both?",
+        MOOSE_DESC = "Defeat the Moose. Or the Goose. Or both?",
 
         DRAGONFLY_TITLE = "No Fly Zone",
-        DRAGONFLY_DESC = "Defeat a Dragonfly.",
+        DRAGONFLY_DESC = "Defeat the Dragonfly.",
 
         RAGEDRAGONFLY_TITLE = "Fire Force",
-        RAGEDRAGONFLY_DESC = "Defeat a Dragonfly while its enraged.",
+        RAGEDRAGONFLY_DESC = "Defeat the Dragonfly while its enraged.",
 
         MALBATROSS_TITLE = "Waterfowl Hunting",
-        MALBATROSS_DESC = "Defeat a Malbatross.",
+        MALBATROSS_DESC = "Defeat the Malbatross.",
 
         KLAUS_TITLE = "Merry Doom!",
-        KLAUS_DESC = "Defeat a Klaus.",
+        KLAUS_DESC = "Defeat the Klaus.",
 
         RAGEKLAUS_TITLE = "Gifted to Death",
-        RAGEKLAUS_DESC = "Defeat an Enraged Klaus.",
+        RAGEKLAUS_DESC = "Defeat the Klaus while its enraged.",
 
         SHADOWCHESS_TITLE = "Checkmate!",
         SHADOWCHESS_DESC = "Defeat the Shadow Pieces.",
@@ -257,20 +257,20 @@ ACCOMPLISHMENTS =
         MINOTAUR_DESC = "Defeat the Ancient Guardian.",
 
         BEARGER_TITLE = "BEARserker!",
-        BEARGER_DESC = "Defeat a Bearger.",
+        BEARGER_DESC = "Defeat the Bearger.",
 
         BEEQUEEN_TITLE = "Where's My Honey?",
-        BEEQUEEN_DESC = "Defeat a Bee Queen.",
+        BEEQUEEN_DESC = "Defeat the Bee Queen.",
 
         ANTLION_TITLE = "Ant Fodder",
         ANTLION_DESC = "Defeat the Antlion.",
 
         TOADSTOOL_TITLE = "Froggers!",
-        TOADSTOOL_DESC = "Defeat a Toadstool.",
+        TOADSTOOL_DESC = "Defeat the Toadstool.",
 
         MTOADSTOOL_TITLE = "Toxicity",
-        MTOADSTOOL_DESC = "Defeat a Misery Toadstool.",
-        -- I personally thought this was a good idea, no fun.
+        MTOADSTOOL_DESC = "Defeat the Misery Toadstool.",
+
         -- TOADSTOOLAXE_TITLE = "Why We Still Here? Just To Suffer?",
         -- TOADSTOOLAXE_DESC = "Defeat a Toadstool with axes.",
 
@@ -284,10 +284,10 @@ ACCOMPLISHMENTS =
         CRABKING_DESC = "Defeat the Crab King.",
 
         SPIDERQUEEN_TITLE = "Insecticide Regicide",
-        SPIDERQUEEN_DESC = "Defeat a Spider Queen.",
+        SPIDERQUEEN_DESC = "Defeat the Spider Queen.",
 
         LEIF_TITLE = "Alive Forest",
-        LEIF_DESC = "Defeat a Treeguard.",
+        LEIF_DESC = "Defeat the Treeguard.",
 
         EYEOFTERROR_TITLE = "Eye On You",
         EYEOFTERROR_DESC = "Defeat the Eye of Terror.",
@@ -304,11 +304,26 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "Shattered Chains",
         DAYWALKER_DESC = "Defeat the Nightmare Werepig.",
 
+        DAYWALKER2_TITLE = "Junk Hoarder",
+        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+
         DEERCLOPSYULE_TITLE = "I See Red",
-        DEERCLOPSYULE_DESC = "Defeat a Deerclops during the Winter's Feast event.",
+        DEERCLOPSYULE_DESC = "Defeat the Deerclops during the Winter's Feast event.",
+
+        SHARKBOI_TITLE = "Frostbite",
+        SHARKBOI_DESC = "Defeat the Frostjaw.",
+
+        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
+        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+
+        ALTERGUARDIAN2_TITLE = "Rematch!",
+        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+
+        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
+        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
 
         ALLBOSSES_TITLE = "Conqueror of The Constant",
-        ALLBOSSES_DESC = "Defeat all Giants.",
+        ALLBOSSES_DESC = "Defeat all the Giants.",
     },
     TIME =
     {
@@ -380,7 +395,7 @@ ACCOMPLISHMENTS =
         OASISBIOME_DESC = "Find a mysterious Lake in the middle of a desert.",
 
         MONKEYBIOME_TITLE = "Monkey Paradise",
-        MONKEYBIOME_DESC = "Breach the Moon Quay Island for the first time.",
+        MONKEYBIOME_DESC = "Reach the Moon Quay Island for the first time.",
 
         WATERLOGBIOME_TITLE = "Drifting Woods",
         WATERLOGBIOME_DESC = "Find a drifting forest in the middle of the ocean.",
@@ -548,7 +563,7 @@ ACCOMPLISHMENTS =
         WINONA2_DESC = "As Winona, avoid 5 hits from Charlie.",
 
         WORTOX1_TITLE = "Dodge This!",
-        WORTOX1_DESC = "As Wortox, avoid getting hit using your teleportation skills.",
+        WORTOX1_DESC = "As Wortox, avoid getting hit using the Soul Hop ability.",
         WORTOX2_TITLE = "Medic!",
         WORTOX2_DESC = "As Wortox, heal a total of 1000 Health Points of a Player.",
 
@@ -795,7 +810,7 @@ ACCOMPLISHMENTS =
         INKED_DESC = "Get your face dirty with ink from a Skittersquid.",
 
         PERDFAN_TITLE = "Festive Hurricane",
-        PERDFAN_DESC = "Let Lucky Fan blows your mind.",
+        PERDFAN_DESC = "Let a Lucky Fan blow your mind.",
 
         MEGAFLARE_TITLE = "Keep 'em Coming!",
         MEGAFLARE_DESC = "Challenge your enemies to a showdown with the Hostile Flare.",

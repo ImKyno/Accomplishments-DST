@@ -13,9 +13,12 @@ local variables =
     numKilledKlaus            = 0,
     numKilledEnragedKlaus     = 0,
     numKilledEnragedDragonfly = 0,
+    numKilledAlterGuardian2   = 0,
 }
 
 -- @Note: "wathgrithr1" trophy has dependency on these variables.
+local alterguardian_phase4 = "alterguardian_phase4_lunarrift" -- Why is this name so long?
+
 local boss_data =
 {
     { index=0,  prefab = "deerclops",            varName = "numKilledDeerclops",        trophyName = "deerclops" },
@@ -38,6 +41,10 @@ local boss_data =
     { index=19, prefab = "alterguardian_phase3", varName = "numKilledAlterGuardian",    trophyName = "alterguardian" },
     { index=20, prefab = "lordfruitfly",         varName = "numKilledLordFruitFly",     trophyName = "lordfruitfly" },
     { index=25, prefab = "daywalker",            varName = "numKilledDaywalker",        trophyName = "daywalker" },
+    { index=26, prefab = "daywalker2",           varName = "numKilledDaywalker2",       trophyName = "daywalker2" },
+    { index=28, prefab = "sharkboi",             varName = "numKilledSharkboi",         trohpyName = "sharkboi" },
+    { index=29, prefab = "wagboss_robot",        varName = "numKilledWagBoss",          trophyName = "wagbossrobot" },
+    { index=30, prefab = alterguardian_phase4,   varName = "numKilledScion",            trophyName = "alterguardianscion" },
 }
 
 local boss_prefabs = {}
@@ -174,6 +181,13 @@ local function OnPlayerKilledBoss(player)
                     manager:DoAchieve({category=categoryName, name="deerclopsyule"}, {"numKilledDeerclopsYule"})
                     killedBoss = true
                 end
+
+                if victim.prefab == "alterguardian_phase1_lunarrift" then
+                    manager.numKilledAlterGuardian2 = manager.numKilledAlterGuardian2 + 1
+                    manager:DoAchieve({category=categoryName, name="alterguardian2"}, {"numKilledAlterGuardian2"})
+                    killedBoss = true
+                end
+
                 for _,v in pairs(boss_data) do
                     if victim.prefab == v.prefab then
                         manager[v.varName] = manager[v.varName] + 1
@@ -249,6 +263,10 @@ function RegisterBossAchievements(inst)
             SetupDayWalkerFunctions(inst)
         end
 
+        if inst.prefab == "daywalker2" then
+            SetupDayWalkerFunctions(inst)
+        end
+
         OnNonPlayerKilled(inst)
     end
 end
@@ -297,6 +315,14 @@ function RegisterBossAchievementEntries(root)
             name        = "twinsofterror",
             Record      = function(data) return data and data.numKilledTwinsOfTerror end,
             Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
+        },
+        {
+            index       = 27,
+            name        = "alterguardian2",
+            Record      = function(data) return data and data.numKilledAlterGuardian2 end,
+            Check       = function(data) return data and data.numKilledAlterGuardian2 and data.numKilledAlterGuardian2 > 0 or false end,
+            isHidden    = true,
+            allBossesExcluded = true, -- This boss is basically Phase 1 of Celestial Champion.
         },
     }
 

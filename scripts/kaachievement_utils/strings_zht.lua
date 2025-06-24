@@ -304,8 +304,23 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "斷開鎖練",
         DAYWALKER_DESC = "擊敗 Nightmare Werepig。",
 
+        DAYWALKER2_TITLE = "Junk Hoarder",
+        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+
         DEERCLOPSYULE_TITLE = "殺紅眼",
         DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗雷射眼冬王。",
+
+        SHARKBOI_TITLE = "Frostbite",
+        SHARKBOI_DESC = "Defeat the Frostjaw.",
+
+        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
+        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+
+        ALTERGUARDIAN2_TITLE = "Rematch!",
+        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+
+        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
+        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
 
         ALLBOSSES_TITLE = "征服者入侵",
         ALLBOSSES_DESC = "擊敗所有頭目。",

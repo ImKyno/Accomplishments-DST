@@ -304,8 +304,23 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "Correntes Estilhaçadas",
         DAYWALKER_DESC = "Derrote o Nightmare Werepig.",
 
+        DAYWALKER2_TITLE = "Acumulador de Sucata",
+        DAYWALKER2_DESC = "Derrote o Scrappy Werepig.",
+
         DEERCLOPSYULE_TITLE = "Eu Vejo Em Vermelho",
         DEERCLOPSYULE_DESC = "Derrote um Deerclops durante o evento de Winter's Feast.",
+
+        SHARKBOI_TITLE = "Mordida Congelante",
+        SHARKBOI_DESC = "Derrote o Frostjaw.",
+
+        WAGBOSSROBOT_TITLE = "Doce Aroma da Ciência",
+        WAGBOSSROBOT_DESC = "Derrote o Enlightened W.A.R.B.O.T.",
+
+        ALTERGUARDIAN2_TITLE = "Revanche!",
+        ALTERGUARDIAN2_DESC = "Derrote o Celestial Revenant.",
+
+        ALTERGUARDIANSCION_TITLE = "Abominação Celestial",
+        ALTERGUARDIANSCION_DESC = "Derrote o Celestial Scion.",
 
         ALLBOSSES_TITLE = "Conquistador do The Constant",
         ALLBOSSES_DESC = "Derrote todos os Gigantes.",

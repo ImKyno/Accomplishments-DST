@@ -304,8 +304,23 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "끊어진 사슬",
         DAYWALKER_DESC = "악몽화된 늑대돼지 처치",
 
+        DAYWALKER2_TITLE = "Junk Hoarder",
+        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+
         DEERCLOPSYULE_TITLE = "온 세상이 빨개",
         DEERCLOPSYULE_DESC = "겨울 축제 이벤트 동안에 외눈사슴 처치",
+
+        SHARKBOI_TITLE = "Frostbite",
+        SHARKBOI_DESC = "Defeat the Frostjaw.",
+
+        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
+        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+
+        ALTERGUARDIAN2_TITLE = "Rematch!",
+        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+
+        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
+        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
 
         ALLBOSSES_TITLE = "콘스탄트 정복",
         ALLBOSSES_DESC = "모든 거인 처치",
