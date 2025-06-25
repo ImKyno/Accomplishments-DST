@@ -189,11 +189,11 @@ local function SetupPlayerFunctions(player)
 
     player:ListenForEvent("onhop", function(inst)
         player:DoTaskInTime(1, function()
-            if IsNearPrefabs(player, {"charlie_npc"}) then
+            if IsNearPrefabs(player, {"charlie_npc"}, 10) then
                 manager["hasMetCharlie"] = true
                 manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
             end
-            if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}) then
+            if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}, 10) then
                 manager["hasMetWagstaff"] = true
                 manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
             end
@@ -206,11 +206,11 @@ local function SetupPlayerFunctions(player)
         local x,y,z = player:GetPosition():Get()
         local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
 
-        if IsNearPrefabs(player, {"charlie_npc"}) then
+        if IsNearPrefabs(player, {"charlie_npc"}, 10) then
             manager["hasMetCharlie"] = true
             manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
         end
-        if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}) then
+        if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}, 10) then
             manager["hasMetWagstaff"] = true
             manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
         end

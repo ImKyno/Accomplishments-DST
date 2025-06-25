@@ -113,8 +113,8 @@ end
 function KaAchievementsNotifPopUp:SetData(data)
     self.lastData = data
     self.icon:SetTexture(KAACHIEVEMENT.EXTRA_TROPHY_IMAGE_PATH[data.category] or "images/achievementsimages/achievements_images.xml",
-                         string.format("achievements_%s_%s.tex", data.category, data.name),
-                         "achievements_empty.tex")
+        string.format("achievements_%s_%s.tex", data.category, data.name),
+        "achievements_empty.tex")
 
     self:KaUpdateString(STRINGS.ACCOMPLISHMENTS[string.upper(data.category)][string.upper(data.name) .. "_TITLE"])
 end

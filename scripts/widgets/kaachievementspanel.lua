@@ -594,8 +594,8 @@ local function BuildAchievementsExplorer(panel)
                     widget.recordNum:SetColour(UICOLOURS.GOLD_FOCUS)
                     widget.recordLabel:SetColour(UICOLOURS.HIGHLIGHT_GOLD)
                     widget.icon:SetTexture(KAACHIEVEMENT.EXTRA_TROPHY_IMAGE_PATH[data.category] or "images/achievementsimages/achievements_images.xml",
-                                           string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)),
-                                           "achievements_empty.tex")
+                        string.format("achievements_%s_%s.tex", string.lower(data.category), string.lower(data.name)), 
+                        "achievements_empty.tex")
                 else
                     if data.isHidden == true then
                         widget.desc:SetString(STRINGS.ACCOMPLISHMENTS.UI.DESC_HIDDEN)

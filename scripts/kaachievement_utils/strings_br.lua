@@ -313,6 +313,18 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Mordida Congelante",
         SHARKBOI_DESC = "Derrote o Frostjaw.",
 
+        WORMBOSS_TITLE = "Morte Vindo De Baixo",
+        WORMBOSS_DESC = "Derrote a Great Depth Worm.",
+
+        MOONWARG_TITLE = "Conquistador de Cães",
+        MOONWARG_DESC = "Derrote o  Possessed Varg.",
+
+        MOONDEERCLOPS_TITLE = "Cristalizado",
+        MOONDEERCLOPS_DESC = "Derrote a Crystal Deerclops.",
+
+        MOONBEARGER_TITLE = "Limpador de Tanques",
+        MOONBEARGER_DESC = "Derrote o Armored Bearger.",
+
         WAGBOSSROBOT_TITLE = "Doce Aroma da Ciência",
         WAGBOSSROBOT_DESC = "Derrote o Enlightened W.A.R.B.O.T.",
 

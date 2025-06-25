@@ -18,6 +18,9 @@ Assets =
     Asset("IMAGE", "images/achievementsimages/achievements_images.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_images.xml"),
 
+    Asset("IMAGE", "images/achievementsimages/achievements_images2.tex"),
+    Asset("ATLAS", "images/achievementsimages/achievements_images2.xml"),
+
     Asset("IMAGE", "images/achievementsimages/achievements_buttons.tex"),
     Asset("ATLAS", "images/achievementsimages/achievements_buttons.xml"),
 

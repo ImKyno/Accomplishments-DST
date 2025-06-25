@@ -313,6 +313,18 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Frostbite",
         SHARKBOI_DESC = "Defeat the Frostjaw.",
 
+        WORMBOSS_TITLE = "Death From Below",
+        WORMBOSS_DESC = "Defeat the Great Depth Worm.",
+
+        MOONWARG_TITLE = "Hound Vanquisher",
+        MOONWARG_DESC = "Defeat the Possessed Varg.",
+
+        MOONDEERCLOPS_TITLE = "Crystalized",
+        MOONDEERCLOPS_DESC = "Defeat the Crystal Deerclops.",
+
+        MOONBEARGER_TITLE = "Tank Sweep",
+        MOONBEARGER_DESC = "Defeat the Armored Bearger.",
+
         WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
         WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
 
@@ -499,14 +511,14 @@ ACCOMPLISHMENTS =
         WOLFGANG1_TITLE = "I am Mighty!",
         WOLFGANG1_DESC = "As Wolfgang, reach maximum Mightness while in the Mighty Gym.",
         WOLFGANG2_TITLE = "Empty Stomach",
-        WOLFGANG2_DESC = "As Wolfgang, defeat a total of 40 mobs while on Wimpy Form.",
+        WOLFGANG2_DESC = "As Wolfgang, defeat a total of 40 creatures while on Wimpy Form.",
         WOLFGANG2_LABEL = "Defeated",
 
         WENDY1_TITLE = "Casper Meets Wendy",
         WENDY1_DESC = "As Wendy, assist a total of 20 Pipspooks.",
         WENDY1_LABEL = "Assisted",
         WENDY2_TITLE = "Battle Sisters",
-        WENDY2_DESC = "As Wendy, defeat a total of 40 mobs with Abigail's assistance.",
+        WENDY2_DESC = "As Wendy, defeat a total of 40 creatures with Abigail's assistance.",
         WENDY2_LABEL = "Defeated",
 
         WX781_TITLE = "FIRE UP AND READY TO SERVE",
@@ -530,7 +542,7 @@ ACCOMPLISHMENTS =
         WOODIE1_DESC = "As Woodie, chop down a total of 500 trees with the Werebeaver.",
         WOODIE1_LABEL = "Chopped",
         WOODIE2_TITLE = "Round 1, Fight!",
-        WOODIE2_DESC = "As Woodie, defeat a total of 40 mobs with the Weremoose.",
+        WOODIE2_DESC = "As Woodie, defeat a total of 40 creatures with the Weremoose.",
         WOODIE2_LABEL = "Defeated",
 
         WAXWELL1_TITLE = "Nightmare Extractor",
@@ -586,14 +598,14 @@ ACCOMPLISHMENTS =
         WURT2_DESC = "As Wurt, witness a Merm's coronation to King of the Merms.",
 
         WALTER1_TITLE = "Head Shot!",
-        WALTER1_DESC = "As Walter, defeat a total of 40 Mobs with the Trusty Slinghshot.",
+        WALTER1_DESC = "As Walter, defeat a total of 40 creatures with the Trusty Slinghshot.",
         WALTER2_TITLE = "Best Friends Forever",
         WALTER2_DESC = "As Walter, carry something with Woby's assistance.",
 
         WANDA1_TITLE = "Twisted Tempo",
         WANDA1_DESC = "As Wanda, avoid a fatal hit with the Ageless Watch.",
         WANDA2_TITLE = "Timewinder",
-        WANDA2_DESC = "As Wanda, defeat a total of 40 mobs while elderly, with the Alarming Clock.",
+        WANDA2_DESC = "As Wanda, defeat a total of 40 creatures while elderly, with the Alarming Clock.",
 
         WONKEY1_TITLE = "Nanas! Nanas!",
         WONKEY1_DESC = "As Wonkey, eat a total of 40 Bananas.",
@@ -746,7 +758,7 @@ ACCOMPLISHMENTS =
         ONEHP_DESC = "Survive an attack with 1 Heath points.",
 
         BEEBOX_TITLE = "Busy Bee",
-        BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing beebox.",
+        BEEBOX_DESC = "Harvest some sweet, sweet honey from an overflowing Bee Box.",
 
         OPALSTAFF_TITLE = "Corrupted by The Moon",
         OPALSTAFF_DESC = "Witness the power of The Moon descend into a staff.",
@@ -822,7 +834,7 @@ ACCOMPLISHMENTS =
         SHELLBLOCK_DESC = "Use a Snurtle Shell Armor to block an attack.",
 
         FORESTSTALKER_TITLE = "Forest Warden",
-        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the caves.",
+        FORESTSTALKER_DESC = "Bring back to life the Reanimated Skeleton outside the Caves.",
 
         ANTLIONHAT_TITLE = "The Terraformer",
         ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",

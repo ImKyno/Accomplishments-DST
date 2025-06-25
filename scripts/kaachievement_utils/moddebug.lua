@@ -100,6 +100,18 @@ _G.ka_unlockallbosstrophy = function(player)
             "numKilledEyeOfTerror",
             "numKilledAlterGuardian",
             "numKilledLordFruitFly",
+            "numKilledEnragedKlaus",
+            "numKilledEnragedDragonfly",
+            "numKilledDaywalker",
+            "numKilledDaywalker2",
+            "numKilledSharkboi",
+            "numKilledWormBoss",
+            "numKilledMoonWarg",
+            "numKilledMoonDeerclops",
+            "numKilledMoonBearger",
+            "numKilledRevenant",
+            "numKilledWagBoss",
+            "numKilledScion",
         }
 
         local update = false
@@ -133,9 +145,250 @@ _G.ka_unlockallcombattrophy = function(player)
         manager:DebugSet("numKilledShark", math.max(manager["numKilledShark"], 1))
         manager:DebugSet("numDartKilledWalrus", math.max(manager["numDartKilledWalrus"], 1))
         manager:DebugSet("numBrightshadeKilled", math.max(manager["numBrightshadeKilled"], 20))
+        manager:DebugSet("numScytheKilled", math.max(manager["numScytheKilled"], 20))
 
         -- Update trophy status
         manager:DoAchieve()
+    end
+end
+
+-- Unlock all exploration trophy
+_G.ka_unlockallexplorationtrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        manager:DebugSet("hasBeenInCavesBiome", true)
+        manager:DebugSet("hasBeenInRuinsBiome", true)
+        manager:DebugSet("hasBeenInArchivesBiome", true)
+        manager:DebugSet("hasBeenInDeciduousBiome", true)
+        manager:DebugSet("hasBeenInMosaicBiome", true)
+        manager:DebugSet("hasBeenInSwampBiome", true)
+        manager:DebugSet("hasBeenInRedMushroomBiome", true)
+        manager:DebugSet("hasBeenInGreenMushroomBiome", true)
+        manager:DebugSet("hasBeenInBlueMushroomBiome", true)
+        manager:DebugSet("hasBeenInMoonMushroomBiome", true)
+        manager:DebugSet("hasBeenInAllmushBiome", true)
+        manager:DebugSet("hasBeenInLunarBiome", true)
+        manager:DebugSet("hasBeenInHermitBiome", true)
+        manager:DebugSet("hasBeenInOasisBiome", true)
+        manager:DebugSet("hasBeenInMonkeyBiome", true)
+        manager:DebugSet("hasBeenInWaterlogBiome", true)
+        manager:DebugSet("hasBeenInAtriumBiome", true)
+        manager:DebugSet("hasBeenInRiftBiome", true)
+        manager:DebugSet("hasBeenInRiftShadowBiome", true)
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+-- Unlock all social trophy
+_G.ka_unlockallsocialtrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        manager:DebugSet("numDeath", math.max(manager["numDeath"], 10))
+        manager:DebugSet("numMaxOnlinePlayers", math.max(manager["numMaxOnlinePlayers"], 6))
+        manager:DebugSet("numMaxSameCharacters", math.max(manager["numMaxSameCharacters"], 3))
+        manager:DebugSet("numSoakedPlayer", math.max(manager["numSoakedPlayer"], 10))
+        manager:DebugSet("numGivenToPlayer", math.max(manager["numGivenToPlayer"], 1))
+        manager:DebugSet("numTeamKilledBoss", math.max(manager["numTeamKilledBoss"], 1))
+        manager:DebugSet("numRevivedPlayer", math.max(manager["numRevivedPlayer"], 1))
+        manager:DebugSet("hasEquippedAll", math.max(manager["hasEquippedAll"], 3))
+        manager:DebugSet("numKilledPlayer", math.max(manager["numKilledPlayer"], 1))
+        manager:DebugSet("numMadeAsleepPlayer", math.max(manager["numMadeAsleepPlayer"], 1))
+        manager:DebugSet("hasDoneEmote", true)
+        manager:DebugSet("hasLitFlare", true)
+        manager:DebugSet("hasPairedCompass", true)
+        
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+-- Unlock all hunting trophy
+_G.ka_unlockallhunttrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        manager:DebugSet("numKilledBeast", math.max(manager["numKilledBeast"], 20))
+        manager:DebugSet("numKilledKoalaSummer", math.max(manager["numKilledKoalaSummer"], 1))
+        manager:DebugSet("numKilledKoalaWinter", math.max(manager["numKilledKoalaWinter"], 1))
+        manager:DebugSet("numKilledWarg", math.max(manager["numKilledWarg"], 1))
+        manager:DebugSet("numKilledGingerbreadwarg", math.max(manager["numKilledGingerbreadwarg"], 1))
+        manager:DebugSet("numKilledSpat", math.max(manager["numKilledSpat"], 1))
+        manager:DebugSet("numKilledGoat", math.max(manager["numKilledGoat"], 1))
+        manager:DebugSet("numEscapedPhlegm", math.max(manager["numEscapedPhlegm"], 1))
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+-- Unlock all time trophy
+_G.ka_unlockalltimetrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        manager:DebugSet("numSurvivedNight", math.max(manager["numSurvivedNight"], 1))
+        manager:DebugSet("numSurvivedDay", math.max(manager["numSurvivedDay"], 1000))
+        manager:DebugSet("numSpoiledPowcake", math.max(manager["numSpoiledPowcake"], 1))
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+-- Unlock all farming trophy
+_G.ka_unlockallfarmingtrophy = function(player)
+    local FERTILIZER_DEFS = require("prefabs/fertilizer_nutrient_defs").FERTILIZER_DEFS
+    local PLANT_DEFS = require("prefabs/farm_plant_defs").PLANT_DEFS
+
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        manager:DebugSet("numTilled", math.max(manager["numTilled"], 400))
+        manager:DebugSet("numHammeredRottenCrop", math.max(manager["numHammeredRottenCrop"], 10))
+        manager:DebugSet("hasGrownCrop", true)
+        manager:DebugSet("hasGrownGiantCrop", true)
+        manager:DebugSet("hasBeenSnared", true)
+
+        for fertilizer, data in pairs(FERTILIZER_DEFS) do
+            manager:DebugSet("numUsedFert_"..fertilizer, true)
+        end
+
+        for seed, data in pairs(PLANT_DEFS) do
+            local function GetSeedVarName(product)
+                return string.format(_G.FirstToUpper(string.lower(product)))
+            end
+
+            local product = seed.plant_def and seed.plant_def.product or "random"
+            local seedName = GetSeedVarName(product)
+            manager:DebugSet("numPlanted"..seedName.."Seed", math.max(manager["numPlanted"..seedName.."Seed"], 1))
+        end
+
+        -- Update trophy status
+        manager:DoAchieve()
+    end
+end
+
+-- Unlock all activity trophy
+_G.ka_unlockallactivitytrophy = function(player)
+    player = player or _G.ConsoleCommandPlayer()
+    local manager = player.components.kaachievementmanager
+    if manager then
+        local variables =
+        {
+            "numKilledByFood",
+            "numKilledByHunger",
+            "numKilledByFreeze",
+            "numKilledByHeat",
+            "numBlinked",
+            "numDiscountedBuild",
+            "numTradedWithPigKing",
+            "numPlantedFlower",
+            "numTeleportedBigTentacle",
+            "numTeleportedWormhole",
+            "numStruckByLightning",
+            "timeFastFished",
+        }
+
+        local bool_variables =
+        {
+            "hasHeldPearl",
+            "hasWonMiniGame",
+            "hasAdoptedCritter",
+            "hasBeenBowedTo",
+            "hasWornSkeletonHat",
+            "hasWornEyebrellaHat",
+            "hasWornRuinsHat",
+            "hasBuiltLab2",
+            "hasBuiltLab4",
+            "hasBuiltLab3",
+            "hasWitnessedHatch",
+            "hasActivatedArchives",
+            "hasWornLikeTurtle",
+            "hasTamedBeefalo",
+            "hasObtainedPotatoCup",
+            "hasBuiltEyeTurret",
+            "hasOneHp",
+            "hasPickedUpRose",
+            "hasWitnessedWere",
+            "hasPickedGlommerFlower",
+            "hasHarvestedBeebox",
+            "hasShavedBeefalo",
+            "hasWitnessedKrampusSack",
+            "hasOpenedPandorasChest",
+            "hasSpawnedKrampus",
+            "hasTeleportedOneself",
+            "hasWitnessedOpalStaff",
+            "hasWitnessedHutch",
+            "hasWitnessedChester",
+            "hasSewnItem",
+            "hasWornSlurperOutOfCave",
+            "hasPacifiedForest",
+            "hasUsedHalloweenPotionMoon",
+            "hasDiedToNightmarePie",
+            "hasHeardLivingLogScream",
+            "hasHidInBush",
+            "hasWornBeargerVestInWinter",
+            "hasLitFirepitWithStaff",
+            "hasBeenInked",
+            "hasUsedPerdFan",
+            "hasDetonatedMegaFlare",
+            "hasChangedCloths",
+            "hasBuiltFurnace",
+            "hasBlockedDamageWithShell",
+            "hasWitnessedForestStalker",
+            "hasWornBrightshade",
+            "hasBuiltMannequin",
+            "hasBuiltDummyTarget",
+            "hasBuiltLunarForge",
+            "hasWornVoidcloth",
+            "hasBuiltShadowForge",
+            "hasMetWagstaff",
+            "hasMetCharlie",
+        }
+
+        local update = false
+
+        for _,v in ipairs(variables) do
+            if manager[v] == 0 then
+                manager:DebugSet(v, 1)
+                update = true
+            end
+        end
+
+        for _,v in ipairs(bool_variables) do
+            if manager[v] == false then
+                manager:DebugSet(v, true)
+                update = true
+            end
+        end
+
+        local preparedFoods = require("preparedfoods")
+        local preparedNonFoods = require("preparednonfoods")
+
+        local allFoods = {}
+        for k,_ in pairs(preparedFoods) do allFoods[k] = true end
+        for k,_ in pairs(preparedNonFoods) do allFoods[k] = true end
+        
+        for k,_ in pairs(allFoods) do
+            manager:DebugSet("hasCooked_" .. k, true)
+            update = true
+        end
+
+        manager:DebugSet("numFailedDish", math.max(manager["numFailedDish"], 10))
+        manager:DebugSet("maxPigFollowers", math.max(manager["maxPigFollowers"], 6))
+        manager:DebugSet("maxBunnyFollowers", math.max(manager["maxBunnyFollowers"], 6))
+        manager:DebugSet("maxRockyFollowers", math.max(manager["maxRockyFollowers"], 4))
+        manager:DebugSet("numPickedTumbleweed", math.max(manager["numPickedTumbleweed"], 20))
+        manager:DebugSet("numDugTurfsWithAntlionHat", math.max(manager["numDugTurfsWithAntlionHat"], 100))
+
+        -- Update trophy status
+        if update then
+            manager:DoAchieve()
+        end
     end
 end
 
