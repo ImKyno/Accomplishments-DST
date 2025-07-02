@@ -187,35 +187,6 @@ local function SetupPlayerFunctions(player)
         manager:RegisterVariable(k, v)
     end
 
-    player:ListenForEvent("onhop", function(inst)
-        player:DoTaskInTime(1, function()
-            if IsNearPrefabs(player, {"charlie_npc"}, 10) then
-                manager["hasMetCharlie"] = true
-                manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
-            end
-            if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}, 10) then
-                manager["hasMetWagstaff"] = true
-                manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
-            end
-        end)
-    end)
-
-    -- @Note: "changearea" does not guarentee that it's in the correct biome.
-    --        There must be some inconsistency in Klei's code.
-    player:ListenForEvent("changearea", function(inst, data)
-        local x,y,z = player:GetPosition():Get()
-        local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
-
-        if IsNearPrefabs(player, {"charlie_npc"}, 10) then
-            manager["hasMetCharlie"] = true
-            manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
-        end
-        if IsNearPrefabs(player, {"wagstaff_npc", "wagstaff_npc_pstboss"}, 10) then
-            manager["hasMetWagstaff"] = true
-            manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
-        end
-    end)
-
     -- Register event callback functions.
     -- self.inst:PushEvent("equip", { item = item, eslot = eslot })
     player:ListenForEvent("equip", function(player, data)
@@ -1296,6 +1267,23 @@ local function SetupAntlionHatFunctions(inst)
     end)
 end
 
+local function SetupNpcFunctions(inst)
+    inst:AddComponent("playerprox")
+    inst.components.playerprox:SetDist(4,5)
+    inst.components.playerprox.onnear = function(self, player)
+        player:DoTaskInTime(1, function()
+            local manager = player.components.kaachievementmanager
+            if self:HasTag("charlie_npc") then
+                manager["hasMetCharlie"] = true
+                manager:DoAchieve({category=categoryName, name="meetcharlie"}, {"hasMetCharlie"})
+            elseif self:HasTag("wagstaff_npc") then
+                manager["hasMetWagstaff"] = true
+                manager:DoAchieve({category=categoryName, name="meetwagstaff"}, {"hasMetWagstaff"})
+            end
+        end)
+    end
+end
+
 local function SetupStewerFunctions(inst)
     local stewer = inst.components.stewer
 
@@ -1390,6 +1378,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupStalkerForestFunctions(inst)
         elseif inst.prefab == "antlionhat" then
             SetupAntlionHatFunctions(inst)
+        elseif inst:HasTag("wagstaff_npc") or inst:HasTag("charlie_npc") then
+            SetupNpcFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
