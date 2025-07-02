@@ -313,6 +313,13 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Frostbite",
         SHARKBOI_DESC = "Defeat the Frostjaw.",
 
+        RABBITKING_TITLE = "No Meat Allowed",
+        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
+
+        MASTERTRADER_TITLE = "Pawn Stars",
+        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
+        MASTERTRADER_LABEL = "Deals",
+
         WORMBOSS_TITLE = "Death From Below",
         WORMBOSS_DESC = "Defeat the Great Depth Worm.",
 
@@ -640,6 +647,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "最後贏家：非豬人",
         PIGKINGMG_DESC = "在豬王的小遊戲中贏得勝利。",
 
+        JIMBO_TITLE = "High Stakes",
+        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+
         CRITTER_TITLE = "忠實的夥伴",
         CRITTER_DESC = "領養一隻毛茸茸的可愛小寵物。",
 
@@ -839,6 +849,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "都更大師",
         ANTLIONHAT_DESC = "使用 Turf-Raiser Helm 來鏟起 100 張地皮。",
         ANTLIONHAT_LABEL = "已鏟起",
+
+        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
+        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
 
         MEETWAGSTAFF_TITLE = "那個發明家",
         MEETWAGSTAFF_DESC = "第一次見到 Robert Wagstaff。",

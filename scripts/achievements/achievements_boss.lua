@@ -40,13 +40,14 @@ local boss_data =
     { index=25, prefab = "daywalker",                      varName = "numKilledDaywalker",       trophyName = "daywalker" },
     { index=26, prefab = "daywalker2",                     varName = "numKilledDaywalker2",      trophyName = "daywalker2" },
     { index=27, prefab = "sharkboi",                       varName = "numKilledSharkboi",        trophyName = "sharkboi" },
-    { index=28, prefab = "worm_boss",                      varName = "numKilledWormBoss",        trophyName = "wormboss" },
-    { index=29, prefab = "mutatedwarg",                    varName = "numKilledMoonWarg",        trophyName = "moonwarg" },
-    { index=30, prefab = "mutateddeerclops",               varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops" },
-    { index=31, prefab = "mutatedbearger",                 varName = "numKilledMoonBearger",     trophyName = "moonbearger" },
-    { index=32, prefab = "alterguardian_phase1_lunarrift", varName = "numKilledRevenant",        trophyName = "alterguardian2" },
-    { index=33, prefab = "wagboss_robot",                  varName = "numKilledWagBoss",         trophyName = "wagbossrobot" },
-    { index=34, prefab = "alterguardian_phase4_lunarrift", varName = "numKilledScion",           trophyName = "alterguardianscion" },
+    { index=28, prefab = "rabbitking_aggressive",          varName = "numKilledRabbitKing",      trophyName = "rabbitking" },
+    { index=29, prefab = "worm_boss",                      varName = "numKilledWormBoss",        trophyName = "wormboss" },
+    { index=30, prefab = "mutatedwarg",                    varName = "numKilledMoonWarg",        trophyName = "moonwarg" },
+    { index=31, prefab = "mutateddeerclops",               varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops" },
+    { index=32, prefab = "mutatedbearger",                 varName = "numKilledMoonBearger",     trophyName = "moonbearger" },
+    { index=33, prefab = "alterguardian_phase1_lunarrift", varName = "numKilledRevenant",        trophyName = "alterguardian2" },
+    { index=34, prefab = "wagboss_robot",                  varName = "numKilledWagBoss",         trophyName = "wagbossrobot" },
+    { index=35, prefab = "alterguardian_phase4_lunarrift", varName = "numKilledScion",           trophyName = "alterguardianscion" },
 }
 
 local boss_prefabs = {}
@@ -245,6 +246,14 @@ local function SetupSharkboiFunctions(inst)
     end)
 end
 
+local function SetupRabbitKingFunctions(inst)
+    inst:ListenForEvent("minhealth", function(inst)
+        if not POPULATING then
+            BroadcastEventForNearPlayers(inst, { victim = inst })
+        end
+    end)
+end
+
 local function SetupRevenantFunctions(inst)
     inst:ListenForEvent("minhealth", function(inst)
         if not POPULATING then
@@ -281,6 +290,10 @@ function RegisterBossAchievements(inst)
 
         if inst.prefab == "sharkboi" then
             SetupSharkboiFunctions(inst)
+        end
+
+        if inst.prefab == "rabbitking_aggressive" then
+            SetupRabbitKingFunctions(inst)
         end
 
         if inst.prefab == "alterguardian_phase1_lunarrift" then

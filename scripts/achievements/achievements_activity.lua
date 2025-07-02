@@ -7,30 +7,33 @@ local categoryName = "Activity"
 
 local variables =
 {
-    numKilledByFood             = 0,
-    numKilledByHunger           = 0,
-    numKilledByFreeze           = 0,
-    numKilledByHeat             = 0,
-    numBlinked                  = 0,
-    numDiscountedBuild          = 0,
-    numTradedWithPigKing        = 0,
-    numPlantedFlower            = 0,
-    maxPigFollowers             = 0,
-    maxBunnyFollowers           = 0,
-    maxRockyFollowers           = 0,
-    numTeleportedBigTentacle    = 0,
-    numTeleportedWormhole       = 0,
-    numPickedTumbleweed         = 0,
-    numStruckByLightning        = 0,
-    timeFastFished              = 0,
-    numFailedDish               = 0,
-    numDugTurfsWithAntlionHat   = 0,
+    numKilledByFood              = 0,
+    numKilledByHunger            = 0,
+    numKilledByFreeze            = 0,
+    numKilledByHeat              = 0,
+    numBlinked                   = 0,
+    numDiscountedBuild           = 0,
+    numTradedWithPigKing         = 0,
+    numTradedWithRabbitKing      = 0,
+    numTradedWithWanderingTrader = 0,
+    numPlantedFlower             = 0,
+    maxPigFollowers              = 0,
+    maxBunnyFollowers            = 0,
+    maxRockyFollowers            = 0,
+    numTeleportedBigTentacle     = 0,
+    numTeleportedWormhole        = 0,
+    numPickedTumbleweed          = 0,
+    numStruckByLightning         = 0,
+    timeFastFished               = 0,
+    numFailedDish                = 0,
+    numDugTurfsWithAntlionHat    = 0,
 }
 
 local bool_variables =
 {
     hasHeldPearl                = false,
     hasWonMiniGame              = false,
+    hasWonJimboMiniGame         = false,
     hasAdoptedCritter           = false,
     hasBeenBowedTo              = false,
     hasWornSkeletonHat          = false,
@@ -82,6 +85,7 @@ local bool_variables =
     hasBuiltShadowForge         = false,
     hasMetWagstaff              = false,
     hasMetCharlie               = false,
+    hasMetWanderingTrader       = false,
 }
 
 local function IsNearPrefabs(inst, prefabList, radius)
@@ -473,10 +477,27 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="pigking"}, {"numTradedWithPigKing"})
     end)
 
+    player:ListenForEvent("ka_TradedWithRabbitKing", function(inst, data)
+        manager.numTradedWithRabbitKing = manager.numTradedWithRabbitKing + 1
+        manager:DoAchieve({category=categoryName, name="rabbitkingtrade"}, {"numTradedWithRabbitKing"})
+    end)
+
+    player:ListenForEvent("ka_TradedWithWanderingTrader", function(inst, data)
+        manager.numTradedWithWanderingTrader = manager.numTradedWithWanderingTrader + 1
+        manager:DoAchieve({category=categoryName, name="mastertrader"}, {"numTradedWithWanderingTrader"})
+    end)
+
     player:ListenForEvent("ka_WonPigkingMiniGame", function(inst, data)
         if not manager.hasWonMiniGame then
             manager.hasWonMiniGame = true
             manager:DoAchieve({category=categoryName, name="pigkingmg"}, {"hasWonMiniGame"})
+        end
+    end)
+
+    player:ListenForEvent("ka_WonJimboMiniGame", function(inst, data)
+        if not manager.hasWonJimboMiniGame then
+            manager.hasWonJimboMiniGame = true
+            manager:DoAchieve({category=categoryName, name="jimbo"}, {"hasWonJimboMiniGame"})
         end
     end)
 
@@ -928,6 +949,51 @@ local function SetupPigKingFunctions(inst)
     end
 end
 
+local function SetupJimboFunctions(inst)
+    -- balatro_machine.lua 
+    -- Need to hook EndInteraction line 499
+    -- Max score is 1400 or higher (inst._currentgame.score)
+end
+
+local function SetupRabbitKingFunctions(inst)
+    local prototyper = inst.components.prototyper
+    if prototyper then
+        local old_onactivate = prototyper.onactivate
+        prototyper.onactivate = function(inst, doer)
+            if doer then
+                doer:PushEvent("ka_TradedWithRabbitKing", {doer=doer})
+            end
+            old_onactivate(inst, doer)
+        end
+    end
+end
+
+local function SetupWanderingTraderFunctions(inst)
+    inst:AddComponent("playerprox")
+    inst.components.playerprox:SetDist(4,5)
+    inst.components.playerprox.onnear = function(self, player)
+        player:DoTaskInTime(1, function()
+            local manager = player.components.kaachievementmanager
+            if self.prefab == "wanderingtrader" then -- This guy has no tags.
+                manager["hasMetWanderingTrader"] = true
+                manager:DoAchieve({category=categoryName, name="meetwanderingtrader"}, {"hasMetWanderingTrader"})
+            end
+        end)
+    end
+
+    -- Need to hook inst.AddPrototyper
+    local prototyper = inst.components.prototyper
+    if prototyper then
+        local old_onactivate = prototyper.onactivate
+        prototyper.onactivate = function(inst, doer)
+            if doer then
+                doer:PushEvent("ka_TradedWithWanderingTrader", {doer=doer})
+            end
+            old_onactivate(inst, doer)
+        end
+    end
+end
+
 -- SetupSmallBirdFunctions(inst)
 local function SetupSmallBirdFunctions(inst)
     -- Might also use "Hatchable" components to implement this if needed.
@@ -1330,6 +1396,8 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupGreenAmuletFunctions(inst)
         elseif inst.prefab == "pigking" then
             SetupPigKingFunctions(inst)
+        elseif inst.prefab == "rabbitking_passive" then
+            SetupRabbitKingFunctions(inst)
         elseif inst.prefab == "smallbird" then
             SetupSmallBirdFunctions(inst)
         elseif inst.prefab == "tentacle_pillar_hole" or inst.prefab == "wormhole" then
@@ -1380,6 +1448,10 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupAntlionHatFunctions(inst)
         elseif inst:HasTag("wagstaff_npc") or inst:HasTag("charlie_npc") then
             SetupNpcFunctions(inst)
+        elseif inst.prefab == "wanderingtrader" then
+            SetupWanderingTraderFunctions(inst)
+        elseif inst.prefab == "balatro_machine" then
+            SetupJimboFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1494,6 +1566,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "pigkingmg",
             Record      = function(data) return data and data.hasWonMiniGame end,
             Check       = function(data) return data and data.hasWonMiniGame or false end,
+        },
+        {
+            name        = "jimbo",
+            Record      = function(data) return data and data.hasWonJimboMiniGame end,
+            Check       = function(data) return data and data.hasWonJimboMiniGame or false end,
         },
         {
             name        = "critter",
@@ -1627,6 +1704,17 @@ _G[registerEntriesFuncName] = function(root)
             name        = "pigking",
             Record      = function(data) return data and data.numTradedWithPigKing end,
             Check       = function(data) return data and data.numTradedWithPigKing and data.numTradedWithPigKing > 0 end,
+        },
+        {
+            name        = "rabbitkingtrade",
+            Record      = function(data) return data and data.numTradedWithRabbitKing end,
+            Check       = function(data) return data and data.numTradedWithRabbitKing and data.numTradedWithRabbitKing > 0 end,
+        },
+        {
+            name        = "mastertrader",
+            Record      = function(data) return data and data.numTradedWithWanderingTrader end,
+            Check       = function(data) return data and data.numTradedWithWanderingTrader and data.numTradedWithWanderingTrader >= 2 end,
+            isHidden    = true,
         },
         {
             name        = "plantflower",
@@ -1850,6 +1938,12 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.numDugTurfsWithAntlionHat and data.numDugTurfsWithAntlionHat >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
         },
         {
+            name        = "meetwanderingtrader",
+            Record      = function(data) return data and data.hasMetWanderingTrader end,
+            Check       = function(data) return data and data.hasMetWanderingTrader or false end,
+            isHidden    = true,
+        },
+        {
             name        = "meetwagstaff",
             Record      = function(data) return data and data.hasMetWagstaff end,
             Check       = function(data) return data and data.hasMetWagstaff or false end,
@@ -1858,7 +1952,7 @@ _G[registerEntriesFuncName] = function(root)
             name        = "meetcharlie",
             Record      = function(data) return data and data.hasMetCharlie end,
             Check       = function(data) return data and data.hasMetCharlie or false end,
-        }
+        },
     }
 
     local category = {}

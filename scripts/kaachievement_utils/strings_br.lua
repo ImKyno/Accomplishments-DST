@@ -313,6 +313,9 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Mordida Congelante",
         SHARKBOI_DESC = "Derrote o Frostjaw.",
 
+        RABBITKING_TITLE = "Não É Permitido Carne",
+        RABBITKING_DESC = "Derrote o Wrathful Rabbit King.",
+
         WORMBOSS_TITLE = "Morte Vindo De Baixo",
         WORMBOSS_DESC = "Derrote a Great Depth Worm.",
 
@@ -640,6 +643,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "Desafiante",
         PIGKINGMG_DESC = "Vença o mini-game do Pig King.",
 
+        JIMBO_TITLE = "Apostas Altas",
+        JIMBO_DESC = "Faça um total de 1400 pontos em uma única partida do Jimbo.",
+
         CRITTER_TITLE = "Companheiro Leal",
         CRITTER_DESC = "Adote para si um pet felpudo e fofo.",
 
@@ -717,6 +723,13 @@ ACCOMPLISHMENTS =
 
         PIGKING_TITLE = "Golden Shower",
         PIGKING_DESC = "Faça uma negociação com o Pig King.",
+
+        RABBITKINGTRADE_TITLE = "País das Maravilhas",
+        RABBITKINGTRADE_DESC = "Faça uma negociação com o Benevolent Rabbit King.",
+
+        MASTERTRADER_TITLE = "Trato Feito",
+        MASTERTRADER_DESC = "Faça um total de 10 negociações com o Wandering Trader.",
+        MASTERTRADER_LABEL = "Negociações",
 
         PLANTFLOWER_TITLE = "Que Belo Dia",
         PLANTFLOWER_DESC = "Cresca uma linda Flor. Aww.",
@@ -839,6 +852,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "O Terraformador",
         ANTLIONHAT_DESC = "Terraforme um total de 100 vezes utilizando o Turf-Raiser Helm.",
         ANTLIONHAT_LABEL = "Terraformado",
+
+        MEETWANDERINGTRADER_TITLE = "Um Rosto Familiar",
+        MEETWANDERINGTRADER_DESC = "Encontre o Wandering Trader viajando pelo mundo.",
 
         MEETWAGSTAFF_TITLE = "O Fundador Enigmático",
         MEETWAGSTAFF_DESC = "Encontre o Robert Wagstaff pela primeira vez.",

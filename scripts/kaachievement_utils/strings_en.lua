@@ -313,6 +313,9 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Frostbite",
         SHARKBOI_DESC = "Defeat the Frostjaw.",
 
+        RABBITKING_TITLE = "No Meat Allowed",
+        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
+
         WORMBOSS_TITLE = "Death From Below",
         WORMBOSS_DESC = "Defeat the Great Depth Worm.",
 
@@ -640,6 +643,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "Unpig Challenger",
         PIGKINGMG_DESC = "Win Pig King's minigame.",
 
+        JIMBO_TITLE = "High Stakes",
+        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+
         CRITTER_TITLE = "A Loyal Companion",
         CRITTER_DESC = "Adopt for yourself a fuzzy and cute, little critter.",
 
@@ -717,6 +723,13 @@ ACCOMPLISHMENTS =
 
         PIGKING_TITLE = "Golden Shower",
         PIGKING_DESC = "Strike a deal with Pig King.",
+
+        RABBITKINGTRADE_TITLE = "Wonderland",
+        RABBITKINGTRADE_DESC = "Strike a deal with Benevolent Rabbit King.",
+
+        MASTERTRADER_TITLE = "Pawn Stars",
+        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
+        MASTERTRADER_LABEL = "Deals",
 
         PLANTFLOWER_TITLE = "What a Lovely Day",
         PLANTFLOWER_DESC = "Grow a pretty Flower. Aww.",
@@ -839,6 +852,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "The Terraformer",
         ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",
         ANTLIONHAT_LABEL = "Terraformed",
+
+        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
+        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
 
         MEETWAGSTAFF_TITLE = "The Cryptic Founder",
         MEETWAGSTAFF_DESC = "Meet Robert Wagstaff for the first time.",

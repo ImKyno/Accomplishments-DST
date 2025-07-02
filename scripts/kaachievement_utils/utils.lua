@@ -686,12 +686,17 @@ function KaFindTrophyImageAtlas(trophy_category, trophy_name)
     -- These textures are defined in achievements_images2.xml
     local atlas2_trophies =
     {
+        "activity_jimbo",
+        "activity_mastertrader",
+        "activity_meetwanderingtrader",
+        "activity_rabbitkingtrade",
         "boss_alterguardian2",
         "boss_alterguardianscion",
         "boss_daywalker2",
         "boss_moonbearger",
         "boss_moondeerclops",
         "boss_moonwarg",
+        "boss_rabbitking",
         "boss_sharkboi",
         "boss_wagbossrobot",
     }

@@ -312,6 +312,9 @@ ACCOMPLISHMENTS =
 
         SHARKBOI_TITLE = "Frostbite",
         SHARKBOI_DESC = "Defeat the Frostjaw.",
+    
+        RABBITKING_TITLE = "No Meat Allowed",
+        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
 
         WORMBOSS_TITLE = "Death From Below",
         WORMBOSS_DESC = "Defeat the Great Depth Worm.",
@@ -640,6 +643,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "안-돼지 도전자",
         PIGKINGMG_DESC = "돼지왕의 미니게임 승리",
 
+        JIMBO_TITLE = "High Stakes",
+        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+
         CRITTER_TITLE = "충직한 반려",
         CRITTER_DESC = "북슬북슬 귀여운 동물친구 입양.",
 
@@ -717,6 +723,13 @@ ACCOMPLISHMENTS =
 
         PIGKING_TITLE = "금빛 줄기",
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
+
+        RABBITKINGTRADE_TITLE = "Wonderland",
+        RABBITKINGTRADE_DESC = "Strike a deal with Benevolent Rabbit King.",
+
+        MASTERTRADER_TITLE = "Pawn Stars",
+        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
+        MASTERTRADER_LABEL = "Deals",
 
         PLANTFLOWER_TITLE = "정말 멋진 날이야",
         PLANTFLOWER_DESC = "꽃 심기. 아구 귀여워라.",
@@ -839,6 +852,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "땅밟기",
         ANTLIONHAT_DESC = "땅엎기 투구로 바닥을 100회 뒤엎음",
         ANTLIONHAT_LABEL = "뒤엎음",
+
+        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
+        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
 
         MEETWAGSTAFF_TITLE = "비밀스러운 창립자",
         MEETWAGSTAFF_DESC = "로버트 와그스태프와 처음으로 조우",

@@ -2,13 +2,18 @@
 <Atlas>
 	<Texture filename="achievements_images2.tex" />
 	<Elements>
-		<Element name="achievements_boss_alterguardian2.tex" u1="0.001" u2="0.250953125" v2="0.999" v1="0.749046875" variant="" />
-		<Element name="achievements_boss_alterguardianscion.tex" u1="0.252953125" u2="0.50290625" v2="0.999" v1="0.749046875" variant="" />
-		<Element name="achievements_boss_daywalker2.tex" u1="0.50490625" u2="0.754859375" v2="0.999" v1="0.749046875" variant="" />
-		<Element name="achievements_boss_moonbearger.tex" u1="0.001" u2="0.250953125" v2="0.747046875" v1="0.49709375" variant="" />
-		<Element name="achievements_boss_moondeerclops.tex" u1="0.252953125" u2="0.50290625" v2="0.747046875" v1="0.49709375" variant="" />
-		<Element name="achievements_boss_moonwarg.tex" u1="0.50490625" u2="0.754859375" v2="0.747046875" v1="0.49709375" variant="" />
-		<Element name="achievements_boss_sharkboi.tex" u1="0.001" u2="0.250953125" v2="0.49509375" v1="0.245140625" variant="" />
-		<Element name="achievements_boss_wagbossrobot.tex" u1="0.252953125" u2="0.50290625" v2="0.49509375" v1="0.245140625" variant="" />
+		<Element name="achievements_activity_jimbo.tex" u1="0.001" u2="0.1249765625" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_activity_mastertrader.tex" u1="0.1269765625" u2="0.250953125" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_activity_meetwanderingtrader.tex" u1="0.252953125" u2="0.3769296875" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_activity_rabbitkingtrade.tex" u1="0.001" u2="0.1249765625" v2="0.747046875" v1="0.49709375" variant="" />
+		<Element name="achievements_boss_alterguardian2.tex" u1="0.1269765625" u2="0.250953125" v2="0.747046875" v1="0.49709375" variant="" />
+		<Element name="achievements_boss_alterguardianscion.tex" u1="0.252953125" u2="0.3769296875" v2="0.747046875" v1="0.49709375" variant="" />
+		<Element name="achievements_boss_daywalker2.tex" u1="0.001" u2="0.1249765625" v2="0.49509375" v1="0.245140625" variant="" />
+		<Element name="achievements_boss_moonbearger.tex" u1="0.1269765625" u2="0.250953125" v2="0.49509375" v1="0.245140625" variant="" />
+		<Element name="achievements_boss_moondeerclops.tex" u1="0.252953125" u2="0.3769296875" v2="0.49509375" v1="0.245140625" variant="" />
+		<Element name="achievements_boss_moonwarg.tex" u1="0.3789296875" u2="0.50290625" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_boss_rabbitking.tex" u1="0.50490625" u2="0.6288828125" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_boss_sharkboi.tex" u1="0.6308828125" u2="0.754859375" v2="0.999" v1="0.749046875" variant="" />
+		<Element name="achievements_boss_wagbossrobot.tex" u1="0.756859375" u2="0.8808359375" v2="0.999" v1="0.749046875" variant="" />
 	</Elements>
 </Atlas>
