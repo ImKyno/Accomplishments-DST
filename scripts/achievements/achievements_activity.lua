@@ -990,15 +990,19 @@ local function SetupWanderingTraderFunctions(inst)
         end)
     end
 
-    -- Need to hook inst.AddPrototyper
-    local prototyper = inst.components.prototyper
-    if prototyper then
-        local old_onactivate = prototyper.onactivate
-        prototyper.onactivate = function(inst, doer)
-            if doer then
-                doer:PushEvent("ka_TradedWithWanderingTrader", {doer=doer})
+    local old_EnablePrototyper = inst.EnablePrototyper
+    inst.EnablePrototyper = function(inst, enabled)
+        old_EnablePrototyper(inst, enabled)
+        local prototyper = inst.components.prototyper
+        if prototyper and inst.KaLastPrototyper ~= prototyper then
+            local old_onactivate = prototyper.onactivate
+            prototyper.onactivate = function(inst, doer)
+                if doer then
+                    doer:PushEvent("ka_TradedWithWanderingTrader", {doer=doer})
+                end
+                old_onactivate(inst, doer)
             end
-            old_onactivate(inst, doer)
+            inst.KaLastPrototyper = prototyper
         end
     end
 end
@@ -1729,7 +1733,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "mastertrader",
             Record      = function(data) return data and data.numTradedWithWanderingTrader end,
-            Check       = function(data) return data and data.numTradedWithWanderingTrader and data.numTradedWithWanderingTrader >= 2 end,
+            Check       = function(data) return data and data.numTradedWithWanderingTrader and data.numTradedWithWanderingTrader >= TUNING.KAACHIEVEMENT.ACTIVITY.NUM_TRADED_WITH_WANDERING_TRADER end,
             isHidden    = true,
         },
         {
