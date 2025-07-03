@@ -155,7 +155,7 @@ ACCOMPLISHMENTS =
     },
     COMBAT =
     {
-        GENERIC_LABEL = "Derrotado",
+        GENERIC_LABEL = "Derrotados",
 
         HOUND_TITLE = "Mestre das Feras",
         HOUND_DESC = "Derrote um total de 100 Hounds.",
@@ -192,7 +192,7 @@ ACCOMPLISHMENTS =
     },
     HUNT =
     {
-        GENERIC_LABEL = "Caçado",
+        GENERIC_LABEL = "Caçados",
 
         GENERIC_TITLE = "Caçador",
         GENERIC_DESC = "Cace um total de 10 Bestas.",
@@ -223,11 +223,11 @@ ACCOMPLISHMENTS =
 
         ALLHUNT_TITLE = "A Caçada Começou!",
         ALLHUNT_DESC = "Cace todas as Bestas possíveis.",
-        ALLHUNT_LABEL = "Caçado",
+        ALLHUNT_LABEL = "Caçados",
     },
     BOSS =
     {
-        GENERIC_LABEL = "Derrotado",
+        GENERIC_LABEL = "Derrotados",
 
         DEERCLOPS_TITLE = "Percepção de Morte",
         DEERCLOPS_DESC = "Derrote um Deerclops.",
@@ -247,7 +247,7 @@ ACCOMPLISHMENTS =
         KLAUS_TITLE = "Feliz Desgraça!",
         KLAUS_DESC = "Derrote um Klaus",
 
-        RAGEKLAUS_TITLE = "Presenteado Para Morte",
+        RAGEKLAUS_TITLE = "Presente da Morte",
         RAGEKLAUS_DESC = "Derrote um Klaus enfurecido.",
 
         SHADOWCHESS_TITLE = "Checkmate!",
@@ -313,7 +313,7 @@ ACCOMPLISHMENTS =
         SHARKBOI_TITLE = "Mordida Congelante",
         SHARKBOI_DESC = "Derrote o Frostjaw.",
 
-        RABBITKING_TITLE = "Não É Permitido Carne",
+        RABBITKING_TITLE = "Proibido Carne",
         RABBITKING_DESC = "Derrote o Wrathful Rabbit King.",
 
         WORMBOSS_TITLE = "Morte Vindo De Baixo",
@@ -325,7 +325,7 @@ ACCOMPLISHMENTS =
         MOONDEERCLOPS_TITLE = "Cristalizado",
         MOONDEERCLOPS_DESC = "Derrote a Crystal Deerclops.",
 
-        MOONBEARGER_TITLE = "Limpador de Tanques",
+        MOONBEARGER_TITLE = "Destruidor de Tanques",
         MOONBEARGER_DESC = "Derrote o Armored Bearger.",
 
         WAGBOSSROBOT_TITLE = "Doce Aroma da Ciência",
@@ -337,7 +337,7 @@ ACCOMPLISHMENTS =
         ALTERGUARDIANSCION_TITLE = "Abominação Celestial",
         ALTERGUARDIANSCION_DESC = "Derrote o Celestial Scion.",
 
-        ALLBOSSES_TITLE = "Conquistador do The Constant",
+        ALLBOSSES_TITLE = "Conquistador do Constant",
         ALLBOSSES_DESC = "Derrote todos os Gigantes.",
     },
     TIME =
@@ -515,14 +515,14 @@ ACCOMPLISHMENTS =
         WOLFGANG1_DESC = "Como Wolfgang, alcance o máximo de Mightness enquanto estiver no Mighty Gym.",
         WOLFGANG2_TITLE = "Estômago Vazio",
         WOLFGANG2_DESC = "Como Wolfgang, derrote um total de 40 criaturas enquanto estiver na forma Wimpy.",
-        WOLFGANG2_LABEL = "Derrotado",
+        WOLFGANG2_LABEL = "Derrotados",
 
         WENDY1_TITLE = "Gasparzinho Encontra Wendy",
         WENDY1_DESC = "Como Wendy, ajude 20 Pipspooks.",
         WENDY1_LABEL = "Ajudado",
         WENDY2_TITLE = "Irmãs de Batalha",
         WENDY2_DESC = "Como Wendy, derrote um total de 40 criaturas com ajuda da Abigail.",
-        WENDY2_LABEL = "Derrotado",
+        WENDY2_LABEL = "Derrotados",
 
         WX781_TITLE = "ENERGIZADO E PRONTO PARA SERVIR",
         WX781_DESC = "Como WX-78, escaneie toda criatura possível com o Bio Scanalyzer.",
@@ -546,7 +546,7 @@ ACCOMPLISHMENTS =
         WOODIE1_LABEL = "Cortado",
         WOODIE2_TITLE = "Rodada 1, Lutem!",
         WOODIE2_DESC = "Como Woodie, derrote um total de 40 criaturas com o Weremoose.",
-        WOODIE2_LABEL = "Derrotado",
+        WOODIE2_LABEL = "Derrotados",
 
         WAXWELL1_TITLE = "Extrator de Pesadelos",
         WAXWELL1_DESC = "Como Maxwell, colete um total de 10 Nightmare Fuels de criaturas com o Shadow Sneak.",
@@ -562,7 +562,7 @@ ACCOMPLISHMENTS =
 
         WATHGRITHR1_TITLE = "Combatente de Valhalla",
         WATHGRITHR1_DESC = "Como Wigfrid, derrote um total de 20 Gigantes.",
-        WATHGRITHR1_LABEL = "Derrotado",
+        WATHGRITHR1_LABEL = "Derrotados",
         WATHGRITHR2_TITLE = "Grito de Guerra de Brunhild",
         WATHGRITHR2_DESC = "Como Wigfrid, utilize pelo menos 3 músicas diferentes durante uma batalha.",
 
@@ -643,7 +643,7 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "Desafiante",
         PIGKINGMG_DESC = "Vença o mini-game do Pig King.",
 
-        JIMBO_TITLE = "Apostas Altas",
+        JIMBO_TITLE = "Aposta de Risco",
         JIMBO_DESC = "Faça pelo menos 600 pontos em uma única partida do Jimbo.",
         JIMBO_LABEL = "Ponto",
         JIMBO_LABEL_PLURAL = "Pontos",

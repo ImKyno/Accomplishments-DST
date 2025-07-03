@@ -337,7 +337,7 @@ ACCOMPLISHMENTS =
         ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
         ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
 
-        ALLBOSSES_TITLE = "Conqueror of The Constant",
+        ALLBOSSES_TITLE = "Conqueror of the Constant",
         ALLBOSSES_DESC = "Defeat all the Giants.",
     },
     TIME =
