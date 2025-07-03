@@ -27,13 +27,13 @@ local variables =
     timeFastFished               = 0,
     numFailedDish                = 0,
     numDugTurfsWithAntlionHat    = 0,
+    scoreJimboMiniGame           = 0,
 }
 
 local bool_variables =
 {
     hasHeldPearl                = false,
     hasWonMiniGame              = false,
-    hasWonJimboMiniGame         = false,
     hasAdoptedCritter           = false,
     hasBeenBowedTo              = false,
     hasWornSkeletonHat          = false,
@@ -494,13 +494,6 @@ local function SetupPlayerFunctions(player)
         end
     end)
 
-    player:ListenForEvent("ka_WonJimboMiniGame", function(inst, data)
-        if not manager.hasWonJimboMiniGame then
-            manager.hasWonJimboMiniGame = true
-            manager:DoAchieve({category=categoryName, name="jimbo"}, {"hasWonJimboMiniGame"})
-        end
-    end)
-
     -- deployer:PushEvent("deployitem", { prefab = self.inst.prefab })
     player:ListenForEvent("deployitem", function(inst, data)
         if data then
@@ -718,7 +711,6 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("ka_DoneFishing", function(inst, data)
         if data.reason == "success" and data.target then
             -- wobster_sheller_land
-            print("ka_DoneFishing", data.target.prefab)
             local varName = "hasCaught_" .. data.target.prefab
             if manager[varName] ~= nil then
                 manager[varName] = true
@@ -950,9 +942,26 @@ local function SetupPigKingFunctions(inst)
 end
 
 local function SetupJimboFunctions(inst)
-    -- balatro_machine.lua 
-    -- Need to hook EndInteraction line 499
-    -- Max score is 1400 or higher (inst._currentgame.score)
+    if inst.KaEndInteraction == nil then
+        -- local function DoDoerChanging(self, doer, skins)
+        local KaEndInteraction = UpvalueHacker.GetUpvalue(_G.Prefabs.balatro_machine.fn, "EndInteraction")
+        local EndInteraction = function(inst, doer)
+            local joker   = inst._currentgame.joker
+            if joker then
+                local score   = joker._chips * joker._mult
+                local manager = doer.components.kaachievementmanager
+                if score ~= nil and manager ~= nil and score > manager.scoreJimboMiniGame then
+                    manager.scoreJimboMiniGame = score
+                    manager:DoAchieve({category=categoryName, name="jimbo"}, {"scoreJimboMiniGame"})
+                end
+            end
+            KaEndInteraction(inst, doer)
+        end
+
+        UpvalueHacker.SetUpvalue(_G.Prefabs.balatro_machine.fn, EndInteraction, "EndInteraction")
+
+        inst.KaEndInteraction = KaEndInteraction
+    end
 end
 
 local function SetupRabbitKingFunctions(inst)
@@ -1569,8 +1578,15 @@ _G[registerEntriesFuncName] = function(root)
         },
         {
             name        = "jimbo",
-            Record      = function(data) return data and data.hasWonJimboMiniGame end,
-            Check       = function(data) return data and data.hasWonJimboMiniGame or false end,
+            Record      = function(data) return data and data.scoreJimboMiniGame end,
+            RecordLabel =
+                function(data)
+                    return data and data.scoreJimboMiniGame ~= 0 and
+                        data.scoreJimboMiniGame > 1 and
+                        STRINGS.ACCOMPLISHMENTS.ACTIVITY.JIMBO_LABEL_PLURAL or
+                        STRINGS.ACCOMPLISHMENTS.ACTIVITY.JIMBO_LABEL
+                end,
+            Check       = function(data) return data and data.scoreJimboMiniGame and data.scoreJimboMiniGame >= TUNING.KAACHIEVEMENT.ACTIVITY.JIMBO_MINIGAME_WIN_SCORE end,
         },
         {
             name        = "critter",

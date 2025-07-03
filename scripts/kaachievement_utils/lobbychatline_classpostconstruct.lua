@@ -261,7 +261,7 @@ local function lobbychatline_classpostconstruct(self, chat_font, type, message, 
                         when_irl     = self.trophy_data.when_irl and os.date(STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_FMT, self.trophy_data.when_irl)
                                                                  or  STRINGS.ACCOMPLISHMENTS.UI.FINISHED_IRL_TIME_UNKNOWN,
                         record       = self.trophy_data.record or "",
-                        record_label = GetTrophyLabel(self.trophy_data.category_name, self.trophy_data.trophy_name) or "",
+                        record_label = GetTrophyLabel(self.trophy_data.category_name, self.trophy_data.trophy_name, self.trophy_data.record) or "",
                         prefab       = self.trophy_data.prefab and STRINGS.NAMES[string.upper(self.trophy_data.prefab)] or "MISSING NAME",
                     })
                 local st, en = string.find(chat_string, "{trophy_name}")

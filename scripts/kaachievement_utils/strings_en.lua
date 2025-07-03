@@ -644,7 +644,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "Win Pig King's minigame.",
 
         JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+        JIMBO_DESC = "Score at least 600 points in Jimbo's minigame.",
+        JIMBO_LABEL = "Point",
+        JIMBO_LABEL_PLURAL = "Points",
 
         CRITTER_TITLE = "A Loyal Companion",
         CRITTER_DESC = "Adopt for yourself a fuzzy and cute, little critter.",

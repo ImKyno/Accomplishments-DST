@@ -644,7 +644,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "赢得猪王的小游戏。",
 
         JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+        JIMBO_DESC = "Score at least 600 points in Jimbo's minigame.",
+        JIMBO_LABEL = "Point",
+        JIMBO_LABEL_PLURAL = "Points",
 
         CRITTER_TITLE = "忠诚的伙伴",
         CRITTER_DESC = "收养一个毛茸茸的可爱小动物。",

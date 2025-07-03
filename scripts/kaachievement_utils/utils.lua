@@ -278,12 +278,20 @@ function GetTrophyDesc(category_name, trophy_name)
     return category_strings and category_strings[trophy_name .. "_DESC"]
 end
 
-function GetTrophyLabel(category_name, trophy_name)
+function GetTrophyLabel(category_name, trophy_name, record)
     category_name = string.upper(category_name)
     trophy_name = string.upper(trophy_name)
     local category_strings = STRINGS.ACCOMPLISHMENTS[category_name]
-    return category_strings and
-           (category_strings[trophy_name .. "_LABEL"] or category_strings["GENERIC_LABEL"])
+    if category_strings then
+        local plural = record and type(record) == "number" and record > 1
+        if plural and category_strings[trophy_name .. "_LABEL_PLURAL"] then
+            return category_strings[trophy_name .. "_LABEL_PLURAL"]
+        elseif category_strings[trophy_name .. "_LABEL"] then
+            return category_strings[trophy_name .. "_LABEL"]
+        end
+        return category_strings["GENERIC_LABEL"]
+    end
+    return nil
 end
 
 function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)

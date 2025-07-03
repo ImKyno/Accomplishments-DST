@@ -644,7 +644,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "Vença o mini-game do Pig King.",
 
         JIMBO_TITLE = "Apostas Altas",
-        JIMBO_DESC = "Faça um total de 1400 pontos em uma única partida do Jimbo.",
+        JIMBO_DESC = "Faça pelo menos 600 pontos em uma única partida do Jimbo.",
+        JIMBO_LABEL = "Ponto",
+        JIMBO_LABEL_PLURAL = "Pontos",
 
         CRITTER_TITLE = "Companheiro Leal",
         CRITTER_DESC = "Adote para si um pet felpudo e fofo.",

@@ -635,8 +635,10 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "Desafiante",
         PIGKINGMG_DESC = "Gana el minijuego del Rey Cerdo.",
 
-        JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+        JIMBO_TITLE = "Gran Apuesta",
+        JIMBO_DESC = "Consigue al menos 600 puntos en el minijuego de Jimbo.",
+        JIMBO_LABEL = "Punto",
+        JIMBO_LABEL_PLURAL = "Puntos",
 
         CRITTER_TITLE = "Un compañero leal",
         CRITTER_DESC = "Adopta para ti una Pequeña Criatura peluda y linda.",

@@ -647,8 +647,10 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "最後贏家：非豬人",
         PIGKINGMG_DESC = "在豬王的小遊戲中贏得勝利。",
 
-        JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+        JIMBO_TITLE = "高分賭注",
+        JIMBO_DESC = "在 Jimbo 的迷你遊戲中獲得 600 分以上的分數。",
+        JIMBO_LABEL = "分",
+        JIMBO_LABEL_PLURAL = "分",
 
         CRITTER_TITLE = "忠實的夥伴",
         CRITTER_DESC = "領養一隻毛茸茸的可愛小寵物。",

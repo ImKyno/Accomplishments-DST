@@ -644,7 +644,9 @@ ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "돼지왕의 미니게임 승리",
 
         JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score a total of 1400 points in Jimbo's minigame.",
+        JIMBO_DESC = "Score at least 600 points in Jimbo's minigame.",
+        JIMBO_LABEL = "Point",
+        JIMBO_LABEL_PLURAL = "Points",
 
         CRITTER_TITLE = "충직한 반려",
         CRITTER_DESC = "북슬북슬 귀여운 동물친구 입양.",

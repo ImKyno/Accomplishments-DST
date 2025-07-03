@@ -48,6 +48,7 @@ TUNING.KAACHIEVEMENT =
         OPALSTAFF_WITNESS_RANGE    = broadcast_range,
         CHESTER_WITNESS_RANGE      = broadcast_range,
         HUTCH_WITNESS_RANGE        = broadcast_range,
+        JIMBO_MINIGAME_WIN_SCORE   = 600,
     },
     VALUE =
     {
