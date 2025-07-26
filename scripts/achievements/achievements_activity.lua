@@ -1349,7 +1349,8 @@ end
 local function SetupNpcFunctions(inst)
     inst:AddComponent("playerprox")
     inst.components.playerprox:SetDist(4,5)
-    inst.components.playerprox.onnear = function(self, player)
+
+    local meetNpcFunction = function(self, player)
         player:DoTaskInTime(1, function()
             local manager = player.components.kaachievementmanager
             if self:HasTag("charlie_npc") then
@@ -1361,6 +1362,14 @@ local function SetupNpcFunctions(inst)
             end
         end)
     end
+
+    local currentOnNear = inst.components.playerprox.onnear
+    inst.components.playerprox:SetOnPlayerNear(function(self, player)
+        if currentOnNear then
+            currentOnNear(self, player)
+        end
+        meetNpcFunction(self, player)
+    end)
 end
 
 local function SetupStewerFunctions(inst)
