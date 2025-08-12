@@ -723,7 +723,7 @@ ACCOMPLISHMENTS =
         DUMMYTARGET_TITLE = "동네북",
         DUMMYTARGET_DESC = "힘을 시험해볼 아무 종류의 동네북씨 건설",
 
-        PIGKING_TITLE = "금빛 줄기",
+        PIGKING_TITLE = "골드 러시",
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
 
         RABBITKINGTRADE_TITLE = "Wonderland",

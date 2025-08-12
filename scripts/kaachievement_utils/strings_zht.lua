@@ -727,7 +727,7 @@ ACCOMPLISHMENTS =
         DUMMYTARGET_TITLE = "豆沙包不要豆",
         DUMMYTARGET_DESC = "建造一個出氣筒來測試你的拳頭。",
 
-        PIGKING_TITLE = "怎麼有黃金從天上掉下來",
+        PIGKING_TITLE = "淘金熱",
         PIGKING_DESC = "和豬王交易。",
 
         PLANTFLOWER_TITLE = "美好的一天",

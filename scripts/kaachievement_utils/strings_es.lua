@@ -715,7 +715,7 @@ ACCOMPLISHMENTS =
         DUMMYTARGET_TITLE = "Todos son maniquíes",
         DUMMYTARGET_DESC = "¡Construye un Saco de Boxeo de cualquier tipo y prueba tu fuerza!",
 
-        PIGKING_TITLE = "Baño de oro",
+        PIGKING_TITLE = "Fiebre del oro",
         PIGKING_DESC = "Llega a un acuerdo con el Rey Cerdo.",
 
         RABBITKINGTRADE_TITLE = "Wonderland",

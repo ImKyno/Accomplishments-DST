@@ -723,7 +723,7 @@ ACCOMPLISHMENTS =
         DUMMYTARGET_TITLE = "São Todos Sacos de Pancada",
         DUMMYTARGET_DESC = "Construa um Punching Bag de qualquer tipo e teste sua força!",
 
-        PIGKING_TITLE = "Golden Shower",
+        PIGKING_TITLE = "Febre do Ouro",
         PIGKING_DESC = "Faça uma negociação com o Pig King.",
 
         RABBITKINGTRADE_TITLE = "País das Maravilhas",

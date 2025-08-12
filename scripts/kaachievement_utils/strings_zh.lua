@@ -723,7 +723,7 @@ ACCOMPLISHMENTS =
         DUMMYTARGET_TITLE = "它们都是蠢货",
         DUMMYTARGET_DESC = "建造任意一种拳击沙袋并测试你的力量！",
 
-        PIGKING_TITLE = "金色淋浴",
+        PIGKING_TITLE = "淘金热",
         PIGKING_DESC = "与猪王达成协议。",
 
         RABBITKINGTRADE_TITLE = "Wonderland",
