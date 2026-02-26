@@ -1,5 +1,5 @@
 name                        = "Accomplishments"
-version                     = "2.7-B"
+version                     = "2.8-B"
 description                 =
 ChooseTranslationTable({
 [[
@@ -11,8 +11,8 @@ ChooseTranslationTable({
 
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
-󰀌 Mod Version: 2.7-B
-󰀧 Update: Hostile Takeover
+󰀌 Mod Version: 2.8-B
+󰀧 Update: Year of the Clockwork
 ]],
 ["zht"] =
 [[
