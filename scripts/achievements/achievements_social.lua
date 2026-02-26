@@ -12,7 +12,6 @@ local variables =
     numGivenToPlayer     = 0,
     numTeamKilledBoss    = 0,
     numRevivedPlayer     = 0,
-    hasEquippedAll       = 0,
     numKilledPlayer      = 0,
     numMadeAsleepPlayer  = 0,
 }
@@ -22,6 +21,7 @@ local bool_variables =
     hasDoneEmote     = false,
     hasLitFlare      = false,
     hasPairedCompass = false,
+    hasEquippedAll   = false,
 }
 
 -- SetupPlayerFunctions(player)
@@ -129,6 +129,8 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="bossfriend"}, {"numTeamKilledBoss"})
     end)
 
+    -- Kyno: Not working. Adai might need to check.
+    --[[
     local function CheckEquippedAll(inventory)
         local equippedAll = true
         if inventory and inventory.equipslots then
@@ -156,6 +158,23 @@ local function SetupPlayerFunctions(player)
                 manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
             end
         end)
+    end)
+    ]]--
+
+    -- Initialize this when player joins the world.
+    player.equipall_task = player:DoPeriodicTask(1, function(player)
+        local inventory = player.components.inventory
+
+        if inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS) 
+        and inventory:GetEquippedItem(EQUIPSLOTS.BODY) and inventory:GetEquippedItem(EQUIPSLOTS.HEAD) then
+            manager.hasEquippedAll = true
+            manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
+
+            if player.equipall_task ~= nil then
+                player.equipall_task:Cancel()
+                player.equipall_task = nil
+            end
+        end
     end)
 
     player:ListenForEvent("killed", function(player, data)
@@ -416,7 +435,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "equipall",
             Record      = function(data) return data.hasEquippedAll end,
-            Check       = function(data) return data.hasEquippedAll and data.hasEquippedAll > 0 or false end,
+            Check       = function(data) return data.hasEquippedAll and data.hasEquippedAll or false end,
         },
         {
             name        = "killplayer",

@@ -303,12 +303,14 @@ _G[registerEntriesFuncName] = function(root)
             Record      = function(data) return data and data.hasGrownGiantCrop end,
             Check       = function(data) return data and data.hasGrownGiantCrop or false end,
         },
+        --[[
         {
             name        = "rotcrop",
             Record      = function(data) return data and data.numHammeredRottenCrop end,
             Check       = function(data) return data and data.numHammeredRottenCrop and data.numHammeredRottenCrop >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
             isHidden    = true,
         },
+        ]]--
         {
             name        = "tilling",
             Record      = function(data) return data and data.numTilled end,

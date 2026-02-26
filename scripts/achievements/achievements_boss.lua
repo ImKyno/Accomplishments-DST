@@ -232,7 +232,7 @@ end
 
 local function SetupDayWalkerFunctions(inst)
     inst:ListenForEvent("minhealth", function(inst)
-        if not POPULATING then
+        if inst:HasTag("hostile") and not POPULATING then
             BroadcastEventForNearPlayers(inst, { victim = inst })
         end
     end)

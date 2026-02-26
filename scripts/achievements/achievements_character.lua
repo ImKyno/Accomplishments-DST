@@ -530,7 +530,8 @@ local function SetupWormwoodFunctions(player)
         manager:DoAchieve({category=categoryName, name="wormwood1"}, {"numTendedToCropWithBloom"})
     end)
 
-    -- Initialize this when player joins the world.
+    --[[
+    -- Kyno: This is not working, adai might need to check.
     player.ka_isSpring = TheWorld.state.isspring
 
     player.WatcherIsSpring = function()
@@ -547,6 +548,28 @@ local function SetupWormwoodFunctions(player)
         end
     end
     player:WatchWorldState("isspring", player.WatcherIsSpring)
+    ]]--
+
+    -- Initialize this when player joins the world.
+    player.bloom_task = player:DoPeriodicTask(1, function(player)
+        if manager.fullBloomSpring then
+            if player.bloom_task ~= nil then
+                player.bloom_task:Cancel()
+                player.bloom_task = nil
+            end
+            return
+        end
+
+        if not TheWorld.state.isspring and player.fullbloom and not IsEntityDeadOrGhost(player) then
+            manager.fullBloomSpring = true
+            manager:DoAchieve({category=categoryName, name="wormwood2"}, {"fullBloomSpring"})
+            
+            if player.bloom_task ~= nil then
+                player.bloom_task:Cancel()
+                player.bloom_task = nil
+            end
+        end
+    end)
 end
 
 -- Warly

@@ -310,36 +310,32 @@ ACCOMPLISHMENTS =
         DEERCLOPSYULE_TITLE = "殺紅眼",
         DEERCLOPSYULE_DESC = "在冬季盛宴期間擊敗雷射眼冬王。",
 
-        SHARKBOI_TITLE = "Frostbite",
-        SHARKBOI_DESC = "Defeat the Frostjaw.",
+        SHARKBOI_TITLE = "凍傷",
+        SHARKBOI_DESC = "擊敗霜顎。",
 
-        RABBITKING_TITLE = "No Meat Allowed",
-        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
+        RABBITKING_TITLE = "禁止吃肉",
+        RABBITKING_DESC = "擊敗憤怒的兔子國王。",
 
-        MASTERTRADER_TITLE = "Pawn Stars",
-        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
-        MASTERTRADER_LABEL = "Deals",
+        WORMBOSS_TITLE = "來自地底的死亡",
+        WORMBOSS_DESC = "擊敗深淵巨蟲。",
 
-        WORMBOSS_TITLE = "Death From Below",
-        WORMBOSS_DESC = "Defeat the Great Depth Worm.",
+        MOONWARG_TITLE = "獵犬征服者",
+        MOONWARG_DESC = "擊敗被附身的瓦格。",
 
-        MOONWARG_TITLE = "Hound Vanquisher",
-        MOONWARG_DESC = "Defeat the Possessed Varg.",
+        MOONDEERCLOPS_TITLE = "結晶化",
+        MOONDEERCLOPS_DESC = "擊敗水晶獨眼巨鹿。",
 
-        MOONDEERCLOPS_TITLE = "Crystalized",
-        MOONDEERCLOPS_DESC = "Defeat the Crystal Deerclops.",
+        MOONBEARGER_TITLE = "坦克清場",
+        MOONBEARGER_DESC = "擊敗裝甲熊獾。",
 
-        MOONBEARGER_TITLE = "Tank Sweep",
-        MOONBEARGER_DESC = "Defeat the Armored Bearger.",
+        WAGBOSSROBOT_TITLE = "科學的甜美氣息",
+        WAGBOSSROBOT_DESC = "擊敗覺醒的 W.A.R.B.O.T.。",
 
-        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
-        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+        ALTERGUARDIAN2_TITLE = "再戰一場！",
+        ALTERGUARDIAN2_DESC = "擊敗天界亡魂。",
 
-        ALTERGUARDIAN2_TITLE = "Rematch!",
-        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
-
-        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
-        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
+        ALTERGUARDIANSCION_TITLE = "天界畸變體",
+        ALTERGUARDIANSCION_DESC = "擊敗天界後裔。",
 
         ALLBOSSES_TITLE = "征服者入侵",
         ALLBOSSES_DESC = "擊敗所有頭目。",
@@ -455,8 +451,8 @@ ACCOMPLISHMENTS =
         TILLING2_TITLE = "掘啊掘，掘啊掘",
         TILLING2_DESC = "總共鋤地 400 次。",
 
-        ROTCROP_TITLE = "不種了！不種了！",
-        ROTCROP_DESC = "用槌子敲掉 10 個腐爛的巨大作物。",
+        -- ROTCROP_TITLE = "不種了！不種了！",
+        -- ROTCROP_DESC = "用槌子敲掉 10 個腐爛的巨大作物。",
     },
     SOCIAL =
     {
@@ -730,6 +726,13 @@ ACCOMPLISHMENTS =
         PIGKING_TITLE = "淘金熱",
         PIGKING_DESC = "和豬王交易。",
 
+        RABBITKINGTRADE_TITLE = "仙境",
+        RABBITKINGTRADE_DESC = "與仁慈的兔子國王達成交易。",
+
+        MASTERTRADER_TITLE = "典當之星",
+        MASTERTRADER_DESC = "與流浪商人完成 10 次交易。",
+        MASTERTRADER_LABEL = "交易",
+
         PLANTFLOWER_TITLE = "美好的一天",
         PLANTFLOWER_DESC = "種一朵漂亮的花，真香。",
 
@@ -852,8 +855,8 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_DESC = "使用 Turf-Raiser Helm 來鏟起 100 張地皮。",
         ANTLIONHAT_LABEL = "已鏟起",
 
-        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
-        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
+        MEETWANDERINGTRADER_TITLE = "熟悉的面孔",
+        MEETWANDERINGTRADER_DESC = "遇見在世界中遊蕩的流浪商人。",
 
         MEETWAGSTAFF_TITLE = "那個發明家",
         MEETWAGSTAFF_DESC = "第一次見到 Robert Wagstaff。",

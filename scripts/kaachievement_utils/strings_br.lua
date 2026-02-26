@@ -451,8 +451,8 @@ ACCOMPLISHMENTS =
         TILLING2_TITLE = "É Trabalho Honesto",
         TILLING2_DESC = "Are um total de 400 vezes.",
 
-        ROTCROP_TITLE = "Eu Odeio Plantas",
-        ROTCROP_DESC = "Esmague 10 Safras Gigantes apodrecidas.",
+        -- ROTCROP_TITLE = "Eu Odeio Plantas",
+        -- ROTCROP_DESC = "Esmague 10 Safras Gigantes apodrecidas.",
     },
     SOCIAL =
     {

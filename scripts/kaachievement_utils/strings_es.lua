@@ -300,38 +300,38 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "Cadenas rotas",
         DAYWALKER_DESC = "Derrota al Hombre-Cerdo de Pesadilla.",
 
-        DAYWALKER2_TITLE = "Junk Hoarder",
-        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+        DAYWALKER2_TITLE = "Acumulador de basura",
+        DAYWALKER2_DESC = "Derrota al hombre-cerdo Desaliñado.",
 
         DEERCLOPSYULE_TITLE = "Veo rojo",
         DEERCLOPSYULE_DESC = "Derrota a un Ciervo Cíclope durante el evento de la Fiesta de Invierno.",
 
-        SHARKBOI_TITLE = "Frostbite",
-        SHARKBOI_DESC = "Defeat the Frostjaw.",
+        SHARKBOI_TITLE = "Congelación",
+        SHARKBOI_DESC = "Derrota al Mandíbula Helada.",
 
-        RABBITKING_TITLE = "No Meat Allowed",
-        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
+        RABBITKING_TITLE = "No Se Permite Carne",
+        RABBITKING_DESC = "Derrota al Rey Conejo Irritable.",
 
-        WORMBOSS_TITLE = "Death From Below",
-        WORMBOSS_DESC = "Defeat the Great Depth Worm.",
+        WORMBOSS_TITLE = "Muerte Desde Abajo",
+        WORMBOSS_DESC = "Derrota al Gran Gusano de las Profundidades.",
 
-        MOONWARG_TITLE = "Hound Vanquisher",
-        MOONWARG_DESC = "Defeat the Possessed Varg.",
+        MOONWARG_TITLE = "Vencedor De Sabuesos",
+        MOONWARG_DESC = "Derrota al Varg Poseído.",
 
-        MOONDEERCLOPS_TITLE = "Crystalized",
-        MOONDEERCLOPS_DESC = "Defeat the Crystal Deerclops.",
+        MOONDEERCLOPS_TITLE = "Cristalizado",
+        MOONDEERCLOPS_DESC = "Derrota al Ciervo Cíclope Cristalizado.",
 
-        MOONBEARGER_TITLE = "Tank Sweep",
-        MOONBEARGER_DESC = "Defeat the Armored Bearger.",
+        MOONBEARGER_TITLE = "Barrido De Tanques",
+        MOONBEARGER_DESC = "Derrota al Osotejón Blindado.",
 
-        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
-        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+        WAGBOSSROBOT_TITLE = "El Dulce Olor De La Ciencia",
+        WAGBOSSROBOT_DESC = "Derrota al W.A.R.B.O.T. Iluminado",
 
-        ALTERGUARDIAN2_TITLE = "Rematch!",
-        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+        ALTERGUARDIAN2_TITLE = "Revancha!",
+        ALTERGUARDIAN2_DESC = "Derrota al Revenant Celestial.",
 
-        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
-        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
+        ALTERGUARDIANSCION_TITLE = "Abominación Celestial",
+        ALTERGUARDIANSCION_DESC = "Derrota al Vástago Celestial.",
 
         ALLBOSSES_TITLE = "Conquistador del Constante",
         ALLBOSSES_DESC = "Derrota a todos los Gigantes.",
@@ -447,8 +447,8 @@ ACCOMPLISHMENTS =
         TILLING2_TITLE = "Es un trabajo honesto",
         TILLING2_DESC = "Cultiva un total de 400 veces.",
 
-        ROTCROP_TITLE = "Odio las plantas",
-        ROTCROP_DESC = "Destruye 10 Cultivos Gigantes Podridos.",
+        -- ROTCROP_TITLE = "Odio las plantas",
+        -- ROTCROP_DESC = "Destruye 10 Cultivos Gigantes Podridos.",
     },
     SOCIAL =
     {
@@ -718,12 +718,12 @@ ACCOMPLISHMENTS =
         PIGKING_TITLE = "Fiebre del oro",
         PIGKING_DESC = "Llega a un acuerdo con el Rey Cerdo.",
 
-        RABBITKINGTRADE_TITLE = "Wonderland",
-        RABBITKINGTRADE_DESC = "Strike a deal with Benevolent Rabbit King.",
+        RABBITKINGTRADE_TITLE = "Mundo Maravilloso",
+        RABBITKINGTRADE_DESC = "Llega a un acuerdo con el Benevolente Rey Conejo.",
 
-        MASTERTRADER_TITLE = "Pawn Stars",
-        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
-        MASTERTRADER_LABEL = "Deals",
+        MASTERTRADER_TITLE = "Estrellas De Empeño",
+        MASTERTRADER_DESC = "Haz un trato 10 veces con Comerciante Errante.",
+        MASTERTRADER_LABEL = "Tratos",
 
         PLANTFLOWER_TITLE = "Que hermoso día",
         PLANTFLOWER_DESC = "Haz crecer una bonita flor. Aww.",
@@ -847,8 +847,8 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_DESC = "Terraforma un total de 100 veces con el Sombrero de Hormiga.",
         ANTLIONHAT_LABEL = "Terraformados",
 
-        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
-        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
+        MEETWANDERINGTRADER_TITLE = "Una Cara Familiar",
+        MEETWANDERINGTRADER_DESC = "Conoce al Comerciante Errante que deambula por el mundo.",
 
         MEETWAGSTAFF_TITLE = "El Fundador Críptico",
         MEETWAGSTAFF_DESC = "Conozca a Robert Wagstaff por primera vez.",

@@ -451,8 +451,8 @@ ACCOMPLISHMENTS =
         TILLING2_TITLE = "It's Honest Work",
         TILLING2_DESC = "Till a total of 400 times.",
 
-        ROTCROP_TITLE = "I Hate Plants",
-        ROTCROP_DESC = "Smash down 10 Rotten Giant Crops.",
+        -- ROTCROP_TITLE = "I Hate Plants",
+        -- ROTCROP_DESC = "Smash down 10 Rotten Giant Crops.",
     },
     SOCIAL =
     {
@@ -481,7 +481,7 @@ ACCOMPLISHMENTS =
         REVIVEPLAYER_DESC = "Bring a Player back from the dead.",
 
         EQUIPALL_TITLE = "Matching Attire",
-        EQUIPALL_DESC = "Equip an Armor, a Hat and a Hand item, at the same time.",
+        EQUIPALL_DESC = "Equip a Hand Item, Bodygear and Headwear at the same time.",
 
         KILLPLAYER_TITLE = "You're So Mean!",
         KILLPLAYER_DESC = "Defeat another Player.",

@@ -1348,7 +1348,7 @@ end
 
 local function SetupNpcFunctions(inst)
     inst:AddComponent("playerprox")
-    inst.components.playerprox:SetDist(4,5)
+    inst.components.playerprox:SetDist(4, 5)
 
     local meetNpcFunction = function(self, player)
         player:DoTaskInTime(1, function()

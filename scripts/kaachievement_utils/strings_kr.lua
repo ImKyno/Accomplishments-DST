@@ -304,38 +304,38 @@ ACCOMPLISHMENTS =
         DAYWALKER_TITLE = "끊어진 사슬",
         DAYWALKER_DESC = "악몽화된 늑대돼지 처치",
 
-        DAYWALKER2_TITLE = "Junk Hoarder",
-        DAYWALKER2_DESC = "Defeat the Scrappy Werepig.",
+        DAYWALKER2_TITLE = "잡동사니 수집가",
+        DAYWALKER2_DESC = "엉성한 늑대돼지를 물리치세요.",
 
         DEERCLOPSYULE_TITLE = "온 세상이 빨개",
         DEERCLOPSYULE_DESC = "겨울 축제 이벤트 동안에 외눈사슴 처치",
 
-        SHARKBOI_TITLE = "Frostbite",
-        SHARKBOI_DESC = "Defeat the Frostjaw.",
+        SHARKBOI_TITLE = "동상",
+        SHARKBOI_DESC = "프로스트조를 처치하세요.",
     
-        RABBITKING_TITLE = "No Meat Allowed",
-        RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
+        RABBITKING_TITLE = "고기 금지",
+        RABBITKING_DESC = "분노한 토끼 왕을 처치하세요.",
 
-        WORMBOSS_TITLE = "Death From Below",
-        WORMBOSS_DESC = "Defeat the Great Depth Worm.",
+        WORMBOSS_TITLE = "지하에서 온 죽음",
+        WORMBOSS_DESC = "거대한 심연의 벌레를 처치하세요.",
 
-        MOONWARG_TITLE = "Hound Vanquisher",
-        MOONWARG_DESC = "Defeat the Possessed Varg.",
+        MOONWARG_TITLE = "하운드 정복자",
+        MOONWARG_DESC = "빙의된 바르그를 처치하세요.",
 
-        MOONDEERCLOPS_TITLE = "Crystalized",
-        MOONDEERCLOPS_DESC = "Defeat the Crystal Deerclops.",
+        MOONDEERCLOPS_TITLE = "결정화",
+        MOONDEERCLOPS_DESC = "크리스탈 디어클롭스를 처치하세요.",
 
-        MOONBEARGER_TITLE = "Tank Sweep",
-        MOONBEARGER_DESC = "Defeat the Armored Bearger.",
+        MOONBEARGER_TITLE = "탱크 소탕",
+        MOONBEARGER_DESC = "장갑 베어저를 처치하세요.",
 
-        WAGBOSSROBOT_TITLE = "Sweet Smell of Science",
-        WAGBOSSROBOT_DESC = "Defeat the Enlightened W.A.R.B.O.T.",
+        WAGBOSSROBOT_TITLE = "과학의 달콤한 향기",
+        WAGBOSSROBOT_DESC = "깨달은 W.A.R.B.O.T.를 처치하세요.",
 
-        ALTERGUARDIAN2_TITLE = "Rematch!",
-        ALTERGUARDIAN2_DESC = "Defeat the Celestial Revenant.",
+        ALTERGUARDIAN2_TITLE = "재대결!",
+        ALTERGUARDIAN2_DESC = "천상의 레버넌트를 처치하세요.",
 
-        ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
-        ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
+        ALTERGUARDIANSCION_TITLE = "천상의 흉물",
+        ALTERGUARDIANSCION_DESC = "천상의 사이언을 처치하세요.",
 
         ALLBOSSES_TITLE = "콘스탄트 정복",
         ALLBOSSES_DESC = "모든 거인 처치",
@@ -451,8 +451,8 @@ ACCOMPLISHMENTS =
         TILLING2_TITLE = "정직한 일꾼",
         TILLING2_DESC = "400회 괭이질",
 
-        ROTCROP_TITLE = "난 식물이 싫어",
-        ROTCROP_DESC = "썩은 거대 작물 10개 망치질",
+        -- ROTCROP_TITLE = "난 식물이 싫어",
+        -- ROTCROP_DESC = "썩은 거대 작물 10개 망치질",
     },
     SOCIAL =
     {
@@ -643,10 +643,10 @@ ACCOMPLISHMENTS =
         PIGKINGMG_TITLE = "안-돼지 도전자",
         PIGKINGMG_DESC = "돼지왕의 미니게임 승리",
 
-        JIMBO_TITLE = "High Stakes",
-        JIMBO_DESC = "Score at least 600 points in Jimbo's minigame.",
-        JIMBO_LABEL = "Point",
-        JIMBO_LABEL_PLURAL = "Points",
+        JIMBO_TITLE = "하이 스테이크스",
+        JIMBO_DESC = "짐보의 미니게임에서 최소 600점을 획득하세요.",
+        JIMBO_LABEL = "점수",
+        JIMBO_LABEL_PLURAL = "점수",
 
         CRITTER_TITLE = "충직한 반려",
         CRITTER_DESC = "북슬북슬 귀여운 동물친구 입양.",
@@ -726,12 +726,12 @@ ACCOMPLISHMENTS =
         PIGKING_TITLE = "골드 러시",
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
 
-        RABBITKINGTRADE_TITLE = "Wonderland",
-        RABBITKINGTRADE_DESC = "Strike a deal with Benevolent Rabbit King.",
+        RABBITKINGTRADE_TITLE = "원더랜드",
+        RABBITKINGTRADE_DESC = "자비로운 토끼 왕과 거래를 성사시키세요.",
 
-        MASTERTRADER_TITLE = "Pawn Stars",
-        MASTERTRADER_DESC = "Strike a deal 10 times with Wandering Trader.",
-        MASTERTRADER_LABEL = "Deals",
+        MASTERTRADER_TITLE = "폰 스타즈",
+        MASTERTRADER_DESC = "떠돌이 상인과 10번 거래를 성사시키세요.",
+        MASTERTRADER_LABEL = "거래",
 
         PLANTFLOWER_TITLE = "정말 멋진 날이야",
         PLANTFLOWER_DESC = "꽃 심기. 아구 귀여워라.",
@@ -855,8 +855,8 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_DESC = "땅엎기 투구로 바닥을 100회 뒤엎음",
         ANTLIONHAT_LABEL = "뒤엎음",
 
-        MEETWANDERINGTRADER_TITLE = "A Familiar Face",
-        MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",
+        MEETWANDERINGTRADER_TITLE = "익숙한 얼굴",
+        MEETWANDERINGTRADER_DESC = "세계를 돌아다니는 떠돌이 상인을 만나세요.",
 
         MEETWAGSTAFF_TITLE = "비밀스러운 창립자",
         MEETWAGSTAFF_DESC = "로버트 와그스태프와 처음으로 조우",
