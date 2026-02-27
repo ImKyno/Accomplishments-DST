@@ -163,6 +163,14 @@ local function SetupPlayerFunctions(player)
 
     -- Initialize this when player joins the world.
     player.equipall_task = player:DoPeriodicTask(1, function(player)
+        if manager.hasEquippedAll then
+            if player.equipall_task ~= nil then
+                player.equipall_task:Cancel()
+                player.equipall_task = nil
+            end
+            return
+        end
+
         local inventory = player.components.inventory
 
         if inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS) 
@@ -435,7 +443,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "equipall",
             Record      = function(data) return data.hasEquippedAll end,
-            Check       = function(data) return data.hasEquippedAll and data.hasEquippedAll or false end,
+            Check       = function(data) return data.hasEquippedAll or false end,
         },
         {
             name        = "killplayer",

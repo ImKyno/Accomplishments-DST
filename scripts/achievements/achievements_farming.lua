@@ -6,7 +6,7 @@ local categoryName = "Farming"
 local variables =
 {
     numTilled             = 0,
-    numHammeredRottenCrop = 0,
+    -- numHammeredRottenCrop = 0,
 }
 
 local bool_variables =
@@ -108,10 +108,12 @@ local function SetupPlayerFunctions(player)
         end
     end)
 
+    --[[
     player:ListenForEvent("ka_HammerRottenCrop", function()
         manager.numHammeredRottenCrop = manager.numHammeredRottenCrop + 1
         manager:DoAchieve({category=categoryName, name="rotcrop"}, {"numHammeredRottenCrop"})
     end)
+    ]]--
 end
 
 -- SetupFarmPlantFunctions(inst)
@@ -162,6 +164,7 @@ local function SetupFertilizerFunctions(inst)
 end
 
 -- SetupOversizedVeggieFunctions(inst)
+--[[
 local function SetupOversizedVeggieFunctions(inst)
     if inst.components.inspectable.nameoverride == "VEGGIE_OVERSIZED_ROTTEN" then
         local workable = inst.components.workable
@@ -176,6 +179,7 @@ local function SetupOversizedVeggieFunctions(inst)
         end
     end
 end
+]]--
 
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
@@ -219,9 +223,12 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if not TheNet:GetIsClient() then
         if IsFertilizer(inst) then
             SetupFertilizerFunctions(inst)
+        end
+        --[[
         elseif inst:HasTag("oversized_veggie") then
             SetupOversizedVeggieFunctions(inst)
         end
+        ]]--
     end
 end
 
