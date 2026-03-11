@@ -41,7 +41,21 @@ function KaAchievementManager:OnLoad(data)
     for i,v in ipairs(self.variables) do
         -- print(i, v, data[v])
         if data[v] then
-            self[v] = data[v]
+            if type(self[v]) == type(data[v]) then
+                self[v] = data[v]
+            else
+                print(v, "type(self[v])", type(self[v]), "mismatch", "type(data[v])", type(data[v]))
+                print(v, "self[v]:", self[v], "data[v]", data[v])
+                if type(self[v]) == "number" and type(data[v]) == "boolean" then
+                    self[v] = data[v] and 1 or 0
+                    print(v, "Converted from boolean to number")
+                elseif type(self[v]) == "boolean" and type(data[v]) == "number" then
+                    self[v] = data[v] ~= 0 and true or false
+                    print(v, "Converted from number to boolean")
+                else
+                    print(v, "Cannot resolve type mismatch. Discarded.")
+                end
+            end
         end
     end
 end
@@ -58,6 +72,7 @@ function KaAchievementManager:Merge(data)
     for i,v in ipairs(self.variables) do
         print(i, v, data[v])
         if data[v] then
+            print(v, "IsCompletedVar(v)", IsCompletedVar(v))
             if self[v] == nil then
                 -- If self is nil, just accept the data.
                 print("merge nil:", v, self[v], data[v])

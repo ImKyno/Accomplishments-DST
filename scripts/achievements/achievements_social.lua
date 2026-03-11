@@ -129,8 +129,6 @@ local function SetupPlayerFunctions(player)
         manager:DoAchieve({category=categoryName, name="bossfriend"}, {"numTeamKilledBoss"})
     end)
 
-    -- Kyno: Not working. Adai might need to check.
-    --[[
     local function CheckEquippedAll(inventory)
         local equippedAll = true
         if inventory and inventory.equipslots then
@@ -153,13 +151,12 @@ local function SetupPlayerFunctions(player)
         --       Without this the manager would not be ready, and it would think the trophy is just new unlocked.
         player:DoTaskInTime(0, function()
             local inventory = player.components.inventory
-            if manager.hasEquippedAll ~= 1 and CheckEquippedAll(inventory) then
-                manager.hasEquippedAll = 1
+            if not manager.hasEquippedAll and CheckEquippedAll(inventory) then
+                manager.hasEquippedAll = true
                 manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
             end
         end)
     end)
-    ]]--
 
     -- Initialize this when player joins the world.
     player.equipall_task = player:DoPeriodicTask(1, function(player)
@@ -173,7 +170,7 @@ local function SetupPlayerFunctions(player)
 
         local inventory = player.components.inventory
 
-        if inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS) 
+        if inventory and inventory:GetEquippedItem(EQUIPSLOTS.HANDS)
         and inventory:GetEquippedItem(EQUIPSLOTS.BODY) and inventory:GetEquippedItem(EQUIPSLOTS.HEAD) then
             manager.hasEquippedAll = true
             manager:DoAchieve({category=categoryName, name="equipall"}, {"hasEquippedAll"})
