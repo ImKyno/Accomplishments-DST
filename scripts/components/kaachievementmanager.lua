@@ -41,7 +41,7 @@ function KaAchievementManager:OnLoad(data)
     for i,v in ipairs(self.variables) do
         -- print(i, v, data[v])
         if data[v] then
-            if type(self[v]) == type(data[v]) then
+            if self[v] == nil or type(self[v]) == type(data[v]) then
                 self[v] = data[v]
             else
                 print(v, "type(self[v])", type(self[v]), "mismatch", "type(data[v])", type(data[v]))
