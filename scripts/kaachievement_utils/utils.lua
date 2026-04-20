@@ -93,12 +93,13 @@ end
 function ApplyLocalization()
     local supportedLangs =
     {
-        en = true,
-        es = true,
-        kr = true,
-        zh = true,
+        en  = true,
+        es  = true,
+        kr  = true,
+        zh  = true,
         zht = true,
-        br = true,
+        br  = true,
+        ru  = true,
     }
 
     for langCode,_ in pairs(supportedLangs) do
