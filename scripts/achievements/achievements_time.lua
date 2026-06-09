@@ -9,6 +9,7 @@ local variables =
     numSurvivedNight   = 0,
     numSurvivedDay     = 0,
     numSpoiledPowcake  = 0,
+    numSurvivedOnWater = 0,
 }
 
 local function SetupPlayerFunctions(player)
@@ -42,6 +43,13 @@ local function SetupPlayerFunctions(player)
         manager.numSpoiledPowcake = manager.numSpoiledPowcake + 1
         manager:DoAchieve({category=categoryName, name="powcake"}, {"numSpoiledPowcake"})
     end)
+
+    player:ListenForEvent("ka_SurvivedOnWater", function()
+        manager.numSurvivedOnWater = manager.numSurvivedOnWater + 1
+        --@PRINT: print("numSurvivedOnWater:", player:GetDisplayName(), manager.numSurvivedOnWater)
+        manager:DoAchieve({category=categoryName, name="sailor"}, {"numSurvivedOnWater"})
+        manager:DoAchieve({category=categoryName, name="sailor2"}, {"numSurvivedOnWater"})
+    end)
 end
 
 local function SetupWorldFunctions(world)
@@ -69,6 +77,25 @@ local function SetupPowcakeFunctions(powcake)
         for k,v in pairs(ents) do
             if v:HasTag("player") then
                 v:PushEvent("ka_SpoiledPowcake")
+            end
+        end
+    end)
+end
+
+local function SetupBoatFunctions(inst)
+    inst:DoPeriodicTask(1, function()
+        local moving = inst.components.boatphysics ~= nil and inst.components.boatphysics:GetVelocity() > 0
+
+        if not moving then
+            return
+        end
+
+        --@PRINT: print("Boat moving at current speed of:", inst.components.boatphysics:GetVelocity())
+
+        for _, player in ipairs(AllPlayers) do
+            if player:GetCurrentPlatform() == inst then
+                --@PRINT: print("Player on moving boat:", player:GetDisplayName())
+                player:PushEvent("ka_SurvivedOnWater")
             end
         end
     end)
@@ -107,6 +134,15 @@ function RegisterTimeAchievements(inst)
             SetupPowcakeFunctions(powcake)
         end
     end
+
+    if inst:HasTag("boat") then
+        local boat = inst
+
+        -- Server only.
+        if not TheNet:GetIsClient() then
+            SetupBoatFunctions(boat)
+        end
+    end
 end
 
 -- RegisterTimeAchievementEntries(root)
@@ -118,6 +154,10 @@ function RegisterTimeAchievementEntries(root)
     local function RecordLabel(var, lower, upper)
         return var and var >= lower and (upper == nil or var < upper) and
             SingleOrPlural(var, STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL, STRINGS.ACCOMPLISHMENTS.TIME.GENERIC_LABEL_PLURAL) or ""
+    end
+
+    local function GetWaterDays(data)
+        return math.floor(((data and data.numSurvivedOnWater) or 0) / TUNING.TOTAL_DAY_TIME)
     end
 
     local entries =
@@ -165,6 +205,18 @@ function RegisterTimeAchievementEntries(root)
             RecordLabel = function(data) return RecordLabel(data.numSurvivedDay, 1000) end,
             Check       = function(data) return data.numSurvivedDay and data.numSurvivedDay >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SUPERHUGE or false end,
             isHidden    = true,
+        },
+        {
+            name        = "sailor",
+            Record      = function(data) return GetWaterDays(data) end,
+            RecordLabel = "",
+            Check       = function(data) return GetWaterDays(data) >= 1 end,
+        },
+        {
+            name        = "sailor2",
+            Record      = function(data) return GetWaterDays(data) end,
+            RecordLabel = function(data) return RecordLabel(GetWaterDays(data), 0) end,
+            Check       = function(data) return GetWaterDays(data) >= 3 end,
         },
         {
             name        = "powcake",

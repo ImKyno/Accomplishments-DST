@@ -21,7 +21,10 @@ local bool_variables =
     hasBeenInOasisBiome         = false,
     hasBeenInMonkeyBiome        = false,
     hasBeenInWaterlogBiome      = false,
+    hasBeenInWhirlpoolBiome     = false,
+    hasBeenInVentBiome          = false,
     hasBeenInAtriumBiome        = false,
+    hasBeenInVaultBiome         = false,
     hasBeenInRiftBiome          = false,
 	hasBeenInRiftShadowBiome    = false,
 }
@@ -56,23 +59,21 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("onhop", function(inst)
         player:DoTaskInTime(1, function()
             if IsOnLand(player) then
-                if IsNearPrefabs(player, {"hermithouse", "hermithouse2",
-                                          "hermithouse_construction1",
-                                          "hermithouse_construction2",
-                                          "hermithouse_construction3"}) then
+                if IsNearPrefabs(player, {"hermithouse", "hermithouse2", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
                     manager["hasBeenInHermitBiome"] = true
                     manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
-                elseif IsNearPrefabs(player, {"monkeyqueen",
-                                              "monkeyisland_portal"}) then
+                elseif IsNearPrefabs(player, {"monkeyqueen", "monkeyisland_portal"}) then
                     manager["hasBeenInMonkeyBiome"] = true
                     manager:DoAchieve({category=categoryName, name="monkeybiome"}, {"hasBeenInMonkeyBiome"})
-
                 elseif IsNearPrefabs(player, {"lunarrift_portal"}) then
                     manager["hasBeenInRiftBiome"] = true
                     manager:DoAchieve({category=categoryName, name="riftbiome"}, {"hasBeenInRiftBiome"})
                 elseif IsNearPrefabs(player, {"shadowrift_portal"}) then
                     manager["hasBeenInRiftShadowBiome"] = true
                     manager:DoAchieve({category=categoryName, name="shadowriftbiome"}, {"hasBeenInRiftShadowBiome"})
+                elseif IsNearPrefabs(player, {"oceanwhirlbigportal"}) then
+                    manager["hasBeenInWhirlpoolBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="whirlpoolbiome"}, {"hasBeenInWhirlpoolBiome"})
                 end
             end
         end)
@@ -146,11 +147,17 @@ local function SetupPlayerFunctions(player)
                     manager["hasBeenInAtriumBiome"] = true
                     manager:DoAchieve({category=categoryName, name="atriumbiome"}, {"hasBeenInAtriumBiome"})
                 end
+            elseif string.find(id, "BGVentsRoom") or string.find(id, "VentsRoom") then
+                if IsNearPrefabs(player, {"cave_vent_rock"}) then
+                    manager["hasBeenInVentBiome"] = true
+                    manager:DoAchieve({category=categoryName, name="ventbiome"}, {"hasBeenInVentBiome"})
+                end
             end
         end
 
         -- Adai: Fix sometimes hermit island and monkey island do not work well...
         -- Kyno: Hermit house can be moved to outside her island now, no longer using the island itself for the trigger.
+        -- Kyno: Added Vent and Vault biomes in here for old worlds with the retrofitted biome.
         local x,y,z = player:GetPosition():Get()
         local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
 
@@ -171,6 +178,19 @@ local function SetupPlayerFunctions(player)
                 manager["hasBeenInRiftShadowBiome"] = true
                 manager:DoAchieve({category=categoryName, name="shadowriftbiome"}, {"hasBeenInRiftShadowBiome"})
             end
+            if IsNearPrefabs(player, {"cave_vent_rock"}) then
+                manager["hasBeenInVentBiome"] = true
+                manager:DoAchieve({category=categoryName, name="ventbiome"}, {"hasBeenInVentBiome"})
+            end
+            if IsNearPrefabs(player, {"ancient_husk"}) then
+                manager["hasBeenInVaultBiome"] = true
+                manager:DoAchieve({category=categoryName, name="vaultbiome"}, {"hasBeenInVaultBiome"})
+            end
+        end
+
+        if IsNearPrefabs(player, {"oceanwhirlbigportal"}) then
+            manager["hasBeenInWhirlpoolBiome"] = true
+            manager:DoAchieve({category=categoryName, name="whirlpoolbiome"}, {"hasBeenInWhirlpoolBiome"})
         end
     end)
 
@@ -265,6 +285,11 @@ _G[registerEntriesFuncName] = function(root)
                                                          data.hasBeenInBlueMushroomBiome  end,
         },
         {
+            name        = "ventbiome",
+            Record      = function(data) return data and data.hasBeenInVentBiome end,
+            Check       = function(data) return data and data.hasBeenInVentBiome end,
+        },
+        {
             name        = "lunarbiome",
             Record      = function(data) return data and data.hasBeenInLunarBiome end,
             Check       = function(data) return data and data.hasBeenInLunarBiome end,
@@ -290,9 +315,19 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasBeenInWaterlogBiome end,
         },
         {
+            name        = "whirlpoolbiome",
+            Record      = function(data) return data and data.hasBeenInWhirlpoolBiome end,
+            Check       = function(data) return data and data.hasBeenInWhirlpoolBiome end,
+        },
+        {
             name        = "atriumbiome",
             Record      = function(data) return data and data.hasBeenInAtriumBiome end,
             Check       = function(data) return data and data.hasBeenInAtriumBiome end,
+        },
+        {
+            name        = "vaultbiome",
+            Record      = function(data) return data and data.hasBeenInVaultBiome end,
+            Check       = function(data) return data and data.hasBeenInVaultBiome end,
         },
         {
             name        = "riftbiome",

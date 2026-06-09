@@ -13,41 +13,50 @@ local variables =
     numKilledKlaus            = 0,
     numKilledEnragedKlaus     = 0,
     numKilledEnragedDragonfly = 0,
+    numKilledVaultGuard       = 0,
 }
 
 -- @Note: "wathgrithr1" trophy has dependency on these variables.
 local boss_data =
 {
-    { index=0,  prefab = "deerclops",                      varName = "numKilledDeerclops",       trophyName = "deerclops" },
-    { index=2,  prefab = "moose",                          varName = "numKilledMoose",           trophyName = "moose" },
-    { index=3,  prefab = "dragonfly",                      varName = "numKilledDragonfly",       trophyName = "dragonfly" },
-    { index=5,  prefab = "malbatross",                     varName = "numKilledMalbatross",      trophyName = "malbatross" },
-    { index=6,  prefab = "minotaur",                       varName = "numKilledMinotaur",        trophyName = "minotaur" },
-    { index=7,  prefab = "bearger",                        varName = "numKilledBearger",         trophyName = "bearger" },
-    { index=8,  prefab = "beequeen",                       varName = "numKilledBeequeen",        trophyName = "beequeen" },
-    { index=9,  prefab = "antlion",                        varName = "numKilledAntlion",         trophyName = "antlion" },
-    { index=10, prefab = "toadstool",                      varName = "numKilledToadstool",       trophyName = "toadstool" },
-    { index=11, prefab = "toadstool_dark",                 varName = "numKilledToadstoolMisery", trophyName = "mtoadstool" },
-    { index=12, prefab = "stalker",                        varName = "numKilledStalker",         trophyName = "stalkercave" },
-    { index=13, prefab = "stalker_atrium",                 varName = "numKilledStalkerAtrium",   trophyName = "stalkeratrium" },
-    { index=14, prefab = "crabking",                       varName = "numKilledCrabking",        trophyName = "crabking" },
-    { index=15, prefab = "spiderqueen",                    varName = "numKilledSpiderqueen",     trophyName = "spiderqueen" },
-    { index=16, prefab = "leif",                           varName = "numKilledLeif",            trophyName = "leif" },
-    { index=17, prefab = "leif_sparse",                    varName = "numKilledLeif",            trophyName = "leif" },
-    { index=18, prefab = "eyeofterror",                    varName = "numKilledEyeOfTerror",     trophyName = "eyeofterror" },
-    { index=19, prefab = "alterguardian_phase3",           varName = "numKilledAlterGuardian",   trophyName = "alterguardian" },
-    { index=20, prefab = "lordfruitfly",                   varName = "numKilledLordFruitFly",    trophyName = "lordfruitfly" },
-    { index=25, prefab = "daywalker",                      varName = "numKilledDaywalker",       trophyName = "daywalker" },
-    { index=26, prefab = "daywalker2",                     varName = "numKilledDaywalker2",      trophyName = "daywalker2" },
-    { index=27, prefab = "sharkboi",                       varName = "numKilledSharkboi",        trophyName = "sharkboi" },
-    { index=28, prefab = "rabbitking_aggressive",          varName = "numKilledRabbitKing",      trophyName = "rabbitking" },
-    { index=29, prefab = "worm_boss",                      varName = "numKilledWormBoss",        trophyName = "wormboss" },
-    { index=30, prefab = "mutatedwarg",                    varName = "numKilledMoonWarg",        trophyName = "moonwarg" },
-    { index=31, prefab = "mutateddeerclops",               varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops" },
-    { index=32, prefab = "mutatedbearger",                 varName = "numKilledMoonBearger",     trophyName = "moonbearger" },
-    { index=33, prefab = "alterguardian_phase1_lunarrift", varName = "numKilledRevenant",        trophyName = "alterguardian2" },
-    { index=34, prefab = "wagboss_robot",                  varName = "numKilledWagBoss",         trophyName = "wagbossrobot" },
-    { index=35, prefab = "alterguardian_phase4_lunarrift", varName = "numKilledScion",           trophyName = "alterguardianscion" },
+    { index=0,  prefab = "lordfruitfly",                      varName = "numKilledLordFruitFly",    trophyName = "lordfruitfly"       },
+    { index=1,  prefab = "leif",                              varName = "numKilledLeif",            trophyName = "leif"               },
+    { index=2,  prefab = "leif_sparse",                       varName = "numKilledLeif",            trophyName = "leif"               },
+    { index=3,  prefab = "rabbitking_aggressive",             varName = "numKilledRabbitKing",      trophyName = "rabbitking"         },
+    { index=4,  prefab = "spiderqueen",                       varName = "numKilledSpiderqueen",     trophyName = "spiderqueen"        },
+    { index=5,  prefab = "deerclops",                         varName = "numKilledDeerclops",       trophyName = "deerclops"          },
+    -- index=6 - deerclopsyule
+    { index=7,  prefab = "moose",                             varName = "numKilledMoose",           trophyName = "moose"              },    
+    { index=8,  prefab = "antlion",                           varName = "numKilledAntlion",         trophyName = "antlion"            },
+    { index=9,  prefab = "bearger",                           varName = "numKilledBearger",         trophyName = "bearger"            },
+    { index=10, prefab = "eyeofterror",                       varName = "numKilledEyeOfTerror",     trophyName = "eyeofterror"        },
+    -- index=11 - twinsofterror
+    -- index=12 - klaus
+    -- index=13 - rageklaus
+    { index=14, prefab = "dragonfly",                         varName = "numKilledDragonfly",       trophyName = "dragonfly"          },
+    -- index=15 - ragedragonfly
+    { index=16, prefab = "beequeen",                          varName = "numKilledBeequeen",        trophyName = "beequeen"           },
+    -- index=17 - shadowchess
+    { index=18, prefab = "malbatross",                        varName = "numKilledMalbatross",      trophyName = "malbatross"         },
+    { index=19, prefab = "sharkboi",                          varName = "numKilledSharkboi",        trophyName = "sharkboi"           },
+    { index=20, prefab = "crabking",                          varName = "numKilledCrabking",        trophyName = "crabking"           },
+    { index=21, prefab = "daywalker",                         varName = "numKilledDaywalker",       trophyName = "daywalker"          },
+    { index=22, prefab = "daywalker2",                        varName = "numKilledDaywalker2",      trophyName = "daywalker2"         },
+    { index=23, prefab = "minotaur",                          varName = "numKilledMinotaur",        trophyName = "minotaur"           },
+    { index=24, prefab = "toadstool",                         varName = "numKilledToadstool",       trophyName = "toadstool"          },
+    { index=25, prefab = "toadstool_dark",                    varName = "numKilledToadstoolMisery", trophyName = "mtoadstool"         },
+    { index=26, prefab = "stalker",                           varName = "numKilledStalker",         trophyName = "stalkercave"        },
+    { index=27, prefab = "stalker_atrium",                    varName = "numKilledStalkerAtrium",   trophyName = "stalkeratrium"      },
+    { index=28, prefab = "worm_boss",                         varName = "numKilledWormBoss",        trophyName = "wormboss"           },
+    { index=29, prefab = "shadowthrall_centipede_controller", varName = "numKilledMegaBlight",      trophyName = "megablight"         },
+    { index=30, prefab = "alterguardian_phase3",              varName = "numKilledAlterGuardian",   trophyName = "alterguardian"      },
+    { index=31, prefab = "mutatedwarg",                       varName = "numKilledMoonWarg",        trophyName = "moonwarg"           },
+    { index=32, prefab = "mutateddeerclops",                  varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops"      },
+    { index=33, prefab = "mutatedbearger",                    varName = "numKilledMoonBearger",     trophyName = "moonbearger"        },
+    { index=34, prefab = "alterguardian_phase1_lunarrift",    varName = "numKilledRevenant",        trophyName = "alterguardian2"     },
+    { index=35, prefab = "wagboss_robot",                     varName = "numKilledWagBoss",         trophyName = "wagbossrobot"       },
+    { index=36, prefab = "alterguardian_phase4_lunarrift",    varName = "numKilledScion",           trophyName = "alterguardianscion" },
+    -- index=37 - vaultguard
 }
 
 local boss_prefabs = {}
@@ -134,6 +143,27 @@ local function OnPlayerKilledBoss(player)
                 else
                     --@PRINT: print(modName, "Error: twinmanager is not available.")
                 end
+            elseif victim.prefab == "vault_pillar_guard" and victim.trial ~= nil then
+                local trial = victim.trial
+                local last_guard = true
+
+                for i = 1, 4 do
+                    local guard = trial.components.entitytracker:GetEntity("guard"..i)
+
+                    --@PRINT: print(i, guard, guard and guard._vault_death_triggered)
+
+                    if guard ~= nil and guard ~= victim and not guard._vault_death_triggered then
+                        last_guard = false
+                        break
+                    end
+                end
+
+                if last_guard then
+                    killed = true
+                    BroadcastEventForNearPlayers(victim, data)
+                else
+                    --@PRINT: print(modName, "Error: vault trial is not available.")
+                end
             end
 
             if killed then
@@ -178,6 +208,10 @@ local function OnPlayerKilledBoss(player)
                     manager.numKilledEnragedKlaus = manager.numKilledEnragedKlaus + 1
                     manager:DoAchieve({category=categoryName, name="rageklaus"}, {"numKilledEnragedKlaus"})
                 end
+            elseif victim.prefab == "vault_pillar_guard" and not victim:HasTag("player_aligned") then
+                manager.numKilledVaultGuard = manager.numKilledVaultGuard + 1
+                manager:DoAchieve({category=categoryName, name="vaultguard"}, {"numKilledVaultGuard"})
+                killedBoss = true
             else
                 if victim.prefab == "deerclops" and IsSpecialEventActive(SPECIAL_EVENTS.WINTERS_FEAST) then
                     manager.numKilledDeerclopsYule = manager.numKilledDeerclopsYule + 1
@@ -309,34 +343,26 @@ function RegisterBossAchievementEntries(root)
     local entries =
     {
         {
-            index       = 1,
+            index       = 6,
             name        = "deerclopsyule",
             Record      = function(data) return data and data.numKilledDeerclopsYule end,
             Check       = function(data) return data and data.numKilledDeerclopsYule and data.numKilledDeerclopsYule > 0 or false end,
             isHidden    = true,
         },
         {
-            index       = 4,
-            name        = "ragedragonfly",
-            Record      = function(data) return data and data.numKilledEnragedDragonfly end,
-            Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
-            isHidden    = true,
-            allBossesExcluded = true,
+            index       = 11,
+            name        = "twinsofterror",
+            Record      = function(data) return data and data.numKilledTwinsOfTerror end,
+            Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
         },
         {
-            index       = 21,
-            name        = "shadowchess",
-            Record      = function(data) return data and data.numKilledShadowChess end,
-            Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
-        },
-        {
-            index       = 22,
+            index       = 12,
             name        = "klaus",
             Record      = function(data) return data and data.numKilledKlaus end,
             Check       = function(data) return data and data.numKilledKlaus and data.numKilledKlaus > 0 or false end,
         },
         {
-            index       = 23,
+            index       = 13,
             name        = "rageklaus",
             Record      = function(data) return data and data.numKilledEnragedKlaus end,
             Check       = function(data) return data and data.numKilledEnragedKlaus and data.numKilledEnragedKlaus > 0 or false end,
@@ -344,11 +370,25 @@ function RegisterBossAchievementEntries(root)
             allBossesExcluded = true,
         },
         {
-            index       = 24,
-            name        = "twinsofterror",
-            Record      = function(data) return data and data.numKilledTwinsOfTerror end,
-            Check       = function(data) return data and data.numKilledTwinsOfTerror and data.numKilledTwinsOfTerror > 0 or false end,
+            index       = 15,
+            name        = "ragedragonfly",
+            Record      = function(data) return data and data.numKilledEnragedDragonfly end,
+            Check       = function(data) return data and data.numKilledEnragedDragonfly and data.numKilledEnragedDragonfly > 0 or false end,
+            isHidden    = true,
+            allBossesExcluded = true,
         },
+        {
+            index       = 17,
+            name        = "shadowchess",
+            Record      = function(data) return data and data.numKilledShadowChess end,
+            Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
+        },
+        {
+            index       = 37,
+            name        = "vaultguard",
+            Record      = function(data) return data and data.numKilledVaultGuard end,
+            Check       = function(data) return data and data.numKilledVaultGuard and data.numKilledVaultGuard > 0 or false end,
+        }
     }
 
     local trophyNames = {}

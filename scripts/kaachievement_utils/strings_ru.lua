@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "Падающие звёзды",
         BRIGHTSHADESTAFF_DESC = "Победите в общей сложности 20 существ с помощью посоха из светлоцвета.",
 
+        BRIGHTSHADEPIPE_TITLE = "Лунный Обстрел",
+        BRIGHTSHADEPIPE_DESC = "Уничтожьте 20 существ, связанных с Тенью, с помощью Хаулицера.",
+
         SHADOWSCYTHE_TITLE = "Тёмная жатва",
         SHADOWSCYTHE_DESC = "Победите в общей сложности 20 существ с помощью теневого жнеца.",
+
+        SHADOWBOOMERANG_TITLE = "Теневая Атака",
+        SHADOWBOOMERANG_DESC = "Уничтожьте 20 существ, связанных с Луной, с помощью Глумеранга.",
     },
     HUNT =
     {
@@ -319,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Смерть из глубин",
         WORMBOSS_DESC = "Победите Огромного Глубинного Червя.",
 
+        MEGABLIGHT_TITLE = "Падение Скверны",
+        MEGABLIGHT_DESC = "Победите Мега-Скверну.",
+
         MOONWARG_TITLE = "Покоритель гончих",
         MOONWARG_DESC = "Победите Одержимого Варга.",
 
@@ -336,6 +345,9 @@ ACCOMPLISHMENTS =
 
         ALTERGUARDIANSCION_TITLE = "Небесная мерзость",
         ALTERGUARDIANSCION_DESC = "Победите Небесного Отпрыска.",
+
+        VAULTGUARD_TITLE = "Величественная Оборона",
+        VAULTGUARD_DESC = "Уничтожьте Древние Сторожевые Башни.",
 
         ALLBOSSES_TITLE = "Покоритель Константы",
         ALLBOSSES_DESC = "Победите всех Гигантов.",
@@ -365,6 +377,12 @@ ACCOMPLISHMENTS =
 
         ONETHOUSAND_TITLE = "Легенда",
         ONETHOUSAND_DESC = "Проживите 1000 дней подряд.",
+
+        SAILOR_TITLE = "Приятная Прогулка",
+        SAILOR_DESC = "Проведите чудесный день на воде.",
+
+        SAILOR2_TITLE = "Морской Волк",
+        SAILOR2_DESC = "Проведите 3 дней на воде.",
 
         POWCAKE_TITLE = "* Музыка в лифте *",
         POWCAKE_DESC = "Дайте испортиться Порошковому пирогу, с помощью или без.",
@@ -415,8 +433,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "Дрейфующий лес",
         WATERLOGBIOME_DESC = "Найдите Затонувший лес посреди океана.",
 
+        WHIRLPOOLBIOME_TITLE = "В Пучину Водоворота",
+        WHIRLPOOLBIOME_DESC = "Найдите загадочный Гигантский Водоворот где-то в океане.",
+
+        VENTBIOME_TITLE = "Вулканическое Приключение",
+        VENTBIOME_DESC = "Впервые откройте Фумаролу.",
+
         ATRIUMBIOME_TITLE = "Что лежит за гранью?",
         ATRIUMBIOME_DESC = "Впервые проникните в атриум.",
+
+        VAULTBIOME_TITLE = "Забытые Залы",
+        VAULTBIOME_DESC = "Впервые проникните в Санктум.",
 
         RIFTBIOME_TITLE = "Захватчики из иных миров",
         RIFTBIOME_DESC = "Найдите таинственный разлом где-то в мире.",
@@ -627,7 +654,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "Неудачный день повара",
         FAILEDDISH_DESC = "Потерпите неудачу в общей сложности 10 раз при попытке что-то приготовить.",
 
-        CATCHFISH_TITLE = "Мастер-рыболов",
+        CATCHFISH_TITLE = "Пахнет рыбой",
         CATCHFISH_DESC = "Поймайте всю возможную рыбу.",
         CATCHFISH_LABEL = "Поймано",
 
@@ -635,6 +662,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "Поймайте океанскую рыбу быстрее чем за 30 секунд.",
         FASTFISH_LABEL = "Секунда",
         FASTFISH_LABEL_PLURAL = "Секунд",
+
+        HEAVYFISH_TITLE = "Вне Категорий",
+        HEAVYFISH_DESC = "Поместите на Весы-О-Матик океаническую рыбу весом более 200.00.",
 
         ALLWEAPON_TITLE = "Мастер войны",
         ALLWEAPON_DESC = "Экипируйте всё возможное оружие.",
@@ -748,7 +778,7 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "Я тебе не мамочка",
         SMALLBIRD_DESC = "Станьте свидетелем чуда материнства высоких птиц.",
 
-        ARCHIVESPOWER_TITLE = "Включите свет!",
+        ARCHIVESPOWER_TITLE = "Древние Тайны",
         ARCHIVESPOWER_DESC = "Включите питание архива.",
 
         SOOTHTREE_TITLE = "Древесный шепот",
@@ -784,7 +814,7 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "Музыкальный автомат",
         HUTCH_DESC = "Трансформируйте Хатча в ходячую музыкальную шкатулку.",
 
-        SLURPER_TITLE = "Живая шляпа",
+        SLURPER_TITLE = "Путь Наверх Вприхлёб",
         SLURPER_DESC = "Вынесите Проглота из пещер на поверхность.",
 
         SEWITEM_TITLE = "Быстро и с напёрстком",
@@ -854,6 +884,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "Терраформер",
         ANTLIONHAT_DESC = "Терраформируйте в общей сложности 100 раз с помощью Дёрносборочного шлема.",
         ANTLIONHAT_LABEL = "Терраформировано",
+
+        SHADOWAXE_TITLE = "Серия Убийств",
+        SHADOWAXE_DESC = "Повысьте Теневую Кувалду до максимального уровня.",
 
         MEETWANDERINGTRADER_TITLE = "Знакомое лицо",
         MEETWANDERINGTRADER_DESC = "Встретьте Странствующего торговца, бродящего по миру.",

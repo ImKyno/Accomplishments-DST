@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "Shooting Stars",
         BRIGHTSHADESTAFF_DESC = "Defeat a total of 20 creatures with the Brightshade Staff.",
 
+        BRIGHTSHADEPIPE_TITLE = "Lunar Barrage",
+        BRIGHTSHADEPIPE_DESC = "Defeat a total of 20 Shadow Aligned creatures with the Howlizter.",
+
         SHADOWSCYTHE_TITLE = "Dark Harvest",
         SHADOWSCYTHE_DESC = "Defeat a total of 20 creatures with the Shadow Reaper.",
+
+        SHADOWBOOMERANG_TITLE = "Shadow Assault",
+        SHADOWBOOMERANG_DESC = "Defeat a total of 20 Lunar Aligned creatures with the Gloomerang.",
     },
     HUNT =
     {
@@ -317,7 +323,10 @@ ACCOMPLISHMENTS =
         RABBITKING_DESC = "Defeat the Wrathful Rabbit King.",
 
         WORMBOSS_TITLE = "Death From Below",
-        WORMBOSS_DESC = "Defeat the Great Depth Worm.",
+        WORMBOSS_DESC = "Defeat the Great Depths Worm.",
+
+        MEGABLIGHT_TITLE = "Blightfall",
+        MEGABLIGHT_DESC = "Defeat the Mega Blight.",
 
         MOONWARG_TITLE = "Hound Vanquisher",
         MOONWARG_DESC = "Defeat the Possessed Varg.",
@@ -336,6 +345,9 @@ ACCOMPLISHMENTS =
 
         ALTERGUARDIANSCION_TITLE = "Celestial Abomination",
         ALTERGUARDIANSCION_DESC = "Defeat the Celestial Scion.",
+
+        VAULTGUARD_TITLE = "Towering Defense",
+        VAULTGUARD_DESC = "Defeat the Ancient Guard Towers.",
 
         ALLBOSSES_TITLE = "Conqueror of the Constant",
         ALLBOSSES_DESC = "Defeat all the Giants.",
@@ -366,6 +378,12 @@ ACCOMPLISHMENTS =
         ONETHOUSAND_TITLE = "Legend",
         ONETHOUSAND_DESC = "Survive 1000 consecutive days.",
 
+        SAILOR_TITLE = "Pleasure Cruise",
+        SAILOR_DESC = "Spend a delightful day on the water.",
+
+        SAILOR2_TITLE = "Salty Sailor",
+        SAILOR2_DESC = "Spend 3 days on the water.",
+
         POWCAKE_TITLE = "* Elevator Music *",
         POWCAKE_DESC = "Spoil a Powdercake, with or without assistance.",
         POWCAKE_LABEL = "Spoiled",
@@ -379,7 +397,7 @@ ACCOMPLISHMENTS =
         RUINSBIOME_DESC = "Breach the Ruins for the first time.",
 
         ARCHIVESBIOME_TITLE = "Forbidden Knowledge",
-        ARCHIVESBIOME_DESC = "Breach the Archives for the first time.",
+        ARCHIVESBIOME_DESC = "Breach the Ancient Archives for the first time.",
 
         DECIDUOUSBIOME_TITLE = "Birchnutter",
         DECIDUOUSBIOME_DESC = "Discover the Deciduous Forest for the first time.",
@@ -415,8 +433,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "Drifting Woods",
         WATERLOGBIOME_DESC = "Find a drifting forest in the middle of the ocean.",
 
+        WHIRLPOOLBIOME_TITLE = "Into the Maelstrom",
+        WHIRLPOOLBIOME_DESC = "Find a mysterious Giant Whirlpool somewhere in the ocean.",
+
+        VENTBIOME_TITLE = "Volcanic Venture",
+        VENTBIOME_DESC = "Discover the Fumarole for the first time.",
+
         ATRIUMBIOME_TITLE = "What Lies Beyond?",
-        ATRIUMBIOME_DESC = "Breach the Atrium for the first time.",
+        ATRIUMBIOME_DESC = "Breach the Ancient Atrium for the first time.",
+
+        VAULTBIOME_TITLE = "Forgotten Halls",
+        VAULTBIOME_DESC = "Breach the Ancient Sanctum for the first time.",
 
         RIFTBIOME_TITLE = "Invaders From Beyond",
         RIFTBIOME_DESC = "Find a mysterious Rift somewhere in the world.",
@@ -627,7 +654,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "Bad Cooker Day",
         FAILEDDISH_DESC = "Fail a total of 10 times when trying to cook something.",
 
-        CATCHFISH_TITLE = "Masterfisher",
+        CATCHFISH_TITLE = "Smells Fishy",
         CATCHFISH_DESC = "Catch every fish possible.",
         CATCHFISH_LABEL = "Caught",
 
@@ -635,6 +662,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "Catch an ocean fish under 30 seconds.",
         FASTFISH_LABEL = "Second",
         FASTFISH_LABEL_PLURAL = "Seconds",
+
+        HEAVYFISH_TITLE = "Off The Scales",
+        HEAVYFISH_DESC = "Display an Ocean Fish weighing over 200.00 on the Scale-O-Matic.",
 
         ALLWEAPON_TITLE = "Warmaster",
         ALLWEAPON_DESC = "Equip every weapon possible.",
@@ -714,6 +744,9 @@ ACCOMPLISHMENTS =
         EYETURRET_TITLE = "Impenetrable Defense",
         EYETURRET_DESC = "Build a Houndius Shootius.",
 
+        DEERCLOPSSENTRY_TITLE = "Chilling Aura",
+        DEERCLOPSSENTRY_DESC = "Build an Ice Crystaleyezer.",
+
         FURNACE_TITLE = "Warmth To the Core",
         FURNACE_DESC = "Build a Scaled Furnace.",
 
@@ -748,8 +781,8 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "Not Your Momma",
         SMALLBIRD_DESC = "Witness the miracle of Tallbird motherhood.",
 
-        ARCHIVESPOWER_TITLE = "Turn On The Lights!",
-        ARCHIVESPOWER_DESC = "Turn on the Archives power.",
+        ARCHIVESPOWER_TITLE = "Ancient Secrets",
+        ARCHIVESPOWER_DESC = "Power up the Ancient Archives.",
 
         SOOTHTREE_TITLE = "Tree Whisperer",
         SOOTHTREE_DESC = "Sooth an enraged Treeguard.",
@@ -783,6 +816,9 @@ ACCOMPLISHMENTS =
 
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transform Hutch into a walking music box.",
+
+        HUTCH2_TITLE = "Thornmail",
+        HUTCH2_DESC = "Transform Hutch into a pufferfish.",
 
         SLURPER_TITLE = "Slurping My Way To Surface",
         SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",
@@ -854,6 +890,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "The Terraformer",
         ANTLIONHAT_DESC = "Terraform a total of 100 times with the Turf-Raiser Helm.",
         ANTLIONHAT_LABEL = "Terraformed",
+
+        SHADOWAXE_TITLE = "Killing Spree",
+        SHADOWAXE_DESC = "Raise the Shadow Maul to the maximum level.",
 
         MEETWANDERINGTRADER_TITLE = "A Familiar Face",
         MEETWANDERINGTRADER_DESC = "Meet the Wandering Trader roaming in the world.",

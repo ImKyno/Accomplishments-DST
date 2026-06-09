@@ -10,17 +10,19 @@ local function OnKilledOther(player)
     local manager = player.components.kaachievementmanager
 
     -- Register a variable.
-    manager:RegisterVariable("numKilledHound",       0)
-    manager:RegisterVariable("numKilledWorm",        0)
-    manager:RegisterVariable("numKilledPigman",      0)
-    manager:RegisterVariable("numKilledBunnyman",    0)
-    manager:RegisterVariable("numKilledKrampus",     0)
-    manager:RegisterVariable("numKilledRocky",       0)
-    manager:RegisterVariable("numKilledGhost",       0)
-    manager:RegisterVariable("numKilledShark",       0)
-    manager:RegisterVariable("numDartKilledWalrus",  0)
-    manager:RegisterVariable("numBrightshadeKilled", 0)
-    manager:RegisterVariable("numScytheKilled",      0)
+    manager:RegisterVariable("numKilledHound",           0)
+    manager:RegisterVariable("numKilledWorm",            0)
+    manager:RegisterVariable("numKilledPigman",          0)
+    manager:RegisterVariable("numKilledBunnyman",        0)
+    manager:RegisterVariable("numKilledKrampus",         0)
+    manager:RegisterVariable("numKilledRocky",           0)
+    manager:RegisterVariable("numKilledGhost",           0)
+    manager:RegisterVariable("numKilledShark",           0)
+    manager:RegisterVariable("numDartKilledWalrus",      0)
+    manager:RegisterVariable("numBrightshadeKilled",     0)
+    manager:RegisterVariable("numBrightshadePipeKilled", 0)
+    manager:RegisterVariable("numScytheKilled",          0)
+    manager:RegisterVariable("numShadowBoomerangKilled", 0)
 
     -- Register an event callback function.
     player:ListenForEvent("killed", function(player, data)
@@ -106,6 +108,16 @@ local function OnKilledOther(player)
             if victim.prefab == "walrus" and weapon and weapon.prefab == "blowdart_pipe" then
                 manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
                 manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
+            elseif victim:HasTag("shadow_aligned") and weapon then
+                if weapon.prefab == "houndstooth_blowpipe" or weapon.prefab == "houndstooth_proj" then
+                    manager.numBrightshadePipeKilled = manager.numBrightshadePipeKilled + 1
+                    manager:DoAchieve({category=categoryName, name="brightshadepipe"}, {"numBrightshadePipeKilled"})
+                end
+            elseif victim:HasTag("lunar_aligned") and weapon then
+                if weapon.prefab == "voidcloth_boomerang" or weapon.prefab == "voidcloth_boomerang_proj" then
+                    manager.numShadowBoomerangKilled = manager.numShadowBoomerangKilled + 1
+                    manager:DoAchieve({category=categoryName, name="shadowboomerang"}, {"numShadowBoomerangKilled"})
+                end
             end
         end
     end)
@@ -147,17 +159,19 @@ function RegisterCombatAchievements(inst)
         local player = inst
 
         -- Register network variable on both server and client sides.
-        player.kaAchievementData.numKilledHound       = net_shortint(player.GUID, "numKilledHound")
-        player.kaAchievementData.numKilledWorm        = net_shortint(player.GUID, "numKilledWorm")
-        player.kaAchievementData.numKilledPigman      = net_shortint(player.GUID, "numKilledPigman")
-        player.kaAchievementData.numKilledBunnyman    = net_shortint(player.GUID, "numKilledBunnyman")
-        player.kaAchievementData.numKilledKrampus     = net_shortint(player.GUID, "numKilledKrampus")
-        player.kaAchievementData.numKilledRocky       = net_shortint(player.GUID, "numKilledRocky")
-        player.kaAchievementData.numKilledGhost       = net_shortint(player.GUID, "numKilledGhost")
-        player.kaAchievementData.numKilledShark       = net_shortint(player.GUID, "numKilledShark")
-        player.kaAchievementData.numDartKilledWalrus  = net_shortint(player.GUID, "numDartKilledWalrus")
-        player.kaAchievementData.numBrightshadeKilled = net_shortint(player.GUID, "numBrightshadeKilled")
-        player.kaAchievementData.numScytheKilled      = net_shortint(player.GUID, "numScytheKilled")
+        player.kaAchievementData.numKilledHound           = net_shortint(player.GUID, "numKilledHound")
+        player.kaAchievementData.numKilledWorm            = net_shortint(player.GUID, "numKilledWorm")
+        player.kaAchievementData.numKilledPigman          = net_shortint(player.GUID, "numKilledPigman")
+        player.kaAchievementData.numKilledBunnyman        = net_shortint(player.GUID, "numKilledBunnyman")
+        player.kaAchievementData.numKilledKrampus         = net_shortint(player.GUID, "numKilledKrampus")
+        player.kaAchievementData.numKilledRocky           = net_shortint(player.GUID, "numKilledRocky")
+        player.kaAchievementData.numKilledGhost           = net_shortint(player.GUID, "numKilledGhost")
+        player.kaAchievementData.numKilledShark           = net_shortint(player.GUID, "numKilledShark")
+        player.kaAchievementData.numDartKilledWalrus      = net_shortint(player.GUID, "numDartKilledWalrus")
+        player.kaAchievementData.numBrightshadeKilled     = net_shortint(player.GUID, "numBrightshadeKilled")
+        player.kaAchievementData.numBrightshadePipeKilled = net_shortint(player.GUID, "numBrightshadePipeKilled")
+        player.kaAchievementData.numScytheKilled          = net_shortint(player.GUID, "numScytheKilled")
+        player.kaAchievementData.numShadowBoomerangKilled = net_shortint(player.GUID, "numShadowBoomerangKilled")
 
         -- Server only.
         if not TheNet:GetIsClient() then
@@ -170,7 +184,7 @@ function RegisterCombatAchievements(inst)
         end
     end
 
-    if inst.prefab == "walrus" then
+    if inst.prefab == "walrus" or inst:HasTag("shadow_aligned") or inst:HasTag("lunar_aligned") then
         inst:ListenForEvent("attacked", function(inst, data)
             if inst.components.health and inst.components.health:IsDead() and data.attacker then
                 data.victim = inst
@@ -184,74 +198,73 @@ end
 function RegisterCombatAchievementEntries(root)
     local entries =
     {
-        -- Houndmaster
         {
             name        = "hound",
             Record      = function(data) return data and data.numKilledHound end,
             Check       = function(data) return data and data.numKilledHound and data.numKilledHound >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
         },
-        -- Worms Armageddon
         {
             name        = "worm",
             Record      = function(data) return data and data.numKilledWorm end,
             Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_LARGE or false end,
         },
-        -- Slaughterhouse
         {
             name        = "pigman",
             Record      = function(data) return data and data.numKilledPigman end,
             Check       = function(data) return data and data.numKilledPigman and data.numKilledPigman >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE or false end,
         },
-        -- Hop! Hop! Hop!
         {
             name        = "bunnyman",
             Record      = function(data) return data and data.numKilledBunnyman end,
             Check       = function(data) return data and data.numKilledBunnyman and data.numKilledBunnyman >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDLARGE or false end,
         },
-        -- Naughty And Nice
         {
             name        = "krampus",
             Record      = function(data) return data and data.numKilledKrampus end,
             Check       = function(data) return data and data.numKilledKrampus and data.numKilledKrampus >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL or false end,
         },
-        -- It's Not A Rock!
         {
             name        = "rocky",
             Record      = function(data) return data and data.numKilledRocky end,
             Check       = function(data) return data and data.numKilledRocky and data.numKilledRocky >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_SMALL or false end,
         },
-        -- Phasmophobia
         {
             name        = "ghost",
             Record      = function(data) return data and data.numKilledGhost end,
             RecordLabel = "",
             Check       = function(data) return data and data.numKilledGhost and data.numKilledGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
-        -- Maneater
         {
             name        = "shark",
             Record      = function(data) return data and data.numKilledShark end,
             RecordLabel = "",
             Check       = function(data) return data and data.numKilledShark and data.numKilledShark >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
-        -- Back To You, Friend
         {
             name        = "walrusdart",
             Record      = function(data) return data and data.numDartKilledWalrus end,
             RecordLabel = "",
             Check       = function(data) return data and data.numDartKilledWalrus and data.numDartKilledWalrus >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_TINY or false end,
         },
-        -- Shooting From the Stars
         {
             name        = "brightshadestaff",
             Record      = function(data) return data and data.numBrightshadeKilled end,
             Check       = function(data) return data and data.numBrightshadeKilled and data.numBrightshadeKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         },
-        -- Dark Harvest
+        {
+            name        = "brightshadepipe",
+            Record      = function(data) return data and data.numBrightshadePipeKilled end,
+            Check       = function(data) return data and data.numBrightshadePipeKilled and data.numBrightshadePipeKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+        },
         {
             name        = "shadowscythe",
             Record      = function(data) return data and data.numScytheKilled end,
             Check       = function(data) return data and data.numScytheKilled and data.numScytheKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
+        },
+        {
+            name        = "shadowboomerang",
+            Record      = function(data) return data and data.numShadowBoomerangKilled end,
+            Check       = function(data) return data and data.numShadowBoomerangKilled and data.numShadowBoomerangKilled >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED or false end,
         }
     }
 

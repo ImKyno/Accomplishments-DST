@@ -49,6 +49,7 @@ local bool_variables =
     hasTamedBeefalo             = false,
     hasObtainedPotatoCup        = false,
     hasBuiltEyeTurret           = false,
+    hasBuiltDeerclopsSentry     = false,
     hasOneHp                    = false,
     hasPickedUpRose             = false,
     hasWitnessedWere            = false,
@@ -61,6 +62,7 @@ local bool_variables =
     hasTeleportedOneself        = false,
     hasWitnessedOpalStaff       = false,
     hasWitnessedHutch           = false,
+    hasWitnessedHutch2          = false,
     hasWitnessedChester         = false,
     hasSewnItem                 = false,
     hasWornSlurperOutOfCave     = false,
@@ -87,6 +89,8 @@ local bool_variables =
     hasMetWagstaff              = false,
     hasMetCharlie               = false,
     hasMetWanderingTrader       = false,
+    hasWeightedHeavyFish        = false,
+    hasLeveledShadowAxe         = false,
 }
 
 local function IsNearPrefabs(inst, prefabList, radius)
@@ -504,6 +508,9 @@ local function SetupPlayerFunctions(player)
             elseif data.prefab == "eyeturret_item" then
                 manager["hasBuiltEyeTurret"] = true
                 manager:DoAchieve({category=categoryName, name="eyeturret"}, {"hasBuiltEyeTurret"})
+            elseif data.prefab == "deerclopseyeball_sentryward_kit" then
+                manager["hasBuiltDeerclopsSentry"] = true
+                manager:DoAchieve({category=categoryName, name="deerclopssentry"}, {"hasBuiltDeerclopsSentry"})
             elseif data.prefab == "lunar_forge_kit" then
                 manager["hasBuiltLunarForge"] = true
                 manager:DoAchieve({category=categoryName, name="lunarforge"}, {"hasBuiltLunarForge"})
@@ -669,6 +676,13 @@ local function SetupPlayerFunctions(player)
         end
     end)
 
+    player:ListenForEvent("ka_WitnessedHutchChester2", function(inst, which)
+        if which == "hutch" then
+            manager.hasWitnessedHutch2 = true
+            manager:DoAchieve({category=categoryName, name="hutch2"}, {"hasWitnessedHutch2"})
+        end
+    end)
+
     player:ListenForEvent("repair", function(inst, which)
         manager.hasSewnItem = true
         manager:DoAchieve({category=categoryName, name="sewitem"}, {"hasSewnItem"})
@@ -694,6 +708,7 @@ local function SetupPlayerFunctions(player)
             if data.item.prefab == "hermit_cracked_pearl" or data.item.prefab == "hermit_pearl" then
                 manager["hasHeldPearl"] = true
                 manager:DoAchieve({category=categoryName, name="hermitquest"}, {"hasHeldPearl"})
+            end
             ]]--
             if data.item.recipetouse ~= nil then -- Relic blueprints.
                 for k,_ in pairs(relics) do
@@ -853,6 +868,16 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("ka_DugTurfWithAntlionHat", function(inst)
         manager["numDugTurfsWithAntlionHat"] = manager["numDugTurfsWithAntlionHat"] + 1
         manager:DoAchieve({category=categoryName, name="antlionhat"}, {"numDugTurfsWithAntlionHat"})
+    end)
+
+    player:ListenForEvent("ka_HeavyFishWeighted", function(inst)
+        manager["hasWeightedHeavyFish"] = true
+        manager:DoAchieve({category=categoryName, name="heavyfish"}, {"hasWeightedHeavyFish"})
+    end)
+
+    player:ListenForEvent("ka_ShadowAxeLeveled", function(inst)
+        manager["hasLeveledShadowAxe"] = true
+        manager:DoAchieve({category=categoryName, name="shadowaxe"}, {"hasLeveledShadowAxe"})
     end)
 end
 
@@ -1265,6 +1290,13 @@ local function SetupChesterAndHutchFunctions(inst)
                             "ka_WitnessedHutchChester",
                             inst.prefab)
                     end)
+                elseif current_form == "FUGU" then
+                    inst:DoTaskInTime(1.5, function()
+                        BroadcastEvent(inst,
+                            TUNING.KAACHIEVEMENT.ACTIVITY.HUTCH_WITNESS_RANGE,
+                            "ka_WitnessedHutchChester2",
+                            inst.prefab)
+                    end)
                 end
             end
         elseif data.statename == "transition" then
@@ -1455,6 +1487,39 @@ local function SetupStewerFunctions(inst)
     end
 end
 
+-- SetupTrophyscaleFishFunctions(inst)
+local function SetupTrophyscaleFishFunctions(inst)
+    inst:ListenForEvent("onnewtrophy", function(inst, data)
+        if data == nil or data.doer == nil or data.new == nil or data.new.weight == nil then
+            return
+        end
+
+        if data.new.weight > TUNING.KAACHIEVEMENT.ACTIVITY.HEAVY_FISH_WEIGHT_MIN then
+            data.doer:PushEvent("ka_HeavyFishWeighted", {scale=inst,weight=data.new.weight,fishdata=data.new})
+        end
+    end)
+end
+
+-- SetupShadowAxeFunctions(inst)
+local function SetupShadowAxeFunctions(inst)
+    local _TryLevelingUp = inst.TryLevelingUp
+
+    inst.TryLevelingUp = function(inst, ...)
+        local oldlevel = inst.level
+        local leveled = _TryLevelingUp(inst, ...)
+        local maxlevel = #TUNING.SHADOW_BATTLEAXE.LEVEL_THRESHOLDS
+
+        if leveled and oldlevel < maxlevel and inst.level == maxlevel then
+            local owner = inst._owner
+            if owner ~= nil then
+                owner:PushEvent("ka_ShadowAxeLeveled", {weapon = inst})
+            end
+        end
+
+        return leveled
+    end
+end
+
 -- RegisterXxxxAchievements(inst)
 _G[string.format("Register%sAchievements", categoryName)] = function(inst)
     if inst:HasTag("player") then
@@ -1508,7 +1573,7 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupKrampusSackFunctions(inst)
         elseif inst.prefab == "bundle" then
             SetupBundleFunctions(inst)
-        elseif inst.prefab == "pandoraschest" then
+        elseif inst.prefab == "pandoraschest" or inst.prefab == "minotaurchest" or inst.prefab == "chest_mimic" then
             SetupPandorasChestFunctions(inst)
         elseif inst.prefab == "krampus" then
             SetupKrampusFunctions(inst)
@@ -1542,6 +1607,10 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
             SetupWanderingTraderFunctions(inst)
         elseif inst.prefab == "balatro_machine" then
             SetupJimboFunctions(inst)
+        elseif inst.prefab == "trophyscale_fish" then
+            SetupTrophyscaleFishFunctions(inst)
+        elseif inst.prefab == "shadow_battleaxe" then
+            SetupShadowAxeFunctions(inst)
         end
 
         if inst.components.stewer ~= nil then
@@ -1633,6 +1702,11 @@ _G[registerEntriesFuncName] = function(root)
                     return data and data.timeFastFished and data.timeFastFished ~= 0 and
                         data.timeFastFished <= 30 -- MEDLARGE is now 40.
                 end,
+        },
+        {
+            name        = "heavyfish",
+            Record      = function(data) return data and data.hasWeightedHeavyFish end,
+            Check       = function(data) return data and data.hasWeightedHeavyFish or false end,
         },
         {
             name        = "allweapon",
@@ -1783,6 +1857,11 @@ _G[registerEntriesFuncName] = function(root)
             Check       = function(data) return data and data.hasBuiltEyeTurret or false end,
         },
         {
+            name        = "deerclopssentry",
+            Record      = function(data) return data and data.hasBuiltDeerclopsSentry end,
+            Check       = function(data) return data and data.hasBuiltDeerclopsSentry or false end,
+        },
+        {
             name        = "furnace",
             Record      = function(data) return data and data.hasBuiltFurnace end,
             Check       = function(data) return data and data.hasBuiltFurnace or false end,
@@ -1899,6 +1978,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "hutch",
             Record      = function(data) return data and data.hasWitnessedHutch end,
             Check       = function(data) return data and data.hasWitnessedHutch or false end,
+        },
+        {
+            name        = "hutch2",
+            Record      = function(data) return data and data.hasWitnessedHutch2 end,
+            Check       = function(data) return data and data.hasWitnessedHutch2 or false end,
         },
         {
             name        = "slurper",
@@ -2033,6 +2117,11 @@ _G[registerEntriesFuncName] = function(root)
             name        = "antlionhat",
             Record      = function(data) return data and data.numDugTurfsWithAntlionHat end,
             Check       = function(data) return data and data.numDugTurfsWithAntlionHat and data.numDugTurfsWithAntlionHat >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE end,
+        },
+        {
+            name        = "shadowaxe",
+            Record      = function(data) return data and data.hasLeveledShadowAxe end,
+            Check       = function(data) return data and data.hasLeveledShadowAxe or false end,
         },
         {
             name        = "meetwanderingtrader",

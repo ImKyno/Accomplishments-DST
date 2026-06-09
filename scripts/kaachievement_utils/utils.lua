@@ -695,19 +695,32 @@ function KaFindTrophyImageAtlas(trophy_category, trophy_name)
     -- These textures are defined in achievements_images2.xml
     local atlas2_trophies =
     {
+        "activity_deerclopssentry",
+        "activity_heavyfish",
+        "activity_hutch2",
         "activity_jimbo",
         "activity_mastertrader",
         "activity_meetwanderingtrader",
+        "activity_shadowaxe",
         "activity_rabbitkingtrade",
         "boss_alterguardian2",
         "boss_alterguardianscion",
         "boss_daywalker2",
+        "boss_megablight",
         "boss_moonbearger",
         "boss_moondeerclops",
         "boss_moonwarg",
         "boss_rabbitking",
         "boss_sharkboi",
+        "boss_vaultguard",
         "boss_wagbossrobot",
+        "combat_brightshadepipe",
+        "combat_shadowboomerang",
+        "exploration_vaultbiome",
+        "exploration_ventbiome",
+        "exploration_whirlpoolbiome",
+        "time_sailor",
+        "time_sailor2",
     }
 
     if table.contains(atlas2_trophies, string.format("%s_%s", string.lower(trophy_category), string.lower(trophy_name))) then

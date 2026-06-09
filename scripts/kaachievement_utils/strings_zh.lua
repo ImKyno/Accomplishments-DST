@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "流星",
         BRIGHTSHADESTAFF_DESC = "使用亮茄法杖总共击败 20 个生物。",
 
+        BRIGHTSHADEPIPE_TITLE = "月光齐射",
+        BRIGHTSHADEPIPE_DESC = "使用嚎鸣炮累计击败20只暗影阵营生物。",
+
         SHADOWSCYTHE_TITLE = "黑暗收割",
         SHADOWSCYTHE_DESC = "使用暗影镰刀总共击败 20 个生物。",
+
+        SHADOWBOOMERANG_TITLE = "暗影突袭",
+        SHADOWBOOMERANG_DESC = "使用幽暗回旋镖累计击败20只月亮阵营生物。",
     },
     HUNT =
     {
@@ -316,6 +322,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "来自地底的死亡",
         WORMBOSS_DESC = "击败深渊巨虫。",
 
+        MEGABLIGHT_TITLE = "疫灾陨落",
+        MEGABLIGHT_DESC = "击败超级疫灾。",
+
         MOONWARG_TITLE = "猎犬征服者",
         MOONWARG_DESC = "击败被附身的座狼。",
 
@@ -333,6 +342,9 @@ ACCOMPLISHMENTS =
 
         ALTERGUARDIANSCION_TITLE = "天体异形",
         ALTERGUARDIANSCION_DESC = "击败天体后裔。",
+
+        VAULTGUARD_TITLE = "高耸防线",
+        VAULTGUARD_DESC = "击败远古守卫塔。",
 
         ALLBOSSES_TITLE = "巨兽征服者",
         ALLBOSSES_DESC = "击败所有巨兽首领。",
@@ -362,6 +374,12 @@ ACCOMPLISHMENTS =
 
         ONETHOUSAND_TITLE = "传奇",
         ONETHOUSAND_DESC = "连续生存 1000 天。",
+
+        SAILOR_TITLE = "愉快巡航",
+        SAILOR_DESC = "在水上度过愉快的一天。",
+
+        SAILOR2_TITLE = "老水手",
+        SAILOR2_DESC = "在水上度过3天。",
 
         POWCAKE_TITLE = "*电音*",
         POWCAKE_DESC = "在有或没有帮助的情况下让粉蛋糕腐烂。",
@@ -412,8 +430,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "海上森林",
         WATERLOGBIOME_DESC = "在海洋中找到一片海带森林。",
 
+        WHIRLPOOLBIOME_TITLE = "驶入漩涡",
+        WHIRLPOOLBIOME_DESC = "在海洋某处找到神秘的巨型漩涡。",
+
+        VENTBIOME_TITLE = "火山探险",
+        VENTBIOME_DESC = "首次发现喷气孔区域。",
+
         ATRIUMBIOME_TITLE = "后面是什么？",
         ATRIUMBIOME_DESC = "第一次探索远古大门。",
+
+        VAULTBIOME_TITLE = "遗忘殿堂",
+        VAULTBIOME_DESC = "首次闯入圣所。",
 
         RIFTBIOME_TITLE = "来自上空的侵略者",
         RIFTBIOME_DESC = "在地表找到天体裂隙。",
@@ -624,7 +651,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "糟糕的炊具日",
         FAILEDDISH_DESC = "尝试烹饪时总共失败了 10 次。",
 
-        CATCHFISH_TITLE = "钓鱼大师",
+        CATCHFISH_TITLE = "有鱼腥味",
         CATCHFISH_DESC = "钓到所有可能的鱼。",
         CATCHFISH_LABEL = "已钓过",
 
@@ -632,6 +659,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "在 30 秒内钓到一条海鱼。",
         FASTFISH_LABEL = "秒",
         FASTFISH_LABEL_PLURAL = "秒",
+
+        HEAVYFISH_TITLE = "重量级选手",
+        HEAVYFISH_DESC = "在自动称重器上展示一条重量超过200.00的海洋鱼类。",
 
         ALLWEAPON_TITLE = "战帅",
         ALLWEAPON_DESC = "装备所有可能的武器。",
@@ -711,6 +741,9 @@ ACCOMPLISHMENTS =
         EYETURRET_TITLE = "进攻就是最好的防御",
         EYETURRET_DESC = "建造眼球炮塔。",
 
+        DEERCLOPSSENTRY_TITLE = "冰寒光环",
+        DEERCLOPSSENTRY_DESC = "建造一个冰晶眼。",
+
         FURNACE_TITLE = "暖到心里了",
         FURNACE_DESC = "建造鳞片火炉。",
 
@@ -745,7 +778,7 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "不是你妈妈",
         SMALLBIRD_DESC = "孵化高脚鸟蛋。",
 
-        ARCHIVESPOWER_TITLE = "打开灯！",
+        ARCHIVESPOWER_TITLE = "远古秘辛",
         ARCHIVESPOWER_DESC = "激活档案馆电源。",
 
         SOOTHTREE_TITLE = "树语者",
@@ -781,7 +814,10 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "点唱机",
         HUTCH_DESC = "将哈奇变成冰切斯特。",
 
-        SLURPER_TITLE = "活帽",
+        HUTCH2_TITLE = "尖刺护甲",
+        HUTCH2_DESC = "将哈奇变成河豚。",
+
+        SLURPER_TITLE = "一路猛吸到地表",
         SLURPER_DESC = "把缀食者从洞穴带到地表。",
 
         SEWITEM_TITLE = "快速顶针",
@@ -851,6 +887,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "地形改造家",
         ANTLIONHAT_DESC = "使用沙漠护目镜改变 100 次地形。",
         ANTLIONHAT_LABEL = "已改变",
+
+        SHADOWAXE_TITLE = "杀戮狂潮",
+        SHADOWAXE_DESC = "将暗影重槌提升至最高等级。",
 
         MEETWANDERINGTRADER_TITLE = "熟悉的面孔",
         MEETWANDERINGTRADER_DESC = "遇见在世界中游荡的游商。",

@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "我要代替月亮懲罰你！",
         BRIGHTSHADESTAFF_DESC = "使用 Brightshade Staff 殺死 20 隻生物。",
 
+        BRIGHTSHADEPIPE_TITLE = "月光齊射",
+        BRIGHTSHADEPIPE_DESC = "使用嚎鳴炮累計擊敗20隻暗影陣營生物。",
+
         SHADOWSCYTHE_TITLE = "割韭菜",
         SHADOWSCYTHE_DESC = "使用 Shadow Reaper 擊殺共 20 個生物。",
+
+        SHADOWBOOMERANG_TITLE = "暗影突襲",
+        SHADOWBOOMERANG_DESC = "使用幽暗迴旋鏢累計擊敗20隻月亮陣營生物。",
     },
     HUNT =
     {
@@ -319,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "來自地底的死亡",
         WORMBOSS_DESC = "擊敗深淵巨蟲。",
 
+        MEGABLIGHT_TITLE = "疫災殞落",
+        MEGABLIGHT_DESC = "擊敗超級疫災。",
+
         MOONWARG_TITLE = "獵犬征服者",
         MOONWARG_DESC = "擊敗被附身的瓦格。",
 
@@ -336,6 +345,9 @@ ACCOMPLISHMENTS =
 
         ALTERGUARDIANSCION_TITLE = "天界畸變體",
         ALTERGUARDIANSCION_DESC = "擊敗天界後裔。",
+
+        VAULTGUARD_TITLE = "高聳防線",
+        VAULTGUARD_DESC = "擊敗遠古守衛塔。",
 
         ALLBOSSES_TITLE = "征服者入侵",
         ALLBOSSES_DESC = "擊敗所有頭目。",
@@ -365,6 +377,12 @@ ACCOMPLISHMENTS =
 
         ONETHOUSAND_TITLE = "跟鬼一樣",
         ONETHOUSAND_DESC = "生存 1000 天。",
+
+        SAILOR_TITLE = "愉快巡航",
+        SAILOR_DESC = "在水上度過愉快的一天。",
+
+        SAILOR2_TITLE = "老水手",
+        SAILOR2_DESC = "在水上度過2天。",
 
         POWCAKE_TITLE = "別等到一千年以後",
         POWCAKE_DESC = "讓一個粉末蛋糕腐壞，無論用什麼方法。",
@@ -415,8 +433,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "漂流樹林",
         WATERLOGBIOME_DESC = "在大海之中發現一座浮在水上的森林。",
 
+        WHIRLPOOLBIOME_TITLE = "駛入漩渦",
+        WHIRLPOOLBIOME_DESC = "在海洋某處找到神秘的巨型漩渦。",
+
+        VENTBIOME_TITLE = "火山探險",
+        VENTBIOME_DESC = "首次發現噴氣孔區域。",
+
         ATRIUMBIOME_TITLE = "這通往哪裡？",
         ATRIUMBIOME_DESC = "第一次到達中庭。",
+
+        VAULTBIOME_TITLE = "遺忘殿堂",
+        VAULTBIOME_DESC = "首次闖入聖所。",
 
         RIFTBIOME_TITLE = "植物殺手傳送門",
         RIFTBIOME_DESC = "找到神秘的裂隙。",
@@ -627,7 +654,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "今天是不適合煮飯的一天",
         FAILEDDISH_DESC = "烹飪的時候，總共煮出 10 次失敗料理。",
 
-        CATCHFISH_TITLE = "釣魚大師",
+        CATCHFISH_TITLE = "有魚腥味",
         CATCHFISH_DESC = "釣到每一種魚。",
         CATCHFISH_LABEL = "已釣過",
 
@@ -635,6 +662,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "在 30 秒內釣起一隻魚。",
         FASTFISH_LABEL = "秒",
         FASTFISH_LABEL_PLURAL = "秒",
+
+        HEAVYFISH_TITLE = "重量級選手",
+        HEAVYFISH_DESC = "在自動秤重器上展示一條重量超過200.00的海洋魚類。",
 
         ALLWEAPON_TITLE = "軍火商",
         ALLWEAPON_DESC = "裝備過每一種武器。",
@@ -714,6 +744,9 @@ ACCOMPLISHMENTS =
         EYETURRET_TITLE = "固若金湯",
         EYETURRET_DESC = "建造一個狗狗射射塔。",
 
+        DEERCLOPSSENTRY_TITLE = "冰寒光環",
+        DEERCLOPSSENTRY_DESC = "建造一個冰晶眼。",
+
         FURNACE_TITLE = "暖到心坎裡",
         FURNACE_DESC = "建造一個龍鱗火爐。",
 
@@ -748,7 +781,7 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "你的媽媽不是你的媽媽",
         SMALLBIRD_DESC = "見證高腳鳥媽媽母愛的奇蹟。",
 
-        ARCHIVESPOWER_TITLE = "又是我第一個到辦公室",
+        ARCHIVESPOWER_TITLE = "遠古秘辛",
         ARCHIVESPOWER_DESC = "喚醒遠古檔案室的力量。",
 
         SOOTHTREE_TITLE = "別打我，我是環保人士。",
@@ -784,7 +817,10 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "點唱機",
         HUTCH_DESC = "讓哈奇變成一個移動音樂盒。",
 
-        SLURPER_TITLE = "活生生的帽子",
+        HUTCH2_TITLE = "尖刺護甲",
+        HUTCH2_DESC = "將哈奇變成河豚。",
+
+        SLURPER_TITLE = "一路猛吸到地表",
         SLURPER_DESC = "把一隻啜食獸從洞穴帶到地表。",
 
         SEWITEM_TITLE = "慈母手中線",
@@ -854,6 +890,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "都更大師",
         ANTLIONHAT_DESC = "使用 Turf-Raiser Helm 來鏟起 100 張地皮。",
         ANTLIONHAT_LABEL = "已鏟起",
+
+        SHADOWAXE_TITLE = "殺戮狂潮",
+        SHADOWAXE_DESC = "將暗影重槌提升至最高等級。",
 
         MEETWANDERINGTRADER_TITLE = "熟悉的面孔",
         MEETWANDERINGTRADER_DESC = "遇見在世界中遊蕩的流浪商人。",

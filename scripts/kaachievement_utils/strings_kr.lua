@@ -11,7 +11,7 @@ ACCOMPLISHMENTS =
         TITLE_MISSING = "제목 없음",
         DESC_MISSING = "설명 없음",
         TITLE_HIDDEN = "숨겨진 도전과제",
-        DESC_HIDDEN = "아직 밝혀지지 않은 도전과제입니다.",
+        DESC_HIDDEN = "아직 밝혀지지 않은 도전과제입니다",
         FINISHED_TIME = "%s일",
         FINISHED_TIME_UNKNOWN = "일자 불명",
         FINISHED_IRL_TIME_FMT = "%X %x",  -- https://www.lua.org/pil/22.1.html
@@ -78,7 +78,7 @@ ACCOMPLISHMENTS =
             DELETE = "진행 상황 초기화",
             DELETE_HOVER = "도전과제 진행 상황 초기화",
             DELETE_TITLE = "초기화하시겠습니까?",
-            DELETE_DESC = "정말로 도전과제 데이터를 초기화하시겠습니까?\n(이 작업은 되돌릴 수 없습니다.)",
+            DELETE_DESC = "정말로 도전과제 데이터를 초기화하시겠습니까?\n(이 작업은 되돌릴 수 없습니다)",
 
             LANG = "언어 선택",
             HOTKEY = "단축키 설정",
@@ -88,8 +88,8 @@ ACCOMPLISHMENTS =
         {
             DELETE = "삭제",
             DELETE_TITLE = "삭제하시겠습니까?",
-            DELETE_DESC = "정말로 이 데이터를 삭제하시겠습니까?\n(다음 번 서버에 접속할 때 데이터가 삭제되었음을\n서버에서 알리게 될 것입니다.)",
-            EMPTY = "아직 달성한 도전과제가 없습니다.",
+            DELETE_DESC = "정말로 이 데이터를 삭제하시겠습니까?\n(다음 번 서버에 접속할 때 데이터가 삭제되었음을\n서버에서 알리게 될 것입니다)",
+            EMPTY = "아직 달성한 도전과제가 없습니다",
         },
         SERVER_LIST =
         {
@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "별을 쏘다",
         BRIGHTSHADESTAFF_DESC = "빛말풀 지팡이로 생물 20마리 처치",
 
+        BRIGHTSHADEPIPE_TITLE = "달의 포화",
+        BRIGHTSHADEPIPE_DESC = "하울리처로 그림자 정렬 생명체 20마리를 처치하세요",
+
         SHADOWSCYTHE_TITLE = "어둠의 수확",
         SHADOWSCYTHE_DESC = "그림자 수확낫으로 생물 20마리 처치",
+
+        SHADOWBOOMERANG_TITLE = "그림자 강습",
+        SHADOWBOOMERANG_DESC = "글루메랑으로 달 정렬 생명체 20마리를 처치하세요",
     },
     HUNT =
     {
@@ -209,8 +215,8 @@ ACCOMPLISHMENTS =
         WARG_TITLE = "큰 멍멍이",
         WARG_DESC = "바르그 사냥",
 
-        GINGERBREADWARG_TITLE = "Bittersweet",
-        GINGERBREADWARG_DESC = "Hunt down a Gingerbread Varg.",
+        GINGERBREADWARG_TITLE = "씁쓸하면서도 달콤한",
+        GINGERBREADWARG_DESC = "진저브레드 바르그를 찾아라",
 
         SPAT_TITLE = "단조 작업",
         SPAT_DESC = "점액양 사냥",
@@ -305,37 +311,43 @@ ACCOMPLISHMENTS =
         DAYWALKER_DESC = "악몽화된 늑대돼지 처치",
 
         DAYWALKER2_TITLE = "잡동사니 수집가",
-        DAYWALKER2_DESC = "엉성한 늑대돼지를 물리치세요.",
+        DAYWALKER2_DESC = "엉성한 늑대돼지를 물리치세요",
 
         DEERCLOPSYULE_TITLE = "온 세상이 빨개",
         DEERCLOPSYULE_DESC = "겨울 축제 이벤트 동안에 외눈사슴 처치",
 
         SHARKBOI_TITLE = "동상",
-        SHARKBOI_DESC = "프로스트조를 처치하세요.",
+        SHARKBOI_DESC = "프로스트조를 처치하세요",
     
         RABBITKING_TITLE = "고기 금지",
-        RABBITKING_DESC = "분노한 토끼 왕을 처치하세요.",
+        RABBITKING_DESC = "분노한 토끼 왕을 처치하세요",
 
         WORMBOSS_TITLE = "지하에서 온 죽음",
-        WORMBOSS_DESC = "거대한 심연의 벌레를 처치하세요.",
+        WORMBOSS_DESC = "거대한 심연의 벌레를 처치하세요",
+
+        MEGABLIGHT_TITLE = "역병의 몰락",
+        MEGABLIGHT_DESC = "메가 블라이트를 처치하세요",
 
         MOONWARG_TITLE = "하운드 정복자",
-        MOONWARG_DESC = "빙의된 바르그를 처치하세요.",
+        MOONWARG_DESC = "빙의된 바르그를 처치하세요",
 
         MOONDEERCLOPS_TITLE = "결정화",
-        MOONDEERCLOPS_DESC = "크리스탈 디어클롭스를 처치하세요.",
+        MOONDEERCLOPS_DESC = "크리스탈 디어클롭스를 처치하세요",
 
         MOONBEARGER_TITLE = "탱크 소탕",
-        MOONBEARGER_DESC = "장갑 베어저를 처치하세요.",
+        MOONBEARGER_DESC = "장갑 베어저를 처치하세요",
 
         WAGBOSSROBOT_TITLE = "과학의 달콤한 향기",
-        WAGBOSSROBOT_DESC = "깨달은 W.A.R.B.O.T.를 처치하세요.",
+        WAGBOSSROBOT_DESC = "깨달은 W.A.R.B.O.T.를 처치하세요",
 
         ALTERGUARDIAN2_TITLE = "재대결!",
-        ALTERGUARDIAN2_DESC = "천상의 레버넌트를 처치하세요.",
+        ALTERGUARDIAN2_DESC = "천상의 레버넌트를 처치하세요",
 
         ALTERGUARDIANSCION_TITLE = "천상의 흉물",
-        ALTERGUARDIANSCION_DESC = "천상의 사이언을 처치하세요.",
+        ALTERGUARDIANSCION_DESC = "천상의 사이언을 처치하세요",
+
+        VAULTGUARD_TITLE = "우뚝 선 방어선",
+        VAULTGUARD_DESC = "고대 경비 탑들을 파괴하세요",
 
         ALLBOSSES_TITLE = "콘스탄트 정복",
         ALLBOSSES_DESC = "모든 거인 처치",
@@ -365,6 +377,12 @@ ACCOMPLISHMENTS =
 
         ONETHOUSAND_TITLE = "전설",
         ONETHOUSAND_DESC = "1000일 연속 생존",
+
+        SAILOR_TITLE = "유람선 여행",
+        SAILOR_DESC = "물 위에서 즐거운 하루를 보내세요",
+
+        SAILOR2_TITLE = "짠내 나는 선원",
+        SAILOR2_DESC = "물 위에서 3일을 보내세요",
 
         POWCAKE_TITLE = "(대충 클래식 음악)",
         POWCAKE_DESC = "수단 방법 가리지 않고 파우더케이크 썩게 하기",
@@ -404,7 +422,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "달섬에 발을 들임",
 
         HERMITBIOME_TITLE = "외로운 게",
-        HERMITBIOME_DESC = "은둔자의 집을 처음으로 찾아보세요.",
+        HERMITBIOME_DESC = "은둔자의 집을 처음으로 찾아보세요",
 
         OASISBIOME_TITLE = "우린 예전에 다 끝났어",
         OASISBIOME_DESC = "사막 한가운데의 수상한 호숫가에 발을 들임",
@@ -415,8 +433,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "떠 다니는 나무",
         WATERLOGBIOME_DESC = "바다 한가운데의 숲에 발을 들임",
 
+        WHIRLPOOLBIOME_TITLE = "소용돌이의 심장부로",
+        WHIRLPOOLBIOME_DESC = "바다 어딘가에 있는 신비한 거대 소용돌이를 발견하세요",
+
+        VENTBIOME_TITLE = "화산 탐험",
+        VENTBIOME_DESC = "처음으로 분기공 지대를 발견하세요",
+
         ATRIUMBIOME_TITLE = "저 너머엔 무엇이?",
         ATRIUMBIOME_DESC = "아트리움에 발을 들임",
+
+        VAULTBIOME_TITLE = "잊혀진 전당",
+        VAULTBIOME_DESC = "처음으로 성소에 진입하세요",
 
         RIFTBIOME_TITLE = "저 너머의 침략자",
         RIFTBIOME_DESC = "지상에 생성된 수수께끼의 균열 발견",
@@ -618,7 +645,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "슈퍼 도우미!",
-        HERMITQUEST_DESC = "심술궂은 은둔자와 최대 친밀도를 달성하세요.",
+        HERMITQUEST_DESC = "심술궂은 은둔자와 최대 친밀도를 달성하세요",
 
         COOKBOOK_TITLE = "헬스 키친",
         COOKBOOK_DESC = "모든 종류의 음식 조리",
@@ -627,7 +654,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "요리솥 최악의 날",
         FAILEDDISH_DESC = "요리를 10번 망침",
 
-        CATCHFISH_TITLE = "강태공",
+        CATCHFISH_TITLE = "생선 냄새가 나요",
         CATCHFISH_DESC = "모든 종류의 물고기 낚음",
         CATCHFISH_LABEL = "잡음",
 
@@ -635,6 +662,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "찌 던지고 30초 안에 물고기 낚음",
         FASTFISH_LABEL = "초",
         FASTFISH_LABEL_PLURAL = "초",
+
+        HEAVYFISH_TITLE = "엄청난 무게",
+        HEAVYFISH_DESC = "무게가 200.00을 초과하는 바다 물고기를 저울측정기에 전시하세요",
 
         ALLWEAPON_TITLE = "전쟁광",
         ALLWEAPON_DESC = "모든 종류의 무기 장착",
@@ -644,12 +674,12 @@ ACCOMPLISHMENTS =
         PIGKINGMG_DESC = "돼지왕의 미니게임 승리",
 
         JIMBO_TITLE = "하이 스테이크스",
-        JIMBO_DESC = "짐보의 미니게임에서 최소 600점을 획득하세요.",
+        JIMBO_DESC = "짐보의 미니게임에서 최소 600점을 획득하세요",
         JIMBO_LABEL = "점수",
         JIMBO_LABEL_PLURAL = "점수",
 
         CRITTER_TITLE = "충직한 반려",
-        CRITTER_DESC = "북슬북슬 귀여운 동물친구 입양.",
+        CRITTER_DESC = "북슬북슬 귀여운 동물친구 입양",
 
         BEECROWN_TITLE = "즈언하!",
         BEECROWN_DESC = "여왕벌 왕관을 쓰고 다른 플레이어의 절 받기",
@@ -714,6 +744,9 @@ ACCOMPLISHMENTS =
         EYETURRET_TITLE = "뚫리지 않는 방패",
         EYETURRET_DESC = "하운디우스 슈티우스 건설",
 
+        DEERCLOPSSENTRY_TITLE = "차가운 기운",
+        DEERCLOPSSENTRY_DESC = "얼음 크리스탈아이저를 건설하세요",
+
         FURNACE_TITLE = "뼛속까지 따뜻하게",
         FURNACE_DESC = "용비늘 화로 건설",
 
@@ -727,14 +760,14 @@ ACCOMPLISHMENTS =
         PIGKING_DESC = "돼지왕과 파격적인 조건에 거래",
 
         RABBITKINGTRADE_TITLE = "원더랜드",
-        RABBITKINGTRADE_DESC = "자비로운 토끼 왕과 거래를 성사시키세요.",
+        RABBITKINGTRADE_DESC = "자비로운 토끼 왕과 거래를 성사시키세요",
 
         MASTERTRADER_TITLE = "폰 스타즈",
-        MASTERTRADER_DESC = "떠돌이 상인과 10번 거래를 성사시키세요.",
+        MASTERTRADER_DESC = "떠돌이 상인과 10번 거래를 성사시키세요",
         MASTERTRADER_LABEL = "거래",
 
         PLANTFLOWER_TITLE = "정말 멋진 날이야",
-        PLANTFLOWER_DESC = "꽃 심기. 아구 귀여워라.",
+        PLANTFLOWER_DESC = "꽃 심기. 아구 귀여워라",
 
         PIGFOLLOWER_TITLE = "돼지우리",
         PIGFOLLOWER_DESC = "돼지 추종자 6마리를 동시에 보유. 아고 붐벼라!",
@@ -748,7 +781,7 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "네 엄마 아니거든",
         SMALLBIRD_DESC = "키다리새가 엄마가 되는 경이로운 광경을 목격",
 
-        ARCHIVESPOWER_TITLE = "불 좀 켜 줄래?",
+        ARCHIVESPOWER_TITLE = "고대의 비밀",
         ARCHIVESPOWER_DESC = "기록보관소의 전원 켜기",
 
         SOOTHTREE_TITLE = "나무와의 대화",
@@ -784,7 +817,10 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "주크박스",
         HUTCH_DESC = "허치를 걸어다니는 음악상자로 변신시키기",
 
-        SLURPER_TITLE = "생체 모자",
+        HUTCH2_TITLE = "가시 갑옷",
+        HUTCH2_DESC = "허치를 복어로 변신시키세요",
+
+        SLURPER_TITLE = "꿀꺽꿀꺽 지상으로",
         SLURPER_DESC = "슬러퍼를 동굴에서 지상까지 이동",
 
         SEWITEM_TITLE = "신속과 골무",
@@ -812,7 +848,7 @@ ACCOMPLISHMENTS =
         TUMBLEWEED_DESC = "회전초 20개 채취",
 
         LIGHTNING_TITLE = "토르의 분노",
-        LIGHTNING_DESC = "번개 맞기.",
+        LIGHTNING_DESC = "번개 맞기",
 
         SHAVEBEEFALO_TITLE = "이발사",
         SHAVEBEEFALO_DESC = "불쌍한 동물에게 가공할 이발 솜씨 보여주기",
@@ -855,8 +891,11 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_DESC = "땅엎기 투구로 바닥을 100회 뒤엎음",
         ANTLIONHAT_LABEL = "뒤엎음",
 
+        SHADOWAXE_TITLE = "학살 행진",
+        SHADOWAXE_DESC = "그림자 대형망치를 최대 레벨까지 성장시키세요",
+
         MEETWANDERINGTRADER_TITLE = "익숙한 얼굴",
-        MEETWANDERINGTRADER_DESC = "세계를 돌아다니는 떠돌이 상인을 만나세요.",
+        MEETWANDERINGTRADER_DESC = "세계를 돌아다니는 떠돌이 상인을 만나세요",
 
         MEETWAGSTAFF_TITLE = "비밀스러운 창립자",
         MEETWAGSTAFF_DESC = "로버트 와그스태프와 처음으로 조우",

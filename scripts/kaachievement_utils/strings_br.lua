@@ -187,8 +187,14 @@ ACCOMPLISHMENTS =
         BRIGHTSHADESTAFF_TITLE = "Atirando das Estrelas",
         BRIGHTSHADESTAFF_DESC = "Derrote um total de 20 criaturas usando uma Brightshade Staff.",
 
+        BRIGHTSHADEPIPE_TITLE = "Barragem Lunar",
+        BRIGHTSHADEPIPE_DESC = "Derrote um total de 20 criaturas alinhadas às Sombras um Howlizter.",
+
         SHADOWSCYTHE_TITLE = "Colheita Sombria",
         SHADOWSCYTHE_DESC = "Derrote um total de 20 criaturas usando o Shadow Reaper.",
+
+        SHADOWBOOMERANG_TITLE = "Ataque Sombrio",
+        SHADOWBOOMERANG_DESC = "Derrote um total de 20 criaturas alinhadas à Lua com o Gloomerang.",
     },
     HUNT =
     {
@@ -319,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Morte Vindo De Baixo",
         WORMBOSS_DESC = "Derrote a Great Depth Worm.",
 
+        MEGABLIGHT_TITLE = "Queda da Praga",
+        MEGABLIGHT_DESC = "Derrote a Mega Blight.",
+
         MOONWARG_TITLE = "Conquistador de Cães",
         MOONWARG_DESC = "Derrote o  Possessed Varg.",
 
@@ -336,6 +345,9 @@ ACCOMPLISHMENTS =
 
         ALTERGUARDIANSCION_TITLE = "Abominação Celestial",
         ALTERGUARDIANSCION_DESC = "Derrote o Celestial Scion.",
+
+        VAULTGUARD_TITLE = "Defesa Imponente",
+        VAULTGUARD_DESC = "Derrote os Ancient Guard Towers.",
 
         ALLBOSSES_TITLE = "Conquistador do Constant",
         ALLBOSSES_DESC = "Derrote todos os Gigantes.",
@@ -365,6 +377,12 @@ ACCOMPLISHMENTS =
 
         ONETHOUSAND_TITLE = "Lenda",
         ONETHOUSAND_DESC = "Sobreviva 1000 dias consecutivos.",
+
+        SAILOR_TITLE = "Passeio Prazeroso",
+        SAILOR_DESC = "Passe um dia agradável sobre as águas.",
+
+        SAILOR2_TITLE = "Marinheiro Salgado",
+        SAILOR2_DESC = "Passe 3 dias sobre as águas.",
 
         POWCAKE_TITLE = "* Música de Elevador *",
         POWCAKE_DESC = "Apodreça um Powdercake, com ou sem assistência.",
@@ -415,8 +433,17 @@ ACCOMPLISHMENTS =
         WATERLOGBIOME_TITLE = "Floresta à Deriva",
         WATERLOGBIOME_DESC = "Encontre uma floresta à deriva no meio do vasto oceano.",
 
+        WHIRLPOOLBIOME_TITLE = "Rumo ao Redemoinho",
+        WHIRLPOOLBIOME_DESC = "Encontre um misterioso Redemoinho Gigante em algum lugar do oceano.",
+
+        VENTBIOME_TITLE = "Aventura Vulcânica",
+        VENTBIOME_DESC = "Descubra a Fumarola pela primeira vez.",
+
         ATRIUMBIOME_TITLE = "O Que Há Além?",
         ATRIUMBIOME_DESC = "Invada o Atrium pela primeira vez.",
+
+        VAULTBIOME_TITLE = "Salões Esquecidos",
+        VAULTBIOME_DESC = "Invada o Santuário pela primeira vez.",
 
         RIFTBIOME_TITLE = "Invasores do Além",
         RIFTBIOME_DESC = "Encontre uma misteriosa Fenda em algum lugar do mundo.",
@@ -627,7 +654,7 @@ ACCOMPLISHMENTS =
         FAILEDDISH_TITLE = "Panela Com Defeito",
         FAILEDDISH_DESC = "Falhe um total de 10 vezes tentando cozinhar algo.",
 
-        CATCHFISH_TITLE = "Mestre-pescador",
+        CATCHFISH_TITLE = "Cheira a Peixe",
         CATCHFISH_DESC = "Capture todos os peixes possíveis.",
         CATCHFISH_LABEL = "Capturado",
 
@@ -635,6 +662,9 @@ ACCOMPLISHMENTS =
         FASTFISH_DESC = "Capture um peixe do oceano em menos de 30 segundos.",
         FASTFISH_LABEL = "Segundo",
         FASTFISH_LABEL_PLURAL = "Segundos",
+
+        HEAVYFISH_TITLE = "Fora da Escala",
+        HEAVYFISH_DESC = "Exiba um Peixe de Oceno pesando mais de 200.00 na Scale-O-Matic.",
 
         ALLWEAPON_TITLE = "Deus da Guerra",
         ALLWEAPON_DESC = "Equipe todas as armas possíveis.",
@@ -659,6 +689,9 @@ ACCOMPLISHMENTS =
 
         EYEBRELLA_TITLE = "De Olho No Céu",
         EYEBRELLA_DESC = "Vista um Eyebrella.",
+
+        DEERCLOPSSENTRY_TITLE = "Aura Congelante",
+        DEERCLOPSSENTRY_DESC = "Construa um Cristaloculizador de Gelo.",
 
         RUINSHAT_TITLE = "Realeza",
         RUINSHAT_DESC = "Vista uma Thulecite Suit e uma Thulecite Crown ao mesmo tempo.",
@@ -748,8 +781,8 @@ ACCOMPLISHMENTS =
         SMALLBIRD_TITLE = "Não É Sua Mãe",
         SMALLBIRD_DESC = "Testemunhe o milagre da maternidade de um Tallbird.",
 
-        ARCHIVESPOWER_TITLE = "Acenda As Luzes!",
-        ARCHIVESPOWER_DESC = "Ligue a energia dos Archives",
+        ARCHIVESPOWER_TITLE = "Segredos Antigos",
+        ARCHIVESPOWER_DESC = "Energize os Arquivos Antigos.",
 
         SOOTHTREE_TITLE = "Sussurando Para Uma Árvore",
         SOOTHTREE_DESC = "Acalme um Treeguard enfurecido.",
@@ -784,7 +817,10 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transforme o Hutch em uma caixa de música ambulante.",
 
-        SLURPER_TITLE = "Chápeu Vivo",
+        HUTCH2_TITLE = "Armadura de Espinhos",
+        HUTCH2_DESC = "Transforme o Hutch em um baiacu.",
+
+        SLURPER_TITLE = "Subindo aos Goles Até a Superfície",
         SLURPER_DESC = "Traga um Slurper das Caves para a Superfície.",
 
         SEWITEM_TITLE = "Rápido e Dedal",
@@ -854,6 +890,9 @@ ACCOMPLISHMENTS =
         ANTLIONHAT_TITLE = "O Terraformador",
         ANTLIONHAT_DESC = "Terraforme um total de 100 vezes utilizando o Turf-Raiser Helm.",
         ANTLIONHAT_LABEL = "Terraformado",
+
+        SHADOWAXE_TITLE = "Sequência Mortal",
+        SHADOWAXE_DESC = "Eleve o Shadow Maul ao nível máximo.",
 
         MEETWANDERINGTRADER_TITLE = "Um Rosto Familiar",
         MEETWANDERINGTRADER_DESC = "Encontre o Wandering Trader viajando pelo mundo.",

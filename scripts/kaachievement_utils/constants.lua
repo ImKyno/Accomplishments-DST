@@ -50,6 +50,7 @@ TUNING.KAACHIEVEMENT =
         HUTCH_WITNESS_RANGE              = broadcast_range,
         JIMBO_MINIGAME_WIN_SCORE         = 600,
         NUM_TRADED_WITH_WANDERING_TRADER = 10,
+        HEAVY_FISH_WEIGHT_MIN            = 200,
     },
     VALUE =
     {
