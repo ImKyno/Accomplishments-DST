@@ -109,12 +109,12 @@ local function OnKilledOther(player)
                 manager.numDartKilledWalrus = manager.numDartKilledWalrus + 1
                 manager:DoAchieve({category=categoryName, name="walrusdart"}, {"numDartKilledWalrus"})
             elseif victim:HasTag("shadow_aligned") and weapon then
-                if weapon.prefab == "houndstooth_blowpipe" or weapon.prefab == "houndstooth_proj" then
+                if weapon.prefab == "houndstooth_proj" then
                     manager.numBrightshadePipeKilled = manager.numBrightshadePipeKilled + 1
                     manager:DoAchieve({category=categoryName, name="brightshadepipe"}, {"numBrightshadePipeKilled"})
                 end
             elseif victim:HasTag("lunar_aligned") and weapon then
-                if weapon.prefab == "voidcloth_boomerang" or weapon.prefab == "voidcloth_boomerang_proj" then
+                if weapon.prefab == "voidcloth_boomerang_proj" then
                     manager.numShadowBoomerangKilled = manager.numShadowBoomerangKilled + 1
                     manager:DoAchieve({category=categoryName, name="shadowboomerang"}, {"numShadowBoomerangKilled"})
                 end
