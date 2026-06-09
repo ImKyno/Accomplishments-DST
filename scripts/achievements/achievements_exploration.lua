@@ -56,7 +56,7 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("onhop", function(inst)
         player:DoTaskInTime(1, function()
             if IsOnLand(player) then
-                if IsNearPrefabs(player, {"hermithouse",
+                if IsNearPrefabs(player, {"hermithouse", "hermithouse2",
                                           "hermithouse_construction1",
                                           "hermithouse_construction2",
                                           "hermithouse_construction3"}) then
@@ -83,14 +83,14 @@ local function SetupPlayerFunctions(player)
     player:ListenForEvent("changearea", function(inst, data)
         local id = data and data.id
         if id then
-            -- print(modName, "changearea", id)
+            --@PRINT: print(modName, "changearea", id)
             if string.find(id, "CaveExitRoom") then     -- caves
                 -- Delay some time to show the pop-up animation.
                 player:DoTaskInTime(10, function()
                     manager["hasBeenInCavesBiome"] = true
                     manager:DoAchieve({category=categoryName, name="cavesbiome"}, {"hasBeenInCavesBiome"})
                 end)
-            elseif string.find(id, "Ruined") then       -- ruins
+            elseif string.find(id, "RuinedCity") or string.find(id, "MilitaryEntrance") or string.find(id, "RuinedGuarden") then -- ruins
                 manager["hasBeenInRuinsBiome"] = true
                 manager:DoAchieve({category=categoryName, name="ruinsbiome"}, {"hasBeenInRuinsBiome"})
             elseif string.find(id, "ArchiveMazeRooms") then  -- archive
@@ -125,11 +125,14 @@ local function SetupPlayerFunctions(player)
                     manager["hasBeenInLunarBiome"] = true
                     manager:DoAchieve({category=categoryName, name="lunarbiome"}, {"hasBeenInLunarBiome"})
                 end
+            -- Kyno: Deprecated, see below.
+            --[[
             elseif string.find(id, "Hermit") then       -- hermit
-                if IsNearPrefabs(player, {"hermithouse", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
+                if IsNearPrefabs(player, {"hermithouse", "hermithouse2", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
                     manager["hasBeenInHermitBiome"] = true
                     manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
                 end
+            ]]--
             elseif string.find(id, "LightningBluffOasis") then  -- oasis
                 manager["hasBeenInOasisBiome"] = true
                 manager:DoAchieve({category=categoryName, name="oasisbiome"}, {"hasBeenInOasisBiome"})
@@ -147,11 +150,12 @@ local function SetupPlayerFunctions(player)
         end
 
         -- Adai: Fix sometimes hermit island and monkey island do not work well...
+        -- Kyno: Hermit house can be moved to outside her island now, no longer using the island itself for the trigger.
         local x,y,z = player:GetPosition():Get()
         local tile_at_point = TheWorld.Map:GetTileAtPoint(x, y, z)
 
         if IsLandTile(tile_at_point) then
-            if IsNearPrefabs(player, {"hermithouse", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
+            if IsNearPrefabs(player, {"hermithouse", "hermithouse2", "hermithouse_construction1", "hermithouse_construction2", "hermithouse_construction3"}) then
                 manager["hasBeenInHermitBiome"] = true
                 manager:DoAchieve({category=categoryName, name="hermitbiome"}, {"hasBeenInHermitBiome"})
             end
@@ -304,10 +308,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

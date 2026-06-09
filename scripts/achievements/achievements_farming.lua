@@ -1,5 +1,7 @@
 require("kaachievement_utils/utils")
 
+local UpvalueHacker = require("kaachievement_utils/upvaluehacker")
+
 local modName = "kaAchievement"
 local categoryName = "Farming"
 
@@ -163,6 +165,30 @@ local function SetupFertilizerFunctions(inst)
     end
 end
 
+-- SetupWorldFunctions(inst)
+local function SetupWorldFunctions(inst)
+    local OnMoistureDeltaCallback = UpvalueHacker.GetUpvalue(_G.Prefabs.wx78_foodbrick.fn, "OnMoistureDeltaCallback")
+    local MakeWet = UpvalueHacker.GetUpvalue(OnMoistureDeltaCallback, "MakeWet")
+
+    --@PRINT: print("wx78_foodbrick - OnMoistureDeltaCallback", OnMoistureDeltaCallback)
+    --@PRINT: print("wx78_foodbrick - MakeWet", MakeWet)
+
+    if MakeWet then
+        local _MakeWet = MakeWet
+
+        local function NewMakeWet(inst)
+            _MakeWet(inst)
+
+            if inst.components.fertilizer then
+                SetupFertilizerFunctions(inst)
+                --@PRINT: print("wx78_foodbrick Patching...")
+            end
+        end
+
+        UpvalueHacker.SetUpvalue(OnMoistureDeltaCallback, NewMakeWet, "MakeWet")
+    end
+end
+
 -- SetupOversizedVeggieFunctions(inst)
 --[[
 local function SetupOversizedVeggieFunctions(inst)
@@ -221,7 +247,9 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
 
     -- Server only.
     if not TheNet:GetIsClient() then
-        if IsFertilizer(inst) then
+        if inst.prefab == "world" then
+            SetupWorldFunctions(inst)
+        elseif IsFertilizer(inst) then
             SetupFertilizerFunctions(inst)
         end
         --[[
@@ -347,10 +375,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

@@ -3,7 +3,7 @@ require("kaachievement_utils/utils")
 local modName = "KaAchievement"
 local saving = false
 
-_G.KA_DEBUG_RPC = true
+_G.KA_DEBUG_RPC = false
 
 local function DebugRpcPrint(...)
     if _G.KA_DEBUG_RPC then
@@ -25,7 +25,7 @@ end
 -- KaSaveInClient()
 local function KaSaveInClient(save_now)
     if ThePlayer == nil then
-        print(modName, "KaSaveInClient()", "ThePlayer == nil. Skipped saving.")
+        --@PRINT: print(modName, "KaSaveInClient()", "ThePlayer == nil. Skipped saving.")
         return
     end
 
@@ -53,7 +53,7 @@ local function KaSaveInClient(save_now)
 
         local task = nil
         task = scheduler:ExecutePeriodic(retry_period, function()
-            print(modName, "Wait for server data...")
+            --@PRINT: print(modName, "Wait for server data...")
             -- Poll data from loader
             if GetKaAchievementLoader().data ~= nil then
                 local dataFromServer = GetKaAchievementLoader().data
@@ -77,10 +77,10 @@ local function KaSaveInClient(save_now)
 
     local delay = TUNING.KAACHIEVEMENT.RPC.SAVE_DELAY
     if save_now or delay == 0 then
-        print(modName, "KaSaveInClient()", "Save now.")
+        --@PRINT: print(modName, "KaSaveInClient()", "Save now.")
         _KaSaveInClient()
     else
-        print(modName, "KaSaveInClient()", "Save in " .. tostring(delay) ..  " seconds.")
+        --@PRINT: print(modName, "KaSaveInClient()", "Save in " .. tostring(delay) ..  " seconds.")
         ThePlayer:DoTaskInTime(delay, _KaSaveInClient)
     end
 end
@@ -88,7 +88,7 @@ end
 -- AddClientModRPCHandler(modName, "SaveInClient", ...)
 -- Server side call: SendModRPCToClient(GetClientModRPC(modName, "SaveInClient"), _player.userid, save_now)
 AddClientModRPCHandler(modName, "SaveInClient", function(save_now)
-    print(modName, "SaveInClient", save_now)
+    --@PRINT: print(modName, "SaveInClient", save_now)
     KaSaveInClient(save_now)
 end)
 
@@ -123,8 +123,8 @@ AddClientModRPCHandler(modName, "ClientPopUp", function(category, name)
     if popupWidget then
         popupWidget:PushBack(data)
     else
-        print(modName, "ClientPopUp: popupWidget is nil")
-        print(debugstack())
+        --@PRINT: print(modName, "ClientPopUp: popupWidget is nil")
+        --@PRINT: print(debugstack())
     end
 end)
 

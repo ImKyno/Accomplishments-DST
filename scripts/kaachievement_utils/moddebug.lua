@@ -524,8 +524,8 @@ _G.ka_debugclienttrophyannounce = function(player, category_name, trophy_name)
         local trophy_packet = {userid=userid, category_name=category_name or "Boss", trophy_name=trophy_name or "dragonfly"}
         _G.KaTrophyAnnounce(clientTable.name, clientTable.colour, _G.json.encode(trophy_packet), userid)
     else
-        print("ka_debugclienttrophyannounce", "userid == nil")
-        print(debugstack())
+        --@PRINT: print("ka_debugclienttrophyannounce", "userid == nil")
+        --@PRINT: print(debugstack())
     end
 
     -- Networking_SkinAnnouncement(ThePlayer.name, ThePlayer.playercolour, "wilson_formal")
@@ -569,7 +569,7 @@ _G.ka_clientBroadcast = function(data)
     if _G.TheNet:GetIsClient() then
         _G.KaClientRequestBroadcast(data)
     else
-        print(modName, "ka_clientBroadcast(): This is a client-side command. Are you client?")
+        --@PRINT: modName, "ka_clientBroadcast(): This is a client-side command. Are you client?")
     end
 end
 
@@ -582,8 +582,8 @@ _G.ka_clientBroadcastToMaster = function(data)
     if _G.TheWorld and _G.TheWorld.net then
         _G.ka_clientBroadcastToServer(data, _G.TheWorld.net.components.shardstate:GetMasterSessionId())
     else
-        print(modName, "ka_clientBroadcastToServer(): TheWorld or TheWorld.net is not available. Skipped.")
+        --@PRINT: print(modName, "ka_clientBroadcastToServer(): TheWorld or TheWorld.net is not available. Skipped.")
     end
 end
 
-print(modName, "loaded moddebug.lua successfully.")
+--@PRINT: print(modName, "loaded moddebug.lua successfully.")

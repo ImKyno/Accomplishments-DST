@@ -115,11 +115,11 @@ function ApplyLocalization()
 
             if status and data and data.lang and data.lang ~= nil then
                 LanguageTranslator.defaultlang = data.lang
-                print(modName, 'Setting language to', data.lang)
+                --@PRINT: print(modName, 'Setting language to', data.lang)
                 KaTranslateStringTable(STRINGS)
             end
         else
-            print(modName, 'Failed to load persistent data', "KaAchievementSettings")
+            --@PRINT: print(modName, 'Failed to load persistent data', "KaAchievementSettings")
         end
     end)
 end
@@ -189,8 +189,8 @@ function KaAchievementKeyHandler(key, down)
                         popupWidget:FadeOut()
                     end
                 else
-                    print(modName, "KaAchievementKeyHandler: popupWidget is nil")
-                    print(debugstack())
+                    --@PRINT: print(modName, "KaAchievementKeyHandler: popupWidget is nil")
+                    --@PRINT: print(debugstack())
                 end
             end
 
@@ -246,7 +246,7 @@ function GetKaAchievementSettings()
                     settings = data
                 end
             else
-                print(modName, 'Failed to load persistent data', settingsFileName)
+                --@PRINT: print(modName, 'Failed to load persistent data', settingsFileName)
             end
         end)
     end
@@ -322,7 +322,7 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
 
             local function sendRpc(data)
                 local data_str = json.encode(data)
-                print("KaBroadcastAnnounceTrophy(): ", data_str)
+                --@PRINT: print("KaBroadcastAnnounceTrophy(): ", data_str)
                 SendModRPCToShard(GetShardModRPC(modName, "ServerBroadcast"), nil, data_str)
             end
             local data =
@@ -338,26 +338,26 @@ function KaBroadcastAnnounceTrophy(userid, category_name, trophy_name)
 
             sendRpc(data)
         else
-            print("KaBroadcastAnnounceTrophy", string.format("player (%s) == nil", userid))
+            --@PRINT: print("KaBroadcastAnnounceTrophy", string.format("player (%s) == nil", userid))
         end
     else
-        print("KaBroadcastAnnounceTrophy", "userid == nil")
+        --@PRINT: print("KaBroadcastAnnounceTrophy", "userid == nil")
     end
 end
 
 function KaTrophyAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
-    print("KaTrophyAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    --@PRINT: print("KaTrophyAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     if GetKaAchievementSettings().announceTrophy then
         if user_name and user_colour and trophy_packet_json_str then
             ChatHistory:OnTrophyAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
         end
     else
-        print("KaTrophyAnnounce", "Trophy announcement is disabled. Skipped.")
+        --@PRINT: print("KaTrophyAnnounce", "Trophy announcement is disabled. Skipped.")
     end
 end
 
 function KaTrophyStatusAnnounce(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
-    print("KaTrophyStatusAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
+    --@PRINT: print("KaTrophyStatusAnnounce", user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     if user_name and user_colour and trophy_packet_json_str then
         ChatHistory:OnTrophyStatusAnnouncement(user_name, user_colour, trophy_packet_json_str, sender_userid, sender_netid)
     end
@@ -534,17 +534,17 @@ function KaSaveFileServer(save_file_name, data, compress)
         local varname = nil
         local fastmode = true
         local data_str = DataDumper(ZipAndEncodeSaveData(data), varname, fastmode)
-        print(modName, "KaSaveFileServer():", "Trying to save file", save_file_name)
+        --@PRINT: print(modName, "KaSaveFileServer():", "Trying to save file", save_file_name)
         TheSim:SetPersistentString(save_file_name, data_str, compress)
     else
-        print(modName, "KaSaveFileServer():", "This is server-side function. Are you server?")
+        --@PRINT: print(modName, "KaSaveFileServer():", "This is server-side function. Are you server?")
     end
 end
 
 
 function KaLoadFileServer(save_file_name, dump, callback_fn)
     if not TheNet:GetIsClient() then
-        print(modName, "KaLoadFileServer():", "Trying to load file", save_file_name)
+        --@PRINT: print(modName, "KaLoadFileServer():", "Trying to load file", save_file_name)
         TheSim:GetPersistentString(save_file_name, function(success, data)
             if success and data ~= nil then
                 local fn = loadstring(data)
@@ -557,14 +557,14 @@ function KaLoadFileServer(save_file_name, dump, callback_fn)
                         FunctionOrValue(callback_fn, data_decoded)
                     end
                 else
-                    print(modName, "KaLoadFileServer():", "fn == nil")
+                    --@PRINT: print(modName, "KaLoadFileServer():", "fn == nil")
                 end
             else
-                print(modName, "KaLoadFileServer():", "Failed to load file", save_file_name)
+                --@PRINT: print(modName, "KaLoadFileServer():", "Failed to load file", save_file_name)
             end
         end)
     else
-        print(modName, "KaLoadFileServer():", "This is server-side function. Are you server?")
+        --@PRINT: print(modName, "KaLoadFileServer():", "This is server-side function. Are you server?")
     end
 end
 
@@ -596,9 +596,9 @@ function KaSavePlayerData(player)
     --                 string_to_save = data_str,
     --             }))
     --         -- TheSim:SetPersistentString(save_file_name, data_str, compress)
-    --         -- print(modName, string.format("Saved player (%s, %s) data in %s.", player.userid, player.name, temp_file_path))
+    --         @PRINT: print(modName, string.format("Saved player (%s, %s) data in %s.", player.userid, player.name, temp_file_path))
     --     else
-    --         print(modName, "KaSavePlayerData():", "manager == nil")
+    --         @PRINT: print(modName, "KaSavePlayerData():", "manager == nil")
     --     end
     -- end
 end
@@ -607,7 +607,7 @@ function KaMergePlayerData(userid, data)
     if type(userid) == "string" then
         local player = UserToPlayer(userid)
         if player and player.components.kaachievementmanager then
-            print(modName, "KaMergePlayerData():", player.name)
+            --@PRINT: print(modName, "KaMergePlayerData():", player.name)
 
             local fn = loadstring(data)
             if fn then
@@ -615,7 +615,7 @@ function KaMergePlayerData(userid, data)
                 -- dumptable(data_for_merge)
                 player.components.kaachievementmanager:Merge(data_for_merge)
             else
-                print(modName, "KaMergePlayerData():", "fn == nil")
+                --@PRINT: print(modName, "KaMergePlayerData():", "fn == nil")
             end
         end
     end
@@ -627,7 +627,7 @@ function KaLoadPlayerData(player_or_userid)
     --     if player_or_userid then
     --         local userid = type(player_or_userid) == "string" and player_or_userid or player_or_userid.userid
     --         local load_file_name = temp_file_path .. string.format("kaachievementmanager_%s", userid)
-    --         print(modName, "KaLoadPlayerData():", "Try loading...", load_file_name)
+    --         @PRINT: print(modName, "KaLoadPlayerData():", "Try loading...", load_file_name)
 
     --         local master_session_id = KaGetMaseterSessionId()
     --         if master_session_id == TheWorld.meta.session_identifier then
@@ -648,7 +648,7 @@ function KaLoadPlayerData(player_or_userid)
     --                 }))
     --         end
     --     else
-    --         print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
+    --         @PRINT: print(modName, "KaLoadPlayerData():", "player_or_userid == nil")
     --     end
     -- end
 end

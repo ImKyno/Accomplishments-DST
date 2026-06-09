@@ -55,7 +55,7 @@ function KaAchievementsClusterPanel:LoadUserData(filename)
 
             self.data = data
         else
-            print(modName, 'Failed to load persistent data', filename)
+            --@PRINT: print(modName, 'Failed to load persistent data', filename)
             self.data = {}
         end
     end)

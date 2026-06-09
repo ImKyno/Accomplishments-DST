@@ -5,7 +5,7 @@ local categoryName = "Combat"
 
 -- OnKilledOther(player)
 local function OnKilledOther(player)
-    print(modName, "OnKilledOther()")
+    --@PRINT: modName, "OnKilledOther()")
 
     local manager = player.components.kaachievementmanager
 
@@ -27,7 +27,7 @@ local function OnKilledOther(player)
         local victim = data.victim
         local killed = false
 
-        print(modName, "ListenForEvent(): killed", player, victim)
+        --@PRINT: print(modName, "ListenForEvent(): killed", player, victim)
 
         if victim then
             local stackCount = victim.components.stackable and victim.components.stackable:StackSize() or 1
@@ -90,9 +90,9 @@ local function OnKilledOther(player)
 
             if killed then
                 if data.killed_by_follower then
-                    print("[OnKilledOther()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
+                    --@PRINT: print("[OnKilledOther()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
                 else
-                    print("[OnKilledOther()] player", player, "killed", victim)
+                    --@PRINT: print("[OnKilledOther()] player", player, "killed", victim)
                 end
             end
         end
@@ -132,9 +132,9 @@ local function OnNonPlayerKilled(inst)
     inst:ListenForEvent("killed", function(inst, data)
         local follower = inst.components.follower
         local leader = follower and follower:GetLeader()
-        -- print(inst, "killed", data and data.victim or "nil", "leader:", leader)
+        --@PRINT: print(inst, "killed", data and data.victim or "nil", "leader:", leader)
         if leader and leader:HasTag("player") then
-            -- print("Push killed event to ", leader)
+            --@PRINT: print("Push killed event to ", leader)
             data.killed_by_follower = inst
             leader:PushEvent("killed", data)
         end
@@ -194,7 +194,7 @@ function RegisterCombatAchievementEntries(root)
         {
             name        = "worm",
             Record      = function(data) return data and data.numKilledWorm end,
-            Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_HUGE or false end,
+            Check       = function(data) return data and data.numKilledWorm and data.numKilledWorm >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_LARGE or false end,
         },
         -- Slaughterhouse
         {
@@ -257,10 +257,10 @@ function RegisterCombatAchievementEntries(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterCombatAchievementEntries()", k, v)
+        --@PRINT: print(modName, "RegisterCombatAchievementEntries()", k, v)
         category[k] = v
     end
 
-    print(modName, "RegisterCombatAchievementEntries()", categoryName)
+    --@PRINT: print(modName, "RegisterCombatAchievementEntries()", categoryName)
     root[categoryName] = category
 end

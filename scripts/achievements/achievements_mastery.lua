@@ -87,10 +87,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

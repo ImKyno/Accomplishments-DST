@@ -176,10 +176,10 @@ function RegisterTimeAchievementEntries(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterTimeAchievementEntries()", k, v)
+        --@PRINT: print(modName, "RegisterTimeAchievementEntries()", k, v)
         category[k] = v
     end
 
-    print(modName, "RegisterTimeAchievementEntries()", categoryName)
+    --@PRINT: print(modName, "RegisterTimeAchievementEntries()", categoryName)
     root[categoryName] = category
 end

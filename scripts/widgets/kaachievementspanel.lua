@@ -283,8 +283,8 @@ end
 local function InsertEntry(data, scrollitems, category_name, entry)
     assert(entry.name or (entry.title and entry.desc))
 
-    -- print(modName, category_name, entry.name, GetTrophyTitle(category_name,entry.name))
-    -- print(modName, category_name, entry.name, GetTrophyDesc(category_name,entry.name))
+    --@PRINT: print(modName, category_name, entry.name, GetTrophyTitle(category_name,entry.name))
+    --@PRINT: print(modName, category_name, entry.name, GetTrophyDesc(category_name,entry.name))
 
     local when = data[GetCompletedVarName(category_name, entry.name)]
     local when_irl = nil
@@ -469,10 +469,10 @@ local function BuildAchievementsExplorer(panel)
                 local function OnControl(self, control, down)
                     -- Debug
                     -- if down and control == CONTROL_ACCEPT then
-                    --     print(self.focus, self, self.announceType)
+                    --     @PRINT: print(self.focus, self, self.announceType)
                     --     for k,v in pairs(self.children) do
                     --         -- if v.focus and v:OnControl(control, down) then return true end
-                    --         print(v.focus, v)
+                    --         @PRINT: print(v.focus, v)
                     --     end
                     -- end
 
@@ -635,7 +635,7 @@ local function BuildAchievementsExplorer(panel)
                     local category_entries = GetKaAchievementLoader().entries[category_name]
 
                     if category_entries == nil then
-                        print(modName, string.format("[Warning] Category \"%s\" is nil", category_name))
+                        --@PRINT: print(modName, string.format("[Warning] Category \"%s\" is nil", category_name))
                     end
 
                     if category_entries ~= nil and (filter == false or filter == category_name) then
@@ -824,7 +824,7 @@ function KaAchievementsPanel:Bake()
         local category = self.scrollToData.category
         local trophy = self.scrollToData.trophy
         local index = self:FindEntryIndex(category, trophy)
-        print(modName, "KaAchievementsPanel", "scrollToData", category, trophy, index)
+        --@PRINT: print(modName, "KaAchievementsPanel", "scrollToData", category, trophy, index)
         self.grid:ScrollToScrollPos(index)
         self.scrollToData = nil
     end

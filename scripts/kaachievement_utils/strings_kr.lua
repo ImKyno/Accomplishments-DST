@@ -161,7 +161,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "사냥개 100마리 처치",
 
         WORM_TITLE = "지렁이 대재앙",
-        WORM_DESC = "동굴 지렁이 100마리 처치",
+        WORM_DESC = "동굴 지렁이 50마리 처치",
 
         PIGMAN_TITLE = "도축장",
         PIGMAN_DESC = "돼지인간 40마리 처치",
@@ -404,7 +404,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "달섬에 발을 들임",
 
         HERMITBIOME_TITLE = "외로운 게",
-        HERMITBIOME_DESC = "은둔자의 섬에 발을 들임",
+        HERMITBIOME_DESC = "은둔자의 집을 처음으로 찾아보세요.",
 
         OASISBIOME_TITLE = "우린 예전에 다 끝났어",
         OASISBIOME_DESC = "사막 한가운데의 수상한 호숫가에 발을 들임",
@@ -518,7 +518,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "처치",
 
         WENDY1_TITLE = "웬디를 만난 캐스퍼",
-        WENDY1_DESC = "웬디로 핍스푹 20마리 돕기",
+        WENDY1_DESC = "웬디로 핍스푹 10마리 돕기",
         WENDY1_LABEL = "도움",
         WENDY2_TITLE = "전장의 자매들",
         WENDY2_DESC = "웬디로 아비게일의 도움을 받아 적 40마리 처치",
@@ -618,7 +618,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "슈퍼 도우미!",
-        HERMITQUEST_DESC = "모든 방법으로 게팍한 은둔자를 도우세요.",
+        HERMITQUEST_DESC = "심술궂은 은둔자와 최대 친밀도를 달성하세요.",
 
         COOKBOOK_TITLE = "헬스 키친",
         COOKBOOK_DESC = "모든 종류의 음식 조리",

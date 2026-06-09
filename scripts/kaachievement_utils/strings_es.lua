@@ -160,7 +160,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "Derrota a un total de 100 Sabuesos.",
 
         WORM_TITLE = "Worms Armageddon",
-        WORM_DESC = "Derrota a un total de 100 Gusanos de las profundidades.",
+        WORM_DESC = "Derrota a un total de 50 Gusanos de las profundidades.",
 
         PIGMAN_TITLE = "Matadero",
         PIGMAN_DESC = "Derrota a un total de 40 Hombres Cerdo.",
@@ -400,7 +400,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "Descubre la Isla Lunar por primera vez.",
 
         HERMITBIOME_TITLE = "Un cangrejo solitario",
-        HERMITBIOME_DESC = "Descubre la Isla del Ermitaño por primera vez.",
+        HERMITBIOME_DESC = "Descubre la Casa del Ermitaño por primera vez.",
 
         OASISBIOME_TITLE = "Oasis maravilloso",
         OASISBIOME_DESC = "Encuentra un Lago Misterioso en medio del Desierto.",
@@ -514,7 +514,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "Derrotadas",
 
         WENDY1_TITLE = "Casper y La Mágica Wendy",
-        WENDY1_DESC = "Como Wendy, ayuda a un total de 20 Fantasmitas.",
+        WENDY1_DESC = "Como Wendy, ayuda a un total de 10 Fantasmitas.",
         WENDY1_LABEL = "Asistidos",
         WENDY2_TITLE = "Hermanas de batalla",
         WENDY2_DESC = "Como Wendy, derrota a un total de 40 Criaturas con la ayuda de Abigail.",
@@ -610,7 +610,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "¡Ayudante supremo!",
-        HERMITQUEST_DESC = "Completa todas las tareas del Ermitaño Malhumorado.",
+        HERMITQUEST_DESC = "Alcanza el máximo nivel de amistad con el Ermitaño Malhumorado.",
 
         COOKBOOK_TITLE = "Cocina del infierno",
         COOKBOOK_DESC = "Cocina todos los Platos Posibles.",

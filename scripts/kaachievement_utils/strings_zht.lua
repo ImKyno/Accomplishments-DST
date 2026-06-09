@@ -161,7 +161,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "總共擊殺 100 隻獵犬。",
 
         WORM_TITLE = "百戰地蟲",
-        WORM_DESC = "總共擊殺 100 隻深淵蠕蟲。",
+        WORM_DESC = "總共擊殺 50 隻深淵蠕蟲。",
 
         PIGMAN_TITLE = "屠夫",
         PIGMAN_DESC = "總共擊殺 40 隻豬人。",
@@ -404,7 +404,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "第一次踏上月島。",
 
         HERMITBIOME_TITLE = "一隻孤單的螃蟹",
-        HERMITBIOME_DESC = "第一次踏上隱士之島。",
+        HERMITBIOME_DESC = "首次找到隱士的家。",
 
         OASISBIOME_TITLE = "柳暗花明又一村",
         OASISBIOME_DESC = "在沙漠中央發現一座神秘的湖泊。",
@@ -518,7 +518,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "已殺死",
 
         WENDY1_TITLE = "幻想好朋友",
-        WENDY1_DESC = "使用溫蒂時，幫助 20 個小驚嚇。",
+        WENDY1_DESC = "使用溫蒂時，幫助 10 個小驚嚇。",
         WENDY1_LABEL = "已幫助",
         WENDY2_TITLE = "全靠姐姐",
         WENDY2_DESC = "使用溫蒂時，在阿比蓋爾的幫助下殺死 40 隻生物。",
@@ -618,7 +618,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "究極工具人！",
-        HERMITQUEST_DESC = "完成螃蟹隱士的每一項任務。",
+        HERMITQUEST_DESC = "與脾氣暴躁的隱士達到最高友誼。",
 
         COOKBOOK_TITLE = "地獄廚房",
         COOKBOOK_DESC = "煮過每一種料理。",

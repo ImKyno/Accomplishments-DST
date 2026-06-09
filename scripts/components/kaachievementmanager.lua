@@ -16,7 +16,7 @@ local KaAchievementManager = Class(
                 if v.name then
                     local completedVarName = GetCompletedVarName(category_name, v.name)
                     table.insert(self.variables, completedVarName)
-                    -- print(completedVarName)
+                    --@PRINT: print(completedVarName)
                 end
             end
         end
@@ -26,10 +26,10 @@ local KaAchievementManager = Class(
 
 -- KaAchievementManager:OnSave()
 function KaAchievementManager:OnSave()
-    -- print(modName, "OnSave()")
+    --@PRINT: print(modName, "OnSave()")
     local data = {}
     for i,v in ipairs(self.variables) do
-        -- print(i, v, self[v])
+        --@PRINT: print(i, v, self[v])
         data[v] = self[v]
     end
     return data
@@ -37,23 +37,23 @@ end
 
 -- KaAchievementManager:OnLoad(...)
 function KaAchievementManager:OnLoad(data)
-    -- print(modName, "Onload()")
+    --@PRINT: print(modName, "Onload()")
     for i,v in ipairs(self.variables) do
-        -- print(i, v, data[v])
+        --@PRINT: print(i, v, data[v])
         if data[v] then
             if self[v] == nil or type(self[v]) == type(data[v]) then
                 self[v] = data[v]
             else
-                print(v, "type(self[v])", type(self[v]), "mismatch", "type(data[v])", type(data[v]))
-                print(v, "self[v]:", self[v], "data[v]", data[v])
+                --@PRINT: print(v, "type(self[v])", type(self[v]), "mismatch", "type(data[v])", type(data[v]))
+                --@PRINT: print(v, "self[v]:", self[v], "data[v]", data[v])
                 if type(self[v]) == "number" and type(data[v]) == "boolean" then
                     self[v] = data[v] and 1 or 0
-                    print(v, "Converted from boolean to number")
+                    --@PRINT: print(v, "Converted from boolean to number")
                 elseif type(self[v]) == "boolean" and type(data[v]) == "number" then
                     self[v] = data[v] ~= 0 and true or false
-                    print(v, "Converted from number to boolean")
+                    --@PRINT: print(v, "Converted from number to boolean")
                 else
-                    print(v, "Cannot resolve type mismatch. Discarded.")
+                    --@PRINT: print(v, "Cannot resolve type mismatch. Discarded.")
                 end
             end
         end
@@ -62,7 +62,7 @@ end
 
 -- KaAchievementManager:Merge(...)
 function KaAchievementManager:Merge(data)
-    print(modName, "Merge()")
+    --@PRINT: print(modName, "Merge()")
 
     local function IsCompletedVar(t)
         local s = "completed_"
@@ -70,22 +70,22 @@ function KaAchievementManager:Merge(data)
     end
 
     for i,v in ipairs(self.variables) do
-        print(i, v, data[v])
+        --@PRINT: print(i, v, data[v])
         if data[v] then
-            print(v, "IsCompletedVar(v)", IsCompletedVar(v))
+            --@PRINT: print(v, "IsCompletedVar(v)", IsCompletedVar(v))
             if self[v] == nil then
                 -- If self is nil, just accept the data.
-                print("merge nil:", v, self[v], data[v])
+                --@PRINT: print("merge nil:", v, self[v], data[v])
                 self[v] = data[v]
             elseif IsCompletedVar(v)  then
                 -- For completed_* variables, we use the one with the oldest completion time in record.
                 if type(data[v].irl) == "number" and type(self[v].irl) == "number" and data[v].irl < self[v].irl then
-                    print("merge completed_*:", v, self[v].irl, data[v].irl)
+                    --@PRINT: print("merge completed_*:", v, self[v].irl, data[v].irl)
                     self[v] = data[v]
                 end
             elseif type(self[v]) == "number" and type(data[v]) == "number" then
                 -- For number type variables
-                print("merge number:", v, self[v], data[v])
+                --@PRINT: print("merge number:", v, self[v], data[v])
                 if v == "timeFastFished" then
                     -- For "timeFastFished", we accept the smaller value
                     if data[v] < self[v] then
@@ -99,11 +99,11 @@ function KaAchievementManager:Merge(data)
                 end
             elseif type(self[v]) == "boolean" and type(data[v]) == "boolean" then
                 -- For boolean type variables
-                print("merge boolean:", v, self[v], data[v])
+                --@PRINT: print("merge boolean:", v, self[v], data[v])
                 self[v] = self[v] or data[v]
             else
                 -- Discard
-                print("Discard:")
+                --@PRINT: print("Discard:")
                 dumptable(self[v])
                 dumptable(data[v])
             end
@@ -113,13 +113,13 @@ end
 
 -- KaAchievementManager:Reset()
 function KaAchievementManager:Reset()
-    -- print(modName, "Reset()")
+    --@PRINT: print(modName, "Reset()")
     for i,v in ipairs(self.variables) do
         if self.initVals[v] ~= nil then
-            -- print(i, v, string.format("%s is reset to %s", tostring(v), tostring(self.initVals[v])))
+            --@PRINT: print(i, v, string.format("%s is reset to %s", tostring(v), tostring(self.initVals[v])))
             self[v] = self.initVals[v]
         else
-            -- print(i, v, string.format("%s does not have initial value. Set to nil.", tostring(v)))
+            --@PRINT: print(i, v, string.format("%s does not have initial value. Set to nil.", tostring(v)))
             self[v] = nil
         end
     end
@@ -142,12 +142,12 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
         local varVal = self[varName]
         local announceMessage = string.format("%s: %s: %s", tostring(self.player and self.player.name), tostring(varName), tostring(varVal))
 
-        print(modName, tostring(self.player), tostring(self.player and self.player.name), announceMessage)
+        --@PRINT: print(modName, tostring(self.player), tostring(self.player and self.player.name), announceMessage)
         -- TheNet:Announce(announceMessage)
     end
 
     trophyData = trophyData or {}
-    print(modName, "DoAchieve()", trophyData.category, trophyData.name)
+    --@PRINT: print(modName, "DoAchieve()", trophyData.category, trophyData.name)
 
     for kk,vv in pairs(GetKaAchievementLoader().entries) do
         if trophyData.category == nil or trophyData.category == kk or kk == "Mastery" then
@@ -159,20 +159,20 @@ function KaAchievementManager:DoAchieve(trophyData, varNameList)
 
                     -- Only log when changed.
                     if kk ~= "Mastery" or ((not self[completedVarName]) ~= (not pass)) then
-                        print(modName, "Check " .. tostring(v.name) .. " (before, after):", tabletodictstring(self[completedVarName]), pass)
+                        --@PRINT: print(modName, "Check " .. tostring(v.name) .. " (before, after):", tabletodictstring(self[completedVarName]), pass)
                     end
 
                     -- If haven't passed ever, check if pass this time.
                     if pass then
                         if not self[completedVarName] then
-                            print(modName, string.format("Passed. Set %s to true", completedVarName))
+                            --@PRINT: print(modName, string.format("Passed. Set %s to true", completedVarName))
                             SendModRPCToClient(GetClientModRPC(modName, "ClientPopUp"), self.player.userid, kk, v.name)
                             self[completedVarName] = GetAchievedTime()
                             KaBroadcastAnnounceTrophy(self.player.userid, kk, v.name)
                         end
                     else
                         if self[completedVarName] ~= nil then
-                            print(modName, string.format("Reset %s to nil", completedVarName))
+                            --@PRINT: print(modName, string.format("Reset %s to nil", completedVarName))
                             self[completedVarName] = nil
                         end
                     end
@@ -206,15 +206,15 @@ end
 function KaAchievementManager:DebugSet(name, value)
     if self[name] ~= nil then
         self[name] = value
-        print(modName, string.format("\"%s\" is set to %s.", name, tostring(value)))
+        --@PRINT: print(modName, string.format("\"%s\" is set to %s.", name, tostring(value)))
     else
-        print(modName, string.format("\"%s\" is not a valid variable name.", name))
+        --@PRINT: print(modName, string.format("\"%s\" is not a valid variable name.", name))
     end
 end
 
 -- KaAchievementManager:RegisterVariable(...)
 function KaAchievementManager:RegisterVariable(name, initVal)
-    print(modName, "RegisterVariable()", name)
+    --@PRINT: print(modName, "RegisterVariable()", name)
 
     table.insert(self.variables, name)
     self._[name] =

@@ -81,7 +81,7 @@ end
 
 -- OnPlayerKilledBoss(player)
 local function OnPlayerKilledBoss(player)
-    -- print(modName, "OnPlayerKilledBoss()")
+    --@PRINT: print(modName, "OnPlayerKilledBoss()")
 
     local manager = player.components.kaachievementmanager
 
@@ -132,15 +132,15 @@ local function OnPlayerKilledBoss(player)
                         BroadcastEventForNearPlayers(victim, data)
                     end
                 else
-                    print(modName, "Error: twinmanager is not available.")
+                    --@PRINT: print(modName, "Error: twinmanager is not available.")
                 end
             end
 
             if killed then
                 if data.killed_by_follower then
-                    print("[OnPlayerKilledBoss()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
+                    --@PRINT: print("[OnPlayerKilledBoss()] player", player, "killed", victim, "assisted by follower", data.killed_by_follower)
                 else
-                    print("[OnPlayerKilledBoss()] player", player, "killed", victim)
+                    --@PRINT: print("[OnPlayerKilledBoss()] player", player, "killed", victim)
                 end
             end
         end
@@ -149,7 +149,7 @@ local function OnPlayerKilledBoss(player)
     player:ListenForEvent("ka_KilledBoss", function(player, data)
         local victim = data.victim
 
-        -- print(modName, "ListenForEvent(): ka_KilledBoss", player, victim)
+        --@PRINT: print(modName, "ListenForEvent(): ka_KilledBoss", player, victim)
 
         -- @Todo: Make the achievement delayed after a few seconds for stalker_atrium and alterguardian_phase3
 
@@ -221,9 +221,9 @@ local function OnNonPlayerKilled(inst)
     inst:ListenForEvent("killed", function(inst, data)
         local follower = inst.components.follower
         local leader = follower and follower:GetLeader()
-        -- print(inst, "killed", data and data.victim or "nil", "leader:", leader)
+        --@PRINT: print(inst, "killed", data and data.victim or "nil", "leader:", leader)
         if leader and leader:HasTag("player") then
-            -- print("Push killed event to ", leader)
+            --@PRINT: print("Push killed event to ", leader)
             data.killed_by_follower = inst
             leader:PushEvent("killed", data)
         end
@@ -407,10 +407,10 @@ function RegisterBossAchievementEntries(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, "RegisterBossAchievementEntries()", k, v)
+        --@PRINT: print(modName, "RegisterBossAchievementEntries()", k, v)
         category[k] = v
     end
 
-    print(modName, "RegisterBossAchievementEntries()", categoryName)
+    --@PRINT: print(modName, "RegisterBossAchievementEntries()", categoryName)
     root[categoryName] = category
 end

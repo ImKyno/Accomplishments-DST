@@ -205,7 +205,8 @@ local function SetupWolfgangFunctions(player)
         local _StopWorkout = strongman.StopWorkout
         strongman.StopWorkout = function(self, gym)
             local mightiness = player.components.mightiness
-            if mightiness and mightiness.current == mightiness.max then
+            -- Kyno: We need to account for his skills that get past the max mightness.
+            if mightiness and mightiness.current >= TUNING.MIGHTINESS_MAX then
                 manager.hasFullyWorkedOut = true
                 manager:DoAchieve({category=categoryName, name="wolfgang1"}, {"hasFullyWorkedOut"})
             end
@@ -981,8 +982,8 @@ local function SetupWx78ScannerFunctions(inst)
         _OnSuccessfulScan(self)
 
         local owner = inst:OwnerFn()
-        print(owner, "_module_recipe_to_teach", self._module_recipe_to_teach)
-        print(owner, "_scanned_prefab", self._scanned_prefab)
+        --@PRINT: print(owner, "_module_recipe_to_teach", self._module_recipe_to_teach)
+        --@PRINT: print(owner, "_scanned_prefab", self._scanned_prefab)
 
         if owner and self._module_recipe_to_teach then
             owner:PushEvent("ka_LearnWx78Module", self._module_recipe_to_teach)
@@ -1143,7 +1144,7 @@ _G[registerEntriesFuncName] = function(root)
         {
             name        = "wendy1",
             Record      = function(data) return data and data.numHelpedSmallGhost end,
-            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MED end,
+            Check       = function(data) return data and data.numHelpedSmallGhost and data.numHelpedSmallGhost >= TUNING.KAACHIEVEMENT.VALUE.AMOUNT_MEDSMALL end,
         },
         {
             name        = "wendy2",
@@ -1390,10 +1391,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

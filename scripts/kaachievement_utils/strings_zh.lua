@@ -161,7 +161,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "总共击败 100 只猎犬。",
 
         WORM_TITLE = "蠕虫的世界末日",
-        WORM_DESC = "总共击败 100 只深渊蠕虫。",
+        WORM_DESC = "总共击败 50 只深渊蠕虫。",
 
         PIGMAN_TITLE = "屠宰场",
         PIGMAN_DESC = "总共击败 40 个猪人。",
@@ -401,7 +401,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "第一次发现月岛。",
 
         HERMITBIOME_TITLE = "一只孤独的螃蟹",
-        HERMITBIOME_DESC = "第一次发现珍珠岛。",
+        HERMITBIOME_DESC = "首次找到隐士的家。",
 
         OASISBIOME_TITLE = "绿洲的救赎",
         OASISBIOME_DESC = "在沙漠中找到绿洲。",
@@ -515,7 +515,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "已击败",
 
         WENDY1_TITLE = "卡斯帕遇见温蒂",
-        WENDY1_DESC = "作为温蒂，总共协助阿比盖尔 20 次。",
+        WENDY1_DESC = "作为温蒂，总共协助阿比盖尔 10 次。",
         WENDY1_LABEL = "已协助",
         WENDY2_TITLE = "战斗姐妹",
         WENDY2_DESC = "作为温蒂，在阿比盖尔的协助下总共击败 40 只怪物。",
@@ -615,7 +615,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "最高助手奴才！",
-        HERMITQUEST_DESC = "完成珍珠的所有任务。",
+        HERMITQUEST_DESC = "与脾气暴躁的隐士达到最高友谊。",
 
         COOKBOOK_TITLE = "地狱厨房",
         COOKBOOK_DESC = "尽可能烹制每一道菜。",

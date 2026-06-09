@@ -161,7 +161,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "Defeat a total of 100 Hounds.",
 
         WORM_TITLE = "Worms Armageddon",
-        WORM_DESC = "Defeat a total of 100 Depths Worms.",
+        WORM_DESC = "Defeat a total of 50 Depths Worms.",
 
         PIGMAN_TITLE = "Slaughterhouse",
         PIGMAN_DESC = "Defeat a total of 40 Pig Men.",
@@ -404,7 +404,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "Discover the Lunar Island for the first time.",
 
         HERMITBIOME_TITLE = "A Lonely Crab",
-        HERMITBIOME_DESC = "Discover the Hermit's Island for the first time.",
+        HERMITBIOME_DESC = "Find the Hermit's Home for the first time.",
 
         OASISBIOME_TITLE = "Wonderwall",
         OASISBIOME_DESC = "Find a mysterious Lake in the middle of a desert.",
@@ -518,7 +518,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "Defeated",
 
         WENDY1_TITLE = "Casper Meets Wendy",
-        WENDY1_DESC = "As Wendy, assist a total of 20 Pipspooks.",
+        WENDY1_DESC = "As Wendy, assist a total of 10 Pipspooks.",
         WENDY1_LABEL = "Assisted",
         WENDY2_TITLE = "Battle Sisters",
         WENDY2_DESC = "As Wendy, defeat a total of 40 creatures with Abigail's assistance.",
@@ -618,7 +618,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "Supreme Helper Minion!",
-        HERMITQUEST_DESC = "Complete every task from Crabby Hermit.",
+        HERMITQUEST_DESC = "Reach maximum friendship with Crabby Hermit.",
 
         COOKBOOK_TITLE = "Hell's Kitchen",
         COOKBOOK_DESC = "Cook every dish possible.",
@@ -784,7 +784,7 @@ ACCOMPLISHMENTS =
         HUTCH_TITLE = "Jukebox",
         HUTCH_DESC = "Transform Hutch into a walking music box.",
 
-        SLURPER_TITLE = "Living Hat",
+        SLURPER_TITLE = "Slurping My Way To Surface",
         SLURPER_DESC = "Bring a Slurper from the Caves to the Surface.",
 
         SEWITEM_TITLE = "Quick And Thimble",

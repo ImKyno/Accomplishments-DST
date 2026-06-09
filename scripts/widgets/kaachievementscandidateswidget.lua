@@ -401,7 +401,7 @@ function KaAchievementsCandidatesWidget:Bake(unlockedList, trophy_data)
     self.counter = counter
 
     if counter == 0 then
-        print(modName, "KaAchievementsCandidatesWidget", "counter == 0, hide the widget.")
+        --@PRINT: print(modName, "KaAchievementsCandidatesWidget", "counter == 0, hide the widget.")
         self:Hide()
     else
         self:Show()

@@ -33,6 +33,7 @@ local variables =
 local bool_variables =
 {
     hasHeldPearl                = false,
+    hasMaximumFriendship        = false, -- New pearl quest trigger
     hasWonMiniGame              = false,
     hasAdoptedCritter           = false,
     hasBeenBowedTo              = false,
@@ -374,7 +375,7 @@ local function SetupPlayerFunctions(player)
 
     -- -- self.inst:PushEvent("builditem", { item = prod, recipe = recipe, skin = skin, prototyper = self.current_prototyper })
     -- player:ListenForEvent("builditem", function(player, data)
-    --     print("builditem")
+    -- @PRINT: print("builditem")
     --     dumptable(data)
     -- end)
 
@@ -688,10 +689,13 @@ local function SetupPlayerFunctions(player)
     -- self.inst:PushEvent("itemget", { item = inst, slot = nil })
     player:ListenForEvent("itemget", function(inst, data)
         if data and data.item then
+            -- Kyno: Deprecated.
+            --[[
             if data.item.prefab == "hermit_cracked_pearl" or data.item.prefab == "hermit_pearl" then
                 manager["hasHeldPearl"] = true
                 manager:DoAchieve({category=categoryName, name="hermitquest"}, {"hasHeldPearl"})
-            elseif data.item.recipetouse ~= nil then    -- blueprints
+            ]]--
+            if data.item.recipetouse ~= nil then -- Relic blueprints.
                 for k,_ in pairs(relics) do
                     local varName = "hasLearned_" .. k
                     if not manager[varName] then
@@ -704,6 +708,14 @@ local function SetupPlayerFunctions(player)
                     end
                 end
             end
+        end
+    end)
+
+    player:ListenForEvent("ka_HermitMaxFriendship", function(inst, data)
+        local varName = "hasMaximumFriendship"
+        if manager[varName] ~= nil then
+            manager[varName] = true
+            manager:DoAchieve({category=categoryName, name="hermitquest"}, {varName})
         end
     end)
 
@@ -865,6 +877,45 @@ local function SetupHermitCrabFunctions(pearl)
             end
         end
     end)
+
+    pearl:ListenForEvent("friend_level_changed", function(inst, data)
+        local friendship = inst.components.friendlevels
+        if friendship then
+            local is_max_level = friendship:GetLevel() >= friendship:GetMaxLevel()
+            if is_max_level then
+                for i,v in pairs(AllPlayers) do
+                    v:PushEvent("ka_HermitMaxFriendship")
+                end
+            end
+        end
+    end)
+
+    if not pearl.components.playerprox then
+        pearl:AddComponent("playerprox")
+        pearl.components.playerprox:SetDist(4, 5)
+    end
+
+    local hermitCrabFriendshipFunction = function(self, player)
+        player:DoTaskInTime(1, function()
+            local friendship = self.components.friendlevels
+            if friendship then
+                local is_max_level = friendship:GetLevel() >= friendship:GetMaxLevel()
+                if is_max_level then
+                    player:PushEvent("ka_HermitMaxFriendship")
+                end
+            end
+        end)
+    end
+
+    if pearl.components.playerprox then
+        local currentOnNear = pearl.components.playerprox.onnear
+        pearl.components.playerprox:SetOnPlayerNear(function(self, player)
+            if currentOnNear then
+                currentOnNear(self, player)
+            end
+            hermitCrabFriendshipFunction(self, player)
+        end)
+    end
 end
 
 -- SetupOrangeStaffFunctions(staff)
@@ -933,7 +984,7 @@ local function SetupPigKingFunctions(inst)
         local old_GetMinigameScore = inst.GetMinigameScore
         inst.GetMinigameScore = function(inst)
             local score = old_GetMinigameScore(inst)
-            if score >= TUNING.KAACHIEVEMENT.ACTIVITY.PIGKING_MINIGAME_SCORE_MIN then
+            if score >= TUNING.PIG_MINIGAME_SCORE_GREAT then --TUNING.KAACHIEVEMENT.ACTIVITY.PIGKING_MINIGAME_SCORE_MIN then
                 BroadcastEvent(inst, TUNING.PIG_MINIGAME_ARENA_RADIUS, "ka_WonPigkingMiniGame")
             end
             return score
@@ -978,15 +1029,28 @@ local function SetupRabbitKingFunctions(inst)
 end
 
 local function SetupWanderingTraderFunctions(inst)
-    inst:AddComponent("playerprox")
-    inst.components.playerprox:SetDist(4,5)
-    inst.components.playerprox.onnear = function(self, player)
+    if not inst.components.playerprox then
+        inst:AddComponent("playerprox")
+        inst.components.playerprox:SetDist(4, 5)
+    end
+
+    local meetWanderingTraderFunction = function(self, player)
         player:DoTaskInTime(1, function()
             local manager = player.components.kaachievementmanager
             if self.prefab == "wanderingtrader" then -- This guy has no tags.
                 manager["hasMetWanderingTrader"] = true
                 manager:DoAchieve({category=categoryName, name="meetwanderingtrader"}, {"hasMetWanderingTrader"})
             end
+        end)
+    end
+
+    if inst.components.playerprox then
+        local currentOnNear = inst.components.playerprox.onnear
+        inst.components.playerprox:SetOnPlayerNear(function(self, player)
+            if currentOnNear then
+                currentOnNear(self, player)
+            end
+            meetWanderingTraderFunction(self, player)
         end)
     end
 
@@ -1347,8 +1411,10 @@ local function SetupAntlionHatFunctions(inst)
 end
 
 local function SetupNpcFunctions(inst)
-    inst:AddComponent("playerprox")
-    inst.components.playerprox:SetDist(4, 5)
+    if not inst.components.playerprox then
+        inst:AddComponent("playerprox")
+        inst.components.playerprox:SetDist(4, 5)
+    end
 
     local meetNpcFunction = function(self, player)
         player:DoTaskInTime(1, function()
@@ -1363,13 +1429,15 @@ local function SetupNpcFunctions(inst)
         end)
     end
 
-    local currentOnNear = inst.components.playerprox.onnear
-    inst.components.playerprox:SetOnPlayerNear(function(self, player)
-        if currentOnNear then
-            currentOnNear(self, player)
-        end
-        meetNpcFunction(self, player)
-    end)
+    if inst.components.playerprox then
+        local currentOnNear = inst.components.playerprox.onnear
+        inst.components.playerprox:SetOnPlayerNear(function(self, player)
+            if currentOnNear then
+                currentOnNear(self, player)
+            end
+            meetNpcFunction(self, player)
+        end)
+    end
 end
 
 local function SetupStewerFunctions(inst)
@@ -1505,8 +1573,8 @@ _G[registerEntriesFuncName] = function(root)
     {
         {
             name        = "hermitquest",
-            Record      = function(data) return data and data.hasHeldPearl end,
-            Check       = function(data) return data and data.hasHeldPearl or false end,
+            Record      = function(data) return data and data.hasMaximumFriendship end,
+            Check       = function(data) return data and data.hasMaximumFriendship or false end,
         },
         {
             name        = "cookbook",
@@ -1970,7 +2038,6 @@ _G[registerEntriesFuncName] = function(root)
             name        = "meetwanderingtrader",
             Record      = function(data) return data and data.hasMetWanderingTrader end,
             Check       = function(data) return data and data.hasMetWanderingTrader or false end,
-            isHidden    = true,
         },
         {
             name        = "meetwagstaff",
@@ -1986,10 +2053,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

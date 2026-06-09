@@ -81,10 +81,17 @@ AddPrefabPostInitAny(function(inst)
         local old_OnLoad = player.OnLoad
         player.OnLoad = function(inst, data)
             old_OnLoad(inst, data)
-            print(modName, "data.kaachievementmanager", data.kaachievementmanager)
-            if data.kaachievementmanager then print("completed_Time_firstnight", data.kaachievementmanager.completed_Time_firstnight) end
-            print(modName, "data.kaAchievementManager", data.kaAchievementManager)
-            if data.kaAchievementManager then print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight) end
+            --@PRINT: print(modName, "data.kaachievementmanager", data.kaachievementmanager)
+
+            if data.kaachievementmanager then
+                --@PRINT: print("completed_Time_firstnight", data.kaachievementmanager.completed_Time_firstnight)
+            end
+
+            --@PRINT: print(modName, "data.kaAchievementManager", data.kaAchievementManager)
+
+            if data.kaAchievementManager then
+                --@PRINT: print("completed_Time_firstnight", data.kaAchievementManager.completed_Time_firstnight)
+            end
 
             local manager = player.components.kaachievementmanager
             if data.kaAchievementManager and manager and manager.Merge then
@@ -121,10 +128,10 @@ AddPrefabPostInitAny(function(inst)
 
             -- if not _G.TheNet:GetIsClient() then
             --     if manager.completed_Time_firstnight == nil then
-            --         print(modName, "manager.completed_Time_firstnight == nil", "Try retrieving player data from previous save...")
+            --         @PRINT: print(modName, "manager.completed_Time_firstnight == nil", "Try retrieving player data from previous save...")
             --         _G.KaLoadPlayerData(player)
             --     else
-            --         print(modName, "manager.completed_Time_firstnight ~= nil", "Looks good!")
+            --         @PRINT: print(modName, "manager.completed_Time_firstnight ~= nil", "Looks good!")
             --     end
             -- end
         end
@@ -142,12 +149,12 @@ end)
 -- AddPrefabPostInit("world", function(world)
 AddPrefabPostInit("world", function(world)
     world:ListenForEvent("ms_playerdespawn", function(player)
-        print(modName, "ms_playerdespawn")
+        --@PRINT: print(modName, "ms_playerdespawn")
         _G.KaSavePlayerData(player)
     end)
 
     world:ListenForEvent("ms_save", function(inst)
-        print(modName, "ms_save")
+        --@PRINT: print(modName, "ms_save")
         for i,player in ipairs(_G.AllPlayers) do
             _G.KaSavePlayerData(player)
         end
@@ -159,13 +166,13 @@ local old_SerializeUserSession = _G.SerializeUserSession
 _G.SerializeUserSession = function(player, isnewspawn)
     if _G.TheNet:GetIsClient() then
         -- For saving user data in client
-        print(modName, player, isnewspawn, _G.TheWorld.net, "SerializeUserSession(): Try saving trophy data in client.")
+        --@PRINT: print(modName, player, isnewspawn, _G.TheWorld.net, "SerializeUserSession(): Try saving trophy data in client.")
         -- We need TheWorld.net for masterSessionId for saving
         if _G.TheWorld.net then
             local save_now = true
             _G.KaUnifiedClientSave(player, save_now)
         else
-            print(modName, "SerializeUserSession(): TheWorld.net is nil. Skip saving.")
+            --@PRINT: print(modName, "SerializeUserSession(): TheWorld.net is nil. Skip saving.")
         end
     else
         -- Save player data in server_temp
@@ -286,4 +293,4 @@ _G.ANNOUNCEMENT_ICONS["trophy"] = { atlas = "images/achievementsimages/achieveme
 -- Register functions for debug.
 modimport("scripts/kaachievement_utils/moddebug")
 
-print(modName, "Loaded modmain.lua")
+--@PRINT: print(modName, "Loaded modmain.lua")

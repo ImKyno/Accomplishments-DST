@@ -68,7 +68,7 @@ local function SetupPlayerFunctions(player)
                 for _,client in ipairs(clientTable) do
                     if (client.performance == nil) or _G.TheNet:GetServerIsClientHosted() then
                         numPlayers = numPlayers + 1
-                        print("OnPlayerJoined():", player.name, player.prefab, client.name, client.prefab)
+                        --@PRINT: print("OnPlayerJoined():", player.name, player.prefab, client.name, client.prefab)
                         if client.prefab ~= "" then
                             characters[client.prefab] = (characters[client.prefab] or 0) + 1
                             maxSameCharacters = math.max(maxSameCharacters, characters[client.prefab])
@@ -471,10 +471,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end

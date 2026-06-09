@@ -66,7 +66,7 @@ local function UpdateTrophyAnnouncementSize(self, size)
 end
 
 local function chatline_classpostconstruct(self, chat_font, user_width, user_max_chars, message_width, message_max_chars)
-    -- print("chatline_classpostconstruct")
+    --@PRINT: print("chatline_classpostconstruct")
 
     self.message_width = 9999
     self.message_max_chars = 9999
@@ -85,11 +85,11 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
     self.trophy_btn:SetTextFocusColour(1, 1, 1, 1)
     self.trophy_btn:SetOnClick(function()
         if self.trophy_data == nil then
-            print("### NO trophy data received")
+            --@PRINT: print("### NO trophy data received")
             return
         end
 
-        print("PushAchievementScreen()", "self.trophy_data")
+        --@PRINT: print("PushAchievementScreen()", "self.trophy_data")
         dumptable(self.trophy_data)
 
         PushAchievementScreen(self.trophy_data.userid)
@@ -164,7 +164,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
             self.trophy_data = json.decode(icondata)
 
             -- Debug
-            -- print("self.trophy_data", self.trophy_data)
+            --@PRINT: print("self.trophy_data", self.trophy_data)
             -- dumptable(self.trophy_data)
 
             self.skin_data = nil
@@ -250,7 +250,7 @@ local function chatline_classpostconstruct(self, chat_font, user_width, user_max
                         trophy_chat_string2 = chat_string:sub(en+1)
                     end
                 else
-                    print(modName, "[Error] fmt == nil")
+                    --@PRINT: modName, "[Error] fmt == nil")
                 end
             end
 

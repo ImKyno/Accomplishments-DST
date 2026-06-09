@@ -37,4 +37,4 @@ end)
 
 _G.TheInput:AddKeyHandler(_G.KaAchievementKeyHandler)
 
-print(modName, "Loaded modclientmain.lua")
+--@PRINT: print(modName, "Loaded modclientmain.lua")

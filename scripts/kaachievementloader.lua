@@ -9,7 +9,7 @@ KaAchievementLoader = Class(function(self)
 
     -- Register all entries into loader
     for i,categoryName in ipairs(KAACHIEVEMENT.CATEGORIES) do
-        print(modName, string.format("Trying to load category \"%s\"", categoryName))
+        --@PRINT: modName, string.format("Trying to load category \"%s\"", categoryName))
 
         -- require("achievements/achievements_xxxx")
         require("achievements/achievements_" .. string.lower(categoryName))
@@ -25,7 +25,7 @@ end
 
 -- [API] This is an external API. Modify with caution!
 function KaAchievementLoader:RegisterCategory(categoryName)
-    print("KaAchievementLoader", string.format("Registering category \"%s\"", categoryName))
+    --@PRINT: print("KaAchievementLoader", string.format("Registering category \"%s\"", categoryName))
 
     local found = false
     for i,v in ipairs(KAACHIEVEMENT.CATEGORIES) do
@@ -43,7 +43,7 @@ function KaAchievementLoader:RegisterCategory(categoryName)
 end
 
 function KaAchievementLoader:LoadFromClient()
-    print("KaAchievementLoader:LoadFromClient()")
+    --@PRINT: print("KaAchievementLoader:LoadFromClient()")
 
     local filename = modName
     local dataToReturn = nil
@@ -60,9 +60,9 @@ function KaAchievementLoader:LoadFromClient()
 
             dataToReturn = data
 
-            -- print(modName, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
+            --@PRINT: print(modName, 'KaAchievementLoader:Load()', 'client data:', json.encode(data))
         else
-            print('Failed to load persistent data', filename)
+            --@PRINT: print('Failed to load persistent data', filename)
         end
     end)
 
@@ -74,7 +74,7 @@ end
 function KaAchievementLoader:Load(userid)
     self.data = nil
 
-    print("KaAchievementLoader:Load()", "userid", userid)
+    --@PRINT: print("KaAchievementLoader:Load()", "userid", userid)
 
     local clientData = self:LoadFromClient() or {}
 
@@ -85,7 +85,7 @@ function KaAchievementLoader:Load(userid)
             SendModRPCToServer(GetModRPC(modName, "ResetServerData"), userid)
         end
 
-        print("KaAchievementLoader:Load() from server")
+        --@PRINT: print("KaAchievementLoader:Load() from server")
         SendModRPCToServer(GetModRPC(modName, "RequestServerData"), userid)
         return true
     else

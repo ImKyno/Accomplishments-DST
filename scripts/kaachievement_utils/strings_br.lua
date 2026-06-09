@@ -161,7 +161,7 @@ ACCOMPLISHMENTS =
         HOUND_DESC = "Derrote um total de 100 Hounds.",
 
         WORM_TITLE = "Armageddon de Minhocas",
-        WORM_DESC = "Derrote um total de 100 Depth Worms.",
+        WORM_DESC = "Derrote um total de 50 Depth Worms.",
 
         PIGMAN_TITLE = "Abatedouro",
         PIGMAN_DESC = "Derrote um total de 40 Pig Men.",
@@ -404,7 +404,7 @@ ACCOMPLISHMENTS =
         LUNARBIOME_DESC = "Descubra a Lunar Island pela primeira vez.",
 
         HERMITBIOME_TITLE = "Carangueijo Solitário",
-        HERMITBIOME_DESC = "Descubra a Hermit's Island pela primeira vez.",
+        HERMITBIOME_DESC = "Descubra a Casa da Hermit pela primeira vez.",
 
         OASISBIOME_TITLE = "Wonderwall",
         OASISBIOME_DESC = "Encontre um misterioso Lago no meio de um deserto.",
@@ -518,7 +518,7 @@ ACCOMPLISHMENTS =
         WOLFGANG2_LABEL = "Derrotados",
 
         WENDY1_TITLE = "Gasparzinho Encontra Wendy",
-        WENDY1_DESC = "Como Wendy, ajude 20 Pipspooks.",
+        WENDY1_DESC = "Como Wendy, ajude 10 Pipspooks.",
         WENDY1_LABEL = "Ajudado",
         WENDY2_TITLE = "Irmãs de Batalha",
         WENDY2_DESC = "Como Wendy, derrote um total de 40 criaturas com ajuda da Abigail.",
@@ -618,7 +618,7 @@ ACCOMPLISHMENTS =
     ACTIVITY =
     {
         HERMITQUEST_TITLE = "Servo Auxiliar Supremo!",
-        HERMITQUEST_DESC = "Complete todas as tarefas da Crabby Hermit",
+        HERMITQUEST_DESC = "Alcance o nível máximo de amizade com a Crabby Hermit.",
 
         COOKBOOK_TITLE = "Pesadelo Na Cozinha",
         COOKBOOK_DESC = "Cozinhe todos os pratos possíveis.",

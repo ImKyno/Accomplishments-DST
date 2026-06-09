@@ -207,7 +207,7 @@ local function UpdatePositions(self)
 end
 
 local function lobbychatline_classpostconstruct(self, chat_font, type, message, m_colour, sender, s_colour, icondata)
-    -- print("lobbychatline_classpostconstruct")
+    --@PRINT: print("lobbychatline_classpostconstruct")
 
     if self.type == ChatTypes.TrophyAnnouncement or self.type == ChatTypes.TrophyStatusAnnouncement then
         if icondata == nil then

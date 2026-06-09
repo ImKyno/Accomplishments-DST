@@ -50,7 +50,7 @@ local function SetupPlayerFunctions(player)
                 manager:DoAchieve({category=categoryName, name="generic"}, {"numKilledBeast"})
                 manager:DoAchieve({category=categoryName, name="greathunter"}, {})
 
-                print(modName, "ListenForEvent(): killed beast", player, victim)
+                --@PRINT: print(modName, "ListenForEvent(): killed beast", player, victim)
             end
 
             if victim.prefab == "koalefant_summer" then
@@ -227,10 +227,10 @@ _G[registerEntriesFuncName] = function(root)
 
     local category = {}
     for k,v in pairs(entries) do
-        print(modName, registerEntriesFuncName, k, v)
+        --@PRINT: print(modName, registerEntriesFuncName, k, v)
         category[k] = v
     end
 
-    print(modName, registerEntriesFuncName, categoryName)
+    --@PRINT: print(modName, registerEntriesFuncName, categoryName)
     root[categoryName] = category
 end
