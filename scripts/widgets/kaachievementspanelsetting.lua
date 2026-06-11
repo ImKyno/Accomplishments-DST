@@ -287,6 +287,14 @@ local KaAchievementsPanelSetting = Class(Widget, function(self, panel)
         if lang and lang ~= "" then
             self:SetLang(lang)
         end
+
+        if self.panel.player_head_root then
+            self.panel.player_head_root:Kill()
+            self.panel.player_head_root = nil
+            self.panel.player_head = nil
+        end
+
+        self.panel:DrawPlayerHead()
         -- self.panel.grid:RefreshView()
         self.panel:Bake()
     end)

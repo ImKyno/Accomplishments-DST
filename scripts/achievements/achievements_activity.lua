@@ -1503,6 +1503,7 @@ end
 -- SetupShadowAxeFunctions(inst)
 local function SetupShadowAxeFunctions(inst)
     local _TryLevelingUp = inst.TryLevelingUp
+    local _CheckForEpicCreatureKilled = inst.CheckForEpicCreatureKilled
 
     inst.TryLevelingUp = function(inst, ...)
         local oldlevel = inst.level
@@ -1512,11 +1513,29 @@ local function SetupShadowAxeFunctions(inst)
         if leveled and oldlevel < maxlevel and inst.level == maxlevel then
             local owner = inst._owner
             if owner ~= nil then
-                owner:PushEvent("ka_ShadowAxeLeveled", {weapon = inst})
+                owner:PushEvent("ka_ShadowAxeLeveled", {weapon=inst})
             end
         end
 
         return leveled
+    end
+
+    -- Killing bosses with an already maxed out axe will still trigger it.
+    inst.CheckForEpicCreatureKilled = function(inst, target)
+        if not inst:IsEpicCreature(target) then
+            return false
+        end
+
+        local maxkills = TUNING.SHADOW_BATTLEAXE.LEVEL_THRESHOLDS[#TUNING.SHADOW_BATTLEAXE.LEVEL_THRESHOLDS]
+
+        if inst.epic_kill_count >= maxkills then
+            local owner = inst._owner
+            if owner ~= nil then
+                owner:PushEvent("ka_ShadowAxeLeveled", {weapon=inst})
+            end
+        end
+
+        return _CheckForEpicCreatureKilled(inst, target)
     end
 end
 
