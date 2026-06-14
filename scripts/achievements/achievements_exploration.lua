@@ -187,11 +187,6 @@ local function SetupPlayerFunctions(player)
                 manager:DoAchieve({category=categoryName, name="vaultbiome"}, {"hasBeenInVaultBiome"})
             end
         end
-
-        if IsNearPrefabs(player, {"oceanwhirlbigportal"}) then
-            manager["hasBeenInWhirlpoolBiome"] = true
-            manager:DoAchieve({category=categoryName, name="whirlpoolbiome"}, {"hasBeenInWhirlpoolBiome"})
-        end
     end)
 
     player:ListenForEvent("onchangecanopyzone", function()
@@ -200,6 +195,35 @@ local function SetupPlayerFunctions(player)
             manager:DoAchieve({category=categoryName, name="waterlogbiome"}, {"hasBeenInWaterlogBiome"})
         end
     end)
+end
+
+-- Kyno: changearea does not happens in the ocean...
+-- SetupWhirlpoolFunctions(inst)
+local function SetupWhirlpoolFunctions(inst)
+    if not inst.components.playerprox then
+        inst:AddComponent("playerprox")
+        inst.components.playerprox:SetDist(30, 30) -- Yeah it is really this far because the actual prefab is just a point.
+    end
+
+    local nearWhirlpoolFunction = function(self, player)
+        player:DoTaskInTime(1, function()
+            local manager = player.components.kaachievementmanager
+            if self:HasTag("oceanwhirlbigportal") then
+                manager["hasBeenInWhirlpoolBiome"] = true
+                manager:DoAchieve({category=categoryName, name="whirlpoolbiome"}, {"hasBeenInWhirlpoolBiome"})
+            end
+        end)
+    end
+
+    if inst.components.playerprox then
+        local currentOnNear = inst.components.playerprox.onnear
+        inst.components.playerprox:SetOnPlayerNear(function(self, player)
+            if currentOnNear then
+                currentOnNear(self, player)
+            end
+            nearWhirlpoolFunction(self, player)
+        end)
+    end
 end
 
 -- RegisterXxxxAchievements(inst)
@@ -211,10 +235,14 @@ _G[string.format("Register%sAchievements", categoryName)] = function(inst)
         for k,v in pairs(bool_variables) do
             player.kaAchievementData[k] = net_bool(player.GUID, k)
         end
+    end
 
-        -- Server only.
-        if not TheNet:GetIsClient() then
+    -- Server only.
+    if not TheNet:GetIsClient() then
+        if inst:HasTag("player") then
             SetupPlayerFunctions(inst)
+        elseif inst.prefab == "oceanwhirlbigportal" then
+            SetupWhirlpoolFunctions(inst)
         end
     end
 end

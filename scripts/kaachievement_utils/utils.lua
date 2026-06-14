@@ -100,6 +100,7 @@ function ApplyLocalization()
         zht = true,
         br  = true,
         ru  = true,
+        vi  = true,
     }
 
     for langCode,_ in pairs(supportedLangs) do

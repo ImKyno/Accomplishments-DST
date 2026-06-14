@@ -136,6 +136,7 @@ KAACHIEVEMENT =
         { text = "Español (ES)", data = "es" },
         { text = "한국어 (KR)", data = "kr" },
         { text = "Русский (RU)", data = "ru" },
+        { text = "Tiếng Việt (VI)", data = "vi" },
         { text = "简体中文 (ZH)", data = "zh" },
         { text = "正體中文 (ZHT)", data = "zht" },
     },
