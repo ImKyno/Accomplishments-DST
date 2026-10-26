@@ -321,6 +321,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Muerte Desde Abajo",
         WORMBOSS_DESC = "Derrota al Gran Gusano de las Profundidades.",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "Caída de la Plaga",
         MEGABLIGHT_DESC = "Derrota a la Mega Plaga.",
 
@@ -344,6 +347,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "Defensa Imponente",
         VAULTGUARD_DESC = "Derrota las Torres de Guardia Ancestrales.",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "Conquistador del Constante",
         ALLBOSSES_DESC = "Derrota a todos los Gigantes.",

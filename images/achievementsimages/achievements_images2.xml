@@ -11,21 +11,28 @@
         <Element name="achievements_activity_shadowaxe.tex" u1="0.00048828125" v1="0.74560546875" u2="0.12548828125" v2="0.87060546875" />
         <Element name="achievements_boss_alterguardian2.tex" u1="0.12939453125" v1="0.74560546875" u2="0.25439453125" v2="0.87060546875" />
         <Element name="achievements_boss_alterguardianscion.tex" u1="0.25830078125" v1="0.74560546875" u2="0.38330078125" v2="0.87060546875" />
-        <Element name="achievements_boss_daywalker2.tex" u1="0.38720703125" v1="0.74560546875" u2="0.51220703125" v2="0.87060546875" />
-        <Element name="achievements_boss_megablight.tex" u1="0.51611328125" v1="0.74560546875" u2="0.64111328125" v2="0.87060546875" />
-        <Element name="achievements_boss_moonbearger.tex" u1="0.64501953125" v1="0.74560546875" u2="0.77001953125" v2="0.87060546875" />
-        <Element name="achievements_boss_moondeerclops.tex" u1="0.77392578125" v1="0.74560546875" u2="0.89892578125" v2="0.87060546875" />
-        <Element name="achievements_boss_moonwarg.tex" u1="0.00048828125" v1="0.61669921875" u2="0.12548828125" v2="0.74169921875" />
-        <Element name="achievements_boss_rabbitking.tex" u1="0.12939453125" v1="0.61669921875" u2="0.25439453125" v2="0.74169921875" />
-        <Element name="achievements_boss_sharkboi.tex" u1="0.25830078125" v1="0.61669921875" u2="0.38330078125" v2="0.74169921875" />
-        <Element name="achievements_boss_vaultguard.tex" u1="0.38720703125" v1="0.61669921875" u2="0.51220703125" v2="0.74169921875" />
-        <Element name="achievements_boss_wagbossrobot.tex" u1="0.51611328125" v1="0.61669921875" u2="0.64111328125" v2="0.74169921875" />
-        <Element name="achievements_combat_brightshadepipe.tex" u1="0.64501953125" v1="0.61669921875" u2="0.77001953125" v2="0.74169921875" />
-        <Element name="achievements_combat_shadowboomerang.tex" u1="0.77392578125" v1="0.61669921875" u2="0.89892578125" v2="0.74169921875" />
-        <Element name="achievements_exploration_vaultbiome.tex" u1="0.00048828125" v1="0.48779296875" u2="0.12548828125" v2="0.61279296875" />
-        <Element name="achievements_exploration_ventbiome.tex" u1="0.12939453125" v1="0.48779296875" u2="0.25439453125" v2="0.61279296875" />
-        <Element name="achievements_exploration_whirlpoolbiome.tex" u1="0.25830078125" v1="0.48779296875" u2="0.38330078125" v2="0.61279296875" />
-        <Element name="achievements_time_sailor.tex" u1="0.38720703125" v1="0.48779296875" u2="0.51220703125" v2="0.61279296875" />
-        <Element name="achievements_time_sailor2.tex" u1="0.51611328125" v1="0.48779296875" u2="0.64111328125" v2="0.61279296875" />
+        <Element name="achievements_boss_batboss.tex" u1="0.38720703125" v1="0.74560546875" u2="0.51220703125" v2="0.87060546875" />
+        <Element name="achievements_boss_batbossshadow.tex" u1="0.51611328125" v1="0.74560546875" u2="0.64111328125" v2="0.87060546875" />
+        <Element name="achievements_boss_charlieboss.tex" u1="0.64501953125" v1="0.74560546875" u2="0.77001953125" v2="0.87060546875" />
+        <Element name="achievements_boss_daywalker2.tex" u1="0.77392578125" v1="0.74560546875" u2="0.89892578125" v2="0.87060546875" />
+        <Element name="achievements_boss_megablight.tex" u1="0.00048828125" v1="0.61669921875" u2="0.12548828125" v2="0.74169921875" />
+        <Element name="achievements_boss_moonbearger.tex" u1="0.12939453125" v1="0.61669921875" u2="0.25439453125" v2="0.74169921875" />
+        <Element name="achievements_boss_moondeerclops.tex" u1="0.25830078125" v1="0.61669921875" u2="0.38330078125" v2="0.74169921875" />
+        <Element name="achievements_boss_moonwarg.tex" u1="0.38720703125" v1="0.61669921875" u2="0.51220703125" v2="0.74169921875" />
+        <Element name="achievements_boss_rabbitking.tex" u1="0.51611328125" v1="0.61669921875" u2="0.64111328125" v2="0.74169921875" />
+        <Element name="achievements_boss_rockyboss.tex" u1="0.64501953125" v1="0.61669921875" u2="0.77001953125" v2="0.74169921875" />
+        <Element name="achievements_boss_rockybossshadow.tex" u1="0.77392578125" v1="0.61669921875" u2="0.89892578125" v2="0.74169921875" />
+        <Element name="achievements_boss_sharkboi.tex" u1="0.00048828125" v1="0.48779296875" u2="0.12548828125" v2="0.61279296875" />
+        <Element name="achievements_boss_shrouden.tex" u1="0.12939453125" v1="0.48779296875" u2="0.25439453125" v2="0.61279296875" />
+        <Element name="achievements_boss_vaultguard.tex" u1="0.25830078125" v1="0.48779296875" u2="0.38330078125" v2="0.61279296875" />
+        <Element name="achievements_boss_wagbossrobot.tex" u1="0.38720703125" v1="0.48779296875" u2="0.51220703125" v2="0.61279296875" />
+        <Element name="achievements_boss_wormbossshadow.tex" u1="0.51611328125" v1="0.48779296875" u2="0.64111328125" v2="0.61279296875" />
+        <Element name="achievements_combat_brightshadepipe.tex" u1="0.64501953125" v1="0.48779296875" u2="0.77001953125" v2="0.61279296875" />
+        <Element name="achievements_combat_shadowboomerang.tex" u1="0.77392578125" v1="0.48779296875" u2="0.89892578125" v2="0.61279296875" />
+        <Element name="achievements_exploration_vaultbiome.tex" u1="0.00048828125" v1="0.35888671875" u2="0.12548828125" v2="0.48388671875" />
+        <Element name="achievements_exploration_ventbiome.tex" u1="0.12939453125" v1="0.35888671875" u2="0.25439453125" v2="0.48388671875" />
+        <Element name="achievements_exploration_whirlpoolbiome.tex" u1="0.25830078125" v1="0.35888671875" u2="0.38330078125" v2="0.48388671875" />
+        <Element name="achievements_time_sailor.tex" u1="0.38720703125" v1="0.35888671875" u2="0.51220703125" v2="0.48388671875" />
+        <Element name="achievements_time_sailor2.tex" u1="0.51611328125" v1="0.35888671875" u2="0.64111328125" v2="0.48388671875" />
     </Elements>
 </Atlas>

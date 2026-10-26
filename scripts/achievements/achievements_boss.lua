@@ -48,15 +48,22 @@ local boss_data =
     { index=26, prefab = "stalker",                           varName = "numKilledStalker",         trophyName = "stalkercave"        },
     { index=27, prefab = "stalker_atrium",                    varName = "numKilledStalkerAtrium",   trophyName = "stalkeratrium"      },
     { index=28, prefab = "worm_boss",                         varName = "numKilledWormBoss",        trophyName = "wormboss"           },
-    { index=29, prefab = "shadowthrall_centipede_controller", varName = "numKilledMegaBlight",      trophyName = "megablight"         },
-    { index=30, prefab = "alterguardian_phase3",              varName = "numKilledAlterGuardian",   trophyName = "alterguardian"      },
-    { index=31, prefab = "mutatedwarg",                       varName = "numKilledMoonWarg",        trophyName = "moonwarg"           },
-    { index=32, prefab = "mutateddeerclops",                  varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops"      },
-    { index=33, prefab = "mutatedbearger",                    varName = "numKilledMoonBearger",     trophyName = "moonbearger"        },
-    { index=34, prefab = "alterguardian_phase1_lunarrift",    varName = "numKilledRevenant",        trophyName = "alterguardian2"     },
-    { index=35, prefab = "wagboss_robot",                     varName = "numKilledWagBoss",         trophyName = "wagbossrobot"       },
-    { index=36, prefab = "alterguardian_phase4_lunarrift",    varName = "numKilledScion",           trophyName = "alterguardianscion" },
-    -- index=37 - vaultguard
+    { index=29, prefab = "worm_boss_shadow",                  varName = "numKilledWormBossShadow",  trophyName = "wormbossshadow"     },
+    { index=30, prefab = "shadowthrall_centipede_controller", varName = "numKilledMegaBlight",      trophyName = "megablight"         },
+    { index=31, prefab = "alterguardian_phase3",              varName = "numKilledAlterGuardian",   trophyName = "alterguardian"      },
+    { index=32, prefab = "mutatedwarg",                       varName = "numKilledMoonWarg",        trophyName = "moonwarg"           },
+    { index=33, prefab = "mutateddeerclops",                  varName = "numKilledMoonDeerclops",   trophyName = "moondeerclops"      },
+    { index=34, prefab = "mutatedbearger",                    varName = "numKilledMoonBearger",     trophyName = "moonbearger"        },
+    { index=35, prefab = "alterguardian_phase1_lunarrift",    varName = "numKilledRevenant",        trophyName = "alterguardian2"     },
+    { index=36, prefab = "wagboss_robot",                     varName = "numKilledWagBoss",         trophyName = "wagbossrobot"       },
+    { index=37, prefab = "alterguardian_phase4_lunarrift",    varName = "numKilledScion",           trophyName = "alterguardianscion" },
+    -- index=38 - vaultguard
+    { index=39, prefab = "bat_boss",                          varName = "numKilledBatBoss",         trophyName = "batboss"            },
+    { index=40, prefab = "bat_boss_shadow",                   varName = "numKilledBatBossShadow",   trophyName = "batbossshadow"      },
+    { index=41, prefab = "rocky_boss",                        varName = "numKilledRockyBoss",       trophyName = "rockyboss"          },
+    { index=42, prefab = "rocky_boss_shadow",                 varName = "numKilledRockyBossShadow", trophyName = "rockybossshadow"    },
+    { index=43, prefab = "charlie_boss",                      varName = "numKilledCharlieBoss",     trophyName = "charlieboss"        },
+    { index=44, prefab = "shrouden",                          varName = "numKilledShrouden",        trophyName = "shrouden"           },
 }
 
 local boss_prefabs = {}
@@ -384,7 +391,7 @@ function RegisterBossAchievementEntries(root)
             Check       = function(data) return data and data.numKilledShadowChess and data.numKilledShadowChess > 0 or false end,
         },
         {
-            index       = 37,
+            index       = 38,
             name        = "vaultguard",
             Record      = function(data) return data and data.numKilledVaultGuard end,
             Check       = function(data) return data and data.numKilledVaultGuard and data.numKilledVaultGuard > 0 or false end,

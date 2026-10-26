@@ -325,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "來自地底的死亡",
         WORMBOSS_DESC = "擊敗深淵巨蟲。",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "疫災殞落",
         MEGABLIGHT_DESC = "擊敗超級疫災。",
 
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "高聳防線",
         VAULTGUARD_DESC = "擊敗遠古守衛塔。",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "征服者入侵",
         ALLBOSSES_DESC = "擊敗所有頭目。",

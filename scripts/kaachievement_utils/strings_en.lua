@@ -325,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Death From Below",
         WORMBOSS_DESC = "Defeat the Great Depths Worm.",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "Blightfall",
         MEGABLIGHT_DESC = "Defeat the Mega Blight.",
 
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "Towering Defense",
         VAULTGUARD_DESC = "Defeat the Ancient Guard Towers.",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "Conqueror of the Constant",
         ALLBOSSES_DESC = "Defeat all the Giants.",

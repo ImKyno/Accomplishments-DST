@@ -325,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "지하에서 온 죽음",
         WORMBOSS_DESC = "거대한 심연의 벌레를 처치하세요",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "역병의 몰락",
         MEGABLIGHT_DESC = "메가 블라이트를 처치하세요",
 
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "우뚝 선 방어선",
         VAULTGUARD_DESC = "고대 경비 탑들을 파괴하세요",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "콘스탄트 정복",
         ALLBOSSES_DESC = "모든 거인 처치",

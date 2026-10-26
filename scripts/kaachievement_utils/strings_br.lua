@@ -323,7 +323,10 @@ ACCOMPLISHMENTS =
         RABBITKING_DESC = "Derrote o Wrathful Rabbit King.",
 
         WORMBOSS_TITLE = "Morte Vindo De Baixo",
-        WORMBOSS_DESC = "Derrote a Great Depth Worm.",
+        WORMBOSS_DESC = "Derrote a Great Depths Worm.",
+
+        WORMBOSSSHADOW_TITLE = "Profundezas das Trevas",
+        WORMBOSSSHADOW_DESC = "Derrote a Blighted Great Depths Worm.",
 
         MEGABLIGHT_TITLE = "Queda da Praga",
         MEGABLIGHT_DESC = "Derrote a Mega Blight.",
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "Defesa Imponente",
         VAULTGUARD_DESC = "Derrote os Ancient Guard Towers.",
+
+        BATBOSS_TITLE = "Asas do Terror",
+        BATBOSS_DESC = "Derrote o Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Céus Da Praga",
+        BATBOSSSHADOW_DESC = "Derrote o Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Cortar e Fatiar",
+        ROCKYBOSS_DESC = "Derrote o Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Pedra, Papel e Morte!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "O Ato Final",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Emissário da Ruína",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "Conquistador do Constant",
         ALLBOSSES_DESC = "Derrote todos os Gigantes.",

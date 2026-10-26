@@ -1,5 +1,5 @@
 name                        = "Accomplishments"
-version                     = "3.5-A"
+version                     = "3.6-A"
 description                 =
 ChooseTranslationTable({
 [[
@@ -11,8 +11,8 @@ ChooseTranslationTable({
 
 󰀏 Achievements can be viewed in-game at the Scoreboard or using the Hotkey "F4". If you have Mods in Menu API, you can check your Achievements at the Compendium.
 
-󰀌 Mod Version: 3.5-A
-󰀧 Update: Cursed Confrontation
+󰀌 Mod Version: 3.6-A
+󰀧 Update: Cursed Confrontation II
 ]],
 ["zht"] =
 [[

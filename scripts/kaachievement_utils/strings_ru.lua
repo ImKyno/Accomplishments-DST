@@ -325,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Смерть из глубин",
         WORMBOSS_DESC = "Победите Огромного Глубинного Червя.",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "Падение Скверны",
         MEGABLIGHT_DESC = "Победите Мега-Скверну.",
 
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "Величественная Оборона",
         VAULTGUARD_DESC = "Уничтожьте Древние Сторожевые Башни.",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "Покоритель Константы",
         ALLBOSSES_DESC = "Победите всех Гигантов.",

@@ -325,6 +325,9 @@ ACCOMPLISHMENTS =
         WORMBOSS_TITLE = "Tử thần từ lòng đất",
         WORMBOSS_DESC = "Hạ gục Giun lòng đất khổng lồ.",
 
+        WORMBOSSSHADOW_TITLE = "Depths of Darkness",
+        WORMBOSSSHADOW_DESC = "Defeat the Blighted Great Depths Worm.",
+
         MEGABLIGHT_TITLE = "Tai họa giáng lâm",
         MEGABLIGHT_DESC = "Hạ gục Mega Blight.",
 
@@ -348,6 +351,24 @@ ACCOMPLISHMENTS =
 
         VAULTGUARD_TITLE = "Tháp phòng thủ",
         VAULTGUARD_DESC = "Hạ gục các Tháp canh cổ đại.",
+
+        BATBOSS_TITLE = "Wings of Terror",
+        BATBOSS_DESC = "Defeat the Hound Batilisk.",
+
+        BATBOSSSHADOW_TITLE = "Blighted Skies",
+        BATBOSSSHADOW_DESC = "Defeat the Blighted Hound Batilisk.",
+
+        ROCKYBOSS_TITLE = "Slice and Dice",
+        ROCKYBOSS_DESC = "Defeat the Rock Master.",
+
+        ROCKYBOSSSHADOW_TITLE = "Rock, Papers, Death!",
+        ROCKYBOSSSHADOW_DESC = "Defeat the Blighted Rock Master.",
+
+        CHARLIEBOSS_TITLE = "The Final Act",
+        CHARLIEBOSS_DESC = "Defeat the Shrouded Queen.",
+
+        SHROUDEN_TITLE = "Harbinger of Ruination",
+        SHROUDEN_DESC = "Defeat the Umbral Abomination.",
 
         ALLBOSSES_TITLE = "Kẻ chinh phục The Constant",
         ALLBOSSES_DESC = "Hạ gục tất cả Người khổng lồ.",
